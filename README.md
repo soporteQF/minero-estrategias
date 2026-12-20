@@ -24,6 +24,9 @@ trading intradía en futuros de índices (NQ/MNQ, ES/MES, YM/MYM). Todo corre en
 7. **Perfiles** (`profiles/`): `dinero_real` y `fondeo_lucid_25k`. Cada uno define costos, tamaño,
    reglas y los umbrales de aprobación.
 
+8. **Reglas de prop firms** (`reglas/`, `minero/prop/`): reglas oficiales de cada firma con fuente y fecha, y un simulador que adapta
+   cada estrategia (micros, stop y meta diarios) a la evaluación y a la cuenta fondeada de cada firma. Ver `reglas/README.md`.
+
 ## Uso
 
 ```

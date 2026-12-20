@@ -1,0 +1,124 @@
+{
+ "id": "apex_eod_50k",
+ "firma": "Apex Trader Funding",
+ "programa": "50K EOD (productos 2026) -> Performance Account",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": null
+ },
+ "fases": [
+  {
+   "nombre": "EOD Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1000,
+    "tipo": "pausa"
+   },
+   "consistencia": 0,
+   "dias_min": 0,
+   "contratos_max_micro": 60
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": 100
+  },
+  "perdida_diaria": {
+   "monto": 1000,
+   "tipo": "pausa",
+   "niveles": [
+    [
+     0,
+     1000
+    ],
+    [
+     6000,
+     3000
+    ]
+   ]
+  },
+  "contratos_max_micro": 60,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 250,
+   "min": 500,
+   "max": 1500,
+   "pct_beneficio": 0,
+   "reparto": 1.0,
+   "max_pagos": 6,
+   "tras_pago": "nada",
+   "consistencia": 0.5,
+   "saldo_min": 2600,
+   "colchon": 2100
+  }
+ },
+ "otras": [
+  "El drawdown se calcula al cierre pero se aplica en tiempo real (incluye flotante).",
+  "En Tradovate el drawdown de evaluación nunca se bloquea."
+ ],
+ "fuentes": [
+  {
+   "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-04-28"
+  },
+  {
+   "url": "https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-04-15"
+  },
+  {
+   "url": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-12-08"
+  },
+  {
+   "url": "https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-10-26"
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fases[0].objetivo",
+   "nota": "La página de evaluaciones EOD no se pudo leer; 3,000 sale del ejemplo oficial del drawdown (bloqueo en 53,000)."
+  },
+  {
+   "campo": "fases[0].contratos_max_micro",
+   "nota": "Se usa el de la evaluación intradía 50K (6 minis); el de EOD no se pudo leer."
+  },
+  {
+   "campo": "fondeada.contratos_max_micro",
+   "nota": "Límites y niveles de la PA no publicados en lo leído."
+  },
+  {
+   "campo": "fondeada.perdida_diaria.niveles",
+   "nota": "Niveles 1-2: 1,000; nivel 3: 2,000; nivel 4 (6,000+): 3,000. No se leyó dónde empieza el nivel 3; se usa 1,000 hasta 6,000."
+  },
+  {
+   "campo": "fondeada.pago.max",
+   "nota": "1,500 es el tope del primer pago; los siguientes no se leyeron y se usa el mismo."
+  },
+  {
+   "campo": "precio",
+   "nota": "El selector de precios carga con JavaScript."
+  }
+ ],
+ "supuestos": [
+  "Consistencia de pago: ningún día ganador >= 50% del beneficio desde el último pago.",
+  "Para pedir: saldo >= 52,600 y el saldo debe quedar sobre 52,100 tras el pago.",
+  "Tras 6 pagos la cuenta se cierra."
+ ]
+}

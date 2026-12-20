@@ -1,0 +1,82 @@
+{
+ "id": "tradeify_select_flex_50k",
+ "firma": "Tradeify",
+ "programa": "Select 50K -> Select Flex",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": null
+ },
+ "fases": [
+  {
+   "nombre": "Select Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": 100
+   },
+   "perdida_diaria": null,
+   "consistencia": 0.4,
+   "dias_min": 3,
+   "contratos_max_micro": 40
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": 100
+  },
+  "perdida_diaria": null,
+  "contratos_max_micro": 40,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 150,
+   "min": 0,
+   "max": 2500,
+   "pct_beneficio": 0.5,
+   "reparto": 0.9,
+   "max_pagos": null,
+   "tras_pago": "lock"
+  }
+ },
+ "otras": [
+  "Consistencia de evaluación 40% (3 días) o 30% (4 días); add-on de 50% existe.",
+  "Select Daily (alternativa): DLL 1000, colchón 2100, tope 1250 por día."
+ ],
+ "fuentes": [
+  {
+   "url": "https://help.tradeify.co/en/articles/12853921-select-evaluation",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-11-04"
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "precio",
+   "nota": "Los artículos de ayuda no muestran precio."
+  },
+  {
+   "campo": "fondeada.contratos_max_micro",
+   "nota": "Lo leído no da el límite de la fondeada; se usa el de la evaluación (40 micros)."
+  },
+  {
+   "campo": "fondeada.pago.min",
+   "nota": "No se leyó un retiro mínimo."
+  }
+ ],
+ "supuestos": [
+  "Tope de 2,500 por pago para cuentas compradas desde el 1 de septiembre de 2026.",
+  "El piso queda en 50,100 al cerrar un día en 52,100 o al pedir un pago."
+ ]
+}

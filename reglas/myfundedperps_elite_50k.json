@@ -1,0 +1,61 @@
+{
+ "id": "myfundedperps_elite_50k",
+ "firma": "MyFundedPerps",
+ "programa": "1-Step Elite 3% DLL 50K (perpetuos cripto)",
+ "mercado": "perpetuos",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": 435,
+  "periodo": "unico",
+  "activacion": null,
+  "nota": "Precio de oferta; lista 580."
+ },
+ "fases": [
+  {
+   "nombre": "1-Step",
+   "objetivo": 5000,
+   "drawdown": {
+    "monto": 2500,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1500,
+    "tipo": "falla"
+   },
+   "consistencia": 0,
+   "dias_min": 0,
+   "contratos_max_micro": null
+  }
+ ],
+ "fondeada": null,
+ "otras": [
+  "Pérdida diaria medida desde la equidad a medianoche de Nueva York.",
+  "Fondeada: no aumentar exposición de 10 a 2 min antes de noticias de alto impacto; nada entre 2 min antes y 2 después.",
+  "También existe Select 50K: objetivo 4,500, diaria 1,500, máxima 1,500 estática."
+ ],
+ "fuentes": [
+  {
+   "url": "https://docs.myfundedperpetuals.com/guides/challenges-and-rules",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://myfundedperpetuals.com/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fondeada",
+   "nota": "Drawdown y reparto exactos de la fondeada no estaban en lo leído ('hasta 90%')."
+  },
+  {
+   "campo": "perdida_diaria.tipo",
+   "nota": "No dice si tocarla rompe la cuenta; se asume que sí (lo más estricto)."
+  }
+ ],
+ "supuestos": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "tradeify_perps_50k",
+ "firma": "Tradeify",
+ "programa": "Tradeify Perps 50K (perpetuos cripto)",
+ "mercado": "perpetuos",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": 387,
+  "periodo": "unico",
+  "activacion": null,
+  "nota": "Con código LAUNCH; precio de lista 644."
+ },
+ "fases": [
+  {
+   "nombre": "Evaluation",
+   "objetivo": 5000,
+   "drawdown": {
+    "monto": 2500,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1500,
+    "tipo": "pausa"
+   },
+   "consistencia": 0,
+   "dias_min": 0,
+   "contratos_max_micro": null
+  }
+ ],
+ "fondeada": null,
+ "otras": [
+  "Reparto 80% más 10% de los pagos a un Live Fund.",
+  "Sus estrategias actuales son de NQ; no aplican a cripto."
+ ],
+ "fuentes": [
+  {
+   "url": "https://www.tradeifyperps.co/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fondeada",
+   "nota": "Las reglas de la cuenta fondeada no estaban en lo leído; no se simula la fase fondeada."
+  },
+  {
+   "campo": "perdida_diaria.tipo",
+   "nota": "Dice 'soft breach'; se interpreta como pausa del día."
+  }
+ ],
+ "supuestos": []
+}

@@ -1,0 +1,106 @@
+{
+ "id": "the5ers_high_stakes_50k",
+ "firma": "The5ers",
+ "programa": "High Stakes 2-Step 50K (CFD)",
+ "mercado": "cfd",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": 0
+ },
+ "fases": [
+  {
+   "nombre": "Step 1",
+   "objetivo": 5000,
+   "drawdown": {
+    "monto": 5000,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 2500,
+    "tipo": "falla"
+   },
+   "consistencia": 0,
+   "dias_min": 3,
+   "dia_valido_min": 250,
+   "contratos_max_micro": null
+  },
+  {
+   "nombre": "Step 2",
+   "objetivo": 2500,
+   "drawdown": {
+    "monto": 5000,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 2500,
+    "tipo": "falla"
+   },
+   "consistencia": 0,
+   "dias_min": 3,
+   "dia_valido_min": 250,
+   "contratos_max_micro": null
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 5000,
+   "tipo": "estatico",
+   "lock_ganancia": null
+  },
+  "perdida_diaria": {
+   "monto": 2500,
+   "tipo": "falla"
+  },
+  "contratos_max_micro": null,
+  "escalado": null,
+  "pago": {
+   "ciclo_sesiones": 10,
+   "min": 0,
+   "max": null,
+   "pct_beneficio": 1.0,
+   "reparto": 0.8,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "retira_todo": true
+  }
+ },
+ "otras": [
+  "No abrir ni cerrar 2 minutos antes o después de noticias de alto impacto.",
+  "Se permite mantener de noche y fin de semana.",
+  "Pérdida diaria: 5% del mayor entre equidad y balance al inicio del día (hora del servidor MT5)."
+ ],
+ "fuentes": [
+  {
+   "url": "https://the5ers.com/en/high-stakes/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://the5ers.com/faqs/what-is-the-maximum-loss-and-the-maximum-daily-loss-in-the-high-stakes-program/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-11-30"
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "precio",
+   "nota": "La página solo muestra el precio de 2.5K."
+  },
+  {
+   "campo": "fondeada.pago.ciclo_sesiones",
+   "nota": "Frecuencia de pago no publicada en lo leído; se simula cada 10 sesiones."
+  },
+  {
+   "campo": "fondeada.drawdown",
+   "nota": "La FAQ no distingue evaluación y fondeada; se asumen las mismas."
+  }
+ ],
+ "supuestos": [
+  "Día válido = cerrar con ganancia de al menos 0.5% (250)."
+ ]
+}

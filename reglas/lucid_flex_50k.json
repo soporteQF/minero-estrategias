@@ -1,0 +1,119 @@
+{
+ "id": "lucid_flex_50k",
+ "firma": "Lucid Trading",
+ "programa": "LucidFlex 50K",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": 0,
+  "nota": "Sin cuota de activación (página principal)."
+ },
+ "fases": [
+  {
+   "nombre": "LucidFlex Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": 100
+   },
+   "perdida_diaria": null,
+   "consistencia": 0.4,
+   "dias_min": 0,
+   "contratos_max_micro": 40
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": 100
+  },
+  "perdida_diaria": null,
+  "contratos_max_micro": 40,
+  "escalado": [
+   [
+    0,
+    20
+   ],
+   [
+    1000,
+    30
+   ],
+   [
+    2000,
+    40
+   ]
+  ],
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 150,
+   "min": 500,
+   "max": 2000,
+   "pct_beneficio": 0.5,
+   "reparto": 0.9,
+   "max_pagos": 5,
+   "tras_pago": "lock",
+   "ciclo_neto_positivo": true
+  }
+ },
+ "otras": [
+  "Noticias permitidas.",
+  "Cerrar antes de las 4:45 PM ET; no mantener de noche en cuentas sim.",
+  "DLL opcional al comprar (monto no publicado en lo leído)."
+ ],
+ "fuentes": [
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-10-19"
+  },
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-08-26"
+  },
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945805-lucidflex-consistency-percentage",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-10-19"
+  },
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-10-13"
+  },
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-07-28"
+  },
+  {
+   "url": "https://support.lucidtrading.com/en/articles/12945808-lucidflex-scaling-plan",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-05-06"
+  },
+  {
+   "url": "https://lucidtrading.com/general-faq/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "precio",
+   "nota": "La tienda carga el precio con JavaScript; no se pudo leer."
+  },
+  {
+   "campo": "fases[0].dias_min",
+   "nota": "No hay mínimo escrito; con 40% de consistencia hacen falta al menos 3 días con ganancia."
+  }
+ ],
+ "supuestos": [
+  "Tras un pago el MLL va al nivel bloqueado (50,100).",
+  "5 pagos y la cuenta pasa a Live: la simulación termina ahí."
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "estrategia": "zona_de_ruido_A_valor",
+ "fecha": "2026-12-20",
+ "cuentas": [
+  {
+   "objetivo": "valor",
+   "regla": "alpha_standard_50k",
+   "firma": "Alpha Futures",
+   "programa": "Standard 50K",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 2,
+    "stop_dia": 1000,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 2,
+    "stop_dia": 0,
+    "meta_dia": 800
+   },
+   "entreno": {
+    "pasa_pct": 53.25,
+    "quema_eval_pct": 46.5,
+    "sin_terminar_pct": 0.25,
+    "ses_pasar_med": 30.0,
+    "ses_intento_med": 32.483,
+    "cobra_pct": 31.45,
+    "cobra_si_pasa_pct": 59.06103286384976,
+    "pagado_medio": 1649.505758452598,
+    "pagado_si_pasa": 3097.663396155114,
+    "pagos_si_pasa": 1.8093896713615023,
+    "quema_fondeada_si_pasa_pct": 87.13615023474178,
+    "costo_medio": 260.2575,
+    "valor_esperado": 1389.248258452598,
+    "precio_equilibrio": 1649.505758452598
+   },
+   "ciego": {
+    "pasa_pct": 47.8,
+    "quema_eval_pct": 51.6,
+    "sin_terminar_pct": 0.6,
+    "ses_pasar_med": 33.0,
+    "ses_intento_med": 34.579,
+    "cobra_pct": 26.150000000000002,
+    "cobra_si_pasa_pct": 54.7071129707113,
+    "pagado_medio": 890.1786110957152,
+    "pagado_si_pasa": 1862.298349572626,
+    "pagos_si_pasa": 1.2039748953974896,
+    "quema_fondeada_si_pasa_pct": 93.72384937238493,
+    "costo_medio": 271.545,
+    "valor_esperado": 618.6336110957152,
+    "precio_equilibrio": 890.1786110957152
+   },
+   "no_verificado": [
+    "fondeada.pago.pct_beneficio: La página Standard no dice qué parte del beneficio se puede retirar; se usa 50% como en Zero.",
+    "precio.activacion: No se leyó la cuota de activación del plan Standard.",
+    "fondeada.escalado: Hay escalado en fondeada pero sus pasos no están en lo leído."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 51.6,
+    "quema_eval_pct": 24.5,
+    "sin_terminar_pct": 23.9,
+    "ses_pasar_med": 67.0,
+    "ses_intento_med": 78.6295,
+    "cobra_pct": 35.25,
+    "cobra_si_pasa_pct": 68.31395348837209,
+    "pagado_medio": 1131.476297423747,
+    "pagado_si_pasa": 2192.783522139044,
+    "pagos_si_pasa": 1.2674418604651163,
+    "quema_fondeada_si_pasa_pct": 49.32170542635659,
+    "costo_medio": 538.962,
+    "valor_esperado": 592.5142974237468,
+    "precio_equilibrio": 1131.476297423747
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "alpha_zero_50k",
+   "firma": "Alpha Futures",
+   "programa": "Zero 50K",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 2,
+    "stop_dia": 0,
+    "meta_dia": 1500
+   },
+   "gestion_fondeada": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 400
+   },
+   "entreno": {
+    "pasa_pct": 52.800000000000004,
+    "quema_eval_pct": 46.800000000000004,
+    "sin_terminar_pct": 0.4,
+    "ses_pasar_med": 28.0,
+    "ses_intento_med": 30.5745,
+    "cobra_pct": 47.0,
+    "cobra_si_pasa_pct": 89.01515151515152,
+    "pagado_medio": 1511.3299966623317,
+    "pagado_si_pasa": 2862.367417921083,
+    "pagos_si_pasa": 3.2168560606060606,
+    "quema_fondeada_si_pasa_pct": 69.6969696969697,
+    "costo_medio": 325.4095,
+    "valor_esperado": 1185.9204966623317,
+    "precio_equilibrio": 1511.3299966623317
+   },
+   "ciego": {
+    "pasa_pct": 46.5,
+    "quema_eval_pct": 53.2,
+    "sin_terminar_pct": 0.3,
+    "ses_pasar_med": 29.0,
+    "ses_intento_med": 31.703,
+    "cobra_pct": 38.25,
+    "cobra_si_pasa_pct": 82.25806451612904,
+    "pagado_medio": 879.8362233930543,
+    "pagado_si_pasa": 1892.1209105226974,
+    "pagos_si_pasa": 2.275268817204301,
+    "quema_fondeada_si_pasa_pct": 76.66666666666667,
+    "costo_medio": 333.606,
+    "valor_esperado": 546.2302233930543,
+    "precio_equilibrio": 879.8362233930543
+   },
+   "no_verificado": [
+    "fases[0].perdida_diaria: La página dice Daily Loss Guard 1,000 sin aclarar si aplica en evaluación; se aplica (lo más estricto)."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 52.0,
+    "quema_eval_pct": 26.400000000000002,
+    "sin_terminar_pct": 21.6,
+    "ses_pasar_med": 65.0,
+    "ses_intento_med": 75.658,
+    "cobra_pct": 35.55,
+    "cobra_si_pasa_pct": 68.36538461538461,
+    "pagado_medio": 826.2543912073253,
+    "pagado_si_pasa": 1588.9507523217792,
+    "pagos_si_pasa": 1.2778846153846153,
+    "quema_fondeada_si_pasa_pct": 45.38461538461539,
+    "costo_medio": 683.1825,
+    "valor_esperado": 143.07189120732525,
+    "precio_equilibrio": 826.2543912073253
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "apex_eod_50k",
+   "firma": "Apex Trader Funding",
+   "programa": "50K EOD (productos 2026) -> Performance Account",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 500
+   },
+   "entreno": {
+    "pasa_pct": 54.05,
+    "quema_eval_pct": 26.700000000000003,
+    "sin_terminar_pct": 19.25,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 76.071,
+    "cobra_pct": 41.6,
+    "cobra_si_pasa_pct": 76.96577243293247,
+    "pagado_medio": 1653.14074072185,
+    "pagado_si_pasa": 3058.539760817484,
+    "pagos_si_pasa": 2.6567992599444956,
+    "quema_fondeada_si_pasa_pct": 33.765032377428305,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1653.14074072185
+   },
+   "ciego": {
+    "pasa_pct": 42.3,
+    "quema_eval_pct": 31.900000000000002,
+    "sin_terminar_pct": 25.8,
+    "ses_pasar_med": 67.0,
+    "ses_intento_med": 78.9345,
+    "cobra_pct": 25.1,
+    "cobra_si_pasa_pct": 59.33806146572104,
+    "pagado_medio": 712.9657422343199,
+    "pagado_si_pasa": 1685.498208591773,
+    "pagos_si_pasa": 1.5614657210401892,
+    "quema_fondeada_si_pasa_pct": 53.30969267139481,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 712.9657422343199
+   },
+   "no_verificado": [
+    "fases[0].objetivo: La página de evaluaciones EOD no se pudo leer; 3,000 sale del ejemplo oficial del drawdown (bloqueo en 53,000).",
+    "fases[0].contratos_max_micro: Se usa el de la evaluación intradía 50K (6 minis); el de EOD no se pudo leer.",
+    "fondeada.contratos_max_micro: Límites y niveles de la PA no publicados en lo leído.",
+    "fondeada.perdida_diaria.niveles: Niveles 1-2: 1,000; nivel 3: 2,000; nivel 4 (6,000+): 3,000. No se leyó dónde empieza el nivel 3; se usa 1,000 hasta 6,000.",
+    "fondeada.pago.max: 1,500 es el tope del primer pago; los siguientes no se leyeron y se usa el mismo.",
+    "precio: El selector de precios carga con JavaScript."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 51.2,
+    "quema_eval_pct": 29.2,
+    "sin_terminar_pct": 19.6,
+    "ses_pasar_med": 65.0,
+    "ses_intento_med": 74.649,
+    "cobra_pct": 34.449999999999996,
+    "cobra_si_pasa_pct": 67.28515625,
+    "pagado_medio": 988.3880327070176,
+    "pagado_si_pasa": 1930.4453763808938,
+    "pagos_si_pasa": 1.5322265625,
+    "quema_fondeada_si_pasa_pct": 41.2109375,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 988.3880327070176
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "ftmo_1step_50k",
+   "firma": "FTMO",
+   "programa": "FTMO Challenge 1-Step 50K (CFD)",
+   "mercado": "cfd",
+   "gestion_eval": {
+    "micros": 2,
+    "stop_dia": 1000,
+    "meta_dia": 1750
+   },
+   "gestion_fondeada": {
+    "micros": 2,
+    "stop_dia": 1000,
+    "meta_dia": 600
+   },
+   "entreno": {
+    "pasa_pct": 66.2,
+    "quema_eval_pct": 13.600000000000001,
+    "sin_terminar_pct": 20.200000000000003,
+    "ses_pasar_med": 59.0,
+    "ses_intento_med": 73.7605,
+    "cobra_pct": 64.7,
+    "cobra_si_pasa_pct": 97.73413897280967,
+    "pagado_medio": 4486.448338798672,
+    "pagado_si_pasa": 6777.112294257812,
+    "pagos_si_pasa": 10.493202416918429,
+    "quema_fondeada_si_pasa_pct": 58.987915407854985,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 4486.448338798672
+   },
+   "ciego": {
+    "pasa_pct": 55.60000000000001,
+    "quema_eval_pct": 14.649999999999999,
+    "sin_terminar_pct": 29.75,
+    "ses_pasar_med": 60.0,
+    "ses_intento_med": 80.431,
+    "cobra_pct": 54.55,
+    "cobra_si_pasa_pct": 98.11151079136691,
+    "pagado_medio": 3551.9755487202133,
+    "pagado_si_pasa": 6388.445231511176,
+    "pagos_si_pasa": 10.43974820143885,
+    "quema_fondeada_si_pasa_pct": 54.85611510791367,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 3551.9755487202133
+   },
+   "no_verificado": [
+    "precio: No se pudo leer.",
+    "fondeada: Se asume que la cuenta FTMO 1-Step mantiene las reglas del challenge.",
+    "drawdown.lock_ganancia: No se describe bloqueo del trailing."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 25.95,
+    "quema_eval_pct": 0.25,
+    "sin_terminar_pct": 73.8,
+    "ses_pasar_med": 89.0,
+    "ses_intento_med": 110.866,
+    "cobra_pct": 25.650000000000002,
+    "cobra_si_pasa_pct": 98.84393063583815,
+    "pagado_medio": 1520.9957553340237,
+    "pagado_si_pasa": 5861.255319206258,
+    "pagos_si_pasa": 11.672447013487476,
+    "quema_fondeada_si_pasa_pct": 13.680154142581888,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1520.9957553340237
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "ftmo_2step_50k",
+   "firma": "FTMO",
+   "programa": "FTMO Challenge 2-Step 50K (CFD)",
+   "mercado": "cfd",
+   "gestion_eval": {
+    "micros": 3,
+    "stop_dia": 1750,
+    "meta_dia": 2500
+   },
+   "gestion_fondeada": {
+    "micros": 4,
+    "stop_dia": 1750,
+    "meta_dia": 0
+   },
+   "entreno": {
+    "pasa_pct": 66.35,
+    "quema_eval_pct": 24.6,
+    "sin_terminar_pct": 9.049999999999999,
+    "ses_pasar_med": 68.0,
+    "ses_intento_med": 75.2745,
+    "cobra_pct": 56.99999999999999,
+    "cobra_si_pasa_pct": 85.90806330067822,
+    "pagado_medio": 7022.868421434641,
+    "pagado_si_pasa": 10584.57938422704,
+    "pagos_si_pasa": 5.926149208741522,
+    "quema_fondeada_si_pasa_pct": 91.55990957045968,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 7022.868421434641
+   },
+   "ciego": {
+    "pasa_pct": 51.800000000000004,
+    "quema_eval_pct": 30.95,
+    "sin_terminar_pct": 17.25,
+    "ses_pasar_med": 76.0,
+    "ses_intento_med": 83.7035,
+    "cobra_pct": 42.5,
+    "cobra_si_pasa_pct": 82.04633204633205,
+    "pagado_medio": 5225.980110833621,
+    "pagado_si_pasa": 10088.764692729,
+    "pagos_si_pasa": 4.905405405405405,
+    "quema_fondeada_si_pasa_pct": 93.05019305019306,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 5225.980110833621
+   },
+   "no_verificado": [
+    "precio: La página de precios no se pudo leer.",
+    "fondeada.drawdown: Se asume que la cuenta FTMO mantiene 5%/10% como en el challenge.",
+    "fondeada.pago.ciclo_sesiones: Primer retiro desde el día 14 tras el primer trade, luego a pedido; se simula un retiro cada 10 sesiones.",
+    "tamano_contrato: Se mide en micros de NQ equivalentes; el tamaño real del lote del US100 en FTMO no se leyó."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 17.05,
+    "quema_eval_pct": 0.25,
+    "sin_terminar_pct": 82.69999999999999,
+    "ses_pasar_med": 148.0,
+    "ses_intento_med": 132.922,
+    "cobra_pct": 16.950000000000003,
+    "cobra_si_pasa_pct": 99.41348973607037,
+    "pagado_medio": 884.7203004467965,
+    "pagado_si_pasa": 5188.975369189422,
+    "pagos_si_pasa": 12.043988269794722,
+    "quema_fondeada_si_pasa_pct": 0.5865102639296188,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 884.7203004467965
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "lucid_flex_50k",
+   "firma": "Lucid Trading",
+   "programa": "LucidFlex 50K",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 2,
+    "stop_dia": 0,
+    "meta_dia": 0
+   },
+   "entreno": {
+    "pasa_pct": 57.85,
+    "quema_eval_pct": 22.2,
+    "sin_terminar_pct": 19.950000000000003,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 76.653,
+    "cobra_pct": 31.7,
+    "cobra_si_pasa_pct": 54.796888504753674,
+    "pagado_medio": 1080.0889603823587,
+    "pagado_si_pasa": 1867.0509254664798,
+    "pagos_si_pasa": 1.3068280034572168,
+    "quema_fondeada_si_pasa_pct": 87.1218668971478,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1080.0889603823587
+   },
+   "ciego": {
+    "pasa_pct": 45.15,
+    "quema_eval_pct": 27.400000000000002,
+    "sin_terminar_pct": 27.450000000000003,
+    "ses_pasar_med": 67.0,
+    "ses_intento_med": 79.836,
+    "cobra_pct": 22.2,
+    "cobra_si_pasa_pct": 49.16943521594684,
+    "pagado_medio": 683.6985871816846,
+    "pagado_si_pasa": 1514.28258512001,
+    "pagos_si_pasa": 1.0686600221483942,
+    "quema_fondeada_si_pasa_pct": 90.80841638981174,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 683.6985871816846
+   },
+   "no_verificado": [
+    "precio: La tienda carga el precio con JavaScript; no se pudo leer.",
+    "fases[0].dias_min: No hay mínimo escrito; con 40% de consistencia hacen falta al menos 3 días con ganancia."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 46.1,
+    "quema_eval_pct": 25.15,
+    "sin_terminar_pct": 28.749999999999996,
+    "ses_pasar_med": 71.0,
+    "ses_intento_med": 82.701,
+    "cobra_pct": 38.4,
+    "cobra_si_pasa_pct": 83.29718004338395,
+    "pagado_medio": 853.8115644842547,
+    "pagado_si_pasa": 1852.0858231762575,
+    "pagos_si_pasa": 1.9522776572668112,
+    "quema_fondeada_si_pasa_pct": 84.27331887201736,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 853.8115644842547
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "nys_thunder_50k",
+   "firma": "NYS Markets",
+   "programa": "The Thunder (futuros) 50K",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 2,
+    "stop_dia": 0,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 1,
+    "stop_dia": 875,
+    "meta_dia": 300
+   },
+   "entreno": {
+    "pasa_pct": 62.2,
+    "quema_eval_pct": 37.2,
+    "sin_terminar_pct": 0.6,
+    "ses_pasar_med": 33.0,
+    "ses_intento_med": 38.5935,
+    "cobra_pct": 55.35,
+    "cobra_si_pasa_pct": 88.9871382636656,
+    "pagado_medio": 1611.175,
+    "pagado_si_pasa": 2590.313504823151,
+    "pagos_si_pasa": 3.047427652733119,
+    "quema_fondeada_si_pasa_pct": 41.88102893890675,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1611.175
+   },
+   "ciego": {
+    "pasa_pct": 56.45,
+    "quema_eval_pct": 42.0,
+    "sin_terminar_pct": 1.55,
+    "ses_pasar_med": 36.0,
+    "ses_intento_med": 42.6285,
+    "cobra_pct": 47.4,
+    "cobra_si_pasa_pct": 83.96811337466785,
+    "pagado_medio": 1249.925,
+    "pagado_si_pasa": 2214.2161204605845,
+    "pagos_si_pasa": 2.604960141718335,
+    "quema_fondeada_si_pasa_pct": 48.09565987599645,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1249.925
+   },
+   "no_verificado": [
+    "firma: Se asume que 'NYS' es NYS Markets; confirmar.",
+    "precio: Solo se muestra al pagar.",
+    "fondeada.pago.objetivo_primer_pago: Dice 'objetivo 3% en fondeada'; se interpreta como beneficio mínimo de 1,500 antes del primer pago.",
+    "fondeada.drawdown.lock_ganancia: No describe bloqueo; se asume que sigue subiendo."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 54.65,
+    "quema_eval_pct": 15.45,
+    "sin_terminar_pct": 29.9,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 83.267,
+    "cobra_pct": 34.1,
+    "cobra_si_pasa_pct": 62.39707227813358,
+    "pagado_medio": 399.5,
+    "pagado_si_pasa": 731.0155535224154,
+    "pagos_si_pasa": 0.8600182982616651,
+    "quema_fondeada_si_pasa_pct": 51.87557182067704,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 399.5
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "the5ers_high_stakes_50k",
+   "firma": "The5ers",
+   "programa": "High Stakes 2-Step 50K (CFD)",
+   "mercado": "cfd",
+   "gestion_eval": {
+    "micros": 3,
+    "stop_dia": 1750,
+    "meta_dia": 2500
+   },
+   "gestion_fondeada": {
+    "micros": 4,
+    "stop_dia": 1750,
+    "meta_dia": 0
+   },
+   "entreno": {
+    "pasa_pct": 66.14999999999999,
+    "quema_eval_pct": 24.75,
+    "sin_terminar_pct": 9.1,
+    "ses_pasar_med": 68.0,
+    "ses_intento_med": 76.1905,
+    "cobra_pct": 57.099999999999994,
+    "cobra_si_pasa_pct": 86.31897203325775,
+    "pagado_medio": 7007.289980588618,
+    "pagado_si_pasa": 10593.030960829354,
+    "pagos_si_pasa": 5.968253968253968,
+    "quema_fondeada_si_pasa_pct": 91.76114890400605,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 7007.289980588618
+   },
+   "ciego": {
+    "pasa_pct": 51.6,
+    "quema_eval_pct": 31.05,
+    "sin_terminar_pct": 17.349999999999998,
+    "ses_pasar_med": 77.0,
+    "ses_intento_med": 84.723,
+    "cobra_pct": 42.6,
+    "cobra_si_pasa_pct": 82.55813953488372,
+    "pagado_medio": 5243.961641296963,
+    "pagado_si_pasa": 10162.716359102642,
+    "pagos_si_pasa": 4.976744186046512,
+    "quema_fondeada_si_pasa_pct": 92.82945736434108,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 5243.961641296963
+   },
+   "no_verificado": [
+    "precio: La página solo muestra el precio de 2.5K.",
+    "fondeada.pago.ciclo_sesiones: Frecuencia de pago no publicada en lo leído; se simula cada 10 sesiones.",
+    "fondeada.drawdown: La FAQ no distingue evaluación y fondeada; se asumen las mismas."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 17.05,
+    "quema_eval_pct": 0.25,
+    "sin_terminar_pct": 82.69999999999999,
+    "ses_pasar_med": 148.0,
+    "ses_intento_med": 132.9935,
+    "cobra_pct": 16.900000000000002,
+    "cobra_si_pasa_pct": 99.12023460410558,
+    "pagado_medio": 886.7795087633306,
+    "pagado_si_pasa": 5201.0528373215875,
+    "pagos_si_pasa": 12.328445747800586,
+    "quema_fondeada_si_pasa_pct": 0.5865102639296188,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 886.7795087633306
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "topstep_combine_50k",
+   "firma": "Topstep",
+   "programa": "Trading Combine 50K -> Express Funded Account (camino Standard)",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 600
+   },
+   "entreno": {
+    "pasa_pct": 57.199999999999996,
+    "quema_eval_pct": 23.95,
+    "sin_terminar_pct": 18.85,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 76.046,
+    "cobra_pct": 51.949999999999996,
+    "cobra_si_pasa_pct": 90.82167832167832,
+    "pagado_medio": 1025.994700958719,
+    "pagado_si_pasa": 1793.6970296481102,
+    "pagos_si_pasa": 2.2832167832167833,
+    "quema_fondeada_si_pasa_pct": 92.3951048951049,
+    "costo_medio": 284.1925,
+    "valor_esperado": 741.802200958719,
+    "precio_equilibrio": 1025.994700958719
+   },
+   "ciego": {
+    "pasa_pct": 44.7,
+    "quema_eval_pct": 29.25,
+    "sin_terminar_pct": 26.05,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 79.2605,
+    "cobra_pct": 38.75,
+    "cobra_si_pasa_pct": 86.68903803131991,
+    "pagado_medio": 649.1132786894419,
+    "pagado_si_pasa": 1452.1549858824205,
+    "pagos_si_pasa": 1.8993288590604027,
+    "quema_fondeada_si_pasa_pct": 93.6241610738255,
+    "costo_medio": 272.599,
+    "valor_esperado": 376.51427868944194,
+    "precio_equilibrio": 649.1132786894419
+   },
+   "no_verificado": [
+    "fondeada.escalado: La tabla de escalado de la XFA 50K solo está en una imagen; se usa el máximo de 50 micros. Revisar antes de operar.",
+    "fondeada.drawdown.lock_ganancia: No dice dónde deja de subir el MLL antes del primer pago; se asume que sigue subiendo (lo más estricto)."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 51.9,
+    "quema_eval_pct": 27.35,
+    "sin_terminar_pct": 20.75,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 76.6005,
+    "cobra_pct": 45.45,
+    "cobra_si_pasa_pct": 87.57225433526011,
+    "pagado_medio": 858.8356007445828,
+    "pagado_si_pasa": 1654.7892114539168,
+    "pagos_si_pasa": 1.9720616570327554,
+    "quema_fondeada_si_pasa_pct": 94.99036608863199,
+    "costo_medio": 277.5695,
+    "valor_esperado": 581.2661007445828,
+    "precio_equilibrio": 858.8356007445828
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "tradeify_select_flex_50k",
+   "firma": "Tradeify",
+   "programa": "Select 50K -> Select Flex",
+   "mercado": "futuros",
+   "gestion_eval": {
+    "micros": 1,
+    "stop_dia": 0,
+    "meta_dia": 1050
+   },
+   "gestion_fondeada": {
+    "micros": 5,
+    "stop_dia": 0,
+    "meta_dia": 0
+   },
+   "entreno": {
+    "pasa_pct": 57.85,
+    "quema_eval_pct": 22.2,
+    "sin_terminar_pct": 19.950000000000003,
+    "ses_pasar_med": 66.0,
+    "ses_intento_med": 76.653,
+    "cobra_pct": 15.2,
+    "cobra_si_pasa_pct": 26.27484874675886,
+    "pagado_medio": 1504.9650605382858,
+    "pagado_si_pasa": 2601.4953509737006,
+    "pagos_si_pasa": 1.1979256698357823,
+    "quema_fondeada_si_pasa_pct": 91.61624891961971,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 1504.9650605382858
+   },
+   "ciego": {
+    "pasa_pct": 45.15,
+    "quema_eval_pct": 27.400000000000002,
+    "sin_terminar_pct": 27.450000000000003,
+    "ses_pasar_med": 67.0,
+    "ses_intento_med": 79.836,
+    "cobra_pct": 11.15,
+    "cobra_si_pasa_pct": 24.695459579180508,
+    "pagado_medio": 944.2221982602516,
+    "pagado_si_pasa": 2091.300549856593,
+    "pagos_si_pasa": 0.9700996677740864,
+    "quema_fondeada_si_pasa_pct": 93.02325581395348,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 944.2221982602516
+   },
+   "no_verificado": [
+    "precio: Los artículos de ayuda no muestran precio.",
+    "fondeada.contratos_max_micro: Lo leído no da el límite de la fondeada; se usa el de la evaluación (40 micros).",
+    "fondeada.pago.min: No se leyó un retiro mínimo."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 46.1,
+    "quema_eval_pct": 25.15,
+    "sin_terminar_pct": 28.749999999999996,
+    "ses_pasar_med": 71.0,
+    "ses_intento_med": 82.701,
+    "cobra_pct": 40.6,
+    "cobra_si_pasa_pct": 88.06941431670282,
+    "pagado_medio": 744.092035536554,
+    "pagado_si_pasa": 1614.082506586885,
+    "pagos_si_pasa": 1.9078091106290673,
+    "quema_fondeada_si_pasa_pct": 95.87852494577007,
+    "costo_medio": null,
+    "valor_esperado": null,
+    "precio_equilibrio": 744.092035536554
+   }
+  }
+ ],
+ "dinero_real": {
+  "capital": 10000,
+  "anual_por_micro": 6114.988235542018,
+  "dd95_por_micro": 3918.7085948366653,
+  "micros_sugeridos": 0,
+  "capital_para_1_micro": 19593.542974183325,
+  "anual_sugerido": 0.0,
+  "dd95_sugerido": 0.0
+ }
+}

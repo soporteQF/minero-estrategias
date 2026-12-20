@@ -1,0 +1,87 @@
+{
+ "id": "alpha_zero_50k",
+ "firma": "Alpha Futures",
+ "programa": "Zero 50K",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": 169,
+  "periodo": "mensual",
+  "activacion": 0
+ },
+ "fases": [
+  {
+   "nombre": "Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": 0
+   },
+   "perdida_diaria": {
+    "monto": 1000,
+    "tipo": "pausa"
+   },
+   "consistencia": 0,
+   "dias_min": 0,
+   "contratos_max_micro": 30
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": 0
+  },
+  "perdida_diaria": {
+   "monto": 1000,
+   "tipo": "pausa"
+  },
+  "contratos_max_micro": 30,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 200,
+   "min": 200,
+   "max": 1500,
+   "pct_beneficio": 0.5,
+   "reparto": 0.9,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "consistencia": 0.4
+  }
+ },
+ "otras": [
+  "Sin consistencia en evaluación: se puede pasar en 1 día."
+ ],
+ "fuentes": [
+  {
+   "url": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-07-15"
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fases[0].perdida_diaria",
+   "nota": "La página dice Daily Loss Guard 1,000 sin aclarar si aplica en evaluación; se aplica (lo más estricto)."
+  }
+ ],
+ "supuestos": []
+}

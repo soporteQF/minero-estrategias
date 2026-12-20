@@ -1,0 +1,86 @@
+{
+ "id": "ftmo_1step_50k",
+ "firma": "FTMO",
+ "programa": "FTMO Challenge 1-Step 50K (CFD)",
+ "mercado": "cfd",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": 0
+ },
+ "fases": [
+  {
+   "nombre": "Challenge",
+   "objetivo": 5000,
+   "drawdown": {
+    "monto": 5000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1500,
+    "tipo": "falla"
+   },
+   "consistencia": 0.5,
+   "dias_min": 0,
+   "contratos_max_micro": null
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 5000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": null
+  },
+  "perdida_diaria": {
+   "monto": 1500,
+   "tipo": "falla"
+  },
+  "contratos_max_micro": null,
+  "escalado": null,
+  "pago": {
+   "ciclo_sesiones": 10,
+   "min": 20,
+   "max": null,
+   "pct_beneficio": 1.0,
+   "reparto": 0.9,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "retira_todo": true
+  }
+ },
+ "otras": [
+  "Mejor día <= 50% del beneficio total (cuentas desde el 12 oct 2026)."
+ ],
+ "fuentes": [
+  {
+   "url": "https://ftmo.com/en/trading-objectives/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-12-17"
+  },
+  {
+   "url": "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-11-22"
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "precio",
+   "nota": "No se pudo leer."
+  },
+  {
+   "campo": "fondeada",
+   "nota": "Se asume que la cuenta FTMO 1-Step mantiene las reglas del challenge."
+  },
+  {
+   "campo": "drawdown.lock_ganancia",
+   "nota": "No se describe bloqueo del trailing."
+  }
+ ],
+ "supuestos": [
+  "Retiro cada 10 sesiones (a pedido desde el día 14)."
+ ]
+}

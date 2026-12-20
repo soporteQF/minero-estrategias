@@ -1,0 +1,93 @@
+{
+ "id": "nys_thunder_50k",
+ "firma": "NYS Markets",
+ "programa": "The Thunder (futuros) 50K",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": null
+ },
+ "fases": [
+  {
+   "nombre": "Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2500,
+    "tipo": "eod_trailing",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1000,
+    "tipo": "pausa"
+   },
+   "consistencia": 0,
+   "dias_min": 1,
+   "contratos_max_micro": 60
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2500,
+   "tipo": "eod_trailing",
+   "lock_ganancia": null
+  },
+  "perdida_diaria": {
+   "monto": 1000,
+   "tipo": "pausa"
+  },
+  "contratos_max_micro": 60,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 150,
+   "min": 0,
+   "max": 1000,
+   "pct_beneficio": 0,
+   "reparto": 0.85,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "consistencia": 0.3,
+   "objetivo_primer_pago": 1500
+  }
+ },
+ "otras": [
+  "No se pueden tener minis y micros a la vez.",
+  "Noticias permitidas."
+ ],
+ "fuentes": [
+  {
+   "url": "https://terms.nysmarkets.com/terms/fut-thunder",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://terms.nysmarkets.com/terms/fut-terms-programs",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "firma",
+   "nota": "Se asume que 'NYS' es NYS Markets; confirmar."
+  },
+  {
+   "campo": "precio",
+   "nota": "Solo se muestra al pagar."
+  },
+  {
+   "campo": "fondeada.pago.objetivo_primer_pago",
+   "nota": "Dice 'objetivo 3% en fondeada'; se interpreta como beneficio mínimo de 1,500 antes del primer pago."
+  },
+  {
+   "campo": "fondeada.drawdown.lock_ganancia",
+   "nota": "No describe bloqueo; se asume que sigue subiendo."
+  }
+ ],
+ "supuestos": [
+  "Consistencia fondeada 30%: bloquea el pago hasta cumplirla."
+ ]
+}

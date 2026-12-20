@@ -1,0 +1,97 @@
+{
+ "id": "alpha_standard_50k",
+ "firma": "Alpha Futures",
+ "programa": "Standard 50K",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": 129,
+  "periodo": "mensual",
+  "activacion": null
+ },
+ "fases": [
+  {
+   "nombre": "Evaluation",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": 0
+   },
+   "perdida_diaria": null,
+   "consistencia": 0.5,
+   "dias_min": 0,
+   "contratos_max_micro": 50
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": 0
+  },
+  "perdida_diaria": {
+   "monto": 1000,
+   "tipo": "pausa"
+  },
+  "contratos_max_micro": 50,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 200,
+   "min": 500,
+   "max": 3000,
+   "pct_beneficio": 0.5,
+   "reparto": 0.9,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "consistencia": 0.4
+  }
+ },
+ "otras": [
+  "Daily Loss Guard solo en fondeada: incluye flotante; bloquea hasta el día siguiente.",
+  "Hasta 4 retiros al mes.",
+  "Noticias: sin restricción en evaluación; con restricciones en fondeada (política aparte)."
+ ],
+ "fuentes": [
+  {
+   "url": "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-07-15"
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fondeada.pago.pct_beneficio",
+   "nota": "La página Standard no dice qué parte del beneficio se puede retirar; se usa 50% como en Zero."
+  },
+  {
+   "campo": "precio.activacion",
+   "nota": "No se leyó la cuota de activación del plan Standard."
+  },
+  {
+   "campo": "fondeada.escalado",
+   "nota": "Hay escalado en fondeada pero sus pasos no están en lo leído."
+  }
+ ],
+ "supuestos": [
+  "La consistencia de 40% bloquea el retiro, no rompe la cuenta.",
+  "El MLL deja de subir en el saldo inicial (50,000)."
+ ]
+}

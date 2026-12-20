@@ -1,0 +1,108 @@
+{
+ "id": "topstep_combine_50k",
+ "firma": "Topstep",
+ "programa": "Trading Combine 50K -> Express Funded Account (camino Standard)",
+ "mercado": "futuros",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": 49,
+  "periodo": "mensual",
+  "activacion": 149,
+  "nota": "Camino Standard. Alternativa: 95/mes sin activación."
+ },
+ "fases": [
+  {
+   "nombre": "Trading Combine",
+   "objetivo": 3000,
+   "drawdown": {
+    "monto": 2000,
+    "tipo": "eod_trailing",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 1000,
+    "tipo": "pausa",
+    "opcional": true
+   },
+   "consistencia": 0.55,
+   "dias_min": 2,
+   "contratos_max_micro": 50
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 2000,
+   "tipo": "eod_trailing",
+   "lock_ganancia": null
+  },
+  "perdida_diaria": {
+   "monto": 1000,
+   "tipo": "pausa",
+   "opcional": true
+  },
+  "contratos_max_micro": 50,
+  "escalado": null,
+  "pago": {
+   "dias_ganadores": 5,
+   "min_dia": 150,
+   "min": 125,
+   "max": 2000,
+   "pct_beneficio": 0.5,
+   "reparto": 0.9,
+   "max_pagos": null,
+   "tras_pago": "piso_a_cero"
+  }
+ },
+ "otras": [
+  "Cerrar todo a las 3:10 PM CT; no mantener de noche.",
+  "Límites de posición pueden bajar en noticias Tier 1.",
+  "DLL opcional: al tocarla se cierra la sesión, la cuenta no falla."
+ ],
+ "fuentes": [
+  {
+   "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.topstep.com/en/articles/8284208-what-is-the-consistency-target",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-11-19"
+  },
+  {
+   "url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://topstep.com/express-funded-account-rules",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "fondeada.escalado",
+   "nota": "La tabla de escalado de la XFA 50K solo está en una imagen; se usa el máximo de 50 micros. Revisar antes de operar."
+  },
+  {
+   "campo": "fondeada.drawdown.lock_ganancia",
+   "nota": "No dice dónde deja de subir el MLL antes del primer pago; se asume que sigue subiendo (lo más estricto)."
+  }
+ ],
+ "supuestos": [
+  "Consistencia: mejor día / beneficio total <= 55%; si se pasa, se sigue operando (así lo describe Topstep).",
+  "Tras cada pago el MLL queda en $0 de saldo (el saldo inicial) para siempre."
+ ]
+}

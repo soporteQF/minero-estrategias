@@ -1,0 +1,120 @@
+{
+ "id": "ftmo_2step_50k",
+ "firma": "FTMO",
+ "programa": "FTMO Challenge 2-Step 50K (CFD)",
+ "mercado": "cfd",
+ "tamano": 50000,
+ "version": 1,
+ "precio": {
+  "evaluacion": null,
+  "periodo": "unico",
+  "activacion": 0,
+  "reembolso_con_primer_pago": true
+ },
+ "fases": [
+  {
+   "nombre": "Challenge",
+   "objetivo": 5000,
+   "drawdown": {
+    "monto": 5000,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 2500,
+    "tipo": "falla"
+   },
+   "consistencia": 0,
+   "dias_min": 4,
+   "contratos_max_micro": null
+  },
+  {
+   "nombre": "Verification",
+   "objetivo": 2500,
+   "drawdown": {
+    "monto": 5000,
+    "tipo": "estatico",
+    "lock_ganancia": null
+   },
+   "perdida_diaria": {
+    "monto": 2500,
+    "tipo": "falla"
+   },
+   "consistencia": 0,
+   "dias_min": 4,
+   "contratos_max_micro": null
+  }
+ ],
+ "fondeada": {
+  "drawdown": {
+   "monto": 5000,
+   "tipo": "estatico",
+   "lock_ganancia": null
+  },
+  "perdida_diaria": {
+   "monto": 2500,
+   "tipo": "falla"
+  },
+  "contratos_max_micro": null,
+  "escalado": null,
+  "pago": {
+   "ciclo_sesiones": 10,
+   "min": 20,
+   "max": null,
+   "pct_beneficio": 1.0,
+   "reparto": 0.8,
+   "max_pagos": null,
+   "tras_pago": "nada",
+   "retira_todo": true
+  }
+ },
+ "otras": [
+  "Pérdida diaria: saldo a las 00:00 CE(S)T menos 2,500, medida en equidad (incluye flotante).",
+  "Cuenta Standard: restricciones de noticias y fin de semana en la cuenta FTMO; Swing no.",
+  "Se opera el CFD US100, no el futuro: costos y tamaño de lote distintos."
+ ],
+ "fuentes": [
+  {
+   "url": "https://ftmo.com/en/trading-objectives/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-12-17"
+  },
+  {
+   "url": "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/",
+   "leido": "2026-12-20",
+   "fecha_pagina": "2026-11-22"
+  },
+  {
+   "url": "https://ftmo.com/en/faq/ftmo-account/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  },
+  {
+   "url": "https://ftmo.com/en/2-step-challenge/",
+   "leido": "2026-12-20",
+   "fecha_pagina": null
+  }
+ ],
+ "no_verificado": [
+  {
+   "campo": "precio",
+   "nota": "La página de precios no se pudo leer."
+  },
+  {
+   "campo": "fondeada.drawdown",
+   "nota": "Se asume que la cuenta FTMO mantiene 5%/10% como en el challenge."
+  },
+  {
+   "campo": "fondeada.pago.ciclo_sesiones",
+   "nota": "Primer retiro desde el día 14 tras el primer trade, luego a pedido; se simula un retiro cada 10 sesiones."
+  },
+  {
+   "campo": "tamano_contrato",
+   "nota": "Se mide en micros de NQ equivalentes; el tamaño real del lote del US100 en FTMO no se leyó."
+  }
+ ],
+ "supuestos": [
+  "Reparto 80% en 2-Step (90% con scaling, no simulado).",
+  "El costo del challenge se devuelve con el primer pago."
+ ]
+}
