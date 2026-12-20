@@ -5,7 +5,7 @@ import { Check, X, LogIn, LogOut, Clock, AlertTriangle, ShieldCheck, Sparkles } 
 import Equity from "../charts/Equity";
 import { Abanico, Barras, Histograma, MapaMeses, Dispersion, Anillo, Sparkline } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase } from "../lib/fmt";
+import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
 import { acumular } from "./Resumen";
 
 function Prueba({ p, i }) {
@@ -120,7 +120,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
       {s.diagnostico_texto && (
         <motion.div className={`nota ${s.diagnostico === "alerta" ? "warn" : "ok"}`} style={{ marginBottom: 16 }} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}>
           {s.diagnostico === "alerta" ? <AlertTriangle size={18} className="warn" style={{ flex: "none" }} /> : <ShieldCheck size={18} className="up" style={{ flex: "none" }} />}
-          <span>{s.diagnostico_texto.replace(/^./, (c) => c.toUpperCase())}.</span>
+          <span><b style={{ fontWeight: 550 }}>{s.diagnostico === "alerta" ? "Va peor de lo esperado en papel." : "Va dentro de lo esperado."}</b> <span className="muted">{textoDiag(s)}</span></span>
         </motion.div>
       )}
 

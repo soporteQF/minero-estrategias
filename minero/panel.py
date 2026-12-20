@@ -191,6 +191,16 @@ def _estadisticas(pnl):
                 dias_pos=round(float(100 * (pnl > 0).sum() / max((pnl != 0).sum(), 1)), 1))
 
 
+def _diag_num(pdias, b):
+    if not b or not pdias:
+        return None
+    k = min(len(pdias), len(b["p50"])) - 1
+    eq = np.cumsum([p["pnl"] for p in pdias])
+    dd = float((eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]).min())
+    return dict(sesiones=len(pdias), acumulado=round(float(eq[-1])), esperado=round(b["p50"][k]), malo=round(b["p5"][k]),
+                retiro=round(b["p1"][k]), caida=round(dd), caida_alerta=round(b["dd_p95"][k]), caida_retiro=round(b["dd_p99"][k]))
+
+
 def exportar(c=None, log=print):
     t0 = time.time()
     from .strategy import backtest
@@ -255,13 +265,15 @@ def exportar(c=None, log=print):
             anual.append(np.concatenate([dio[i:i + 5] for i in st])[:252].sum())
         anual = np.array(anual)
         hist, bordes = np.histogram(anual, bins=36)
+        from .config import SPECS
+        kusd = float(m1(sym)["c"].values[-1]) * SPECS[sym]["pv"] * perfil.get("contratos", 1)
         ops = tr.copy()
         ops = ops.sort_values("entrada")
         recientes = ops.tail(30)
         out["estrategias"].append(dict(
             id=e["id"], nombre=e["nombre"], estado=e["estado"], origen=e["origen"], perfil=e["perfil"],
             alta=int(e["alta_tday"]), creada=e["creada"], actualizada=e["actualizada"], nota=e["nota"],
-            diagnostico=diag, diagnostico_texto=diag_txt,
+            diagnostico=diag, diagnostico_texto=diag_txt, diagnostico_num=_diag_num(pdias, json.loads(e["banda"]) if e["banda"] else None),
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
             simbolo=sym, tf=spec.get("tf"), lados=spec.get("lados"),
             equity=eq,
@@ -276,7 +288,7 @@ def exportar(c=None, log=print):
             operaciones=[dict(e=str(r["entrada"]), s=str(r["salida"]), dir=int(r["dir"]), pe=float(r["px_ent"]),
                               ps=float(r["px_sal"]), pnl=round(float(r["pnl"]), 1), razon=RAZON.get(int(r["razon"]), str(r["razon"])),
                               papel=bool(r["tday"] >= e["alta_tday"])) for _, r in recientes.iterrows()],
-            dispersion=[[round(float(r["mae"]), 1), round(float(r["mfe"]), 1), round(float(r["pnl"]), 1)]
+            dispersion=[[round(float(r["mae"]) * kusd), round(float(r["mfe"]) * kusd), round(float(r["pnl"]), 1)]
                         for _, r in tr[(tr.tday >= 20170101)].iterrows()][-600:],
             ops_total=int(len(tr)),
         ))

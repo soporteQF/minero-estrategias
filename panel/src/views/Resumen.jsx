@@ -5,7 +5,7 @@ import { AlertTriangle, Activity, Layers, FlaskConical, TrendingDown, Wallet, Ar
 import Equity from "../charts/Equity";
 import { Sparkline, Embudo, Correlacion } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, Cifra, EASE } from "../ui/base";
-import { usd, num, fecha, fechaHora, nombreBonito, estadoDe, signoClase } from "../lib/fmt";
+import { usd, num, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
 import { CARTERA } from "../lib/colores";
 
 export function muestreo(v, n = 80) {
@@ -121,8 +121,7 @@ export default function Resumen({ datos, colores, abrir }) {
           <AlertTriangle size={18} className="warn" style={{ flex: "none", marginTop: 1 }} />
           <div>
             <b>{nombreBonito(s.nombre)} va peor de lo esperado en papel.</b>{" "}
-            <span className="muted">
-              Lleva {usd(s.papel_stats.neto, { signo: true })} en {s.papel.length} sesiones y su caída de {usd(s.papel_stats.dd)} pasa el límite del 5 %. El minero la retira solo si empeora hasta el 1 %.
+            <span className="muted">{textoDiag(s)}
             </span>
           </div>
         </motion.div>
@@ -195,7 +194,7 @@ export default function Resumen({ datos, colores, abrir }) {
                 <div className="sub">Correlación de resultados diarios. Sobre 0,6 el minero no deja entrar a una nueva.</div>
               </div>
             </div>
-            <Correlacion nombres={datos.correlacion.nombres} matriz={datos.correlacion.matriz} corto={(n) => nombreBonito(n).split(" ").slice(0, 2).join(" ")} />
+            <Correlacion nombres={datos.correlacion.nombres} matriz={datos.correlacion.matriz} corto={(n) => nombreBonito(n).split(" ").slice(0, 3).join(" ")} />
           </Panel>
         )}
       </div>

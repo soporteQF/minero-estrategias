@@ -344,17 +344,18 @@ export function Embudo({ etapas }) {
                 animate={enVista ? { width: `${anchoPct}%` } : undefined}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.15 + i * 0.12 }}
                 style={{
-                  position: "absolute", top: 0, bottom: 0, left: 0, borderRadius: 8,
+                  position: "absolute", top: 0, bottom: 0, left: 0, borderRadius: 8, overflow: "hidden",
                   background: `linear-gradient(90deg, ${e.c || "#8b9bff"}33, ${e.c || "#8b9bff"}cc)`,
                   boxShadow: `0 0 24px -6px ${e.c || "#8b9bff"}`,
                 }}
-              />
-              <motion.div
-                initial={{ x: "-100%" }}
-                animate={{ x: "300%" }}
-                transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3 + i * 0.4, ease: "easeInOut", delay: 1.5 + i * 0.2 }}
-                style={{ position: "absolute", top: 0, bottom: 0, width: "30%", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent)" }}
-              />
+              >
+                <motion.div
+                  initial={{ x: "-120%" }}
+                  animate={{ x: "420%" }}
+                  transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 3.5 + i * 0.5, ease: "easeInOut", delay: 1.8 + i * 0.25 }}
+                  style={{ position: "absolute", top: 0, bottom: 0, width: "28%", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)" }}
+                />
+              </motion.div>
             </div>
             <div className="num" style={{ textAlign: "right", fontSize: 14, fontWeight: 550 }}>{num(e.v)}</div>
           </div>
@@ -370,7 +371,7 @@ export function Correlacion({ nombres, matriz, corto = (n) => n }) {
   const [h, setH] = useState(null);
   const n = nombres.length;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: `110px repeat(${n}, minmax(0,1fr))`, gap: 5, fontSize: 11.5 }}>
+    <div style={{ display: "grid", gridTemplateColumns: `140px repeat(${n}, minmax(0,1fr))`, gap: 5, fontSize: 11.5 }}>
       <div />
       {nombres.map((nm) => <div key={nm} className="dim" style={{ textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{corto(nm)}</div>)}
       {nombres.map((fila, i) => [

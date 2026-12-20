@@ -68,3 +68,14 @@ export function hace(iso) {
   if (h < 48) return `hace ${h} h`;
   return `hace ${Math.round(h / 24)} días`;
 }
+
+export function textoDiag(s) {
+  const d = s.diagnostico_num;
+  if (!d) return s.diagnostico_texto || "";
+  const a = usd(d.acumulado, { signo: true }), e = usd(d.esperado, { signo: true });
+  if (s.diagnostico === "alerta")
+    return `Lleva ${a} en ${d.sesiones} sesiones, cuando lo esperado era ${e}. Su caída de ${usd(d.caida)} ya pasa el límite de alerta (${usd(d.caida_alerta)}). El minero la retira si la caída llega a ${usd(d.caida_retiro)} o si el acumulado baja de ${usd(d.retiro)}.`;
+  if (s.diagnostico === "retirada")
+    return `Retirada: llevaba ${a} en ${d.sesiones} sesiones (esperado ${e}) y su caída llegó a ${usd(d.caida)}.`;
+  return `Lleva ${a} en ${d.sesiones} sesiones, frente a ${e} esperado. Su caída de ${usd(d.caida)} está dentro de lo normal (alerta en ${usd(d.caida_alerta)}).`;
+}
