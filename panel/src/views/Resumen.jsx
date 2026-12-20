@@ -136,7 +136,7 @@ export default function Resumen({ datos, colores, abrir }) {
             </div>
             <div className="pie">{k.pie}</div>
             {k.spark && (
-              <div className="kpi-spark" style={{ position: "absolute", right: 16, bottom: 16, width: 78, opacity: 0.9 }}>
+              <div className="kpi-spark" style={{ position: "absolute", right: 18, top: 50, width: 72, opacity: 0.9 }}>
                 <Sparkline valores={k.spark} color={k.clase === "down" ? "#ff5d73" : (k.v ?? 0) >= 0 ? "#2ee6a6" : "#ff5d73"} alto={30} retraso={0.3 + i * 0.08} />
               </div>
             )}
