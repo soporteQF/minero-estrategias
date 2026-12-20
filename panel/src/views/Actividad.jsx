@@ -12,6 +12,37 @@ function duracion(a, b) {
   return `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`;
 }
 
+function Resumen({ texto }) {
+  const bloques = [];
+  let tabla = null;
+  texto.split("\n").forEach((l, i) => {
+    if (l.startsWith("|")) {
+      const celdas = l.split("|").slice(1, -1).map((c) => c.trim());
+      if (celdas.every((c) => /^-+$/.test(c))) return;
+      if (!tabla) { tabla = { cab: celdas, filas: [] }; bloques.push(tabla); }
+      else tabla.filas.push(celdas);
+      return;
+    }
+    tabla = null;
+    if (l.startsWith("# ")) return;
+    if (l.startsWith("## ")) bloques.push(<div key={i} className="ojo" style={{ margin: "14px 0 6px" }}>{l.slice(3)}</div>);
+    else if (l.startsWith("- ")) bloques.push(<div key={i} style={{ display: "flex", gap: 8, padding: "2px 0" }}><span className="dim">•</span><span className="muted">{l.slice(2)}</span></div>);
+    else if (l.trim()) bloques.push(<p key={i} className="muted" style={{ margin: "4px 0" }}>{l}</p>);
+  });
+  return (
+    <div style={{ fontSize: 12.5, padding: "4px 14px 14px", borderRadius: 12, background: "rgba(0,0,0,0.22)", border: "1px solid var(--line)", marginTop: 10 }}>
+      {bloques.map((b, i) =>
+        b && b.cab ? (
+          <table key={"t" + i} className="tabla" style={{ margin: "6px 0" }}>
+            <thead><tr>{b.cab.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+            <tbody>{b.filas.map((f, j) => <tr key={j}>{f.map((c, k) => <td key={k} className={k ? "num" : ""}>{k === 0 ? nombreBonito(c) : c}</td>)}</tr>)}</tbody>
+          </table>
+        ) : b
+      )}
+    </div>
+  );
+}
+
 export default function Actividad({ datos }) {
   const enVista = useEnVista();
   const [abierta, setAbierta] = useState(0);
@@ -38,7 +69,7 @@ export default function Actividad({ datos }) {
               <AnimatePresence initial={false}>
                 {abierta === i && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} style={{ overflow: "hidden" }}>
-                    <div className="md" style={{ marginTop: 10 }}>{c.resumen}</div>
+                    <Resumen texto={c.resumen} />
                   </motion.div>
                 )}
               </AnimatePresence>
