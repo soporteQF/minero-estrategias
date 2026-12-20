@@ -24,7 +24,7 @@ export function etapasBusqueda(b, nuevas = 0) {
     { t: "Generadas y probadas", s: "evolución genética", v: b.evaluadas, c: "#8b9bff" },
     { t: "Ganan en entrenamiento", s: "2017 a 2021", v: b.positivas_is, c: "#9aa8ff" },
     { t: "Examinadas a fondo", s: "las mejores, tras PBO", v: b.examinadas, c: "#46d4ff" },
-    { t: "Robustas", s: "15 pruebas de estrés", v: b.robustas, c: "#7ee0c3" },
+    { t: "Robustas", s: "16 pruebas de estrés", v: b.robustas, c: "#7ee0c3" },
     { t: "Aprobadas", s: "también en datos ciegos", v: b.aprobadas, c: "#2ee6a6" },
     { t: "Entraron al papel", s: "distintas a las activas", v: nuevas, c: "#2ee6a6" },
   ];

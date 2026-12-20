@@ -47,7 +47,7 @@ export default function Laboratorio({ datos, abrir }) {
       <Cabecera
         ojo="Laboratorio · generación y examen"
         titulo={<span className="grad">Dónde nacen las estrategias</span>}
-        texto="El minero cruza y muta reglas en varias islas, se queda con las que ganan en entrenamiento y las somete a quince pruebas antes de mirar los datos ciegos. Casi todas se quedan en el camino, y eso es lo que se busca."
+        texto="El minero cruza y muta reglas en varias islas, se queda con las que ganan en entrenamiento y las somete a dieciséis pruebas antes de mirar los datos ciegos. Casi todas se quedan en el camino, y eso es lo que se busca."
       />
 
       <div className="rejilla g-kpi">
