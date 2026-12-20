@@ -64,6 +64,16 @@ núcleos, en unos 15 a 35 minutos. También se puede lanzar a mano en la pestañ
 6. Opcional, para programarlo: Programador de tareas de Windows -> Crear tarea básica -> Diaria -> Iniciar un
    programa -> `correr_trabajador.bat`.
 
+## El panel web
+
+Un panel privado para ver el minero desde el navegador: https://minero-panel.vercel.app
+
+- **Acceso:** está protegido con Vercel Authentication. Solo entra quien inicia sesión con la cuenta de Vercel dueña del proyecto.
+- **Se actualiza solo:** cada ciclo del trabajador escribe `estado/panel/datos.json` (`python -m minero.panel` lo hace a mano). El commit nocturno dispara un nuevo despliegue en Vercel.
+- **Vistas:** Resumen (cartera, alertas, embudo, correlaciones), Estrategias (curva con periodos, reglas en palabras, papel contra su abanico de Monte Carlo, las 15 pruebas, mes a mes, año simulado, hora de entrada, MAE/MFE, operaciones), Laboratorio (búsquedas, embudo, PBO, candidatas) y Actividad (corridas, eventos, IA).
+- **En tu PC:** `cd panel`, `npm install` y `npm run dev` (necesita Node 20 o más). Abre http://localhost:5173.
+- Hecho con React, Vite, Motion y d3. El panel no calcula nada de trading: solo dibuja lo que exporta el minero.
+
 ## Datos (gratis, de repositorios públicos de GitHub)
 
 - 2017 - mar 2024: `yakki-minati/US.Index.Futures.Data` (contratos individuales de NQ, ES y YM, 1 minuto, UTC).
