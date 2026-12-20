@@ -1,3 +1,4 @@
+import { useEnVista } from "../lib/vista";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { AlertTriangle, Activity, Layers, FlaskConical, TrendingDown, Wallet, ArrowUpRight, Database } from "lucide-react";
@@ -64,6 +65,7 @@ export function TarjetaEstrategia({ s, color, abrir, retraso = 0 }) {
 }
 
 export default function Resumen({ datos, colores, abrir }) {
+  const enVista = useEnVista();
   const [rango, setRango] = useState("todo");
   const [ocultas, setOcultas] = useState({});
   const ests = datos.estrategias;
@@ -203,7 +205,7 @@ export default function Resumen({ datos, colores, abrir }) {
           <div className="panel-cab"><div><h3>Actividad reciente</h3><div className="sub">Lo último que decidió el trabajador</div></div></div>
           <div className="linea-tiempo">
             {datos.eventos.slice(0, 5).map((ev, i) => (
-              <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07, ease: EASE, duration: 0.5 }}>
+              <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: i * 0.07, ease: EASE, duration: 0.5 }}>
                 <span className="bola" style={{ background: ev.tipo === "viva" ? "var(--up)" : ev.tipo === "retirada" ? "var(--down)" : "var(--accent)" }} />
                 <div className="cab">
                   <b style={{ fontWeight: 550 }}>{nombreBonito(ev.estrategia || "minero")}</b>

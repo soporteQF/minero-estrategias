@@ -1,3 +1,4 @@
+import { useEnVista } from "../lib/vista";
 import { useMemo, useState } from "react";
 import { motion, LayoutGroup } from "motion/react";
 import { Check, X, LogIn, LogOut, Clock, AlertTriangle, ShieldCheck, Sparkles } from "lucide-react";
@@ -8,17 +9,18 @@ import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase } f
 import { acumular } from "./Resumen";
 
 function Prueba({ p, i }) {
+  const enVista = useEnVista();
   const v = typeof p.valor === "number" ? p.valor : 0;
   let f;
   if (p.umbral > 0) f = Math.max(0.03, Math.min(1, v / (p.umbral * 2)));
   else f = v > 0 ? 0.8 : 0.15;
   return (
-    <motion.div className="prueba" initial={{ opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04, duration: 0.45, ease: EASE }}>
+    <motion.div className="prueba" initial={{ opacity: 0, y: 6 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: i * 0.04, duration: 0.45, ease: EASE }}>
       <div className={`check ${p.pasa ? "ok" : "no"}`}>{p.pasa ? <Check size={13} strokeWidth={2.6} /> : <X size={13} strokeWidth={2.6} />}</div>
       <div>
         <div className="n">{p.prueba}</div>
         <div className="riel">
-          <motion.div className="barra-p" initial={{ width: 0 }} whileInView={{ width: `${f * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.04 }}
+          <motion.div className="barra-p" initial={{ width: 0 }} animate={enVista ? { width: `${f * 100}%` } : undefined} transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.04 }}
             style={{ background: p.pasa ? "linear-gradient(90deg, rgba(46,230,166,0.3), #2ee6a6)" : "linear-gradient(90deg, rgba(255,93,115,0.3), #ff5d73)" }} />
           <div className="umbral" style={{ left: "50%" }} />
         </div>
@@ -41,6 +43,7 @@ function Regla({ icono: I, color, children }) {
 }
 
 export default function Estrategias({ datos, colores, elegida, setElegida }) {
+  const enVista = useEnVista();
   const ests = datos.estrategias;
   const s = ests.find((x) => x.nombre === elegida) || ests[0];
   const [rango, setRango] = useState("todo");
@@ -195,7 +198,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <thead><tr><th>Periodo</th><th className="der">Operaciones</th><th className="der">Neto</th><th className="der">Al año</th><th className="der">PF</th><th className="der">Acierto</th><th className="der">Peor caída</th><th className="der">Sharpe</th></tr></thead>
           <tbody>
             {filas.map((f, i) => f.d && (
-              <motion.tr key={f.k} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+              <motion.tr key={f.k} initial={{ opacity: 0 }} animate={enVista ? { opacity: 1 } : undefined} transition={{ delay: i * 0.08 }}>
                 <td><b style={{ fontWeight: 550 }}>{f.k}</b> <span className="dim">· {f.s}</span>{f.papel && <span style={{ marginLeft: 8 }}><Insignia clase="viva">real</Insignia></span>}</td>
                 <td className="num der">{num(f.d.ops)}</td>
                 <td className={`num der ${signoClase(f.d.neto)}`}>{usd(f.d.neto, { signo: true })}</td>
@@ -211,7 +214,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
         {estres.length > 0 && (
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${estres.length}, minmax(0,1fr))`, gap: 12, marginTop: 18 }}>
             {estres.map((x, i) => (
-              <motion.div key={x.t} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.07, ease: EASE }}
+              <motion.div key={x.t} initial={{ opacity: 0, y: 8 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: 0.1 + i * 0.07, ease: EASE }}
                 style={{ padding: "12px 14px", borderRadius: 12, background: "rgba(255,255,255,0.025)", border: "1px solid var(--line)" }}>
                 <div className="dim" style={{ fontSize: 11.5 }}>{x.t}</div>
                 <div className={`num ${x.c}`} style={{ fontSize: 17, fontWeight: 550, marginTop: 4 }}>{x.v}</div>
@@ -253,7 +256,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <thead><tr><th>Entrada</th><th>Salida</th><th>Lado</th><th className="der">Precio entrada</th><th className="der">Precio salida</th><th>Motivo</th><th className="der">Resultado</th></tr></thead>
           <tbody>
             {[...s.operaciones].reverse().slice(0, verOps).map((o, i) => (
-              <motion.tr key={o.e + i} initial={{ opacity: 0, x: -6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: Math.min(i, 12) * 0.03 }}>
+              <motion.tr key={o.e + i} initial={{ opacity: 0, x: -6 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: Math.min(i, 12) * 0.03 }}>
                 <td className="num">{fechaHora(o.e)} {o.papel && <Insignia clase="viva">papel</Insignia>}</td>
                 <td className="num muted">{fechaHora(o.s).split(" · ")[1]}</td>
                 <td>{o.dir > 0 ? <span className="up">Compra</span> : <span className="down">Venta</span>}</td>

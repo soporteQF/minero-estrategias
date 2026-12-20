@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView } from "motion/react";
+import { animate } from "motion/react";
+import { useVisto } from "./vista";
 
 export function useTamano() {
   const ref = useRef(null);
@@ -18,8 +19,7 @@ export function useTamano() {
 
 /** Número que cuenta hasta su valor cuando entra en pantalla. */
 export function useConteo(valor, duracion = 1.4) {
-  const ref = useRef(null);
-  const visto = useInView(ref, { once: true, margin: "-40px" });
+  const [ref, visto] = useVisto(20);
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!visto || valor === null || valor === undefined) return;

@@ -1,22 +1,24 @@
 import { motion, LayoutGroup } from "motion/react";
 import { useConteo, seguirCursor } from "../lib/hooks";
+import { VistaCtx, useVisto } from "../lib/vista";
 import { usd, num, pct } from "../lib/fmt";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
 export function Panel({ children, className = "", retraso = 0, style, onClick }) {
+  const [ref, visto] = useVisto();
   return (
     <motion.div
+      ref={ref}
       className={`panel ${className}`}
       style={style}
       onClick={onClick}
       onMouseMove={seguirCursor}
       initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-30px" }}
+      animate={visto ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       transition={{ duration: 0.8, ease: EASE, delay: retraso }}
     >
-      {children}
+      <VistaCtx.Provider value={visto}>{children}</VistaCtx.Provider>
     </motion.div>
   );
 }

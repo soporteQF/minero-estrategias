@@ -1,3 +1,4 @@
+import { useEnVista } from "../lib/vista";
 import { useMemo, useState, useId } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { scaleLinear, scaleBand } from "d3-scale";
@@ -8,6 +9,7 @@ import { EASE } from "../ui/base";
 
 /* ---------------- línea mínima ---------------- */
 export function Sparkline({ valores, color = "#2ee6a6", alto = 46, relleno = true, retraso = 0 }) {
+  const enVista = useEnVista();
   const [ref, { w }] = useTamano();
   const uid = useId().replace(/:/g, "");
   const v = valores && valores.length > 1 ? valores : [0, 0];
@@ -18,7 +20,7 @@ export function Sparkline({ valores, color = "#2ee6a6", alto = 46, relleno = tru
   const a = area().x((_, i) => x(i)).y0(alto).y1((d) => y(d)).curve(curveMonotoneX);
   return (
     <div ref={ref} style={{ height: alto, width: "100%" }}>
-      {w > 0 && (
+      {w > 0 && enVista && (
         <svg width={w} height={alto} style={{ display: "block", overflow: "visible" }}>
           <defs>
             <linearGradient id={`s${uid}`} x1="0" y1="0" x2="0" y2="1">
@@ -39,6 +41,7 @@ export function Sparkline({ valores, color = "#2ee6a6", alto = 46, relleno = tru
 
 /* ---------------- banda de papel (abanico) ---------------- */
 export function Abanico({ banda, papel, alto = 300 }) {
+  const enVista = useEnVista();
   const [ref, { w }] = useTamano();
   const [hover, setHover] = useState(null);
   const uid = useId().replace(/:/g, "");
@@ -69,7 +72,7 @@ export function Abanico({ banda, papel, alto = 300 }) {
   };
   return (
     <div ref={ref} style={{ position: "relative", height: alto }}>
-      {w > 0 && (
+      {w > 0 && enVista && (
         <svg width={w} height={alto} style={{ display: "block", overflow: "visible" }} onMouseMove={mover} onMouseLeave={() => setHover(null)}>
           <defs>
             <filter id={`g${uid}`}><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -129,6 +132,7 @@ export function Abanico({ banda, papel, alto = 300 }) {
 
 /* ---------------- barras verticales ---------------- */
 export function Barras({ datos, alto = 200, etiqueta = (d) => d.k, formato = (v) => usd(v), extra }) {
+  const enVista = useEnVista();
   const [ref, { w }] = useTamano();
   const [h, setH] = useState(null);
   const m = { t: 14, r: 8, b: 24, l: 8 };
@@ -152,8 +156,7 @@ export function Barras({ datos, alto = 200, etiqueta = (d) => d.k, formato = (v)
                   rx="4"
                   fill={pos ? "url(#barUp)" : "url(#barDn)"}
                   initial={{ y: y0, height: 0 }}
-                  whileInView={{ y: Math.min(y0, y1), height: Math.abs(y1 - y0) }}
-                  viewport={{ once: true }}
+                  animate={enVista ? { y: Math.min(y0, y1), height: Math.abs(y1 - y0) } : undefined}
                   transition={{ duration: 0.9, ease: EASE, delay: i * 0.04 }}
                 />
                 <text x={x(d.k) + x.bandwidth() / 2} y={alto - 6} textAnchor="middle">{etiqueta(d)}</text>
@@ -179,6 +182,7 @@ export function Barras({ datos, alto = 200, etiqueta = (d) => d.k, formato = (v)
 
 /* ---------------- histograma Monte Carlo ---------------- */
 export function Histograma({ mc, alto = 210 }) {
+  const enVista = useEnVista();
   const [ref, { w }] = useTamano();
   const m = { t: 30, r: 10, b: 24, l: 10 };
   const n = mc.hist.length;
@@ -206,15 +210,14 @@ export function Histograma({ mc, alto = 210 }) {
                 fill={col}
                 fillOpacity={a + paso <= 0 ? 0.75 : 0.35 + 0.55 * (c / Math.max(...mc.hist))}
                 initial={{ y: alto - m.b, height: 0 }}
-                whileInView={{ y: y(c), height: alto - m.b - y(c) }}
-                viewport={{ once: true }}
+                animate={enVista ? { y: y(c), height: alto - m.b - y(c) } : undefined}
                 transition={{ duration: 0.8, ease: EASE, delay: 0.015 * i }}
               />
             );
           })}
           {x.domain()[0] < 0 && <line x1={x(0)} x2={x(0)} y1={m.t - 6} y2={alto - m.b} stroke="rgba(255,255,255,0.35)" />}
           {marcas.map((mk, i) => (
-            <motion.g key={mk.t} initial={{ opacity: 0, y: -6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.8 + i * 0.12 }}>
+            <motion.g key={mk.t} initial={{ opacity: 0, y: -6 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: 0.8 + i * 0.12 }}>
               <line x1={x(mk.v)} x2={x(mk.v)} y1={m.t - 4} y2={alto - m.b} stroke={mk.c} strokeDasharray="3 3" />
               <text x={x(mk.v)} y={m.t - 16} textAnchor="middle" style={{ fill: mk.c }}>{mk.t}</text>
               <text x={x(mk.v)} y={m.t - 5} textAnchor="middle" style={{ fill: mk.c, fontSize: 10 }}>{usd(mk.v)}</text>
@@ -231,6 +234,7 @@ export function Histograma({ mc, alto = 210 }) {
 
 /* ---------------- mapa de calor mensual ---------------- */
 export function MapaMeses({ meses }) {
+  const enVista = useEnVista();
   const [h, setH] = useState(null);
   const porAnio = {};
   meses.forEach(([ym, v]) => {
@@ -262,8 +266,7 @@ export function MapaMeses({ meses }) {
                 onMouseEnter={() => setH({ k, a, i, v })}
                 onMouseLeave={() => setH(null)}
                 initial={{ opacity: 0, scale: 0.6 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
+                animate={enVista ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 0.5, ease: EASE, delay: fi * 0.05 + i * 0.015 }}
                 style={{
                   height: 26, borderRadius: 6, background: color(v), position: "relative",
@@ -286,6 +289,7 @@ export function MapaMeses({ meses }) {
 
 /* ---------------- dispersión MAE / MFE ---------------- */
 export function Dispersion({ puntos, alto = 260 }) {
+  const enVista = useEnVista();
   const [ref, { w }] = useTamano();
   const m = { t: 10, r: 10, b: 28, l: 52 };
   const xs = puntos.map((p) => p[0]), ys = puntos.map((p) => p[1]);
@@ -310,8 +314,7 @@ export function Dispersion({ puntos, alto = 260 }) {
               fill={p[2] >= 0 ? "#2ee6a6" : "#ff5d73"}
               fillOpacity={0.55}
               initial={{ opacity: 0, r: 0 }}
-              whileInView={{ opacity: 1, r: 2.6 }}
-              viewport={{ once: true }}
+              animate={enVista ? { opacity: 1, r: 2.6 } : undefined}
               transition={{ duration: 0.4, delay: (i % 120) * 0.006 }}
             />
           ))}
@@ -323,6 +326,7 @@ export function Dispersion({ puntos, alto = 260 }) {
 
 /* ---------------- embudo ---------------- */
 export function Embudo({ etapas }) {
+  const enVista = useEnVista();
   const max = etapas[0]?.v || 1;
   return (
     <div style={{ display: "grid", gap: 10 }}>
@@ -337,8 +341,7 @@ export function Embudo({ etapas }) {
             <div style={{ position: "relative", height: 26, borderRadius: 8, background: "rgba(255,255,255,0.025)", overflow: "hidden" }}>
               <motion.div
                 initial={{ width: 0 }}
-                whileInView={{ width: `${anchoPct}%` }}
-                viewport={{ once: true }}
+                animate={enVista ? { width: `${anchoPct}%` } : undefined}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.15 + i * 0.12 }}
                 style={{
                   position: "absolute", top: 0, bottom: 0, left: 0, borderRadius: 8,
@@ -363,6 +366,7 @@ export function Embudo({ etapas }) {
 
 /* ---------------- matriz de correlación ---------------- */
 export function Correlacion({ nombres, matriz, corto = (n) => n }) {
+  const enVista = useEnVista();
   const [h, setH] = useState(null);
   const n = nombres.length;
   return (
@@ -381,8 +385,7 @@ export function Correlacion({ nombres, matriz, corto = (n) => n }) {
               onMouseEnter={() => setH(`${i}-${j}`)}
               onMouseLeave={() => setH(null)}
               initial={{ opacity: 0, scale: 0.7 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              animate={enVista ? { opacity: 1, scale: 1 } : undefined}
               transition={{ delay: 0.1 + (i + j) * 0.06, duration: 0.5, ease: EASE }}
               className="num"
               style={{ height: 40, borderRadius: 8, background: bg, display: "grid", placeItems: "center", fontWeight: 550, color: diag ? "var(--dim)" : "#fff", outline: h === `${i}-${j}` ? "1px solid rgba(255,255,255,0.5)" : "none" }}
@@ -398,6 +401,7 @@ export function Correlacion({ nombres, matriz, corto = (n) => n }) {
 
 /* ---------------- anillo ---------------- */
 export function Anillo({ valor, max = 1, color = "#8b9bff", tam = 92, grosor = 7, children }) {
+  const enVista = useEnVista();
   const r = (tam - grosor) / 2;
   const c = 2 * Math.PI * r;
   const f = Math.max(0, Math.min(1, valor / max));
@@ -409,8 +413,7 @@ export function Anillo({ valor, max = 1, color = "#8b9bff", tam = 92, grosor = 7
           cx={tam / 2} cy={tam / 2} r={r} stroke={color} strokeWidth={grosor} fill="none" strokeLinecap="round"
           strokeDasharray={c}
           initial={{ strokeDashoffset: c }}
-          whileInView={{ strokeDashoffset: c * (1 - f) }}
-          viewport={{ once: true }}
+          animate={enVista ? { strokeDashoffset: c * (1 - f) } : undefined}
           transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
           style={{ filter: `drop-shadow(0 0 6px ${color})` }}
         />

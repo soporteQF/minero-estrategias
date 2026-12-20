@@ -1,3 +1,4 @@
+import { useEnVista } from "../lib/vista";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, Bot, Timer } from "lucide-react";
@@ -12,6 +13,7 @@ function duracion(a, b) {
 }
 
 export default function Actividad({ datos }) {
+  const enVista = useEnVista();
   const [abierta, setAbierta] = useState(0);
   const conf = datos.config || {};
   const ia = conf.ia || {};
@@ -48,7 +50,7 @@ export default function Actividad({ datos }) {
             <div className="panel-cab"><div><h3>Eventos</h3><div className="sub">Altas, pases a viva y retiros</div></div></div>
             <div className="linea-tiempo">
               {datos.eventos.map((ev, i) => (
-                <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: Math.min(i, 10) * 0.05, ease: EASE }}>
+                <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: Math.min(i, 10) * 0.05, ease: EASE }}>
                   <span className="bola" style={{ background: ev.tipo === "viva" ? "var(--up)" : ev.tipo === "retirada" ? "var(--down)" : "var(--accent)" }} />
                   <div className="cab">
                     <b style={{ fontWeight: 550 }}>{nombreBonito(ev.estrategia || "minero")}</b>

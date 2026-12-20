@@ -1,3 +1,4 @@
+import { useEnVista } from "../lib/vista";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Dna, Cpu, CalendarClock, Gauge } from "lucide-react";
@@ -7,13 +8,14 @@ import { usd, num, fechaHora, nombreBonito } from "../lib/fmt";
 import { etapasBusqueda } from "./Resumen";
 
 function BarraPF({ v, max = 3 }) {
+  const enVista = useEnVista();
   if (v === null || v === undefined) return <span className="dim">—</span>;
   const f = Math.min(1, v / max);
   const col = v >= 1.5 ? "#2ee6a6" : v >= 1.1 ? "#8b9bff" : "#ff5d73";
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "flex-end" }}>
       <div style={{ width: 60, height: 4, borderRadius: 4, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
-        <motion.div initial={{ width: 0 }} whileInView={{ width: `${f * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }} style={{ height: "100%", background: col, borderRadius: 4 }} />
+        <motion.div initial={{ width: 0 }} animate={enVista ? { width: `${f * 100}%` } : undefined} transition={{ duration: 0.9, ease: EASE }} style={{ height: "100%", background: col, borderRadius: 4 }} />
       </div>
       <span className="num" style={{ width: 36, textAlign: "right" }}>{num(v, 2)}</span>
     </div>
@@ -21,6 +23,7 @@ function BarraPF({ v, max = 3 }) {
 }
 
 export default function Laboratorio({ datos, abrir }) {
+  const enVista = useEnVista();
   const bs = [...datos.busquedas].reverse();
   const [sel, setSel] = useState(0);
   const b = bs[sel];
@@ -116,7 +119,7 @@ export default function Laboratorio({ datos, abrir }) {
                   {(b.candidatas || []).map((c, i) => {
                     const reg = enRegistro[c.nombre];
                     return (
-                      <motion.tr key={c.nombre + i} initial={{ opacity: 0, y: 4 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: Math.min(i, 15) * 0.03 }}
+                      <motion.tr key={c.nombre + i} initial={{ opacity: 0, y: 4 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: Math.min(i, 15) * 0.03 }}
                         style={{ cursor: reg ? "pointer" : "default" }} onClick={() => reg && abrir(reg)}>
                         <td className="num">{reg ? <b style={{ fontFamily: "var(--sans)", fontWeight: 550 }}>{nombreBonito(reg)}</b> : c.nombre}</td>
                         <td className="num der muted">{num(c.complejidad)}</td>

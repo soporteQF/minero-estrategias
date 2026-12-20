@@ -6,6 +6,7 @@ import { bisectLeft } from "d3-array";
 import { useTamano } from "../lib/hooks";
 import { usd, fecha } from "../lib/fmt";
 import { EASE } from "../ui/base";
+import { useEnVista } from "../lib/vista";
 
 const PER = [
   { k: "IS", t: "Entrenamiento", c: "rgba(139,155,255,0.055)", b: "rgba(139,155,255,0.55)" },
@@ -19,9 +20,10 @@ const PER = [
  */
 export default function Equity({ fechas, series, periodos, papelDesde, desde = 0, alto = 320, conCaida = true, ancla = true }) {
   const [ref, { w }] = useTamano();
+  const enVista = useEnVista();
   const uid = useId().replace(/:/g, "");
   const [hover, setHover] = useState(null);
-  const altoDD = conCaida ? 64 : 0;
+  const altoDD = conCaida ? 84 : 0;
   const m = { t: 22, r: 64, b: 24, l: 8 };
   const H = alto;
 
@@ -49,7 +51,7 @@ export default function Equity({ fechas, series, periodos, papelDesde, desde = 0
   const pad = (hi - lo) * 0.08 || 100;
   const y = scaleLinear().domain([lo - pad, hi + pad]).range([H - m.b, m.t]).nice();
   const ddMin = Math.min(-1, ...datos.dd);
-  const yd = scaleLinear().domain([ddMin * 1.1, 0]).range([H + altoDD - 6, H + 10]);
+  const yd = scaleLinear().domain([ddMin * 1.1, 0]).range([H + altoDD - 6, H + 26]);
 
   const gen = line().x((_, i) => x(i)).y((v) => y(v)).curve(curveMonotoneX);
   const genA = area().x((_, i) => x(i)).y0(H - m.b).y1((v) => y(v)).curve(curveMonotoneX);
@@ -90,7 +92,7 @@ export default function Equity({ fechas, series, periodos, papelDesde, desde = 0
 
   return (
     <div ref={ref} style={{ position: "relative", height: H + altoDD }}>
-      {w > 0 && n > 1 && (
+      {w > 0 && n > 1 && enVista && (
         <svg width={w} height={H + altoDD} onMouseMove={mover} onMouseLeave={() => setHover(null)} style={{ display: "block", overflow: "visible" }}>
           <defs>
             <linearGradient id={`ga${uid}`} x1="0" y1="0" x2="0" y2="1">
@@ -180,7 +182,7 @@ export default function Equity({ fechas, series, periodos, papelDesde, desde = 0
           {conCaida && (
             <text x={m.l + iw + 10} y={yd(ddMin) + 3}>{usd(ddMin)}</text>
           )}
-          {conCaida && <text x={m.l + 2} y={H + 22} style={{ fill: "rgba(255,93,115,0.75)", fontSize: 10, letterSpacing: "0.06em" }}>CAÍDA DESDE EL MÁXIMO</text>}
+          {conCaida && <text x={m.l + 2} y={H + 18} style={{ fill: "rgba(255,93,115,0.75)", fontSize: 10, letterSpacing: "0.06em" }}>CAÍDA DESDE EL MÁXIMO</text>}
 
           {/* punta viva */}
           <motion.g initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, duration: 0.5 }} style={{ originX: `${x(n - 1)}px`, originY: `${y(ultimo)}px` }}>
