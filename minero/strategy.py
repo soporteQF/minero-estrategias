@@ -1,0 +1,232 @@
+"""Formato de estrategia (JSON) y su traducción a señales.
+
+Una estrategia es un diccionario como este:
+
+{
+  "nombre": "ruptura_rango_apertura",
+  "simbolo": "NQ", "tf": "M5",
+  "sesion": {"inicio": "09:30", "ultima_entrada": "11:00", "cierre": "15:55"},
+  "lados": "ambos",                       # "largo", "corto" o "ambos" (el corto es el espejo del largo)
+  "entrada_larga": {"y": [ {"gt": [{"i": "close"}, {"i": "or_high", "min": 15}]},
+                           {"gt": [{"i": "close"}, {"i": "vwap"}]} ]},
+  "orden": {"tipo": "mercado"},           # o {"tipo": "stop", "nivel": {...}, "atr": 0.1, "validez": 3}
+  "salida_larga": {"lt": [{"i": "close"}, {"i": "vwap"}]},      # opcional
+  "stop": {"atr": 1.5}, "objetivo": {"r": 2.0},                   # atr | pct | pts (a precio de hoy) | r | nivel
+  "trailing": {"act_atr": 1.0, "dist_atr": 0.8},                 # opcional
+  "max_barras": 0, "max_ops_dia": 1
+}
+
+Condiciones: gt, lt, xa (cruza hacia arriba), xb (cruza hacia abajo), y, o, no, hora ["10:00","12:00"], dia [0..4].
+Una comparación puede llevar "atr": k  ->  A > B + k*ATR(14)  (o A < B - k*ATR para lt).
+Expresiones: {"i": nombre, parámetros...} o {"v": número} (constante).
+"""
+import copy
+import json
+import numpy as np
+from .config import SPECS
+from .indicators import Indicadores
+from .data.store import barras, m1_arrays
+from .engine import correr
+
+ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "donch_lo": "donch_hi",
+          "bb_up": "bb_dn", "bb_dn": "bb_up", "pdh": "pdl", "pdl": "pdh", "onh": "onl", "onl": "onh",
+          "noise_up": "noise_dn", "noise_dn": "noise_up", "high": "low", "low": "high"}
+OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
+OSC_0 = {"roc", "body"}          # centrados en 0: el espejo de x es -x
+
+
+def hm(s):
+    h, m = s.split(":")
+    return int(h) * 60 + int(m)
+
+
+def _es_osc(e):
+    return isinstance(e, dict) and e.get("i") in (OSC_100 | OSC_0)
+
+
+def espejo(c):
+    """Convierte la regla larga en la corta."""
+    c = copy.deepcopy(c)
+    if isinstance(c, list):
+        return [espejo(x) for x in c]
+    if not isinstance(c, dict):
+        return c
+    if "i" in c:
+        if c["i"] in ESPEJO:
+            c["i"] = ESPEJO[c["i"]]
+        return c
+    for op_a, op_b in (("gt", "lt"), ("xa", "xb")):
+        for a, b in ((op_a, op_b), (op_b, op_a)):
+            if a in c:
+                A, B = c.pop(a)
+                osc = A if _es_osc(A) else (B if _es_osc(B) else None)
+                if osc is not None:
+                    A, B = _espejo_osc(A, osc), _espejo_osc(B, osc)
+                c[b] = [espejo(A), espejo(B)]
+                return c
+    for k in ("y", "o"):
+        if k in c:
+            c[k] = [espejo(x) for x in c[k]]
+    if "no" in c:
+        c["no"] = espejo(c["no"])
+    if "nivel" in c:
+        c["nivel"] = espejo(c["nivel"])
+    return c
+
+
+def _espejo_osc(e, osc):
+    if isinstance(e, dict) and "v" in e:
+        return {"v": 100 - e["v"]} if osc["i"] in OSC_100 else {"v": -e["v"]}
+    return e
+
+
+class Evaluador:
+    def __init__(self, b):
+        self.b = b
+        self.ind = Indicadores(b)
+        self.atr = self.ind.get("atr", n=14)
+
+    def expr(self, e):
+        if "v" in e:
+            return np.full(len(self.b), float(e["v"]))
+        p = {k: v for k, v in e.items() if k != "i"}
+        return self.ind.get(e["i"], **p)
+
+    def cond(self, c):
+        b = self.b
+        if "y" in c:
+            out = np.ones(len(b), bool)
+            for x in c["y"]:
+                out &= self.cond(x)
+            return out
+        if "o" in c:
+            out = np.zeros(len(b), bool)
+            for x in c["o"]:
+                out |= self.cond(x)
+            return out
+        if "no" in c:
+            return ~self.cond(c["no"])
+        if "hora" in c:
+            a, z = hm(c["hora"][0]), hm(c["hora"][1])
+            return (b.mod >= a) & (b.mod < z)
+        if "dia" in c:
+            return np.isin(b.dow, c["dia"])
+        off = c.get("atr", 0.0) * self.atr
+        off = np.nan_to_num(off, nan=0.0)
+        for op in ("gt", "lt", "xa", "xb"):
+            if op in c:
+                A = self.expr(c[op][0]); B = self.expr(c[op][1])
+                Bu = B + off if op in ("gt", "xa") else B - off
+                with np.errstate(invalid="ignore"):
+                    if op in ("gt", "xa"):
+                        r = A > Bu
+                    else:
+                        r = A < Bu
+                    if op in ("xa", "xb"):
+                        prev = np.r_[False, r[:-1]]
+                        r = r & ~prev
+                return r & ~np.isnan(A) & ~np.isnan(B)
+        raise ValueError(f"condición desconocida: {c}")
+
+    def dist(self, d, precio, stop_d=None):
+        """Distancia en precio para stop u objetivo."""
+        if d is None:
+            return np.full(len(self.b), np.nan)
+        if "atr" in d:
+            return d["atr"] * self.atr
+        if "pct" in d:
+            return d["pct"] / 100 * precio
+        if "pts" in d:   # puntos al precio de hoy, escalados al nivel de cada fecha
+            return d["pts"] * precio / self.precio_ref
+        if "r" in d:
+            return d["r"] * stop_d
+        raise ValueError(d)
+
+
+def preparar(s, simbolo=None, perfil=None):
+    """Devuelve los arreglos que necesita el motor para la estrategia s."""
+    sym = simbolo or s.get("simbolo", "NQ")
+    b = barras(sym, s.get("tf", "M5"))
+    ev = Evaluador(b)
+    O, H, L, C, mod, tday = m1_arrays(sym)
+    ev.precio_ref = float(C[-1])
+    n1 = len(C)
+    lados = s.get("lados", "ambos")
+    larga = ev.cond(s["entrada_larga"])
+    corta = ev.cond(s["entrada_corta"]) if "entrada_corta" in s else ev.cond(espejo(s["entrada_larga"]))
+    if lados == "largo":
+        corta[:] = False
+    if lados == "corto":
+        larga[:] = False
+    sig_tf = larga.astype(np.int8) - corta.astype(np.int8)
+    sig_tf[larga & corta] = 0
+    sd_tf = ev.dist(s.get("stop"), b.c)
+    td_tf = ev.dist(s.get("objetivo"), b.c, sd_tf)
+    tr = s.get("trailing")
+    ta_tf = tr["act_atr"] * ev.atr if tr else np.full(len(b), np.nan)
+    tdist_tf = tr["dist_atr"] * ev.atr if tr else np.full(len(b), np.nan)
+    orden = s.get("orden", {"tipo": "mercado"})
+    etype = {"mercado": 0, "stop": 1, "limite": 2}[orden["tipo"]]
+    if etype:
+        lv_l = ev.expr(orden["nivel"]) + orden.get("atr", 0.0) * ev.atr
+        lv_s = ev.expr(espejo(orden["nivel"])) - orden.get("atr", 0.0) * ev.atr
+        if etype == 2:
+            lv_l, lv_s = ev.expr(orden["nivel"]) - orden.get("atr", 0.0) * ev.atr, ev.expr(espejo(orden["nivel"])) + orden.get("atr", 0.0) * ev.atr
+        lvl_tf = np.where(sig_tf > 0, lv_l, np.where(sig_tf < 0, lv_s, np.nan))
+    else:
+        lvl_tf = np.full(len(b), np.nan)
+    xs_tf = np.zeros(len(b), np.int8)
+    if "salida_larga" in s:
+        xl = ev.cond(s["salida_larga"])
+        xc = ev.cond(s["salida_corta"]) if "salida_corta" in s else ev.cond(espejo(s["salida_larga"]))
+        xs_tf = np.where(xl & xc, 2, np.where(xl, 1, np.where(xc, -1, 0))).astype(np.int8)
+    # validez: no operar sin stop definido
+    malo = np.isnan(sd_tf) | (sd_tf <= 0)
+    if etype:
+        malo |= np.isnan(lvl_tf)
+    sig_tf[malo & (sig_tf != 0)] = 0
+    # pasar a 1 minuto: la señal de la barra k vive en su último minuto fin[k]
+    fin = b.fin
+    def a_m1(x, fill, dtype):
+        out = np.full(n1, fill, dtype=dtype)
+        out[fin] = x
+        return out
+    tfmin = ev.ind.tfmin
+    ses = s.get("sesion", {})
+    rel = lambda t: (hm(t) - 1080) % 1440
+    perfil = perfil or {}
+    spec = SPECS[sym]
+    qty = perfil.get("contratos", 1)
+    args = dict(
+        sig=a_m1(sig_tf, 0, np.int8), lvl=a_m1(lvl_tf, np.nan, float), etype=etype,
+        valid=int(orden.get("validez", 1) * tfmin), xsig=a_m1(xs_tf, 0, np.int8),
+        sd=a_m1(sd_tf, np.nan, float), td=a_m1(td_tf, np.nan, float),
+        tr_act=a_m1(ta_tf, np.nan, float), tr_dist=a_m1(tdist_tf, np.nan, float),
+        maxbars=int(s.get("max_barras", 0) * tfmin),
+        rel_start=rel(ses.get("inicio", "09:30")), rel_last=rel(ses.get("ultima_entrada", "15:30")),
+        rel_flat=rel(ses.get("cierre", "15:58")), max_tr_dia=int(s.get("max_ops_dia", 1)),
+        slip=perfil.get("slip_ticks", 1) * spec["tick"], tick=spec["tick"],
+        pv_ref=float(C[-1]) * spec["pv"] * qty, comm=perfil.get("comision", spec["comm"]) * qty,
+        day_stop=float(perfil.get("stop_dia", 0.0)), day_tgt=float(perfil.get("objetivo_dia", 0.0)),
+    )
+    return (O, H, L, C, mod, tday), args
+
+
+def backtest(s, simbolo=None, perfil=None, datos=None):
+    """Corre la estrategia y devuelve un DataFrame de operaciones."""
+    import pandas as pd
+    from .data.store import m1
+    (O, H, L, C, mod, tday), a = preparar(s, simbolo, perfil)
+    if datos is not None:   # datos alterados (Monte Carlo de precios)
+        O, H, L, C = datos
+    r = correr(O, H, L, C, mod, tday, a["sig"], a["lvl"], a["etype"], a["valid"], a["xsig"], a["sd"], a["td"],
+               a["tr_act"], a["tr_dist"], a["maxbars"], a["rel_start"], a["rel_last"], a["rel_flat"],
+               a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"])
+    e_i, x_i, dr, e_px, x_px, pnl, why, mae, mfe = r
+    ts = m1(simbolo or s.get("simbolo", "NQ"))["ts"].values
+    return pd.DataFrame({"entrada": ts[e_i], "salida": ts[x_i], "tday": tday[e_i], "dir": dr, "px_ent": e_px,
+                         "px_sal": x_px, "pnl": pnl, "razon": why, "mae": mae, "mfe": mfe})
+
+
+def cargar(path):
+    return json.loads(open(path).read())

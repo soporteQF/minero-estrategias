@@ -1,0 +1,13 @@
+{
+  "nombre": "zona_de_ruido_A",
+  "descripcion": "Zona de ruido versión A (canal estrategia-de-trading): momentum intradía de Zarattini, Aziz y Barbon. Revisión cada 30 min de 10:00 a 15:30, stop fijo 75 pts, salida si vuelve dentro de max(banda, VWAP), cierre 15:59.",
+  "simbolo": "NQ", "tf": "M30",
+  "sesion": {"inicio": "09:30", "ultima_entrada": "15:29", "cierre": "15:59"},
+  "lados": "ambos",
+  "entrada_larga": {"gt": [{"i": "close"}, {"i": "noise_up", "k": 1.2, "look": 20}]},
+  "orden": {"tipo": "mercado"},
+  "salida_larga": {"o": [{"lt": [{"i": "close"}, {"i": "noise_up", "k": 1.2, "look": 20}]},
+                         {"lt": [{"i": "close"}, {"i": "vwap"}]}]},
+  "stop": {"pts": 75},
+  "max_ops_dia": 20
+}
