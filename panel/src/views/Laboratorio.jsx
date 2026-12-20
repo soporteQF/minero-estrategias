@@ -55,8 +55,8 @@ export default function Laboratorio({ datos, abrir }) {
           { i: Dna, t: "Estrategias probadas", v: evaluadas, p: `en ${datos.busquedas.length} búsquedas` },
           { i: Gauge, t: "Aprobadas", v: aprobadas, p: `${num((aprobadas / Math.max(1, evaluadas)) * 100, 2)} % de lo probado` },
           { i: Cpu, t: "En el registro", v: nuevas, p: "solo entran las distintas" },
-          { i: CalendarClock, t: "Búsqueda nocturna", v: (bq.cada_noche?.islas || 0) * (bq.cada_noche?.poblacion || 0) * ((bq.cada_noche?.generaciones || 0) + 1), p: `${bq.cada_noche?.islas} islas × ${bq.cada_noche?.poblacion} × ${bq.cada_noche?.generaciones} generaciones` },
-          { i: CalendarClock, t: "Búsqueda de los domingos", v: (bq.semanal?.islas || 0) * (bq.semanal?.poblacion || 0) * ((bq.semanal?.generaciones || 0) + 1), p: `${bq.semanal?.islas} islas × ${bq.semanal?.poblacion} × ${bq.semanal?.generaciones} generaciones` },
+          { i: CalendarClock, t: "Probadas cada noche", v: (bq.cada_noche?.islas || 0) * (bq.cada_noche?.poblacion || 0) * ((bq.cada_noche?.generaciones || 0) + 1), p: `${bq.cada_noche?.islas} islas × ${bq.cada_noche?.poblacion} × ${bq.cada_noche?.generaciones} generaciones` },
+          { i: CalendarClock, t: "Probadas cada domingo", v: (bq.semanal?.islas || 0) * (bq.semanal?.poblacion || 0) * ((bq.semanal?.generaciones || 0) + 1), p: `${bq.semanal?.islas} islas × ${bq.semanal?.poblacion} × ${bq.semanal?.generaciones} generaciones` },
         ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
             <div className="etq"><k.i size={14} strokeWidth={1.8} />{k.t}</div>
@@ -130,7 +130,7 @@ export default function Laboratorio({ datos, abrir }) {
                         <td className="num der">{num(c.sharpe_defl, 2)}</td>
                         <td>
                           {reg ? <Insignia clase="viva">En el registro</Insignia>
-                            : c.aprobada ? <Insignia clase="neutra">Aprobada, parecida a otra</Insignia>
+                            : c.aprobada ? <Insignia clase="neutra">Aprobada, muy parecida a una activa</Insignia>
                               : <Insignia clase="retirada">No pasó</Insignia>}
                         </td>
                       </motion.tr>
@@ -141,12 +141,6 @@ export default function Laboratorio({ datos, abrir }) {
             </div>
           </Panel>
 
-          {b.log && (
-            <Panel style={{ marginTop: 16 }}>
-              <div className="panel-cab"><div><h3>Bitácora de la búsqueda</h3><div className="sub">Las últimas líneas que escribió el minero</div></div></div>
-              <div className="md">{b.log}</div>
-            </Panel>
-          )}
         </>
       )}
     </>

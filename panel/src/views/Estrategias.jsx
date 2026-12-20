@@ -172,7 +172,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <Abanico banda={s.banda} papel={s.papel} alto={300} />
           <div className="leyenda" style={{ marginTop: 10 }}>
             <button className="on"><i style={{ background: "rgba(139,155,255,0.6)" }} />Rango normal</button>
-            <button className="on"><i style={{ background: "rgba(255,93,115,0.6)" }} />Zona de retiro</button>
+            <button className="on"><i style={{ background: "rgba(255,93,115,0.6)" }} />Zona de alerta</button>
             <button className="on"><i style={{ background: "#c9d0ff" }} />Esperado</button>
           </div>
         </Panel>

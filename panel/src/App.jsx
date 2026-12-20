@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "motion/react";
+import { motion, AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import datos from "./datos.json";
 import { useAhora } from "./lib/hooks";
 import { usd, pct, hace, fechaHora } from "./lib/fmt";
@@ -84,7 +84,7 @@ export default function App() {
   const ctx = { datos, colores, abrir };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="fondo">
         <div className="aurora a1" />
         <div className="aurora a2" />
@@ -157,6 +157,6 @@ export default function App() {
           <span className="num">Exportado {fechaHora(datos.generado.replace("T", " ").slice(0, 16))} UTC</span>
         </footer>
       </div>
-    </>
+    </MotionConfig>
   );
 }

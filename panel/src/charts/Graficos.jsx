@@ -98,8 +98,8 @@ export function Abanico({ banda, papel, alto = 300 }) {
           ))}
           <path d={ln(p50)} fill="none" stroke="rgba(200,208,255,0.7)" strokeDasharray="4 4" strokeWidth="1.2" />
           <path d={ln(p1)} fill="none" stroke="rgba(255,93,115,0.6)" strokeDasharray="2 3" strokeWidth="1" />
-          <text x={m.l + iw + 10} y={y(p50[N]) + 3.5} style={{ fill: "rgba(200,208,255,0.8)" }}>esperado</text>
-          <text x={m.l + iw + 10} y={y(p1[N]) + 3.5} style={{ fill: "rgba(255,93,115,0.8)" }}>retiro</text>
+          <text x={m.l + iw - 4} y={y(p50[N]) - 7} textAnchor="end" style={{ fill: "rgba(200,208,255,0.85)" }}>esperado</text>
+          <text x={m.l + iw - 4} y={y(p1[N]) + 14} textAnchor="end" style={{ fill: "rgba(255,93,115,0.85)" }}>retiro</text>
           <motion.path d={ln(acum)} fill="none" stroke={col} strokeWidth="2.2" filter={`url(#g${uid})`} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.6, ease: EASE }} />
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 }}>
             <circle cx={x(k)} cy={y(acum[k])} r="10" fill={col}>
