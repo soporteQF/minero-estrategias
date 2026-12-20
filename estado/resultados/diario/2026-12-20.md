@@ -2,8 +2,8 @@
 
 ## Datos
 - NQ: 19698 barras nuevas, hasta 2026-12-18 16:59:00 (extra)
-- ES: 6837 barras nuevas, hasta 2026-12-18 16:59:00 (yfinance)
-- YM: 6737 barras nuevas, hasta 2026-12-18 16:59:00 (yfinance)
+- ES: 6837 barras nuevas, hasta 2026-12-18 16:59:00 (extra)
+- YM: 6737 barras nuevas, hasta 2026-12-18 16:59:00 (extra)
 
 ## Estrategias activas y retiradas hoy
 
