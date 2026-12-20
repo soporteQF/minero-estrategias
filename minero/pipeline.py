@@ -66,9 +66,9 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
                     **{f"ciego_{k}": R["CIEGO"].get(k) for k in ("pf", "neto", "dd", "sharpe")},
                     sharpe_defl=R.get("sharpe_deflactado"))
         filas.append(fila)
-        (carpeta / f"{s['nombre']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
-        (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False))
         if R["aprobada"]:
+            (carpeta / f"{s['nombre']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
+            (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False))
             aprobadas.append((s, R))
     pd.DataFrame(filas).to_csv(carpeta / "embudo.csv", index=False)
     resumen_run = dict(perfil=perfil, evaluadas=n_pruebas, positivas_is=len(cand), examinadas=examinadas,

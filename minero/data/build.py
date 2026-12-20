@@ -120,9 +120,10 @@ def serie_bars(path: Path):
             idx = np.where(ventana)[0]
             if len(idx) == 0:
                 continue
-            j = idx[np.argmax(np.abs(ret[idx]))]
-            # el roll del Nasdaq/S&P mueve 0,3 % a 2 %; un salto de 1 minuto así es raro fuera del roll
-            if abs(ret[j]) > 0.003:
+            j = idx[np.argmax(ret[idx])]
+            # el roll del índice SUBE el precio 0,3 % a 2 % (contrato siguiente más caro); un salto de
+            # 1 minuto así es raro fuera del roll. Los saltos a la baja no se toman como roll.
+            if 0.003 < ret[j] < 0.02:
                 rolls.append(dict(tday=int(s["tday"].values[j + 1]), i=int(j + 1), ratio=float(np.exp(ret[j])),
                                   ts=str(s["ts"].values[j + 1])))
     s["raw_c"] = s["c"]

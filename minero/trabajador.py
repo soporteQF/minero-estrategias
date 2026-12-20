@@ -1,0 +1,193 @@
+"""El trabajador: un ciclo que se corre una vez por noche (después del cierre de Nueva York).
+
+  1. Actualiza los datos.
+  2. Sigue en papel cada estrategia activa y la compara con su banda esperada:
+     retira las que se deterioran y pasa a "viva" las que superan la incubación.
+  3. Busca estrategias nuevas (poco cada noche, más el día semanal), sembrando la evolución con las
+     estrategias activas. Solo entran las que pasan todo el examen y no se parecen a las que ya hay.
+  4. Escribe el resumen del día (resultados/diario/AAAA-MM-DD.md y ULTIMO.md).
+
+No usa IA salvo que la actives en minero.json (y aun así solo para comentar el resumen).
+
+Uso:
+  python -m minero.trabajador                    # ciclo completo
+  python -m minero.trabajador --sin-busqueda      # solo datos y papel
+  python -m minero.trabajador alta strategies/x.json --desde 20261009
+  python -m minero.trabajador estado
+"""
+import argparse
+import json
+import sys
+import time
+import warnings
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from .config import DATA_DIR, RESULTS_DIR
+from . import registro as reg
+from . import profiles
+from .ia import comentar
+
+warnings.filterwarnings("ignore")
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def cfg():
+    import os
+    c = json.loads((RAIZ / "minero.json").read_text())
+    if os.environ.get("MINERO_PROCESOS"):
+        c["busqueda"]["procesos"] = int(os.environ["MINERO_PROCESOS"])
+    return c
+
+
+def ultimo_tday(sym="NQ"):
+    from .data.store import m1
+    return int(m1(sym)["tday"].max())
+
+
+def dar_alta(c, spec, origen, perfil_nombre, desde, validacion=None):
+    from .papel import banda_de
+    perfil = profiles.cargar(perfil_nombre)
+    b = banda_de(spec, perfil, desde - 1)
+    from .generator import huella
+    return reg.alta(c, spec, origen, perfil_nombre, desde, validacion=validacion, banda=b, huella=huella(spec))
+
+
+def paso_papel(c, conf, log):
+    from .papel import seguir, diagnostico
+    filas = []
+    for e in reg.activas(c):
+        spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
+        dias, _ = seguir(spec, perfil, e["alta_tday"])
+        reg.guardar_papel(c, e["id"], dias)
+        b = json.loads(e["banda"])
+        nuevo, txt = diagnostico(dias, b, conf["papel"]["min_sesiones_retiro"], conf["papel"]["sesiones_para_viva"])
+        estado = e["estado"]
+        if nuevo == "alerta":
+            log(f"  {e['nombre']}: {txt}")
+        if nuevo == "retirada" or (nuevo == "viva" and estado == "incubando"):
+            reg.cambiar_estado(c, e["id"], nuevo, txt)
+            log(f"  {e['nombre']}: {estado} -> {nuevo}. {txt}")
+            estado = nuevo
+        acum = sum(p for _, p, _ in dias)
+        filas.append(dict(nombre=e["nombre"], estado=estado, sesiones=len(dias), ops=sum(o for _, _, o in dias),
+                          acumulado=round(acum), detalle=txt))
+    return filas
+
+
+def paso_busqueda(c, conf, log, semanal):
+    from .pipeline import correr
+    from .strategy import backtest
+    from .metrics import diario
+    from .validate import sesiones, recorte
+    b = conf["busqueda"]; p = b["semanal"] if semanal else b["cada_noche"]
+    act = reg.activas(c)
+    inicial = [json.loads(e["spec"]) for e in act]
+    semilla = int(time.strftime("%Y%m%d"))
+    res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
+                                     b["procesos"], b["max_examen"], inicial=inicial, tfs=tuple(b["tfs"]))
+    hasta = ultimo_tday()
+    perfil = profiles.cargar(conf["perfil"])
+    dias = sesiones("NQ", 20170101, hasta)
+    activos_pnl = [diario(recorte(backtest(json.loads(e["spec"]), perfil=perfil), 20170101, hasta), dias) for e in act]
+    nuevas = []
+    for spec, R in aprobadas:
+        if len(reg.activas(c)) >= conf["max_activas"]:
+            break
+        d = diario(recorte(backtest(spec, perfil=perfil), 20170101, hasta), dias)
+        corr = max([float(np.corrcoef(d.values, a.values)[0, 1]) for a in activos_pnl] or [0.0])
+        if corr > conf["diversidad"]["correlacion_max"]:
+            log(f"  {spec['nombre']} aprobada pero se parece a una activa (correlación {corr:.2f}); no entra")
+            continue
+        eid = dar_alta(c, spec, f"búsqueda {carpeta.name}", conf["perfil"], hasta + 1,
+                       validacion={k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas")})
+        if eid:
+            activos_pnl.append(d); nuevas.append(spec["nombre"])
+            log(f"  NUEVA en incubación: {spec['nombre']} (correlación máx. {corr:.2f})")
+    return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
+
+
+def escribir_resumen(datos, papel, busqueda, conf):
+    hoy = time.strftime("%Y-%m-%d")
+    L = [f"# Resumen del minero, {hoy}", ""]
+    L.append("## Datos")
+    for d in datos:
+        L.append(f"- {d['sym']}: {d['nuevas_barras']} barras nuevas, hasta {d['hasta']} ({d.get('fuente') or 'sin fuente'})")
+    L += ["", "## Estrategias activas y retiradas hoy", "", "| Estrategia | Estado | Sesiones en papel | Operaciones | Acumulado USD |",
+          "| --- | --- | --- | --- | --- |"]
+    for f in papel:
+        L.append(f"| {f['nombre']} | {f['estado']} | {f['sesiones']} | {f['ops']} | {f['acumulado']} |")
+    L += [""] + [f"- {f['nombre']}: {f['detalle']}" for f in papel]
+    if busqueda:
+        L += ["", "## Búsqueda", f"- Evaluadas {busqueda['evaluadas']}, aprobadas {busqueda['aprobadas']}, PBO del lote {busqueda['pbo']}",
+              f"- Nuevas en incubación: {', '.join(busqueda['nuevas']) or 'ninguna'}"]
+    texto = "\n".join(L)
+    ia = comentar(texto, conf.get("ia"))
+    if ia:
+        texto += "\n\n## Comentario de la IA (opcional)\n\n" + ia
+    carpeta = RESULTS_DIR / "diario"; carpeta.mkdir(parents=True, exist_ok=True)
+    (carpeta / f"{hoy}.md").write_text(texto)
+    (carpeta / "ULTIMO.md").write_text(texto)
+    return texto
+
+
+def ciclo(sin_busqueda=False, forzar_semanal=False):
+    conf = cfg()
+    c = reg.conectar()
+    inicio = reg.ahora()
+    log_p = RESULTS_DIR / "trabajador.log"; log_p.parent.mkdir(parents=True, exist_ok=True)
+    if log_p.exists() and log_p.stat().st_size > 2_000_000:   # que el registro no crezca sin fin
+        log_p.write_text(log_p.read_text()[-500_000:])
+    def log(m):
+        linea = f"[{reg.ahora()}] {m}"
+        print(linea, flush=True)
+        with open(log_p, "a") as f:
+            f.write(linea + "\n")
+    log("== ciclo del trabajador ==")
+    from .data.actualizar import actualizar
+    datos = []
+    for sym in conf["datos"]["simbolos"]:
+        try:
+            r = actualizar(sym, conf["datos"]["fuentes"]); datos.append(r)
+            log(f"datos {sym}: +{r['nuevas_barras']} barras, hasta {r['hasta']}")
+        except Exception as e:
+            log(f"datos {sym}: error {e}")
+    papel = paso_papel(c, conf, log)
+    busq = None
+    if not sin_busqueda:
+        semanal = forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"]
+        log(f"búsqueda {'semanal' if semanal else 'nocturna'}")
+        busq = paso_busqueda(c, conf, log, semanal)
+    texto = escribir_resumen(datos, papel, busq, conf)
+    c.execute("INSERT INTO corridas (inicio, fin, resumen) VALUES (?,?,?)", (inicio, reg.ahora(), texto))
+    c.commit()
+    log("== fin del ciclo ==")
+    return texto
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("accion", nargs="?", default="ciclo", choices=["ciclo", "alta", "estado"])
+    ap.add_argument("archivo", nargs="?")
+    ap.add_argument("--desde", type=int, help="AAAAMMDD: desde qué sesión se sigue en papel")
+    ap.add_argument("--perfil", default=None)
+    ap.add_argument("--sin-busqueda", action="store_true")
+    ap.add_argument("--semanal", action="store_true")
+    a = ap.parse_args()
+    if a.accion == "alta":
+        c = reg.conectar()
+        spec = json.loads(Path(a.archivo).read_text())
+        eid = dar_alta(c, spec, "manual", a.perfil or cfg()["perfil"], a.desde or ultimo_tday() + 1)
+        print("alta" if eid else "ya existía", spec["nombre"])
+    elif a.accion == "estado":
+        c = reg.conectar()
+        for e in reg.todas(c):
+            p = reg.papel(c, e["id"])
+            print(f"{e['nombre']:<30} {e['estado']:<10} papel desde {e['alta_tday']}: {len(p)} sesiones, "
+                  f"{sum(x['pnl'] for x in p):.0f} USD  {e['nota'] or ''}")
+    else:
+        print(ciclo(a.sin_busqueda, a.semanal))
+
+
+if __name__ == "__main__":
+    main()

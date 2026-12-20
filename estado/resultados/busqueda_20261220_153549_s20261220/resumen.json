@@ -1,0 +1,26 @@
+{
+ "perfil": "dinero_real",
+ "evaluadas": 3267,
+ "positivas_is": 2138,
+ "examinadas": 15,
+ "robustas": 15,
+ "aprobadas": 15,
+ "pbo": 0.37142857142857144,
+ "nombres_aprobadas": [
+  "gen_070fee9006",
+  "gen_3ef2e1e389",
+  "gen_a2ee262f61",
+  "gen_9df76ca4d4",
+  "gen_a5f1b6680a",
+  "gen_11aca756a7",
+  "gen_bd16162a10",
+  "gen_cdd91a91cc",
+  "gen_dabe95a32f",
+  "gen_30d1a08a20",
+  "gen_49a0153e69",
+  "gen_f512f91407",
+  "gen_e18eac76bd",
+  "gen_5170194f77",
+  "gen_d08baa187e"
+ ]
+}

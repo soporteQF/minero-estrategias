@@ -1,0 +1,68 @@
+name: Trabajador nocturno
+
+on:
+  schedule:
+    - cron: "30 1 * * *"      # 01:30 UTC = 20:30 en Nueva York en invierno (21:30 en verano), todos los días
+  workflow_dispatch:
+    inputs:
+      semanal:
+        description: "Forzar la búsqueda grande (semanal)"
+        type: boolean
+        default: false
+      sin_busqueda:
+        description: "Solo datos y seguimiento en papel"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trabajador
+  cancel-in-progress: false
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      MINERO_DATA: ${{ github.workspace }}/../minero_datos
+      MINERO_PROCESOS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt yfinance
+
+      - name: Recuperar datos crudos guardados
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/../minero_datos/raw
+          key: datos-crudos-v1
+
+      - name: Descargar datos crudos (solo la primera vez)
+        run: python -m minero.data.descargar
+
+      - name: Armar las series de 1 minuto
+        run: python -m minero.data.build NQ ES YM
+
+      - name: Ciclo del trabajador
+        run: |
+          ARGS=""
+          if [ "${{ inputs.semanal }}" = "true" ]; then ARGS="$ARGS --semanal"; fi
+          if [ "${{ inputs.sin_busqueda }}" = "true" ]; then ARGS="$ARGS --sin-busqueda"; fi
+          python -m minero.trabajador $ARGS
+
+      - name: Guardar el estado en el repo
+        run: |
+          git config user.name "minero-bot"
+          git config user.email "minero-bot@users.noreply.github.com"
+          git add estado
+          git commit -m "Trabajador: ciclo del $(date -u +%Y-%m-%d)" || exit 0
+          git pull --rebase -X theirs origin main
+          git push

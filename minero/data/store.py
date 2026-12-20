@@ -27,6 +27,8 @@ class Barras:
 def m1(sym: str) -> pd.DataFrame:
     df = pd.read_parquet(STORE_DIR / f"{sym}_M1.parquet")
     df["dow"] = df["ts"].dt.dayofweek.astype(np.int8)
+    if "seg" not in df:
+        df["seg"] = 0
     return df
 
 

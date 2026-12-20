@@ -1,0 +1,24 @@
+{
+  "datos": {
+    "simbolos": ["NQ", "ES", "YM"],
+    "fuentes": ["github_nqdata", "yfinance"]
+  },
+  "perfil": "dinero_real",
+  "busqueda": {
+    "cada_noche": {"islas": 2, "poblacion": 30, "generaciones": 6},
+    "semanal": {"dia": 6, "islas": 4, "poblacion": 50, "generaciones": 16},
+    "procesos": 4,
+    "max_examen": 15,
+    "tfs": ["M5", "M15", "M30"]
+  },
+  "diversidad": {"correlacion_max": 0.6},
+  "papel": {"min_sesiones_retiro": 10, "sesiones_para_viva": 20},
+  "max_activas": 12,
+  "ia": {
+    "proveedor": "ninguno",
+    "modelo": "",
+    "url": "",
+    "clave_env": "",
+    "nota": "proveedor: ninguno | ollama | openai | anthropic. Con 'ninguno' el sistema no llama a ninguna IA. Para Ollama en tu PC: proveedor ollama, url http://localhost:11434 y el modelo que tengas instalado. La clave (si hace falta) se lee de la variable de entorno que pongas en clave_env, nunca de este archivo."
+  }
+}

@@ -25,8 +25,11 @@ CLAVES_NUM = {"n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dis
 def sesiones(sym, a=None, b=None):
     d = m1(sym)
     rth = d[(d["mod"] >= 570) & (d["mod"] < 960)]
-    cnt = rth.groupby("tday").size()
-    dias = cnt.index[cnt >= 300].values
+    g = rth.groupby("tday")
+    cnt = g.size()
+    # sesiones completas: 300+ barras de 1 minuto, o 60+ barras en los tramos que solo tienen 5 minutos (seg 2)
+    seg5 = g["seg"].max() == 2 if "seg" in rth else cnt * False
+    dias = cnt.index[(cnt >= 300) | (seg5 & (cnt >= 60))].values
     if a is not None:
         dias = dias[(dias >= a) & (dias <= b)]
     return dias

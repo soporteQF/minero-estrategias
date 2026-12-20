@@ -1,0 +1,44 @@
+[2026-12-20 15:33:33] == ciclo del trabajador ==
+[2026-12-20 15:33:35] datos NQ: +0 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:33:35] datos ES: +0 barras, hasta 2026-10-09 16:59:00
+[2026-12-20 15:33:35] datos YM: +0 barras, hasta 2024-03-06 16:59:00
+[2026-12-20 15:33:36]   ruptura_gap_ruido_M15: incubando -> retirada. deterioro: 49 sesiones en papel: acumulado -1029 USD (esperado 582, malo -591); caída -1574 (límite -1021)
+[2026-12-20 15:33:37]   tendencia_tras_gap_M30: incubando -> viva. incubación superada: 49 sesiones en papel: acumulado 617 USD (esperado 475, malo -525); caída -381 (límite -910)
+[2026-12-20 15:33:37]   zona_de_ruido_A: incubando -> retirada. deterioro: 49 sesiones en papel: acumulado 2139 USD (esperado 980, malo -1342); caída -3299 (límite -2219)
+[2026-12-20 15:33:37] == fin del ciclo ==
+[2026-12-20 15:34:49] == ciclo del trabajador ==
+[2026-12-20 15:34:53] datos NQ: +19698 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:34:54] datos ES: +0 barras, hasta 2026-10-09 16:59:00
+[2026-12-20 15:34:54] datos YM: +0 barras, hasta 2024-03-06 16:59:00
+[2026-12-20 15:34:55]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 49 sesiones en papel: acumulado -1029 USD (esperado 645, malo -652); caída -1574 (límite -1128)
+[2026-12-20 15:34:55]   tendencia_tras_gap_M30: incubando -> viva. incubación superada: 49 sesiones en papel: acumulado 617 USD (esperado 527, malo -579); caída -381 (límite -1005)
+[2026-12-20 15:34:55]   zona_de_ruido_A: incubando -> viva. incubación superada: 49 sesiones en papel: acumulado 4296 USD (esperado 1128, malo -1394); caída -1143 (límite -2339)
+[2026-12-20 15:34:55] == fin del ciclo ==
+[2026-12-20 15:35:27] == ciclo del trabajador ==
+[2026-12-20 15:35:28] datos NQ: +0 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:35:28] datos ES: +0 barras, hasta 2026-10-09 16:59:00
+[2026-12-20 15:35:28] datos YM: +0 barras, hasta 2024-03-06 16:59:00
+[2026-12-20 15:35:29]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 49 sesiones en papel: acumulado -1029 USD (esperado 645, malo -652); caída -1574 (límite -1128)
+[2026-12-20 15:35:30] búsqueda semanal
+[2026-12-20 15:35:46] == ciclo del trabajador ==
+[2026-12-20 15:35:47] datos NQ: +0 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:35:47] datos ES: +0 barras, hasta 2026-10-09 16:59:00
+[2026-12-20 15:35:48] datos YM: +0 barras, hasta 2024-03-06 16:59:00
+[2026-12-20 15:35:48]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 49 sesiones en papel: acumulado -1029 USD (esperado 645, malo -652); caída -1574 (límite -1128)
+[2026-12-20 15:35:49] búsqueda semanal
+[2026-12-20 15:42:46]   gen_070fee9006 aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:46]   gen_3ef2e1e389 aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:46]   gen_a2ee262f61 aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:46]   gen_9df76ca4d4 aprobada pero se parece a una activa (correlación 0.85); no entra
+[2026-12-20 15:42:46]   gen_a5f1b6680a aprobada pero se parece a una activa (correlación 0.87); no entra
+[2026-12-20 15:42:46]   gen_11aca756a7 aprobada pero se parece a una activa (correlación 0.79); no entra
+[2026-12-20 15:42:46]   gen_bd16162a10 aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:47]   gen_cdd91a91cc aprobada pero se parece a una activa (correlación 0.84); no entra
+[2026-12-20 15:42:47]   gen_dabe95a32f aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:47]   gen_30d1a08a20 aprobada pero se parece a una activa (correlación 0.86); no entra
+[2026-12-20 15:42:47]   gen_49a0153e69 aprobada pero se parece a una activa (correlación 0.71); no entra
+[2026-12-20 15:42:47]   gen_f512f91407 aprobada pero se parece a una activa (correlación 0.79); no entra
+[2026-12-20 15:42:47]   gen_e18eac76bd aprobada pero se parece a una activa (correlación 0.67); no entra
+[2026-12-20 15:42:47]   gen_5170194f77 aprobada pero se parece a una activa (correlación 0.70); no entra
+[2026-12-20 15:42:48]   gen_d08baa187e aprobada pero se parece a una activa (correlación 0.68); no entra
+[2026-12-20 15:42:48] == fin del ciclo ==

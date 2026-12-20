@@ -121,6 +121,20 @@ def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
     return s
 
 
+def normalizar(s):
+    """Las estrategias semilla (tuyas o activas) se pasan al formato del genoma: entrada como lista "y"."""
+    s = copy.deepcopy(s)
+    e = s.get("entrada_larga", {})
+    if "y" not in e:
+        s["entrada_larga"] = {"y": [e]}
+    s.setdefault("orden", {"tipo": "mercado"})
+    s.setdefault("sesion", {"inicio": "09:30", "ultima_entrada": "15:30", "cierre": "15:58"})
+    s.pop("entrada_corta", None)
+    for k in ("nombre", "descripcion"):
+        s.pop(k, None)
+    return s
+
+
 def complejidad(s):
     n = len(s["entrada_larga"]["y"])
     n += 1 if "objetivo" in s else 0
@@ -242,7 +256,7 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
     with Pool(procesos, initializer=_init, initargs=(perfil, objetivo)) as pool:
         pobl = []
         for i in range(islas):
-            base = [copy.deepcopy(x) for x in (inicial or [])]
+            base = [normalizar(x) for x in (inicial or [])]
             base += [aleatoria(r, sym, tfs) for _ in range(poblacion * 3 - len(base))]   # 3x y nos quedamos con las mejores
             sc = evaluar(base)
             orden = np.argsort(sc)[::-1][:poblacion]

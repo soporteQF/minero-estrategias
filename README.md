@@ -31,8 +31,43 @@ python -m minero.data.build NQ ES YM          # una vez (necesita los datos crud
 python -m minero.pipeline --perfil dinero_real --islas 4 --poblacion 50 --generaciones 20
 ```
 
+## El trabajador nocturno
+
+Cada ciclo (`python -m minero.trabajador`):
+1. Agrega los datos nuevos (NQ desde el repositorio público mihaixc/nq-data; NQ, ES y YM desde Yahoo con
+   yfinance donde haya acceso). Los datos nuevos se guardan en `estado/datos/` para que cualquier equipo se ponga al día.
+2. Sigue en papel cada estrategia activa desde su alta y la compara con su banda de Monte Carlo:
+   alerta si está peor que el 95 % de lo esperado, la retira si está peor que el 99 %, y la pasa a "viva"
+   tras 20 sesiones dentro de lo esperado. Como recalcula todo desde el alta, si un día no corre, al día
+   siguiente se pone al día solo.
+3. Busca estrategias nuevas (poca búsqueda cada noche y una grande el domingo), sembrando la evolución con
+   las activas. Solo entran las aprobadas que no se parecen (correlación < 0,6) a las que ya hay.
+4. Escribe `estado/resultados/diario/ULTIMO.md`.
+
+Todo el estado (registro `estado/registro.db`, datos nuevos y resúmenes) vive en el repo: GitHub Actions
+lo actualiza cada noche y tu PC lo comparte con `git pull` / `git push`.
+
+**No usa IA.** La capa de IA es opcional (`minero.json` -> `ia`): `ninguno`, `ollama` (modelo local en tu PC),
+`openai` o `anthropic`. Solo comenta el resumen; nunca aprueba ni retira estrategias.
+
+### En GitHub (automático)
+El flujo `.github/workflows/trabajador.yml` corre todos los días a las 01:30 UTC (20:30 NY en invierno) con 2
+núcleos, en unos 15 a 35 minutos. También se puede lanzar a mano en la pestaña Actions -> Trabajador nocturno.
+
+### En tu PC con Windows (corridas grandes a mano)
+1. Instala Python 3.11 o más nuevo (marca "Add Python to PATH") y Git.
+2. `git clone https://github.com/soporteQF/minero-estrategias` y entra a la carpeta.
+3. Doble clic en `scripts\windows\instalar.bat` (descarga unos 800 MB de datos la primera vez).
+4. Para correr: `scripts\windows\correr_trabajador.bat --semanal`. Usa todos los núcleos que pongas en
+   `minero.json` -> `busqueda` -> `procesos`.
+5. No lo corras justo a la hora del flujo de GitHub (20:30 a 21:30 NY) para que no choquen al guardar.
+6. Opcional, para programarlo: Programador de tareas de Windows -> Crear tarea básica -> Diaria -> Iniciar un
+   programa -> `correr_trabajador.bat`.
+
 ## Datos (gratis, de repositorios públicos de GitHub)
 
 - 2017 - mar 2024: `yakki-minati/US.Index.Futures.Data` (contratos individuales de NQ, ES y YM, 1 minuto, UTC).
 - jun 2024 - oct 2026: `kfccolonel1/BARS` (NQ y ES continuos de 1 minuto, hora NY, varias fuentes unidas).
+- Desde el 9 oct 2026: mihaixc/nq-data (NQ de Yahoo; 5 minutos de los últimos 60 días y 1 minuto de la última semana).
+  Se limpian picos falsos. Las sesiones que solo tienen 5 minutos se ejecutan a 5 minutos.
 - Hueco sin datos: 15 mar - 20 jun 2024 (NQ) y mar 2024 - jun 2025 (ES). Para producción conviene Databento.

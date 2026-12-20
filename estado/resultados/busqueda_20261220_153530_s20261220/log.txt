@@ -1,0 +1,1 @@
+Perfil dinero_real; islas 4 x 50, 16 generaciones, semilla 20261220

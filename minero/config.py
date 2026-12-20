@@ -6,7 +6,10 @@ from pathlib import Path
 DATA_DIR = Path(os.environ.get("MINERO_DATA", "/mnt/project-files/minero"))
 RAW_DIR = DATA_DIR / "raw"
 STORE_DIR = DATA_DIR / "store"
-RESULTS_DIR = DATA_DIR / "resultados"
+# Estado compartido entre GitHub Actions y tu PC: registro, datos nuevos y resúmenes. Vive en el repo (carpeta estado/).
+ESTADO_DIR = Path(os.environ.get("MINERO_ESTADO", Path(__file__).resolve().parent.parent / "estado"))
+RESULTS_DIR = ESTADO_DIR / "resultados"
+EXTRA_DIR = ESTADO_DIR / "datos"
 
 # Especificaciones. pv = USD por punto del contrato MICRO (MNQ, MES, MYM) que es lo que se opera.
 SPECS = {
