@@ -1,0 +1,44 @@
+{
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "10:30",
+  "ultima_entrada": "11:30",
+  "cierre": "13:00"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "rth_open"
+     },
+     {
+      "i": "pdc"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "rth_open"
+     }
+    ],
+    "atr": 0.87
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 1.7
+ },
+ "max_ops_dia": 2,
+ "nombre": "tendencia_tras_gap_M30",
+ "descripcion": "Generada por el minero (búsqueda 1, id gen_b167dd8c9a). Solo compras, velas de 30 min: día con gap alcista y cierre 0,87 ATR sobre la apertura de las 9:30, entradas de 10:30 a 11:30, stop 1,7 ATR, cierre a las 13:00. Familia distinta (correlación 0,46 con ruptura_gap_ruido_M15)."
+}

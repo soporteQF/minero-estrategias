@@ -1,0 +1,63 @@
+{
+ "simbolo": "NQ",
+ "tf": "M15",
+ "sesion": {
+  "inicio": "09:45",
+  "ultima_entrada": "13:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 1.15,
+      "look": 24
+     }
+    ],
+    "atr": 0.26
+   },
+   {
+    "gt": [
+     {
+      "i": "rth_open"
+     },
+     {
+      "i": "pdc"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 3.0
+ },
+ "max_ops_dia": 1,
+ "objetivo": {
+  "r": 2.01
+ },
+ "trailing": {
+  "act_atr": 2.51,
+  "dist_atr": 1.19
+ },
+ "salida_larga": {
+  "xb": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "vwap"
+   }
+  ]
+ },
+ "nombre": "ruptura_gap_ruido_M15",
+ "descripcion": "Generada por el minero (búsqueda 1, semilla 1, id gen_8f664cc1d1). Solo compras en NQ/MNQ, velas de 15 min: día con gap alcista y cierre de vela sobre la zona de ruido + 0,26 ATR, entre 10:00 y 13:00. Stop 3 ATR, objetivo 2R, trailing, salida si cierra bajo el VWAP, cierre 15:58."
+}

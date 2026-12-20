@@ -285,7 +285,15 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         R["vecinos"] = dict(pos_pct=round(pos), pf_med=round(float(np.median([v["pf"] for v in vec])), 3),
                             neto_med=round(float(np.median([v["neto"] for v in vec]))))
         c("Parámetros vecinos: % rentables", R["vecinos"]["pos_pct"], rb["vecinos_pos_pct_min"])
-        sh_io = stats(tr_io, dias_io)["sharpe"]
+        # ventaja sobre la base: mismas salidas y horario, pero entrando siempre (¿la señal elige bien?)
+        base = copy.deepcopy(s); base["entrada_larga"] = {"gt": [{"i": "close"}, {"v": 0}]}
+        base.pop("entrada_corta", None)
+        stb = stats(recorte(backtest(base, perfil=perfil), a, b), dias_io)
+        sti = stats(tr_io, dias_io)
+        R["base_siempre"] = dict(media_op_base=stb["media_op"], media_op=sti["media_op"], pf_base=stb["pf"])
+        ventaja = sti["media_op"] - max(stb["media_op"], 0)
+        c("Ventaja por operación sobre entrar siempre (USD)", round(ventaja, 1), rb.get("ventaja_base_min", 10))
+        sh_io = sti["sharpe"]
         R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas), 3)
     robusto = all(x["pasa"] for x in chk)
     R["robusta"] = robusto and embudo_ok and not rapido
@@ -311,3 +319,13 @@ def resumen(R):
             lin.append(f"  {k}: {R[k]}")
     lin.append(f"ROBUSTA: {R['robusta']}  |  CIEGO OK: {R['ciego_ok']}  |  APROBADA: {R['aprobada']}")
     return "\n".join(lin)
+
+
+if __name__ == "__main__":
+    # Validar una estrategia propia:  python -m minero.validate strategies/mi_estrategia.json [perfil]
+    import sys
+    import warnings
+    warnings.filterwarnings("ignore")
+    s = json.loads(open(sys.argv[1]).read())
+    R, _ = validar(s, sys.argv[2] if len(sys.argv) > 2 else "dinero_real")
+    print(resumen(R))
