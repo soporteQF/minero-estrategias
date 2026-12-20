@@ -100,7 +100,7 @@ def paso_busqueda(c, conf, log, semanal):
             log(f"  {spec['nombre']} aprobada pero se parece a una activa (correlación {corr:.2f}); no entra")
             continue
         eid = dar_alta(c, spec, f"búsqueda {carpeta.name}", conf["perfil"], hasta + 1,
-                       validacion={k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas")})
+                       validacion={k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas", "temporalidades", "embudo_basico", "robusta") if k in R})
         if eid:
             activos_pnl.append(d); nuevas.append(spec["nombre"])
             log(f"  NUEVA en incubación: {spec['nombre']} (correlación máx. {corr:.2f})")

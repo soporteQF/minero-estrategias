@@ -7,7 +7,8 @@ Periodos (fijos para todo el sistema):
 
 Pruebas: estadísticas por periodo y año, Monte Carlo de precios (OHLC alterado y recalculado),
 Monte Carlo de orden de días y de saltar operaciones, costos x2, multi-mercado (ES y YM),
-parámetros vecinos (estabilidad, estilo SPP), walk-forward anual y Sharpe deflactado.
+parámetros vecinos (estabilidad, estilo SPP), temporalidades vecinas (la misma lógica en velas más
+cortas y más largas), walk-forward anual y Sharpe deflactado.
 """
 import copy
 import json
@@ -92,6 +93,104 @@ def vecinos(s, n=24, salto=0.2, seed=1):
             poner(v, ruta, nv)
         out.append(v)
     return out
+
+
+# ---------------------------------------------------------------- temporalidades vecinas
+ORDEN_TF = ["M5", "M15", "M30", "H1"]          # M1 queda fuera: el mínimo para señales es M5
+MIN_TF = {"M5": 5, "M15": 15, "M30": 30, "H1": 60}
+BARRAS = {"n", "max_barras", "validez"}          # parámetros que cuentan velas
+ATR_MULT = {"atr", "act_atr", "dist_atr"}         # múltiplos del ATR(14) de la vela
+
+
+def tfs_vecinas(tf):
+    if tf not in ORDEN_TF:
+        return []
+    i = ORDEN_TF.index(tf)
+    return [ORDEN_TF[j] for j in (i - 1, i + 1) if 0 <= j < len(ORDEN_TF)]
+
+
+_ATR_TIPICO = {}
+
+
+def atr_tipico(sym, tf):
+    """ATR(14) mediano de una vela en horario regular (10:00-15:00), 2017-2023."""
+    if (sym, tf) not in _ATR_TIPICO:
+        from .data.store import barras
+        from .indicators import Indicadores
+        b = barras(sym, tf)
+        a = Indicadores(b).get("atr", n=14)
+        m = (b.mod >= 600) & (b.mod < 900) & (b.tday >= PERIODOS["IS"][0]) & (b.tday <= PERIODOS["OOS"][1])
+        _ATR_TIPICO[(sym, tf)] = float(np.nanmedian(a[m]))
+    return _ATR_TIPICO[(sym, tf)]
+
+
+def a_tf(s, tf_nuevo):
+    """La misma estrategia en otra temporalidad, con la misma lógica en tiempo de reloj y en precio:
+    - lo que cuenta velas (n, max_barras, validez) se multiplica por min_viejo/min_nuevo,
+      para mirar el mismo tramo de horas;
+    - los múltiplos de ATR se ajustan por cuánto cambia el ATR(14) de una vela entre las dos temporalidades
+      (medido en el propio mercado, 2017-2023, en horario regular); así un stop de '3 ATR' en M15 sigue
+      siendo la misma distancia en puntos en M5 o en M30;
+    - lo que ya está en minutos, días, puntos, % o R (rango de apertura, zona de ruido, pts, r) no cambia."""
+    f = MIN_TF[s.get("tf", "M5")] / MIN_TF[tf_nuevo]
+    sym = s.get("simbolo", "NQ")
+    raiz = atr_tipico(sym, s.get("tf", "M5")) / atr_tipico(sym, tf_nuevo)
+    v = copy.deepcopy(s)
+
+    def rec(x, en_ind=False):
+        if isinstance(x, dict):
+            es_ind = "i" in x
+            for k, val in list(x.items()):
+                if isinstance(val, bool) or not isinstance(val, (int, float)):
+                    rec(val)
+                    continue
+                if k in BARRAS and (es_ind or k != "n"):
+                    x[k] = max(1, int(round(val * f)))
+                elif k in ATR_MULT and not es_ind:
+                    x[k] = round(val * raiz, 3)
+        elif isinstance(x, list):
+            for y in x:
+                rec(y)
+
+    for k in ("entrada_larga", "entrada_corta", "salida_larga", "salida_corta", "orden", "stop", "objetivo", "trailing"):
+        if k in v:
+            rec(v[k])
+    if v.get("max_barras"):
+        v["max_barras"] = max(1, int(round(v["max_barras"] * f)))
+    v["tf"] = tf_nuevo
+    v["nombre"] = f"{s.get('nombre', 'estrategia')}@{tf_nuevo}"
+    return v
+
+
+def temporalidades(s, perfil, tr_original=None):
+    """Corre la estrategia en su temporalidad y en las vecinas. Devuelve una fila por temporalidad con
+    IS+OOS (2017-2023, lo que se usa para juzgar) y el periodo ciego (solo informativo)."""
+    sym = s.get("simbolo", "NQ")
+    a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
+    ca, cb = PERIODOS["CIEGO"]
+    dias_io, dias_cg = sesiones(sym, a, b), sesiones(sym, ca, cb)
+    filas = []
+    for tf in sorted([s.get("tf", "M5")] + tfs_vecinas(s.get("tf", "M5")), key=ORDEN_TF.index):
+        original = tf == s.get("tf", "M5")
+        t = tr_original if original and tr_original is not None else backtest(s if original else a_tf(s, tf), perfil=perfil)
+        io = stats(recorte(t, a, b), dias_io)
+        cg = stats(recorte(t, ca, cb), dias_cg)
+        rdd = round(io["neto"] / abs(io["dd"]), 2) if io.get("dd") else 0.0
+        filas.append(dict(tf=tf, original=original, ops=io["ops"], pf=io["pf"], neto=io["neto"], dd=io["dd"],
+                          sharpe=io.get("sharpe"), ret_dd=rdd, ciego_pf=cg.get("pf"), ciego_neto=cg.get("neto"),
+                          ciego_ops=cg.get("ops")))
+    return filas
+
+
+def juzgar_tf(filas, pf_min=1.05, ops_min=30):
+    """Una temporalidad 'aguanta' si en 2017-2023 tiene PF >= pf_min, neto positivo y operaciones suficientes."""
+    for f in filas:
+        f["aguanta"] = bool(f["ops"] >= ops_min and (f["pf"] or 0) >= pf_min and f["neto"] > 0)
+    vec = [f for f in filas if not f["original"]]
+    pct = round(100 * np.mean([f["aguanta"] for f in vec])) if vec else 0
+    mejor = max(filas, key=lambda f: (f["aguanta"], f["ret_dd"]))
+    return dict(filas=filas, vecinas_pct=pct, aguantan=sum(f["aguanta"] for f in filas), total=len(filas),
+                mejor_tf=mejor["tf"], original=next(f["tf"] for f in filas if f["original"]))
 
 
 # ---------------------------------------------------------------- Monte Carlo
@@ -288,6 +387,9 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         R["vecinos"] = dict(pos_pct=round(pos), pf_med=round(float(np.median([v["pf"] for v in vec])), 3),
                             neto_med=round(float(np.median([v["neto"] for v in vec]))))
         c("Parámetros vecinos: % rentables", R["vecinos"]["pos_pct"], rb["vecinos_pos_pct_min"])
+        tfj = juzgar_tf(temporalidades(s, perfil, tr), rb.get("tf_vecinas_pf_min", 1.05))
+        R["temporalidades"] = tfj
+        c("Temporalidades vecinas: % que aguantan", tfj["vecinas_pct"], rb.get("tf_vecinas_pct_min", 50))
         # ventaja sobre la base: mismas salidas y horario, pero entrando siempre (¿la señal elige bien?)
         base = copy.deepcopy(s); base["entrada_larga"] = {"gt": [{"i": "close"}, {"v": 0}]}
         base.pop("entrada_corta", None)
@@ -317,6 +419,13 @@ def resumen(R):
            f"IS 2017-21:   {f(R['IS'])}", f"OOS 2022-23:  {f(R['OOS'])}", f"CIEGO 2024+:  {f(R['CIEGO'])}"]
     for x in R["pruebas"]:
         lin.append(f"  [{'OK' if x['pasa'] else 'NO'}] {x['prueba']}: {x['valor']} (mín {x['umbral']})")
+    if "temporalidades" in R:
+        t = R["temporalidades"]
+        lin.append(f"  temporalidades ({t['aguantan']}/{t['total']} aguantan, mejor {t['mejor_tf']}):")
+        for f in t["filas"]:
+            lin.append(f"    {f['tf']}{'*' if f['original'] else ' '} ops {f['ops']}, PF {f['pf']}, neto {f['neto']}, "
+                       f"ganancia/caída {f['ret_dd']} | 2024+: PF {f['ciego_pf']}, neto {f['ciego_neto']}"
+                       f"{'' if f['aguanta'] else '   <- no aguanta'}")
     for k in ("mc_dias", "vecinos", "walk_forward", "sharpe_deflactado", "fondeo"):
         if k in R:
             lin.append(f"  {k}: {R[k]}")

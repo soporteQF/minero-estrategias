@@ -7,6 +7,7 @@ import { Abanico, Barras, Histograma, MapaMeses, Dispersion, Anillo, Sparkline }
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
 import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
 import { acumular } from "./Resumen";
+import Temporalidades from "./Temporalidades";
 
 function Prueba({ p, i }) {
   const enVista = useEnVista();
@@ -224,6 +225,12 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           </div>
         )}
       </Panel>
+
+      {v.temporalidades && (
+        <Panel style={{ marginTop: 16 }}>
+          <Temporalidades t={v.temporalidades} color={color} />
+        </Panel>
+      )}
 
       <div className="rejilla g-2b" style={{ marginTop: 16 }}>
         <Panel>

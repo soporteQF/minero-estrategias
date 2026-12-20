@@ -151,7 +151,8 @@ def _validacion(c, e, spec):
     if e["validacion"]:
         try:
             v = json.loads(e["validacion"])
-            if v and v.get("pruebas"):
+            # validaciones guardadas antes de sumar una prueba nueva se vuelven a calcular una vez
+            if v and v.get("pruebas") and v.get("embudo_basico") is not None and (v.get("temporalidades") or not v.get("robusta", True)):
                 return v
         except Exception:
             pass

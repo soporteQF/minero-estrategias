@@ -15,7 +15,8 @@ trading intradía en futuros de índices (NQ/MNQ, ES/MES, YM/MYM). Todo corre en
    se simula **minuto a minuto**, con deslizamiento, comisión y la regla conservadora de "stop primero".
    Resultados en USD con 1 micro **a precio de hoy**, para comparar 2017 con 2026.
 4. **Validador** (`minero/validate.py`): IS 2017-2021, OOS 2022-2023 y CIEGO 2024-hoy, Monte Carlo de
-   precios, de días y de operaciones saltadas, costos dobles, multi-mercado, parámetros vecinos,
+   precios, de días y de operaciones saltadas, costos dobles, multi-mercado, parámetros vecinos, temporalidades vecinas
+   (la misma lógica en velas más cortas y más largas: si solo funciona en una, se descarta),
    walk-forward y Sharpe deflactado.
 5. **Generador genético** (`minero/generator.py`): islas, cruce, mutación, sangre nueva y castigo por
    complejidad. El puntaje solo mira 2017-2021.
@@ -70,7 +71,7 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 
 - **Acceso:** está protegido con Vercel Authentication. Solo entra quien inicia sesión con la cuenta de Vercel dueña del proyecto.
 - **Se actualiza solo:** cada ciclo del trabajador escribe `estado/panel/datos.json` (`python -m minero.panel` lo hace a mano). El commit nocturno dispara un nuevo despliegue en Vercel.
-- **Vistas:** Resumen (cartera, alertas, embudo, correlaciones), Estrategias (curva con periodos, reglas en palabras, papel contra su abanico de Monte Carlo, las 15 pruebas, mes a mes, año simulado, hora de entrada, MAE/MFE, operaciones), Laboratorio (búsquedas, embudo, PBO, candidatas) y Actividad (corridas, eventos, IA).
+- **Vistas:** Resumen (cartera, alertas, embudo, correlaciones), Estrategias (curva con periodos, reglas en palabras, papel contra su abanico de Monte Carlo, las 16 pruebas, cómo rinde en las temporalidades vecinas, mes a mes, año simulado, hora de entrada, MAE/MFE, operaciones), Laboratorio (búsquedas, embudo, PBO, candidatas) y Actividad (corridas, eventos, IA).
 - **En tu PC:** `cd panel`, `npm install` y `npm run dev` (necesita Node 20 o más). Abre http://localhost:5173.
 - Hecho con React, Vite, Motion y d3. El panel no calcula nada de trading: solo dibuja lo que exporta el minero.
 

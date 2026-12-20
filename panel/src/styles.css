@@ -260,3 +260,24 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
   .tabla td, .tabla th { padding-left: 6px; padding-right: 6px; }
   .panel:has(.tabla) { overflow-x: auto; }
 }
+
+/* temporalidades vecinas */
+.tf-rejilla { display: grid; gap: 14px; }
+.tf-tarjeta { position: relative; padding: 16px 16px 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012)); border: 1px solid var(--line); overflow: hidden; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.tf-tarjeta:hover { border-color: var(--line-hi); box-shadow: 0 18px 40px -24px rgba(0,0,0,0.8); }
+.tf-tarjeta.suya { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.tf-tarjeta.falla { border-color: rgba(255,93,115,0.3); }
+.tf-halo { position: absolute; inset: -40% -20% auto; height: 140px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 28%, transparent), transparent); pointer-events: none; filter: blur(6px); }
+.tf-cab { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tf-nombre { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+.tf-pf { position: relative; display: flex; flex-direction: column; margin: 14px 0 10px; }
+.tf-grande { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.tf-riel { position: relative; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.05); overflow: hidden; margin-bottom: 10px; }
+.tf-barra { height: 100%; border-radius: 99px; }
+.tf-fila { position: relative; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding: 3px 0; }
+.tf-fila b { font-weight: 550; }
+.tf-sep { height: 1px; background: var(--line); margin: 8px 0 6px; }
+.tf-lectura { margin: 14px 2px 0; color: var(--muted); font-size: 12.5px; max-width: 860px; }
+@media (max-width: 700px) {
+  .tf-rejilla { grid-template-columns: 1fr !important; }
+}
