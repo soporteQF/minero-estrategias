@@ -183,7 +183,7 @@ export default function Afinado({ datos, colores }) {
           <div className="rejilla g-af">
             <Panel>
               <div className="panel-cab">
-                <div><h3>{nombreBonito(a.base)}</h3><div className="sub">Desde {a.inicio} · {a.corridas?.length || 0} tandas</div></div>
+                <div><h3>{nombreBonito(a.base)}</h3><div className="sub">Desde {a.inicio} · {a.corridas?.length || 0} {(a.corridas?.length || 0) === 1 ? "tanda" : "tandas"}</div></div>
                 <Insignia clase={est[0]} punto={a.estado === "afinando" ? "up" : undefined}>{est[1]}</Insignia>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 20 }}>

@@ -99,7 +99,7 @@ export default function Cuentas({ prop }) {
                     <td className="num der">{num(c.ses_pasar_med, 0)}</td>
                     <td className="num der muted">{c.cobra_si_pasa_pct === null || c.cobra_si_pasa_pct === undefined ? "—" : pct(c.cobra_si_pasa_pct, 0)}</td>
                     <td className="num der up">{usd(c.pagado_medio)}</td>
-                    <td className="num der muted">{pt || <span className="warn-t">sin verificar</span>}</td>
+                    <td className="num der muted" style={{ whiteSpace: "nowrap" }}>{pt || <span className="warn-t">sin verificar</span>}</td>
                     <td className={`num der ${signoClase(c.valor_esperado)}`} style={{ fontWeight: 550 }}>{c.valor_esperado === null || c.valor_esperado === undefined ? "—" : usd(c.valor_esperado, { signo: true })}</td>
                     <td className="num muted" style={{ whiteSpace: "nowrap" }}>{f.eval.micros} µ · {f.eval.stop_dia ? usd(f.eval.stop_dia) : "sin stop"} · {f.eval.meta_dia ? usd(f.eval.meta_dia) : "sin meta"}</td>
                     <td style={{ width: 70 }}>
