@@ -1,0 +1,10 @@
+{
+  "nombre": "fondeo_lucid_25k",
+  "descripcion": "Evaluación y cuenta fondeada Lucid Flex 25K con micros (reglas leídas el 15/12/2026 en el canal de estrategia; confírmalas antes de comprar).",
+  "hereda": "dinero_real",
+  "contratos": 1, "slip_ticks": 1, "comision": 1.5,
+  "fondeo": {"objetivo": 1250, "drawdown": 1000, "bloqueo_en": 1100, "bloqueo": 100, "consistencia": 0.40,
+             "dias_min": 3, "dia_ganador": 100, "dias_ganadores": 5, "retiro_min": 500, "retiro_max": 1000,
+             "retiro_pct": 0.5, "max_retiros": 5, "reparto": 0.90, "costo": 30,
+             "max_sesiones_eval": 60, "max_sesiones_fondeo": 250}
+}

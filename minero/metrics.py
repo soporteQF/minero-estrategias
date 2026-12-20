@@ -1,0 +1,117 @@
+"""Métricas de una lista de operaciones."""
+import numpy as np
+import pandas as pd
+
+
+def diario(tr: pd.DataFrame, dias: np.ndarray) -> pd.Series:
+    """PnL por sesión, con 0 en las sesiones sin operación."""
+    d = tr.groupby("tday")["pnl"].sum()
+    return d.reindex(dias, fill_value=0.0)
+
+
+def racha_max(v):
+    m = c = 0
+    for x in v:
+        c = c + 1 if x < 0 else 0
+        m = max(m, c)
+    return m
+
+
+def stats(tr: pd.DataFrame, dias: np.ndarray) -> dict:
+    d = diario(tr, dias)
+    n = len(tr)
+    if n == 0:
+        return dict(ops=0, neto=0.0, pf=np.nan, sharpe=np.nan, dd=0.0, ret_dd=np.nan)
+    g = tr["pnl"].values
+    w = g[g > 0].sum(); l = -g[g < 0].sum()
+    eq = d.cumsum().values
+    dd = float((eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]).min())
+    anios = len(dias) / 252.0
+    neto = float(g.sum())
+    sd = d.std()
+    por_anio = d.groupby(d.index // 10000).sum()
+    t = np.arange(len(eq))
+    r2 = float(np.corrcoef(t, eq)[0, 1] ** 2) if len(eq) > 2 and np.std(eq) > 0 else 0.0
+    ganadores = d[d > 0]
+    r = dict(
+        ops=int(n), ops_semana=round(n / max(len(dias), 1) * 5, 2), neto=round(neto, 0),
+        neto_anual=round(neto / max(anios, 1e-9), 0), pf=round(w / l, 3) if l > 0 else np.inf,
+        acierto=round(100 * (g > 0).mean(), 1), media_op=round(g.mean(), 1),
+        dd=round(dd, 0), ret_dd=round(neto / max(anios, 1e-9) / abs(dd), 2) if dd < 0 else np.inf,
+        sharpe=round(d.mean() / sd * np.sqrt(252), 2) if sd > 0 else np.nan,
+        anios_pos=round(100 * (por_anio > 0).mean(), 0), r2=round(r2, 3),
+        racha_dias=int(racha_max(d[d != 0].values)),
+        mejor_dia_pct=round(100 * ganadores.max() / ganadores.sum(), 1) if len(ganadores) else np.nan,
+    )
+    return {k: (float(v) if isinstance(v, np.floating) else v) for k, v in r.items()}
+
+
+def por_anio(tr, dias):
+    d = diario(tr, dias)
+    out = []
+    for a, g in d.groupby(d.index // 10000):
+        t = tr[(tr.tday // 10000) == a]
+        w = t.pnl[t.pnl > 0].sum(); l = -t.pnl[t.pnl < 0].sum()
+        eq = g.cumsum().values
+        out.append(dict(anio=int(a), ops=len(t), neto=round(g.sum()), pf=round(w / l, 2) if l > 0 else np.inf,
+                        dd=round(float((eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]).min()))))
+    return pd.DataFrame(out)
+
+
+def sharpe_deflactado(sr_anual, n_dias, n_pruebas, sesgo=0.0, curt=3.0, var_sr_pruebas=None):
+    """Sharpe deflactado (Bailey y López de Prado, 2014): probabilidad de que el Sharpe real sea > 0
+    habiendo probado n_pruebas estrategias. Devuelve un valor entre 0 y 1 (>0,95 es bueno)."""
+    from math import erf, sqrt, log, e
+    sr = sr_anual / np.sqrt(252)
+    if n_pruebas <= 1:
+        sr0 = 0.0
+    else:
+        gamma = 0.5772156649
+        v = var_sr_pruebas if var_sr_pruebas is not None else (1.0 / n_dias)
+        z = lambda p: sqrt(2) * _erfinv(2 * p - 1)
+        sr0 = sqrt(v) * ((1 - gamma) * z(1 - 1.0 / n_pruebas) + gamma * z(1 - 1.0 / (n_pruebas * e)))
+    den = sqrt(max(1e-12, 1 - sesgo * sr + (curt - 1) / 4 * sr ** 2))
+    x = (sr - sr0) * sqrt(n_dias - 1) / den
+    return 0.5 * (1 + erf(x / sqrt(2)))
+
+
+def _erfinv(y):
+    # aproximación de Giles (precisión suficiente aquí)
+    w = -np.log((1.0 - y) * (1.0 + y))
+    if w < 5:
+        w -= 2.5
+        p = 2.81022636e-08
+        for c in (3.43273939e-07, -3.5233877e-06, -4.39150654e-06, 0.00021858087, -0.00125372503,
+                  -0.00417768164, 0.246640727, 1.50140941):
+            p = c + p * w
+    else:
+        w = np.sqrt(w) - 3
+        p = -0.000200214257
+        for c in (0.000100950558, 0.00134934322, -0.00367342844, 0.00573950773, -0.0076224613,
+                  0.00943887047, 1.00167406, 2.83297682):
+            p = c + p * w
+    return p * y
+
+
+def pbo(matriz: np.ndarray, s: int = 8) -> float:
+    """Probabilidad de sobreajuste del backtest (Bailey, Borwein, López de Prado, Zhu) por validación
+    cruzada combinatoria. matriz: filas = días, columnas = estrategias probadas (PnL diario)."""
+    from itertools import combinations
+    T, N = matriz.shape
+    if N < 2:
+        return np.nan
+    bloques = np.array_split(np.arange(T), s)
+    malos = 0; total = 0
+    for comb in combinations(range(s), s // 2):
+        ins = np.concatenate([bloques[i] for i in comb])
+        oos = np.concatenate([bloques[i] for i in range(s) if i not in comb])
+        def sh(m):
+            sd = m.std(axis=0)
+            return np.where(sd > 0, m.mean(axis=0) / np.where(sd > 0, sd, 1), -np.inf)
+        si = sh(matriz[ins]); so = sh(matriz[oos])
+        mejor = int(np.argmax(si))
+        rango = (so < so[mejor]).sum() / (N - 1)   # posición relativa del mejor IS en OOS
+        w = np.clip(rango, 1e-6, 1 - 1e-6)
+        malos += np.log(w / (1 - w)) <= 0
+        total += 1
+    return malos / total

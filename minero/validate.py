@@ -1,0 +1,313 @@
+"""Validador: el examen completo de una estrategia, al estilo de las pruebas de robustez de SQX.
+
+Periodos (fijos para todo el sistema):
+  IS     2017-2021  -> donde se construye o ajusta la estrategia
+  OOS    2022-2023  -> fuera de muestra para elegir
+  CIEGO  2024-hoy   -> nunca se usa para elegir; solo para el veredicto final
+
+Pruebas: estadísticas por periodo y año, Monte Carlo de precios (OHLC alterado y recalculado),
+Monte Carlo de orden de días y de saltar operaciones, costos x2, multi-mercado (ES y YM),
+parámetros vecinos (estabilidad, estilo SPP), walk-forward anual y Sharpe deflactado.
+"""
+import copy
+import json
+import numpy as np
+import pandas as pd
+from .strategy import backtest
+from .data.store import m1
+from .metrics import stats, por_anio, diario, sharpe_deflactado
+from . import profiles
+
+PERIODOS = {"IS": (20170101, 20211231), "OOS": (20220101, 20231231), "CIEGO": (20240101, 20991231)}
+CLAVES_NUM = {"n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
+
+
+def sesiones(sym, a=None, b=None):
+    d = m1(sym)
+    rth = d[(d["mod"] >= 570) & (d["mod"] < 960)]
+    cnt = rth.groupby("tday").size()
+    dias = cnt.index[cnt >= 300].values
+    if a is not None:
+        dias = dias[(dias >= a) & (dias <= b)]
+    return dias
+
+
+def recorte(tr, a, b):
+    return tr[(tr.tday >= a) & (tr.tday <= b)]
+
+
+def st_periodo(tr, sym, nombre):
+    a, b = PERIODOS[nombre]
+    return stats(recorte(tr, a, b), sesiones(sym, a, b))
+
+
+# ---------------------------------------------------------------- parámetros
+def parametros(s):
+    """Lista de (ruta, valor) de los números ajustables de la estrategia."""
+    out = []
+    def rec(x, ruta):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("hora", "dia", "sesion"):
+                    continue
+                if k in CLAVES_NUM and isinstance(v, (int, float)) and not isinstance(v, bool):
+                    out.append((ruta + [k], v))
+                else:
+                    rec(v, ruta + [k])
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                rec(v, ruta + [i])
+    for k in ("entrada_larga", "entrada_corta", "salida_larga", "salida_corta", "orden", "stop", "objetivo", "trailing"):
+        if k in s:
+            rec(s[k], [k])
+    if "max_barras" in s and s["max_barras"]:
+        out.append((["max_barras"], s["max_barras"]))
+    return out
+
+
+def poner(s, ruta, valor):
+    x = s
+    for k in ruta[:-1]:
+        x = x[k]
+    x[ruta[-1]] = valor
+
+
+def vecinos(s, n=24, salto=0.2, seed=1):
+    """Estrategias con cada parámetro movido al azar hasta ±salto (enteros redondeados)."""
+    rng = np.random.default_rng(seed)
+    ps = parametros(s)
+    out = []
+    for _ in range(n):
+        v = copy.deepcopy(s)
+        for ruta, val in ps:
+            if ruta[-1] == "v" and abs(val) < 1e-9:
+                continue
+            f = 1 + rng.uniform(-salto, salto)
+            nv = val * f
+            if isinstance(val, int) and not isinstance(val, bool):
+                nv = max(1, int(round(nv)))
+            poner(v, ruta, nv)
+        out.append(v)
+    return out
+
+
+# ---------------------------------------------------------------- Monte Carlo
+def mc_precios(s, perfil, runs=8, prob=0.3, amp=0.25, seed=7):
+    """Altera OHLC de 1 minuto (prob. de alterar cada barra y amplitud en fracción del rango medio)
+    y vuelve a calcular TODO: barras, indicadores, señales y ejecución."""
+    sym = s.get("simbolo", "NQ")
+    base = m1(sym)
+    rango = pd.Series(base["h"].values - base["l"].values).rolling(60, min_periods=1).mean().values
+    rng = np.random.default_rng(seed)
+    a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
+    dias = sesiones(sym, a, b)
+    pfs, netos = [], []
+    for _ in range(runs):
+        d = base.copy()
+        sel = rng.random(len(d)) < prob
+        for c in ("o", "h", "l", "c"):
+            ruido = rng.uniform(-amp, amp, len(d)) * rango * sel
+            d[c] = d[c].values + ruido
+        d["h"] = d[["o", "h", "l", "c"]].max(axis=1); d["l"] = d[["o", "h", "l", "c"]].min(axis=1)
+        tr = recorte(backtest(s, perfil=perfil, m1df=d), a, b)
+        st = stats(tr, dias)
+        pfs.append(st["pf"]); netos.append(st["neto"])
+    pfs = np.array(pfs, float)
+    return dict(pf_med=round(float(np.median(pfs)), 3), pf_min=round(float(pfs.min()), 3),
+                pf1_pct=round(100 * float((pfs > 1).mean()), 0), neto_med=round(float(np.median(netos))))
+
+
+def mc_dias(d: pd.Series, caminos=2000, bloque=5, seed=11):
+    """Remuestreo por bloques de días: distribución de la caída máxima y del resultado anual."""
+    rng = np.random.default_rng(seed)
+    v = d.values; n = len(v)
+    L = 252
+    dds, anual = [], []
+    for _ in range(caminos):
+        st = rng.integers(0, n - bloque, size=L // bloque + 1)
+        x = np.concatenate([v[i:i + bloque] for i in st])[:L]
+        eq = np.cumsum(x)
+        dds.append((eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]).min())
+        anual.append(eq[-1])
+    dds = np.array(dds); anual = np.array(anual)
+    return dict(dd_p50=round(float(np.percentile(dds, 50))), dd_p95=round(float(np.percentile(dds, 5))),
+                anual_p05=round(float(np.percentile(anual, 5))), anual_p50=round(float(np.percentile(anual, 50))),
+                prob_anio_perdedor=round(100 * float((anual < 0).mean()), 1))
+
+
+def mc_saltar(tr, dias, prob=0.1, caminos=500, seed=13):
+    rng = np.random.default_rng(seed)
+    pfs = []
+    g = tr["pnl"].values
+    for _ in range(caminos):
+        m = rng.random(len(g)) >= prob
+        x = g[m]
+        l = -x[x < 0].sum()
+        pfs.append(x[x > 0].sum() / l if l > 0 else np.inf)
+    pfs = np.array(pfs)
+    return dict(pf_p5=round(float(np.percentile(pfs, 5)), 3), pf_med=round(float(np.median(pfs)), 3))
+
+
+# ---------------------------------------------------------------- walk-forward
+def walk_forward(s, perfil, candidatos=None, entreno=3, prueba_anios=(2020, 2021, 2022, 2023)):
+    """Cada año de prueba elige, entre la estrategia y sus vecinas, la de mejor Ret/DD en los 'entreno'
+    años anteriores, y la opera ese año sin cambios. Mide si re-optimizar con datos pasados funciona."""
+    sym = s.get("simbolo", "NQ")
+    cand = candidatos if candidatos is not None else [s] + vecinos(s, n=16, salto=0.25, seed=3)
+    trs = [backtest(c, perfil=perfil) for c in cand]
+    elegidos = []
+    partes = []
+    for y in prueba_anios:
+        a, b = (y - entreno) * 10000 + 101, (y - 1) * 10000 + 1231
+        dias = sesiones(sym, a, b)
+        mejor, mj = -np.inf, 0
+        for j, tr in enumerate(trs):
+            st = stats(recorte(tr, a, b), dias)
+            sc = st["neto"] / abs(st["dd"]) if st["ops"] >= 30 and st["dd"] < 0 else -np.inf
+            if sc > mejor:
+                mejor, mj = sc, j
+        elegidos.append(mj)
+        partes.append(recorte(trs[mj], y * 10000 + 101, y * 10000 + 1231))
+    tr = pd.concat(partes) if partes else trs[0].iloc[:0]
+    dias = sesiones(sym, prueba_anios[0] * 10000 + 101, prueba_anios[-1] * 10000 + 1231)
+    st = stats(tr, dias)
+    st["elegidos"] = elegidos
+    return st, trs
+
+
+# ---------------------------------------------------------------- fondeo
+def sim_fondeo(d: pd.Series, f: dict, caminos=3000, bloque=5, seed=5):
+    """Evaluación + cuenta fondeada con las reglas del perfil, sobre caminos de días remuestreados."""
+    rng = np.random.default_rng(seed)
+    v = d.values; n = len(v)
+    E, F = f["max_sesiones_eval"], f["max_sesiones_fondeo"]
+    L = E + F
+    pasa = cobra = 0; ses_pasar = []; total_ret = []
+    for _ in range(caminos):
+        st = rng.integers(0, n - bloque, size=L // bloque + 1)
+        x = np.concatenate([v[i:i + bloque] for i in st])[:L]
+        bal = 0.0; umbral = -f["drawdown"]; mejor = 0.0; dias = 0; res = None
+        for i in range(E):
+            if x[i] == 0:
+                continue
+            bal += x[i]; dias += 1; mejor = max(mejor, x[i])
+            if bal <= umbral:
+                res = "falla"; break
+            umbral = max(umbral, f["bloqueo"]) if bal >= f["bloqueo_en"] else max(umbral, bal - f["drawdown"])
+            if bal >= f["objetivo"] and dias >= f["dias_min"] and mejor <= f["consistencia"] * bal:
+                res = "pasa"; break
+        retiros = 0.0
+        if res == "pasa":
+            pasa += 1; ses_pasar.append(i + 1)
+            y = x[i + 1:i + 1 + F]
+            bal = 0.0; umbral = -f["drawdown"]; gan = 0; bloq = False; nret = 0
+            for u in y:
+                if u == 0:
+                    continue
+                bal += u
+                if bal <= umbral:
+                    break
+                if u >= f["dia_ganador"]:
+                    gan += 1
+                if not bloq:
+                    if bal >= f["bloqueo_en"]:
+                        umbral = f["bloqueo"]; bloq = True
+                    else:
+                        umbral = max(umbral, bal - f["drawdown"])
+                monto = min(f["retiro_pct"] * bal, f["retiro_max"])
+                if gan >= f["dias_ganadores"] and monto >= f["retiro_min"]:
+                    retiros += monto * f["reparto"]; bal -= monto; gan = 0; umbral = f["bloqueo"]; bloq = True; nret += 1
+                    if nret >= f["max_retiros"]:
+                        break
+            if retiros > 0:
+                cobra += 1
+        total_ret.append(retiros)
+    return dict(pasa_pct=round(100 * pasa / caminos, 1), cobra_pct=round(100 * cobra / caminos, 1),
+                sesiones_pasar_mediana=float(np.median(ses_pasar)) if ses_pasar else np.nan,
+                ganancia_esperada=round(float(np.mean(total_ret)) - f["costo"]))
+
+
+# ---------------------------------------------------------------- examen completo
+def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
+    perfil = profiles.cargar(perfil_nombre)
+    F = perfil["filtros"]
+    sym = s.get("simbolo", "NQ")
+    tr = backtest(s, perfil=perfil)
+    R = dict(nombre=s.get("nombre"), perfil=perfil_nombre)
+    for p in PERIODOS:
+        R[p] = st_periodo(tr, sym, p)
+    R["por_anio"] = por_anio(tr, sesiones(sym)).to_dict("records")
+    chk = []
+    def c(nombre, valor, umbral, sentido=">="):
+        ok = bool(valor >= umbral) if sentido == ">=" else bool(valor <= umbral)
+        if valor is None or (isinstance(valor, float) and np.isnan(valor)):
+            ok = False
+        chk.append(dict(prueba=nombre, valor=valor, umbral=umbral, pasa=ok))
+        return ok
+    i, o = R["IS"], R["OOS"]
+    c("IS operaciones", i["ops"], F["is"]["ops_min"])
+    c("IS factor de beneficio", i["pf"], F["is"]["pf_min"])
+    c("IS % años positivos", i.get("anios_pos", 0), F["is"]["anios_pos_min"])
+    c("IS ganancia anual / caída máx.", i.get("ret_dd", 0), F["is"]["ret_dd_min"])
+    c("OOS factor de beneficio", o.get("pf", 0), F["oos"]["pf_min"])
+    c("OOS neto", o.get("neto", 0), F["oos"]["neto_min"])
+    ratio = (o.get("sharpe") or 0) / i["sharpe"] if i.get("sharpe") else 0
+    c("OOS Sharpe / IS Sharpe", round(ratio, 2), F["oos"]["sharpe_vs_is_min"])
+    embudo_ok = all(x["pasa"] for x in chk)
+    R["embudo_basico"] = embudo_ok
+    if embudo_ok and not rapido:
+        rb = F["robustez"]
+        a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
+        dias_io = sesiones(sym, a, b)
+        tr_io = recorte(tr, a, b)
+        mp = mc_precios(s, perfil); R["mc_precios"] = mp
+        c("MC precios: PF mediano", mp["pf_med"], rb["mc_precios_pf_med_min"])
+        c("MC precios: % corridas con PF>1", mp["pf1_pct"], rb["mc_precios_pf1_pct_min"])
+        sk = mc_saltar(tr_io, dias_io); R["mc_saltar"] = sk
+        c("MC saltar 10% de operaciones: PF p5", sk["pf_p5"], rb["saltar_pf_p5_min"])
+        R["mc_dias"] = mc_dias(diario(tr_io, dias_io))
+        p2 = dict(perfil); p2["slip_ticks"] = perfil.get("slip_ticks", 1) * 2; p2["comision"] = perfil.get("comision", 1.5) * 1.5
+        st2 = stats(recorte(backtest(s, perfil=p2), a, b), dias_io); R["costos_x2"] = st2
+        c("Costos dobles: PF", st2["pf"], rb["costos_x2_pf_min"])
+        mm = {}
+        for otro in ("ES", "YM", "NQ"):
+            if otro == sym:
+                continue
+            t2 = backtest(s, simbolo=otro, perfil=perfil)
+            mm[otro] = stats(recorte(t2, a, b), sesiones(otro, a, b))
+        R["multimercado"] = mm
+        c("Multi-mercado: PF mediano", float(np.median([m["pf"] for m in mm.values()])), rb["multimercado_pf_med_min"])
+        wf, trs = walk_forward(s, perfil)
+        R["walk_forward"] = wf
+        c("Walk-forward 2020-2023: PF", wf["pf"], rb["wf_pf_min"])
+        vec = [stats(recorte(t, a, b), dias_io) for t in trs[1:]]
+        pos = 100 * np.mean([v["neto"] > 0 for v in vec])
+        R["vecinos"] = dict(pos_pct=round(pos), pf_med=round(float(np.median([v["pf"] for v in vec])), 3),
+                            neto_med=round(float(np.median([v["neto"] for v in vec]))))
+        c("Parámetros vecinos: % rentables", R["vecinos"]["pos_pct"], rb["vecinos_pos_pct_min"])
+        sh_io = stats(tr_io, dias_io)["sharpe"]
+        R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas), 3)
+    robusto = all(x["pasa"] for x in chk)
+    R["robusta"] = robusto and embudo_ok and not rapido
+    cg = R["CIEGO"]
+    R["ciego_ok"] = bool(cg.get("pf", 0) >= F["ciego"]["pf_min"] and cg.get("neto", 0) > F["ciego"]["neto_min"])
+    R["aprobada"] = R["robusta"] and R["ciego_ok"]
+    R["pruebas"] = chk
+    if "fondeo" in perfil and not rapido:
+        a, b = PERIODOS["IS"][0], PERIODOS["CIEGO"][1]
+        R["fondeo"] = sim_fondeo(diario(recorte(tr, a, b), sesiones(sym, a, b)), perfil["fondeo"])
+    return R, tr
+
+
+def resumen(R):
+    def f(st):
+        return f"ops {st['ops']}, PF {st.get('pf')}, neto {st.get('neto')}, DD {st.get('dd')}, Sharpe {st.get('sharpe')}"
+    lin = [f"== {R['nombre']} ({R['perfil']}) ==",
+           f"IS 2017-21:   {f(R['IS'])}", f"OOS 2022-23:  {f(R['OOS'])}", f"CIEGO 2024+:  {f(R['CIEGO'])}"]
+    for x in R["pruebas"]:
+        lin.append(f"  [{'OK' if x['pasa'] else 'NO'}] {x['prueba']}: {x['valor']} (mín {x['umbral']})")
+    for k in ("mc_dias", "vecinos", "walk_forward", "sharpe_deflactado", "fondeo"):
+        if k in R:
+            lin.append(f"  {k}: {R[k]}")
+    lin.append(f"ROBUSTA: {R['robusta']}  |  CIEGO OK: {R['ciego_ok']}  |  APROBADA: {R['aprobada']}")
+    return "\n".join(lin)

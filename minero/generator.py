@@ -1,0 +1,286 @@
+"""Generador genético de estrategias (el "Builder" de StrategyQuant, a nuestra medida).
+
+* Genoma = estrategia en JSON: 1 a 3 condiciones de entrada (unidas con Y), tipo de orden,
+  stop, objetivo, trailing, ventana horaria y temporalidad. El lado corto es el espejo del largo.
+* Islas que evolucionan por separado y migran; cruce de bloques entre padres; mutación de
+  parámetros o de bloques; "sangre nueva" que reemplaza duplicados y a las más débiles.
+* El puntaje se calcula SOLO con 2017-2021 (IS). 2022-2023 y 2024+ quedan para el validador.
+* Castigo por complejidad: con igual resultado gana la estrategia más simple.
+"""
+import copy
+import json
+import random
+import time
+import hashlib
+import numpy as np
+from multiprocessing import Pool
+from .strategy import backtest
+from .metrics import stats
+from .validate import sesiones, recorte, PERIODOS
+
+# ---------------------------------------------------------------- bloques
+NIVELES = [  # niveles de precio con los que se compara el cierre (el corto usa su espejo)
+    lambda r: {"i": "vwap"},
+    lambda r: {"i": "vwap_eth"},
+    lambda r: {"i": "or_high", "min": r.choice([5, 15, 30, 60])},
+    lambda r: {"i": "pdh"},
+    lambda r: {"i": "pdc"},
+    lambda r: {"i": "onh"},
+    lambda r: {"i": "rth_open"},
+    lambda r: {"i": "ema", "n": r.choice([9, 20, 50, 100, 200])},
+    lambda r: {"i": "sma", "n": r.choice([10, 20, 50, 100, 200])},
+    lambda r: {"i": "donch_hi", "n": r.choice([5, 10, 20, 40])},
+    lambda r: {"i": "bb_up", "n": r.choice([20, 40]), "k": r.choice([1.5, 2.0, 2.5])},
+    lambda r: {"i": "noise_up", "k": r.choice([0.8, 1.0, 1.2, 1.5]), "look": r.choice([10, 14, 20])},
+]
+
+
+def _cond_precio(r):
+    nivel = r.choice(NIVELES)(r)
+    op = r.choice(["gt", "gt", "xa", "lt"])
+    c = {op: [{"i": "close"}, nivel]}
+    if r.random() < 0.3:
+        c["atr"] = round(r.uniform(0.1, 1.0), 2)
+    return c
+
+
+def _cond_osc(r):
+    t = r.choice(["rsi", "stoch", "roc", "body", "range_atr"])
+    if t == "rsi":
+        n = r.choice([2, 5, 9, 14, 21])
+        return r.choice([{"gt": [{"i": "rsi", "n": n}, {"v": r.choice([50, 55, 60, 70])}]},
+                         {"lt": [{"i": "rsi", "n": n}, {"v": r.choice([10, 20, 30, 40])}]}])
+    if t == "stoch":
+        n = r.choice([5, 14, 21])
+        return r.choice([{"gt": [{"i": "stoch", "n": n}, {"v": r.choice([60, 80])}]},
+                         {"lt": [{"i": "stoch", "n": n}, {"v": r.choice([10, 20, 30])}]}])
+    if t == "roc":
+        return {"gt": [{"i": "roc", "n": r.choice([3, 6, 12, 24])}, {"v": round(r.uniform(0.0, 0.5), 2)}]}
+    if t == "body":
+        return {"gt": [{"i": "body"}, {"v": round(r.uniform(0.2, 1.2), 2)}]}
+    return {"gt": [{"i": "range_atr"}, {"v": round(r.uniform(0.8, 2.0), 2)}]}
+
+
+def _cond_estructura(r):
+    t = r.choice(["ema", "vwaps", "gap", "sobre_apertura", "rango_previo"])
+    if t == "ema":
+        a, b = sorted(r.sample([9, 20, 50, 100, 200], 2))
+        return {"gt": [{"i": "ema", "n": a}, {"i": "ema", "n": b}]}
+    if t == "vwaps":
+        return {"gt": [{"i": "vwap"}, {"i": "vwap_eth"}]}
+    if t == "gap":
+        return {"gt": [{"i": "rth_open"}, {"i": "pdc"}]}
+    if t == "sobre_apertura":
+        return {"gt": [{"i": "close"}, {"i": "rth_open"}]}
+    return {"gt": [{"i": "close"}, {"i": "pdh"}]}
+
+
+BLOQUES = [(_cond_precio, 0.5), (_cond_osc, 0.25), (_cond_estructura, 0.25)]
+
+
+def bloque(r):
+    x = r.random(); acc = 0
+    for f, w in BLOQUES:
+        acc += w
+        if x <= acc:
+            return f(r)
+    return BLOQUES[0][0](r)
+
+
+HORAS_INICIO = ["09:30", "09:45", "10:00", "10:30", "11:00", "13:00"]
+HORAS_FIN = ["10:15", "10:30", "11:00", "11:30", "12:00", "13:00", "14:00", "15:00", "15:30"]
+
+
+def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
+    n = r.choice([1, 1, 2, 2, 2, 3])
+    ini = r.choice(HORAS_INICIO)
+    fin = r.choice([h for h in HORAS_FIN if h > ini] or ["15:30"])
+    s = {
+        "simbolo": sym, "tf": r.choice(tfs),
+        "sesion": {"inicio": ini, "ultima_entrada": fin, "cierre": r.choice(["15:58", "15:58", "12:00", "13:00"]) },
+        "lados": r.choice(["ambos", "ambos", "largo"]),
+        "entrada_larga": {"y": [bloque(r) for _ in range(n)]},
+        "orden": {"tipo": "mercado"},
+        "stop": {"atr": round(r.uniform(0.5, 4.0), 2)},
+        "max_ops_dia": r.choice([1, 1, 2, 3]),
+    }
+    if s["sesion"]["cierre"] <= fin:
+        s["sesion"]["cierre"] = "15:58"
+    if r.random() < 0.6:
+        s["objetivo"] = {"r": round(r.uniform(0.8, 4.0), 2)}
+    if r.random() < 0.3:
+        s["trailing"] = {"act_atr": round(r.uniform(0.5, 3.0), 2), "dist_atr": round(r.uniform(0.5, 2.5), 2)}
+    if r.random() < 0.25:
+        s["orden"] = {"tipo": "stop", "nivel": r.choice([{"i": "high"}, {"i": "donch_hi", "n": r.choice([3, 5, 10])},
+                                                          {"i": "or_high", "min": r.choice([15, 30])}]),
+                      "atr": round(r.uniform(0.0, 0.3), 2), "validez": r.choice([1, 2, 3])}
+    if r.random() < 0.25:
+        s["salida_larga"] = r.choice([{"xb": [{"i": "close"}, {"i": "vwap"}]},
+                                      {"xb": [{"i": "close"}, {"i": "ema", "n": r.choice([9, 20, 50])}]},
+                                      {"lt": [{"i": "close"}, {"i": "rth_open"}]}])
+    return s
+
+
+def complejidad(s):
+    n = len(s["entrada_larga"]["y"])
+    n += 1 if "objetivo" in s else 0
+    n += 1 if "trailing" in s else 0
+    n += 1 if "salida_larga" in s else 0
+    n += 1 if s["orden"]["tipo"] != "mercado" else 0
+    return n
+
+
+def huella(s):
+    t = {k: v for k, v in s.items() if k not in ("nombre", "puntaje", "is")}
+    return hashlib.md5(json.dumps(t, sort_keys=True).encode()).hexdigest()[:10]
+
+
+# ---------------------------------------------------------------- operadores
+def cruce(a, b, r):
+    h = copy.deepcopy(a)
+    ca, cb = a["entrada_larga"]["y"], b["entrada_larga"]["y"]
+    pool = ca + cb
+    k = r.choice([1, 2, 2, 3])
+    h["entrada_larga"] = {"y": copy.deepcopy(r.sample(pool, min(k, len(pool))))}
+    for clave in ("stop", "objetivo", "trailing", "orden", "salida_larga", "sesion", "tf", "max_ops_dia", "lados"):
+        if r.random() < 0.5:
+            if clave in b:
+                h[clave] = copy.deepcopy(b[clave])
+            else:
+                h.pop(clave, None)
+    return h
+
+
+def _mut_num(x, r):
+    if isinstance(x, dict):
+        for k in list(x):
+            v = x[k]
+            if k in ("n", "look", "min", "validez") and isinstance(v, int) and r.random() < 0.3:
+                x[k] = max(2 if k == "n" else 1, int(round(v * r.uniform(0.7, 1.3))))
+            elif k in ("k", "atr", "r", "act_atr", "dist_atr", "v") and isinstance(v, (int, float)) and r.random() < 0.3:
+                x[k] = round(v * r.uniform(0.75, 1.25), 2)
+            else:
+                _mut_num(v, r)
+    elif isinstance(x, list):
+        for v in x:
+            _mut_num(v, r)
+
+
+def mutar(s, r):
+    s = copy.deepcopy(s)
+    t = r.random()
+    conds = s["entrada_larga"]["y"]
+    if t < 0.35:
+        _mut_num(s, r)
+    elif t < 0.55:
+        conds[r.randrange(len(conds))] = bloque(r)
+    elif t < 0.65 and len(conds) < 3:
+        conds.append(bloque(r))
+    elif t < 0.72 and len(conds) > 1:
+        conds.pop(r.randrange(len(conds)))
+    elif t < 0.82:
+        s["sesion"]["inicio"] = r.choice(HORAS_INICIO)
+        s["sesion"]["ultima_entrada"] = r.choice([h for h in HORAS_FIN if h > s["sesion"]["inicio"]] or ["15:30"])
+        if s["sesion"]["cierre"] <= s["sesion"]["ultima_entrada"]:
+            s["sesion"]["cierre"] = "15:58"
+    elif t < 0.9:
+        if "objetivo" in s and r.random() < 0.5:
+            s.pop("objetivo")
+        else:
+            s["objetivo"] = {"r": round(r.uniform(0.8, 4.0), 2)}
+    else:
+        s["tf"] = r.choice(["M5", "M15", "M30"])
+    return s
+
+
+# ---------------------------------------------------------------- evaluación
+_PERFIL = {}
+_OBJ = {}
+
+
+def _init(perfil, objetivo):
+    _PERFIL.update(perfil); _OBJ.update(objetivo)
+
+
+def puntaje(s):
+    """Puntaje en IS (2017-2021). Devuelve (puntaje, estadísticas)."""
+    try:
+        sym = s.get("simbolo", "NQ")
+        a, b = PERIODOS["IS"]
+        tr = recorte(backtest(s, perfil=_PERFIL or None), a, b)
+        st = stats(tr, sesiones(sym, a, b))
+    except Exception as e:  # una estrategia rota no debe tumbar la búsqueda
+        return -1e9, {"error": str(e)[:200]}
+    if st["ops"] < _OBJ.get("ops_min", 150) or not np.isfinite(st.get("pf", np.nan)) or st["pf"] < 1.0:
+        return -1.0 + min(st.get("pf", 0) or 0, 1.0) * 0.5, st
+    rdd = st["ret_dd"] if np.isfinite(st["ret_dd"]) else 5.0
+    sc = rdd * np.sqrt(max(st["r2"], 0)) * min(1.0, st["anios_pos"] / 80.0)
+    sc *= 1 - 0.06 * max(0, complejidad(s) - 2)
+    return float(sc), st
+
+
+def _eval(s):
+    return puntaje(s)
+
+
+# ---------------------------------------------------------------- evolución
+def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4, sym="NQ",
+                perfil=None, objetivo=None, procesos=4, inicial=None, log=print, tfs=("M5", "M15", "M30")):
+    r = random.Random(semilla)
+    perfil = perfil or {}; objetivo = objetivo or {}
+    vistos = {}
+    t0 = time.time()
+
+    def evaluar(lista):
+        nuevos = [s for s in lista if huella(s) not in vistos]
+        if nuevos:
+            res = pool.map(_eval, nuevos, chunksize=2)
+            for s, (sc, st) in zip(nuevos, res):
+                vistos[huella(s)] = (sc, st, s)
+        return [vistos[huella(s)][0] for s in lista]
+
+    with Pool(procesos, initializer=_init, initargs=(perfil, objetivo)) as pool:
+        pobl = []
+        for i in range(islas):
+            base = [copy.deepcopy(x) for x in (inicial or [])]
+            base += [aleatoria(r, sym, tfs) for _ in range(poblacion * 3 - len(base))]   # 3x y nos quedamos con las mejores
+            sc = evaluar(base)
+            orden = np.argsort(sc)[::-1][:poblacion]
+            pobl.append([base[j] for j in orden])
+        for g in range(generaciones):
+            for i in range(islas):
+                P = pobl[i]
+                sc = evaluar(P)
+                orden = np.argsort(sc)[::-1]
+                elite = [P[j] for j in orden[: max(2, poblacion // 10)]]
+                def torneo():
+                    c = r.sample(range(len(P)), 3)
+                    return P[max(c, key=lambda j: sc[j])]
+                hijos = list(elite)
+                while len(hijos) < poblacion:
+                    if r.random() < 0.6:
+                        h = cruce(torneo(), torneo(), r)
+                    else:
+                        h = torneo()
+                    if r.random() < 0.5:
+                        h = mutar(h, r)
+                    hijos.append(h)
+                # sangre nueva: duplicados y el 10 % más débil se reemplazan por aleatorias
+                hs = set(); limpio = []
+                for h in hijos:
+                    k = huella(h)
+                    limpio.append(h if k not in hs else aleatoria(r, sym, tfs)); hs.add(k)
+                pobl[i] = limpio
+                sc = evaluar(pobl[i])
+                peor = np.argsort(sc)[: poblacion // 10]
+                for j in peor:
+                    pobl[i][j] = aleatoria(r, sym, tfs)
+            if migrar_cada and (g + 1) % migrar_cada == 0 and islas > 1:
+                for i in range(islas):
+                    sc = evaluar(pobl[i])
+                    mejor = pobl[i][int(np.argmax(sc))]
+                    pobl[(i + 1) % islas][r.randrange(poblacion)] = copy.deepcopy(mejor)
+            top = sorted(vistos.values(), key=lambda x: -x[0])[:3]
+            log(f"gen {g + 1}/{generaciones}: evaluadas {len(vistos)}, mejor puntaje {top[0][0]:.2f} "
+                f"(PF {top[0][1].get('pf')}, ops {top[0][1].get('ops')}), {time.time() - t0:.0f} s")
+    return vistos

@@ -1,0 +1,13 @@
+{
+  "nombre": "dinero_real",
+  "descripcion": "Cuenta propia con 1 micro. Costos realistas y exigencia de consistencia en años y mercados.",
+  "contratos": 1, "slip_ticks": 1, "comision": 1.5, "stop_dia": 0, "objetivo_dia": 0,
+  "filtros": {
+    "is":       {"ops_min": 150, "pf_min": 1.20, "anios_pos_min": 60, "ret_dd_min": 1.0},
+    "oos":      {"pf_min": 1.10, "neto_min": 0, "sharpe_vs_is_min": 0.4},
+    "robustez": {"mc_precios_pf_med_min": 1.10, "mc_precios_pf1_pct_min": 80, "costos_x2_pf_min": 1.05,
+                 "multimercado_pf_med_min": 1.00, "vecinos_pos_pct_min": 70, "wf_pf_min": 1.05,
+                 "saltar_pf_p5_min": 1.00},
+    "ciego":    {"pf_min": 1.05, "neto_min": 0}
+  }
+}

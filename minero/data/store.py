@@ -32,7 +32,10 @@ def m1(sym: str) -> pd.DataFrame:
 
 @lru_cache(maxsize=32)
 def barras(sym: str, tf: str) -> Barras:
-    d = m1(sym)
+    return barras_df(m1(sym), tf, sym)
+
+
+def barras_df(d: pd.DataFrame, tf: str, sym: str) -> Barras:
     n = TIMEFRAMES[tf]
     if n == 1:
         return Barras(d[["ts", "o", "h", "l", "c", "v", "tday", "mod", "dow"]].copy(), np.arange(len(d)), tf, sym)

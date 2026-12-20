@@ -25,7 +25,7 @@ import json
 import numpy as np
 from .config import SPECS
 from .indicators import Indicadores
-from .data.store import barras, m1_arrays
+from .data.store import barras, barras_df, m1_arrays, m1
 from .engine import correr
 
 ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "donch_lo": "donch_hi",
@@ -80,10 +80,19 @@ def _espejo_osc(e, osc):
     return e
 
 
+_CACHE_IND = {}
+
+
 class Evaluador:
-    def __init__(self, b):
+    def __init__(self, b, cache=True):
         self.b = b
-        self.ind = Indicadores(b)
+        clave = (b.sym, b.tf, id(b))
+        if cache and clave in _CACHE_IND:
+            self.ind = _CACHE_IND[clave]
+        else:
+            self.ind = Indicadores(b)
+            if cache:
+                _CACHE_IND[clave] = self.ind
         self.atr = self.ind.get("atr", n=14)
 
     def expr(self, e):
@@ -143,13 +152,20 @@ class Evaluador:
         raise ValueError(d)
 
 
-def preparar(s, simbolo=None, perfil=None):
-    """Devuelve los arreglos que necesita el motor para la estrategia s."""
+def preparar(s, simbolo=None, perfil=None, m1df=None):
+    """Devuelve los arreglos que necesita el motor para la estrategia s.
+    m1df: datos de 1 minuto alternativos (por ejemplo, alterados para Monte Carlo)."""
     sym = simbolo or s.get("simbolo", "NQ")
-    b = barras(sym, s.get("tf", "M5"))
-    ev = Evaluador(b)
-    O, H, L, C, mod, tday = m1_arrays(sym)
-    ev.precio_ref = float(C[-1])
+    if m1df is None:
+        b = barras(sym, s.get("tf", "M5"))
+        O, H, L, C, mod, tday = m1_arrays(sym)
+    else:
+        b = barras_df(m1df, s.get("tf", "M5"), sym)
+        O, H, L, C = (m1df[c].values for c in ("o", "h", "l", "c"))
+        mod = m1df["mod"].values.astype(np.int64); tday = m1df["tday"].values.astype(np.int64)
+    ev = Evaluador(b, cache=m1df is None)
+    # "pts" son puntos del símbolo base al precio de hoy; en otro mercado valen el mismo %
+    ev.precio_ref = float(m1(s.get("simbolo", "NQ"))["c"].values[-1])
     n1 = len(C)
     lados = s.get("lados", "ambos")
     larga = ev.cond(s["entrada_larga"])
@@ -212,18 +228,15 @@ def preparar(s, simbolo=None, perfil=None):
     return (O, H, L, C, mod, tday), args
 
 
-def backtest(s, simbolo=None, perfil=None, datos=None):
+def backtest(s, simbolo=None, perfil=None, m1df=None):
     """Corre la estrategia y devuelve un DataFrame de operaciones."""
     import pandas as pd
-    from .data.store import m1
-    (O, H, L, C, mod, tday), a = preparar(s, simbolo, perfil)
-    if datos is not None:   # datos alterados (Monte Carlo de precios)
-        O, H, L, C = datos
+    (O, H, L, C, mod, tday), a = preparar(s, simbolo, perfil, m1df)
     r = correr(O, H, L, C, mod, tday, a["sig"], a["lvl"], a["etype"], a["valid"], a["xsig"], a["sd"], a["td"],
                a["tr_act"], a["tr_dist"], a["maxbars"], a["rel_start"], a["rel_last"], a["rel_flat"],
                a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"])
     e_i, x_i, dr, e_px, x_px, pnl, why, mae, mfe = r
-    ts = m1(simbolo or s.get("simbolo", "NQ"))["ts"].values
+    ts = (m1df if m1df is not None else m1(simbolo or s.get("simbolo", "NQ")))["ts"].values
     return pd.DataFrame({"entrada": ts[e_i], "salida": ts[x_i], "tday": tday[e_i], "dir": dr, "px_ent": e_px,
                          "px_sal": x_px, "pnl": pnl, "razon": why, "mae": mae, "mfe": mfe})
 
