@@ -12,7 +12,7 @@ function Tarjeta({ f, i, max, mejor, color }) {
   const tono = f.aguanta ? "var(--up)" : "var(--down)";
   return (
     <motion.div
-      className={`tf-tarjeta ${f.original ? "suya" : ""} ${f.aguanta ? "" : "falla"}`}
+      className={`tf-tarjeta ${f.original ? "suya" : ""} ${f.aguanta || f.aplica === false ? "" : "falla"}`}
       style={{ "--c": color }}
       initial={{ opacity: 0, y: 14, scale: 0.98 }}
       animate={enVista ? { opacity: 1, y: 0, scale: 1 } : undefined}
@@ -28,7 +28,8 @@ function Tarjeta({ f, i, max, mejor, color }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
           {f.original && <Insignia clase="incubando">La suya</Insignia>}
           {mejor && <Insignia clase="viva"><Sparkles size={11} style={{ marginRight: 2 }} />Mejor</Insignia>}
-          {!f.aguanta && <Insignia clase="retirada">No aguanta</Insignia>}
+          {!f.aguanta && f.aplica !== false && <Insignia clase="retirada">No aguanta</Insignia>}
+          {f.aplica === false && <Insignia clase="neutra">No aplica</Insignia>}
         </div>
       </div>
 
@@ -55,7 +56,7 @@ export default function Temporalidades({ t, color }) {
   if (!t || !t.filas) return null;
   const max = Math.max(...t.filas.map((f) => f.ret_dd || 0));
   const orig = t.filas.find((f) => f.original);
-  const vecinas = t.filas.filter((f) => !f.original);
+  const vecinas = t.filas.filter((f) => !f.original && f.aplica !== false);
   const debilCiego = vecinas.filter((f) => (f.ciego_pf || 0) < 1.15).length;
   let lectura = `Aguanta en ${t.aguantan} de ${t.total}. `;
   if (t.mejor_tf !== t.original) lectura += `En 2017-2023 rindió algo mejor en ${NOMBRE[t.mejor_tf]}, pero se queda en la suya: cambiarla por la mejor sería elegir mirando atrás.`;

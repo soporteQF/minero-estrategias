@@ -185,11 +185,15 @@ def temporalidades(s, perfil, tr_original=None):
 def juzgar_tf(filas, pf_min=1.05, ops_min=30):
     """Una temporalidad 'aguanta' si en 2017-2023 tiene PF >= pf_min, neto positivo y operaciones suficientes."""
     for f in filas:
-        f["aguanta"] = bool(f["ops"] >= ops_min and (f["pf"] or 0) >= pf_min and f["neto"] > 0)
-    vec = [f for f in filas if not f["original"]]
+        # sin ninguna operación la temporalidad no aplica (por ejemplo, una ventana de entrada más corta
+        # que una vela de 1 hora): no cuenta ni a favor ni en contra
+        f["aplica"] = bool(f["ops"] > 0)
+        pf = f["pf"] if f["pf"] == f["pf"] else 0
+        f["aguanta"] = bool(f["ops"] >= ops_min and (pf or 0) >= pf_min and f["neto"] > 0)
+    vec = [f for f in filas if not f["original"] and f["aplica"]]
     pct = round(100 * np.mean([f["aguanta"] for f in vec])) if vec else 0
     mejor = max(filas, key=lambda f: (f["aguanta"], f["ret_dd"]))
-    return dict(filas=filas, vecinas_pct=pct, aguantan=sum(f["aguanta"] for f in filas), total=len(filas),
+    return dict(filas=filas, vecinas_pct=pct, aguantan=sum(f["aguanta"] for f in filas), total=sum(f["aplica"] for f in filas),
                 mejor_tf=mejor["tf"], original=next(f["tf"] for f in filas if f["original"]))
 
 
@@ -425,7 +429,7 @@ def resumen(R):
         for f in t["filas"]:
             lin.append(f"    {f['tf']}{'*' if f['original'] else ' '} ops {f['ops']}, PF {f['pf']}, neto {f['neto']}, "
                        f"ganancia/caída {f['ret_dd']} | 2024+: PF {f['ciego_pf']}, neto {f['ciego_neto']}"
-                       f"{'' if f['aguanta'] else '   <- no aguanta'}")
+                       f"{'' if f['aguanta'] else ('   <- no aguanta' if f['aplica'] else '   (no aplica: sin operaciones)')}")
     for k in ("mc_dias", "vecinos", "walk_forward", "sharpe_deflactado", "fondeo"):
         if k in R:
             lin.append(f"  {k}: {R[k]}")
