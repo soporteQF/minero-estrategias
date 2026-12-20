@@ -1,0 +1,356 @@
+"""Exporta el estado del minero a un JSON para el panel web (estado/panel/datos.json).
+
+Se corre al final de cada ciclo del trabajador y también a mano:
+  python -m minero.panel
+
+Todo lo que el panel muestra sale de aquí: registro, papel, bandas, validación, búsquedas,
+eventos, corridas y datos. El panel no calcula nada de trading, solo dibuja.
+"""
+import json
+import time
+import datetime as dt
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from .config import ESTADO_DIR, RESULTS_DIR, STORE_DIR
+from . import registro as reg
+from . import profiles
+
+SALIDA = ESTADO_DIR / "panel" / "datos.json"
+
+NOMBRES = {
+    "close": "el cierre", "open": "la apertura de la vela", "high": "el máximo", "low": "el mínimo",
+    "vwap": "el VWAP", "vwap_eth": "el VWAP de toda la sesión", "rth_open": "la apertura de las 9:30",
+    "pdc": "el cierre de ayer", "pdh": "el máximo de ayer", "pdl": "el mínimo de ayer",
+    "onh": "el máximo nocturno", "onl": "el mínimo nocturno",
+}
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes"]
+RAZON = {1: "stop", 2: "objetivo", 3: "regla de salida", 4: "tiempo", 5: "cierre de sesión", 6: "stop diario",
+         7: "objetivo diario", 8: "trailing", 9: "giro"}
+
+
+def _num(x):
+    return f"{x:g}".replace(".", ",")
+
+
+def nombre_expr(e):
+    if not isinstance(e, dict):
+        return str(e)
+    if "v" in e:
+        return _num(e["v"])
+    i = e.get("i")
+    if i in NOMBRES:
+        return NOMBRES[i]
+    if i in ("noise_up", "noise_dn"):
+        borde = "superior" if i == "noise_up" else "inferior"
+        return f"el borde {borde} de la zona de ruido ({_num(e.get('k', 1))}×, {e.get('look', 14)} días)"
+    if i in ("or_high", "or_low"):
+        return f"el {'máximo' if i == 'or_high' else 'mínimo'} de los primeros {e.get('min', 15)} min"
+    if i in ("donch_hi", "donch_lo"):
+        return f"el {'máximo' if i == 'donch_hi' else 'mínimo'} de las {e['n']} velas anteriores"
+    if i in ("bb_up", "bb_dn"):
+        return f"la banda de Bollinger {'superior' if i == 'bb_up' else 'inferior'} ({e['n']}, {_num(e['k'])})"
+    if i in ("sma", "ema"):
+        return f"la media {'simple' if i == 'sma' else 'exponencial'} de {e['n']} velas"
+    if i == "rsi":
+        return f"el RSI({e['n']})"
+    if i == "stoch":
+        return f"el estocástico({e['n']})"
+    if i == "roc":
+        return f"el cambio % en {e['n']} velas"
+    if i == "atr":
+        return f"el ATR({e['n']})"
+    if i == "body":
+        return "el cuerpo de la vela en ATR"
+    if i == "range_atr":
+        return "el rango de la vela en ATR"
+    return i
+
+
+def _min(t):
+    return t[:1].lower() + t[1:] if t else t
+
+
+def describir_cond(c):
+    if not isinstance(c, dict):
+        return [str(c)]
+    for k, palabra in (("gt", "sobre"), ("lt", "bajo"), ("xa", "cruza hacia arriba"), ("xb", "cruza hacia abajo")):
+        if k in c:
+            A, B = c[k]
+            extra = ""
+            if c.get("atr"):
+                extra = f" {'+' if k in ('gt', 'xa') else '−'} {_num(c['atr'])} ATR"
+            if k in ("gt", "lt"):
+                return [f"{nombre_expr(A).capitalize()} {palabra} {nombre_expr(B)}{extra}"]
+            return [f"{nombre_expr(A).capitalize()} {palabra} {nombre_expr(B)}{extra}"]
+    if "y" in c:
+        out = []
+        for x in c["y"]:
+            out += describir_cond(x)
+        return out
+    if "o" in c:
+        partes = [" y ".join(describir_cond(x)) for x in c["o"]]
+        return ["Una de estas: " + "; o ".join(_min(p) for p in partes)]
+    if "no" in c:
+        return ["No se cumple: " + _min(" y ".join(describir_cond(c["no"])))]
+    if "hora" in c:
+        return [f"Entre las {c['hora'][0]} y las {c['hora'][1]}"]
+    if "dia" in c:
+        return ["Solo " + ", ".join(DIAS[d] for d in c["dia"])]
+    return [json.dumps(c)]
+
+
+def _dist(d, que):
+    if not d:
+        return None
+    if "atr" in d:
+        return f"{que} a {_num(d['atr'])} ATR"
+    if "pts" in d:
+        return f"{que} a {_num(d['pts'])} puntos"
+    if "pct" in d:
+        return f"{que} a {_num(d['pct'])} %"
+    if "r" in d:
+        return f"{que} a {_num(d['r'])} veces el riesgo"
+    return f"{que}: {json.dumps(d)}"
+
+
+def describir(s):
+    lados = {"largo": "Solo compras", "corto": "Solo ventas", "ambos": "Compras y ventas (las ventas son el espejo)"}
+    ses = s.get("sesion", {})
+    R = dict(
+        mercado=f"{s.get('simbolo', 'NQ')} · velas de {s.get('tf', 'M5')[1:]} min · {lados.get(s.get('lados', 'ambos'))}",
+        horario=f"Entradas de {ses.get('inicio', '09:30')} a {ses.get('ultima_entrada', '15:30')}, cierre a las {ses.get('cierre', '15:55')} (hora de Nueva York)",
+        entrada=describir_cond(s.get("entrada_larga", {})),
+        salida=[],
+    )
+    o = s.get("orden", {})
+    if o.get("tipo") == "stop":
+        R["entrada"].append("Orden stop en " + nombre_expr(o.get("nivel")) + (f" + {_num(o['atr'])} ATR" if o.get("atr") else ""))
+    for x in (_dist(s.get("stop"), "Stop"), _dist(s.get("objetivo"), "Objetivo")):
+        if x:
+            R["salida"].append(x)
+    t = s.get("trailing")
+    if t:
+        R["salida"].append(f"Trailing: se activa a {_num(t['act_atr'])} ATR a favor y sigue a {_num(t['dist_atr'])} ATR")
+    if s.get("salida_larga"):
+        R["salida"].append("Sale si " + _min(" y ".join(describir_cond(s["salida_larga"]))))
+    if s.get("max_barras"):
+        R["salida"].append(f"Sale tras {s['max_barras']} velas")
+    if s.get("max_ops_dia"):
+        R["salida"].append(f"Máximo {s['max_ops_dia']} {'operaciones' if s['max_ops_dia'] > 1 else 'operación'} por día")
+    return R
+
+
+def _fecha(t):
+    t = int(t)
+    return f"{t // 10000:04d}-{t // 100 % 100:02d}-{t % 100:02d}"
+
+
+def _validacion(c, e, spec):
+    """La validación completa se calcula una vez y se guarda en el registro."""
+    if e["validacion"]:
+        try:
+            v = json.loads(e["validacion"])
+            if v and v.get("pruebas"):
+                return v
+        except Exception:
+            pass
+    from .validate import validar
+    R, _ = validar(spec, e["perfil"], n_pruebas=1)
+    c.execute("UPDATE estrategias SET validacion=? WHERE id=?", (json.dumps(R, default=float), e["id"]))
+    c.commit()
+    return R
+
+
+def _limpio(x):
+    if isinstance(x, dict):
+        return {k: _limpio(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_limpio(v) for v in x]
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, (np.floating, float)):
+        f = float(x)
+        return None if (np.isnan(f) or np.isinf(f)) else round(f, 4)
+    if isinstance(x, (np.bool_,)):
+        return bool(x)
+    return x
+
+
+def _estadisticas(pnl):
+    """Estadísticas rápidas de una serie diaria."""
+    pnl = np.asarray(pnl, float)
+    if len(pnl) == 0:
+        return {}
+    eq = np.cumsum(pnl)
+    dd = eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]
+    gan = pnl[pnl > 0].sum(); per = -pnl[pnl < 0].sum()
+    sd = pnl.std()
+    return dict(neto=round(float(eq[-1])), dd=round(float(dd.min())), pf=round(float(gan / per), 2) if per > 0 else None,
+                sharpe=round(float(pnl.mean() / sd * np.sqrt(252)), 2) if sd > 0 else None,
+                dias_pos=round(float(100 * (pnl > 0).sum() / max((pnl != 0).sum(), 1)), 1))
+
+
+def exportar(c=None, log=print):
+    t0 = time.time()
+    from .strategy import backtest
+    from .metrics import diario
+    from .validate import sesiones, PERIODOS
+    from .data.store import m1
+    c = c or reg.conectar()
+    todas = reg.todas(c)
+
+    sym_base = "NQ"
+    ses = sesiones(sym_base, 20170101, 20991231)
+    ses_idx = pd.Index(ses)
+    out = dict(generado=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               fechas=[int(x) for x in ses], periodos={k: list(v) for k, v in PERIODOS.items()},
+               estrategias=[], busquedas=[], eventos=[], corridas=[], datos=[])
+
+    diarios = {}
+    for e in todas:
+        spec = json.loads(e["spec"])
+        perfil = profiles.cargar(e["perfil"])
+        try:
+            tr = backtest(spec, perfil=perfil)
+        except Exception as ex:
+            log(f"panel: {e['nombre']} no se pudo simular ({ex})")
+            continue
+        sym = spec.get("simbolo", "NQ")
+        d = diario(tr, ses) if sym == sym_base else diario(tr, ses).fillna(0)
+        diarios[e["nombre"]] = d
+        eq = np.round(np.cumsum(d.values)).astype(int).tolist()
+        papel = reg.papel(c, e["id"])
+        pdias = [dict(t=int(r["tday"]), pnl=round(float(r["pnl"]), 1), ops=int(r["ops"])) for r in papel]
+        banda = json.loads(e["banda"]) if e["banda"] else None
+        if banda:
+            n = min(len(banda["p50"]), max(len(pdias) + 40, 90))
+            banda = {k: v[:n] for k, v in banda.items()}
+        diag, diag_txt = None, ""
+        if banda and pdias:
+            from .papel import diagnostico
+            try:
+                diag, diag_txt = diagnostico([(p["t"], p["pnl"], p["ops"]) for p in pdias], json.loads(e["banda"]))
+            except Exception:
+                pass
+        try:
+            val = _validacion(c, e, spec)
+        except Exception as ex:
+            log(f"panel: validación de {e['nombre']} falló ({ex})")
+            val = None
+        # meses
+        trd = tr.copy()
+        trd["mes"] = trd["tday"] // 100
+        meses = trd.groupby("mes")["pnl"].sum().round().astype(int)
+        # hora de entrada
+        hora = pd.to_datetime(trd["entrada"]).dt.hour if "entrada" in trd else None
+        por_hora = trd.groupby(hora)["pnl"].agg(["sum", "count"]).reset_index() if hora is not None else pd.DataFrame()
+        # distribución anual por remuestreo de bloques (IS + OOS)
+        a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
+        dio = d[(d.index >= a) & (d.index <= b)].values
+        rng = np.random.default_rng(3)
+        anual = []
+        for _ in range(2000):
+            st = rng.integers(0, len(dio) - 5, size=51)
+            anual.append(np.concatenate([dio[i:i + 5] for i in st])[:252].sum())
+        anual = np.array(anual)
+        hist, bordes = np.histogram(anual, bins=36)
+        ops = tr.copy()
+        ops = ops.sort_values("entrada")
+        recientes = ops.tail(30)
+        out["estrategias"].append(dict(
+            id=e["id"], nombre=e["nombre"], estado=e["estado"], origen=e["origen"], perfil=e["perfil"],
+            alta=int(e["alta_tday"]), creada=e["creada"], actualizada=e["actualizada"], nota=e["nota"],
+            diagnostico=diag, diagnostico_texto=diag_txt,
+            descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
+            simbolo=sym, tf=spec.get("tf"), lados=spec.get("lados"),
+            equity=eq,
+            stats=_estadisticas(d.values),
+            papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
+            banda=banda, validacion=val,
+            meses=[[int(k), int(v)] for k, v in meses.items()],
+            por_hora=[[int(r.iloc[0]), round(float(r["sum"])), int(r["count"])] for _, r in por_hora.iterrows()],
+            mc_anual=dict(hist=hist.tolist(), desde=float(bordes[0]), hasta=float(bordes[-1]),
+                          p5=float(np.percentile(anual, 5)), p50=float(np.percentile(anual, 50)),
+                          p95=float(np.percentile(anual, 95)), prob_perdida=float((anual < 0).mean() * 100)),
+            operaciones=[dict(e=str(r["entrada"]), s=str(r["salida"]), dir=int(r["dir"]), pe=float(r["px_ent"]),
+                              ps=float(r["px_sal"]), pnl=round(float(r["pnl"]), 1), razon=RAZON.get(int(r["razon"]), str(r["razon"])),
+                              papel=bool(r["tday"] >= e["alta_tday"])) for _, r in recientes.iterrows()],
+            dispersion=[[round(float(r["mae"]), 1), round(float(r["mfe"]), 1), round(float(r["pnl"]), 1)]
+                        for _, r in tr[(tr.tday >= 20170101)].iterrows()][-600:],
+            ops_total=int(len(tr)),
+        ))
+
+    # cartera: estrategias no retiradas
+    act = [s for s in out["estrategias"] if s["estado"] != "retirada"]
+    if act:
+        tot = sum(diarios[s["nombre"]] for s in act)
+        out["cartera"] = dict(nombres=[s["nombre"] for s in act], equity=np.round(np.cumsum(tot.values)).astype(int).tolist(),
+                              stats=_estadisticas(tot.values))
+        nombres = [s["nombre"] for s in out["estrategias"]]
+        m = pd.DataFrame({n: diarios[n] for n in nombres})
+        m = m[(m != 0).any(axis=1)]
+        out["correlacion"] = dict(nombres=nombres, matriz=np.round(m.corr().fillna(0).values, 2).tolist())
+        # papel combinado
+        pc = {}
+        for s in act:
+            for p in s["papel"]:
+                pc[p["t"]] = pc.get(p["t"], 0) + p["pnl"]
+        out["cartera"]["papel"] = [[k, round(v, 1)] for k, v in sorted(pc.items())]
+
+    # búsquedas
+    for carpeta in sorted(RESULTS_DIR.glob("busqueda_*")):
+        r = carpeta / "resumen.json"
+        if not r.exists():
+            continue
+        try:
+            res = json.loads(r.read_text())
+        except Exception:
+            continue
+        cand = []
+        emb = carpeta / "embudo.csv"
+        if emb.exists():
+            df = pd.read_csv(emb).head(20)
+            cand = _limpio(df.to_dict("records"))
+        partes = carpeta.name.split("_")
+        fecha = f"{partes[1][:4]}-{partes[1][4:6]}-{partes[1][6:]} {partes[2][:2]}:{partes[2][2:4]}" if len(partes) > 2 else carpeta.name
+        log_txt = (carpeta / "log.txt").read_text()[-4000:] if (carpeta / "log.txt").exists() else ""
+        out["busquedas"].append(dict(carpeta=carpeta.name, fecha=fecha, **_limpio(res), candidatas=cand, log=log_txt))
+
+    nombres_id = {e["id"]: e["nombre"] for e in todas}
+    for r in c.execute("SELECT fecha, estrategia_id, tipo, detalle FROM eventos ORDER BY id DESC LIMIT 200").fetchall():
+        out["eventos"].append(dict(fecha=r[0], estrategia=nombres_id.get(r[1]), tipo=r[2], detalle=r[3]))
+    for r in c.execute("SELECT inicio, fin, resumen FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
+        out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2]))
+
+    for sym in ("NQ", "ES", "YM"):
+        p = STORE_DIR / f"{sym}_meta.json"
+        if p.exists():
+            mt = json.loads(p.read_text())
+            out["datos"].append(dict(sym=sym, desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
+                                     sesiones=mt.get("sesiones"), actualizaciones=len(mt["actualizaciones"]) if isinstance(mt.get("actualizaciones"), list) else mt.get("actualizaciones")))
+    try:
+        from .trabajador import cfg
+        out["config"] = cfg()
+        out["config"].get("ia", {}).pop("nota", None)
+    except Exception:
+        pass
+    # precio actual de NQ para el encabezado
+    try:
+        df = m1("NQ")
+        ult = df.tail(1).iloc[0]
+        dia = df[df.tday == ult["tday"]]
+        out["mercado"] = dict(sym="NQ", ts=str(ult["ts"]), precio=float(ult["raw_c"] if "raw_c" in df else ult["c"]),
+                              cambio=float(dia["c"].iloc[-1] / dia["o"].iloc[0] - 1) * 100,
+                              intradia=[round(float(x), 2) for x in dia["c"].values[::15]])
+    except Exception:
+        pass
+
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(_limpio(out), ensure_ascii=False, separators=(",", ":")))
+    log(f"panel: {SALIDA} ({SALIDA.stat().st_size // 1024} KB) en {time.time() - t0:.0f} s")
+    return SALIDA
+
+
+if __name__ == "__main__":
+    exportar()

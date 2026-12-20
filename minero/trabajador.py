@@ -161,6 +161,11 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
     texto = escribir_resumen(datos, papel, busq, conf)
     c.execute("INSERT INTO corridas (inicio, fin, resumen) VALUES (?,?,?)", (inicio, reg.ahora(), texto))
     c.commit()
+    try:
+        from .panel import exportar
+        exportar(c, log)
+    except Exception as e:
+        log(f"panel: no se pudo exportar ({e})")
     log("== fin del ciclo ==")
     return texto
 
