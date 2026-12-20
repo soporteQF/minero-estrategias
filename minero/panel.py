@@ -20,7 +20,7 @@ SALIDA = ESTADO_DIR / "panel" / "datos.json"
 
 NOMBRES = {
     "close": "el cierre", "open": "la apertura de la vela", "high": "el máximo", "low": "el mínimo",
-    "vwap": "el VWAP", "vwap_eth": "el VWAP de toda la sesión", "rth_open": "la apertura de las 9:30",
+    "vwap": "el VWAP", "vwap_eth": "el VWAP de 24 horas", "rth_open": "la apertura de las 9:30",
     "pdc": "el cierre de ayer", "pdh": "el máximo de ayer", "pdl": "el mínimo de ayer",
     "onh": "el máximo nocturno", "onl": "el mínimo nocturno",
 }
@@ -53,7 +53,7 @@ def nombre_expr(e):
     if i in ("sma", "ema"):
         return f"la media {'simple' if i == 'sma' else 'exponencial'} de {e['n']} velas"
     if i == "rsi":
-        return f"el RSI({e['n']})"
+        return f"el RSI de {e['n']} velas"
     if i == "stoch":
         return f"el estocástico({e['n']})"
     if i == "roc":
@@ -74,6 +74,13 @@ def _min(t):
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
+    # frases hechas para los filtros más comunes
+    if c == {"gt": [{"i": "vwap"}, {"i": "vwap_eth"}]}:
+        return ["El VWAP de la sesión sobre el VWAP de 24 horas"]
+    if "lt" in c and c["lt"][0].get("i") == "range_atr" and "v" in c["lt"][1]:
+        return [f"La vela mide menos de {_num(c['lt'][1]['v'])} ATR"]
+    if "no" in c and isinstance(c["no"], dict) and "dia" in c["no"]:
+        return ["No opera los " + " ni los ".join(DIAS[d] for d in c["no"]["dia"])]
     for k, palabra in (("gt", "sobre"), ("lt", "bajo"), ("xa", "cruza hacia arriba"), ("xb", "cruza hacia abajo")):
         if k in c:
             A, B = c[k]
@@ -118,7 +125,7 @@ def describir(s):
     lados = {"largo": "Solo compras", "corto": "Solo ventas", "ambos": "Compras y ventas (las ventas son el espejo)"}
     ses = s.get("sesion", {})
     R = dict(
-        mercado=f"{s.get('simbolo', 'NQ')} · velas de {s.get('tf', 'M5')[1:]} min · {lados.get(s.get('lados', 'ambos'))}",
+        mercado=f"{s.get('simbolo', 'NQ')} · velas de {'1 hora' if s.get('tf') == 'H1' else s.get('tf', 'M5')[1:] + ' min'} · {lados.get(s.get('lados', 'ambos'))}",
         horario=f"Entradas de {ses.get('inicio', '09:30')} a {ses.get('ultima_entrada', '15:30')}, cierre a las {ses.get('cierre', '15:55')} (hora de Nueva York)",
         entrada=describir_cond(s.get("entrada_larga", {})),
         salida=[],
@@ -161,6 +168,15 @@ def _validacion(c, e, spec):
     c.execute("UPDATE estrategias SET validacion=? WHERE id=?", (json.dumps(R, default=float), e["id"]))
     c.commit()
     return R
+
+
+def _prop(nombre, log=print):
+    try:
+        from .prop.nocturno import resumen_panel
+        return resumen_panel(nombre)
+    except Exception as ex:
+        log(f"panel: reglas de fondeo de {nombre} ({ex})")
+        return None
 
 
 def _limpio(x):
@@ -280,7 +296,7 @@ def exportar(c=None, log=print):
             equity=eq,
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
-            banda=banda, validacion=val,
+            banda=banda, validacion=val, prop=_prop(e["nombre"], log),
             meses=[[int(k), int(v)] for k, v in meses.items()],
             por_hora=[[int(r.iloc[0]), round(float(r["sum"])), int(r["count"])] for _, r in por_hora.iterrows()],
             mc_anual=dict(hist=hist.tolist(), desde=float(bordes[0]), hasta=float(bordes[-1]),
@@ -342,6 +358,31 @@ def exportar(c=None, log=print):
             mt = json.loads(p.read_text())
             out["datos"].append(dict(sym=sym, desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
                                      sesiones=mt.get("sesiones"), actualizaciones=len(mt["actualizaciones"]) if isinstance(mt.get("actualizaciones"), list) else mt.get("actualizaciones")))
+    # modo afinar: estado de cada estrategia de la cola y la versión final contra la original
+    out["afinar"] = []
+    try:
+        from .trabajador import cfg as _cfg
+        from .afinar import cargar_estado
+        conf_a = _cfg().get("afinar", {})
+        for n in conf_a.get("cola", []):
+            ea = cargar_estado(n)
+            if not ea:
+                out["afinar"].append(dict(base=n, estado="en cola", ensayos_total=0))
+                continue
+            fa = dict(ea.get("final") or {})
+            if fa.get("spec"):
+                try:
+                    perfil_a = profiles.cargar(ea.get("perfil", "dinero_real"))
+                    tr_a = backtest(fa["spec"], perfil=perfil_a)
+                    fa["equity"] = np.round(np.cumsum(diario(tr_a, ses).values)).astype(int).tolist()
+                    fa["reglas"] = describir(fa["spec"])
+                except Exception as ex:
+                    log(f"panel: afinado de {n} no se pudo simular ({ex})")
+            ea["final"] = fa
+            ea["meta"] = dict(total=conf_a.get("total"), por_noche=conf_a.get("por_noche"), estable_corridas=conf_a.get("estable_corridas"))
+            out["afinar"].append(ea)
+    except Exception as ex:
+        log(f"panel: afinar no se pudo exportar ({ex})")
     try:
         from .trabajador import cfg
         out["config"] = cfg()

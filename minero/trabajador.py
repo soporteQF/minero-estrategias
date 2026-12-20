@@ -5,6 +5,9 @@
      retira las que se deterioran y pasa a "viva" las que superan la incubación.
   3. Busca estrategias nuevas (poco cada noche, más el día semanal), sembrando la evolución con las
      estrategias activas. Solo entran las que pasan todo el examen y no se parecen a las que ya hay.
+  2b. Cruza cada estrategia activa con las reglas de cada prop firm (50K) y con dinero real.
+  3b. Modo afinar (minero.json "afinar"): una tanda más de variantes alrededor de la estrategia que toca
+     en la cola, hasta dejar UNA versión final; luego pasa a la siguiente.
   4. Escribe el resumen del día (resultados/diario/AAAA-MM-DD.md y ULTIMO.md).
 
 No usa IA salvo que la actives en minero.json (y aun así solo para comentar el resumen).
@@ -107,7 +110,7 @@ def paso_busqueda(c, conf, log, semanal):
     return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
 
 
-def escribir_resumen(datos, papel, busqueda, conf):
+def escribir_resumen(datos, papel, busqueda, conf, afin=None):
     hoy = time.strftime("%Y-%m-%d")
     L = [f"# Resumen del minero, {hoy}", ""]
     L.append("## Datos")
@@ -121,6 +124,12 @@ def escribir_resumen(datos, papel, busqueda, conf):
     if busqueda:
         L += ["", "## Búsqueda", f"- Evaluadas {busqueda['evaluadas']}, aprobadas {busqueda['aprobadas']}, PBO del lote {busqueda['pbo']}",
               f"- Nuevas en incubación: {', '.join(busqueda['nuevas']) or 'ninguna'}"]
+    if afin:
+        f = afin.get("final") or {}
+        L += ["", "## Afinado", f"- {afin['base']}: {afin['ensayos_total']} ensayos, {afin['estado']}",
+              f"- Versión final: {f.get('huella') or 'todavía ninguna pasa las 16 pruebas'}"]
+        if f.get("cambios"):
+            L.append(f"- Cambios: {'; '.join(f['cambios'])}")
     texto = "\n".join(L)
     ia = comentar(texto, conf.get("ia"))
     if ia:
@@ -153,12 +162,26 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
         except Exception as e:
             log(f"datos {sym}: error {e}")
     papel = paso_papel(c, conf, log)
+    try:
+        from .prop.nocturno import paso_prop
+        log("reglas de fondeo")
+        paso_prop(c, conf, log)
+    except Exception as e:
+        log(f"prop: error {e}")
     busq = None
     if not sin_busqueda:
         semanal = forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"]
         log(f"búsqueda {'semanal' if semanal else 'nocturna'}")
         busq = paso_busqueda(c, conf, log, semanal)
-    texto = escribir_resumen(datos, papel, busq, conf)
+    afin = None
+    if not sin_busqueda and conf.get("afinar", {}).get("activo"):
+        try:
+            from .afinar import paso_afinar
+            log("afinar")
+            afin = paso_afinar(conf, log)
+        except Exception as e:
+            log(f"afinar: error {e}")
+    texto = escribir_resumen(datos, papel, busq, conf, afin)
     c.execute("INSERT INTO corridas (inicio, fin, resumen) VALUES (?,?,?)", (inicio, reg.ahora(), texto))
     c.commit()
     try:

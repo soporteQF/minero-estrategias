@@ -14,6 +14,22 @@
   "diversidad": {"correlacion_max": 0.6},
   "papel": {"min_sesiones_retiro": 10, "sesiones_para_viva": 20},
   "max_activas": 12,
+  "prop": {
+    "activo": true,
+    "caminos": 1500,
+    "recalcular_dias": 6,
+    "capital_real": 10000,
+    "excluir_mercados": ["perpetuos"],
+    "nota": "Cada noche cruza las estrategias activas con las reglas de reglas/ (50K) y con dinero real. Se recalcula si cambia la estrategia o una regla, o cada 'recalcular_dias'. Los perpetuos se excluyen porque las estrategias son de índices."
+  },
+  "afinar": {
+    "activo": true,
+    "cola": ["zona_de_ruido_A", "ruptura_gap_ruido_M15"],
+    "por_noche": 2000,
+    "total": 30000,
+    "estable_corridas": 3,
+    "nota": "Modo afinar: cada noche prueba 'por_noche' variantes más alrededor de la primera estrategia de la cola que no haya terminado. Termina al llegar a 'total' ensayos o cuando la versión final no cambia en 'estable_corridas' tandas seguidas; entonces pasa a la siguiente. En tu PC: python -m minero.afinar --ensayos 20000"
+  },
   "ia": {
     "proveedor": "ninguno",
     "modelo": "",

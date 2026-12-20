@@ -1,0 +1,112 @@
+"""Paso nocturno de reglas de fondeo: cruza cada estrategia activa con las reglas de cada firma (50K)
+y con dinero real, y deja el resultado en estado/resultados/prop/<estrategia>_valor.json.
+
+Para no gastar minutos de más, una estrategia se recalcula solo si cambió su especificación, cambió
+alguna regla (versión) o pasaron más de `recalcular_dias` días desde el último cálculo.
+"""
+import hashlib
+import json
+import time
+from datetime import date, datetime
+from ..config import RESULTS_DIR
+from . import reglas as R
+from .adaptar import historial_de, adaptar, dinero_real, informe_md
+
+CARPETA = RESULTS_DIR / "prop"
+
+
+def _firma(spec, ids):
+    vers = {i: R.cargar(i).get("version", 1) for i in ids}
+    t = json.dumps(dict(s={k: v for k, v in spec.items() if k not in ("nombre", "descripcion")}, r=vers), sort_keys=True)
+    return hashlib.md5(t.encode()).hexdigest()[:12]
+
+
+def reglas_aplicables(conf):
+    excl = set(conf.get("excluir_mercados", ["perpetuos"]))
+    return [i for i in R.lista() if R.cargar(i)["mercado"] not in excl]
+
+
+def calcular(spec, nombre, conf, log=print, forzar=False):
+    ids = reglas_aplicables(conf)
+    firma = _firma(spec, ids)
+    p = CARPETA / f"{nombre}_valor.json"
+    if p.exists() and not forzar:
+        try:
+            v = json.loads(p.read_text())
+            dias = (date.today() - date.fromisoformat(v.get("fecha", "2000-01-01"))).days
+            if v.get("firma") == firma and dias < conf.get("recalcular_dias", 6):
+                return v, False
+        except Exception:
+            pass
+    t0 = time.time()
+    h = historial_de(spec)
+    res = []
+    for i in ids:
+        try:
+            res.append(adaptar(h, R.cargar(i), K=conf.get("caminos", 1500)))
+        except Exception as e:
+            log(f"  prop {nombre} / {i}: error {e}")
+    real = dinero_real(h, conf.get("capital_real", 10000))
+    v = dict(estrategia=f"{nombre}_valor", fecha=str(date.today()), firma=firma, cuentas=res, dinero_real=real,
+             calculado=datetime.utcnow().isoformat(timespec="seconds"))
+    CARPETA.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(v, ensure_ascii=False, indent=1, default=float))
+    (CARPETA / f"{nombre}_valor.md").write_text(informe_md(f"{nombre}_valor", res, real))
+    log(f"  prop {nombre}: {len(res)} cuentas en {time.time() - t0:.0f} s")
+    return v, True
+
+
+def paso_prop(c, conf, log=print):
+    from .. import registro as reg
+    pc = conf.get("prop", {})
+    if not pc.get("activo", True):
+        return None
+    hechos = 0
+    for e in reg.activas(c):
+        try:
+            _, nuevo = calcular(json.loads(e["spec"]), e["nombre"], pc, log)
+            hechos += nuevo
+        except Exception as ex:
+            log(f"  prop {e['nombre']}: error {ex}")
+    log(f"prop: {hechos} estrategias recalculadas")
+    return hechos
+
+
+def resumen_panel(nombre):
+    """Lo que el panel necesita de cada cuenta, ya ordenado: primero las que tienen precio verificado y
+    más dinero esperado por cuenta comprada (medido en 2017-2023; el ciego se muestra al lado)."""
+    p = CARPETA / f"{nombre}_valor.json"
+    if not p.exists():
+        return None
+    v = json.loads(p.read_text())
+    filas = []
+    for r in v.get("cuentas", []):
+        regla = R.cargar(r["regla"]) if r["regla"] in R.lista() else {}
+        def corto(o):
+            if not o:
+                return None
+            return {k: o.get(k) for k in ("pasa_pct", "ses_pasar_med", "quema_eval_pct", "cobra_si_pasa_pct", "pagado_medio",
+                                          "pagado_si_pasa", "costo_medio", "valor_esperado")}
+        filas.append(dict(regla=r["regla"], firma=r["firma"], programa=r["programa"], mercado=r["mercado"],
+                          precio=regla.get("precio"), eval=r["gestion_eval"], fondeada=r["gestion_fondeada"],
+                          entreno=corto(r["entreno"]), ciego=corto(r.get("ciego")), sin_adaptar=corto(r.get("sin_adaptar_entreno")),
+                          no_verificado=r.get("no_verificado", []), fuentes=[f.get("url") for f in regla.get("fuentes", [])][:3]))
+    def clave(f):
+        e = f["entreno"] or {}
+        ve = e.get("valor_esperado")
+        return (ve is not None, ve if ve is not None else (e.get("pagado_medio") or 0))
+    filas.sort(key=clave, reverse=True)
+    return dict(fecha=v.get("fecha"), cuentas=filas, dinero_real=v.get("dinero_real"))
+
+
+if __name__ == "__main__":
+    import argparse
+    from .. import registro as reg
+    from ..trabajador import cfg
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--forzar", action="store_true")
+    a = ap.parse_args()
+    conf = cfg()
+    c = reg.conectar()
+    for e in reg.activas(c):
+        calcular(json.loads(e["spec"]), e["nombre"], conf.get("prop", {}), print, forzar=a.forzar)

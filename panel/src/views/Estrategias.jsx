@@ -8,6 +8,7 @@ import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/bas
 import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
 import { acumular } from "./Resumen";
 import Temporalidades from "./Temporalidades";
+import Cuentas from "./Cuentas";
 
 function Prueba({ p, i }) {
   const enVista = useEnVista();
@@ -224,6 +225,17 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
             ))}
           </div>
         )}
+      </Panel>
+
+      <Panel style={{ marginTop: 16 }}>
+        <div className="panel-cab">
+          <div>
+            <h3>Por tipo de cuenta</h3>
+            <div className="sub">Cada firma con sus reglas de 50K. El manejo (micros, stop y meta diaria) se eligió con 2017-2023; las cifras son de 2024 en adelante, que no se usaron para elegir. Primero van las de precio verificado. Toca una fila para ver qué falta verificar.</div>
+          </div>
+          {s.prop?.fecha && <Insignia clase="neutra">calculado el {s.prop.fecha}</Insignia>}
+        </div>
+        <Cuentas prop={s.prop} />
       </Panel>
 
       {v.temporalidades && (

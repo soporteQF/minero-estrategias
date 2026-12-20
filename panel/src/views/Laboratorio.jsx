@@ -6,6 +6,7 @@ import { Embudo, Anillo } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Cabecera, EASE } from "../ui/base";
 import { usd, num, fechaHora, nombreBonito } from "../lib/fmt";
 import { etapasBusqueda } from "./Resumen";
+import Afinado from "./Afinado";
 
 function BarraPF({ v, max = 3 }) {
   const enVista = useEnVista();
@@ -66,7 +67,16 @@ export default function Laboratorio({ datos, abrir }) {
         ))}
       </div>
 
-      <div className="selector" style={{ marginTop: 22 }}>
+      <Afinado datos={datos} />
+
+      <div className="afinado-cab" style={{ marginTop: 30, marginBottom: 14 }}>
+        <div>
+          <div className="ojo">Búsquedas desde cero</div>
+          <h2 className="afinado-tit">Estrategias nuevas, de reglas al azar</h2>
+        </div>
+      </div>
+
+      <div className="selector">
         {bs.map((x, i) => (
           <button key={x.carpeta} className={sel === i ? "on" : ""} onClick={() => setSel(i)}>
             {sel === i && <motion.div layoutId="marco-b" className="marco" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}

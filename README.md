@@ -68,6 +68,29 @@ núcleos, en unos 15 a 35 minutos. También se puede lanzar a mano en la pestañ
 6. Opcional, para programarlo: Programador de tareas de Windows -> Crear tarea básica -> Diaria -> Iniciar un
    programa -> `correr_trabajador.bat`.
 
+## Modo afinar: una estrategia, miles de variantes, una versión final
+
+`minero/afinar.py` toma una estrategia que ya funciona y prueba miles de variantes a su alrededor
+(temporalidad, parámetros de la zona de ruido, margen en ATR, lados, horario, 0 a 3 filtros extra,
+salida, stop, objetivo, trailing y límites), con evolución en islas. Para no engañarse:
+
+- La evolución solo ve 2017-2021. 2022-2023 se usa para elegir. 2024 en adelante y el papel se miran una
+  sola vez, al final, para comparar la versión final con la original.
+- Se prefiere una meseta y no un pico: cada candidata se juzga por cómo les va a 12 vecinas suyas.
+- Los filtros extra pagan un castigo por complejidad.
+- La versión final tiene que pasar las 16 pruebas, y el Sharpe deflactado cuenta todos los ensayos.
+
+Se configura en `minero.json` → `afinar` (cola de estrategias, ensayos por noche, total). Cada noche
+el trabajador hace una tanda más; cuando llega al total o la versión final deja de cambiar, pasa a la
+siguiente de la cola. En tu PC: `python -m minero.afinar --ensayos 20000` y `python -m minero.afinar --estado`.
+
+## Reglas de fondeo cada noche
+
+`minero/prop/nocturno.py` cruza cada estrategia activa con las reglas de `reglas/` (50K) y con dinero
+real: busca el manejo (micros, stop y meta diaria) con 2017-2023 y mide el resultado en 2024 en adelante.
+Se recalcula si cambia la estrategia o una regla, o cada 6 días (`minero.json` → `prop`). El panel lo
+muestra en Estrategias → "Por tipo de cuenta", con lo que no está verificado de cada firma.
+
 ## El panel web
 
 Un panel privado para ver el minero desde el navegador: https://minero-panel.vercel.app
