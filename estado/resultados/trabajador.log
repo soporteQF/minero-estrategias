@@ -42,3 +42,9 @@
 [2026-12-20 15:42:47]   gen_5170194f77 aprobada pero se parece a una activa (correlación 0.70); no entra
 [2026-12-20 15:42:48]   gen_d08baa187e aprobada pero se parece a una activa (correlación 0.68); no entra
 [2026-12-20 15:42:48] == fin del ciclo ==
+[2026-12-20 15:45:49] == ciclo del trabajador ==
+[2026-12-20 15:45:52] datos NQ: +19698 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:45:54] datos ES: +6837 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:45:55] datos YM: +6737 barras, hasta 2026-12-18 16:59:00
+[2026-12-20 15:46:00]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 49 sesiones en papel: acumulado -1029 USD (esperado 645, malo -652); caída -1574 (límite -1128)
+[2026-12-20 15:46:01] == fin del ciclo ==
