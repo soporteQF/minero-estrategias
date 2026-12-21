@@ -91,6 +91,20 @@ real: busca el manejo (micros, stop y meta diaria) con 2017-2023 y mide el resul
 Se recalcula si cambia la estrategia o una regla, o cada 6 días (`minero.json` → `prop`). El panel lo
 muestra en Estrategias → "Por tipo de cuenta", con lo que no está verificado de cada firma.
 
+## Biblioteca: todo lo aprobado, ordenado por uso
+
+`minero/biblioteca.py` guarda toda estrategia que aprueba el examen, aunque se parezca a una activa (el parecido
+solo decide qué entra al papel). Cada noche puntúa las nuevas para tres usos, con el manejo elegido en 2017-2023
+y medido en 2024 en adelante:
+
+- **Capital propio:** rendimiento anual sobre el capital que pide cada micro para que el peor año probable (95 %)
+  no caiga más del 20 % de la cuenta.
+- **Evaluación:** por firma, probabilidad de pasar; baja si la mediana tarda más de 20 sesiones.
+- **Fondeada:** por firma, USD cobrados en promedio por cuenta fondeada, sin quemar más de la mitad de las cuentas.
+
+Las muy parecidas (correlación diaria > 0,6) forman familias; la mejor de cada una la representa en cada uso.
+`python -m minero.biblioteca --importar --ranking` lo hace a mano. El panel lo muestra en la pestaña Biblioteca.
+
 ## El panel web
 
 Un panel privado para ver el minero desde el navegador: https://minero-panel.vercel.app
