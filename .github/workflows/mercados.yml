@@ -29,7 +29,7 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
       - name: Recuperar velas de cripto y forex
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             ${{ github.workspace }}/../minero_datos/raw/binance
@@ -37,11 +37,28 @@ jobs:
           key: cripto-forex-${{ github.run_id }}
           restore-keys: cripto-forex-
       - name: Bajar y armar
+        id: bajar
+        continue-on-error: true
         run: python -m minero.data.mercados ${{ inputs.simbolos }}
+      - name: Guardar lo bajado (aunque algo haya fallado)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ github.workspace }}/../minero_datos/raw/binance
+            ${{ github.workspace }}/../minero_datos/raw/dukascopy
+          key: cripto-forex-${{ github.run_id }}
       - name: Prueba rápida
         run: python scripts/probar_mercados.py ${{ inputs.simbolos }}
       - name: Publicar el almacén en la release datos-mercados
         run: |
           cd "$MINERO_DATA/store"
           gh release view datos-mercados >/dev/null 2>&1 || gh release create datos-mercados --title "Datos de mercados (no es una versión)" --notes "Velas de 1 minuto armadas por el flujo Probar mercados nuevos."
-          for s in ${{ inputs.simbolos }}; do gh release upload datos-mercados "${s}_M1.parquet" "${s}_meta.json" --clobber; done
+          for s in ${{ inputs.simbolos }}; do
+            if [ -f "${s}_M1.parquet" ]; then gh release upload datos-mercados "${s}_M1.parquet" "${s}_meta.json" --clobber; fi
+          done
+      - name: Avisar si un mercado no bajó
+        if: steps.bajar.outcome == 'failure'
+        run: |
+          echo "::error::Algún mercado no se pudo bajar; los que sí bajaron se probaron y publicaron."
+          exit 1

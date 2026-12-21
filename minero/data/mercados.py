@@ -19,6 +19,7 @@ import json
 import lzma
 import struct
 import sys
+import os
 import time
 import zipfile
 import urllib.request
@@ -36,7 +37,8 @@ DUKAS = "https://datafeed.dukascopy.com/datafeed"
 UA = {"User-Agent": "Mozilla/5.0 (minero)"}
 
 
-def _bajar(url, intentos=4):
+def _bajar(url, intentos=4, espera=1.5):
+    ult = None
     for k in range(intentos):
         try:
             req = urllib.request.Request(url, headers=UA)
@@ -45,10 +47,11 @@ def _bajar(url, intentos=4):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(1.5 * (k + 1))
-        except Exception:
-            time.sleep(1.5 * (k + 1))
-    raise RuntimeError(f"no se pudo bajar {url}")
+            ult = f"HTTP {e.code}"
+        except Exception as e:
+            ult = f"{type(e).__name__}: {e}"
+        time.sleep(espera * (k + 1) ** 2)
+    raise RuntimeError(f"no se pudo bajar {url} ({ult})")
 
 
 # ---------------------------------------------------------------- Binance
@@ -131,16 +134,28 @@ def descargar_dukascopy(sym, log=print, desde=date(2017, 1, 1)):
         if not p.exists() or (date.today() - d).days <= 2:
             pend.append((d, p))
 
+    fallos = []
+
     def uno(t):
         d, p = t
         url = f"{DUKAS}/{sym}/{d.year}/{d.month - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
-        b = _bajar(url)
+        try:
+            b = _bajar(url, intentos=5, espera=2.0)
+        except RuntimeError as e:
+            # no se escribe nada: el día se vuelve a pedir en la próxima corrida
+            fallos.append(str(e))
+            return 0
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b or b"")
         return 1 if b else 0
-    with ThreadPoolExecutor(16) as ex:
+    # Dukascopy corta si se le pide mucho a la vez: pocos hilos
+    with ThreadPoolExecutor(int(os.environ.get("MINERO_HILOS_DUKAS", "4"))) as ex:
         n = sum(ex.map(uno, pend))
-    log(f"  {sym}: {n} días nuevos de Dukascopy ({len(pend)} pedidos)")
+    log(f"  {sym}: {n} días nuevos de Dukascopy ({len(pend)} pedidos, {len(fallos)} fallaron)")
+    if fallos:
+        log(f"    ejemplo de fallo: {fallos[0]}")
+    if pend and len(fallos) > 0.2 * len(pend):
+        raise RuntimeError(f"{sym}: Dukascopy no respondió en {len(fallos)} de {len(pend)} días")
     return n
 
 
@@ -212,7 +227,14 @@ def actualizar(sym, log=print):
 
 
 if __name__ == "__main__":
+    malos = []
     for sym in (sys.argv[1:] or ["BTC", "ETH", "EURUSD", "GBPUSD", "USDJPY"]):
         t0 = time.time()
-        r = actualizar(sym)
-        print(sym, r, f"{time.time() - t0:.0f} s", flush=True)
+        try:
+            r = actualizar(sym)
+            print(sym, r, f"{time.time() - t0:.0f} s", flush=True)
+        except Exception as e:
+            malos.append(sym)
+            print(f"{sym}: falló ({e})", flush=True)
+    if malos:
+        sys.exit(f"sin datos nuevos para: {', '.join(malos)}")

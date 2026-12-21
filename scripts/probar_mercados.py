@@ -12,7 +12,10 @@ from minero import profiles
 
 p = profiles.cargar("dinero_real")
 base = json.load(open("strategies/zona_de_ruido_A.json"))
+from minero.config import STORE_DIR
 for sym in sys.argv[1:]:
+    if not (STORE_DIR / f"{sym}_M1.parquet").exists():
+        print(f"== {sym}: sin datos, se salta"); continue
     d = m1(sym)
     ses = sesiones(sym)
     por_dia = d.groupby("tday").size()
