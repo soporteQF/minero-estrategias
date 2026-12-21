@@ -91,3 +91,39 @@
 [2026-12-20 19:08:42] Tanda lista: 2008 ensayos nuevos (10131 en total) en 197 s
 [2026-12-20 19:08:42] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (260 KB) en 0 s
 [2026-12-20 19:08:42] == fin del ciclo ==
+[2026-12-21 07:48:02] == ciclo del trabajador ==
+[2026-12-21 07:48:08] datos NQ: +20206 barras, hasta 2026-12-21 02:38:00
+[2026-12-21 07:48:11] datos ES: +7345 barras, hasta 2026-12-21 02:38:00
+[2026-12-21 07:48:13] datos YM: +7232 barras, hasta 2026-12-21 02:37:00
+[2026-12-21 07:48:18]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 49 sesiones en papel: acumulado -1035 USD (esperado 645, malo -652); caída -1584 (límite -1128)
+[2026-12-21 07:48:18] reglas de fondeo
+[2026-12-21 07:48:18] prop: 0 estrategias recalculadas
+[2026-12-21 07:48:18] búsqueda nocturna
+[2026-12-21 07:49:38]   gen_1ebbb9203b aprobada pero se parece a una activa (correlación 0.78); no entra
+[2026-12-21 07:49:38]   gen_fb56540461 aprobada pero se parece a una activa (correlación 0.63); no entra
+[2026-12-21 07:49:38]   gen_6e0093dc31 aprobada pero se parece a una activa (correlación 0.83); no entra
+[2026-12-21 07:49:39]   gen_20522835a7 aprobada pero se parece a una activa (correlación 0.82); no entra
+[2026-12-21 07:49:39]   gen_8f664cc1d1 aprobada pero se parece a una activa (correlación 1.00); no entra
+[2026-12-21 07:49:39]   gen_b167dd8c9a aprobada pero se parece a una activa (correlación 1.00); no entra
+[2026-12-21 07:49:39]   gen_423fdf74ae aprobada pero se parece a una activa (correlación 0.66); no entra
+[2026-12-21 07:49:39]   gen_a4d7a23512 aprobada pero se parece a una activa (correlación 1.00); no entra
+[2026-12-21 07:49:39]   gen_220c7307f4 aprobada pero se parece a una activa (correlación 0.90); no entra
+[2026-12-21 07:49:39]   gen_044ab9489d aprobada pero se parece a una activa (correlación 0.64); no entra
+[2026-12-21 07:49:39]   gen_f06100b4b6 aprobada pero se parece a una activa (correlación 0.65); no entra
+[2026-12-21 07:49:39]   gen_87badcb7b9 aprobada pero se parece a una activa (correlación 0.89); no entra
+[2026-12-21 07:49:39]   gen_569b3360df aprobada pero se parece a una activa (correlación 0.89); no entra
+[2026-12-21 07:49:39]   gen_e77b7d48bf aprobada pero se parece a una activa (correlación 0.64); no entra
+[2026-12-21 07:49:39]   gen_2b1c19d036 aprobada pero se parece a una activa (correlación 0.65); no entra
+[2026-12-21 07:49:39] afinar
+[2026-12-21 07:49:39] Afinando zona_de_ruido_A: 10131 ensayos previos; esta tanda: 2000
+[2026-12-21 07:50:10]   gen 5: 635 ensayos nuevos, mejor puntaje en 2017-2021 5.125 (PF 1.338), 31 s
+[2026-12-21 07:50:40]   gen 10: 1266 ensayos nuevos, mejor puntaje en 2017-2021 5.190 (PF 1.342), 62 s
+[2026-12-21 07:51:06]   gen 15: 1801 ensayos nuevos, mejor puntaje en 2017-2021 5.190 (PF 1.342), 87 s
+[2026-12-21 07:51:20]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-21 07:51:20]   la original: meseta 2.66 en 2022-2023, vecinas rentables 100 %
+[2026-12-21 07:51:46]   candidata 569b94c4a4: meseta 4.86, vecinas rentables 100 %, examen 16/16
+[2026-12-21 07:51:49]   FINAL 569b94c4a4: entradas de 10:00 a 15:29; cierre a las 15:30; objetivo a 4,25 veces el riesgo; sale tras 12 velas
+[2026-12-21 07:51:49]   Sharpe deflactado con 13964 ensayos: 0.816 | PBO del lote: 0.5857142857142857
+[2026-12-21 07:51:49] Tanda lista: 2033 ensayos nuevos (12164 en total) en 130 s
+[2026-12-21 07:51:50] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (271 KB) en 0 s
+[2026-12-21 07:51:50] == fin del ciclo ==
