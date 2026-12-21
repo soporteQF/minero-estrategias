@@ -24,9 +24,16 @@ function colorFam(f) {
   return COLOR_FAM[(n - 1) % COLOR_FAM.length];
 }
 
+// "FTMO FTMO Challenge 2-Step 50K (CFD)" -> "Challenge 2-Step 50K"; "Combine 50K -> Express Funded" -> "Combine 50K"
+function prog(f) {
+  let p = (f.programa || "").replace(/\s*->.*$/, "").replace(/\s*\([^)]*\)/g, "").trim();
+  if (p.toLowerCase().startsWith((f.firma || "").toLowerCase())) p = p.slice(f.firma.length).trim();
+  return p;
+}
+
 function firmasDe(items) {
   const m = new Map();
-  items.forEach((x) => (x.usos?.firmas || []).forEach((f) => m.set(f.regla, `${f.firma} ${f.programa}`.replace(/\s+\(.*\)$/, ""))));
+  items.forEach((x) => (x.usos?.firmas || []).forEach((f) => m.set(f.regla, `${f.firma} ${prog(f)}`)));
   return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1]));
 }
 
@@ -91,7 +98,7 @@ function Podio({ filas, uso }) {
               <span className="chip-fam" style={{ "--fam": col }}>{x.familia}</span>
             </div>
             <div className="bib-carta-nombre">{nombreBonito(x.nombre)}</div>
-            <div className="dim" style={{ fontSize: 11.5 }}>{x.simbolo} · {x.tf} · {x.estado === "en biblioteca" ? "guardada" : x.estado}</div>
+            <div className="dim" style={{ fontSize: 11.5 }}>{x.simbolo} · {x.tf} · {x.estado === "en biblioteca" ? "guardada" : x.estado === "viva" ? "en papel" : x.estado}</div>
             <div className="bib-carta-cifra num">{grande}</div>
             <div className="muted" style={{ fontSize: 12 }}>{pie}</div>
           </motion.div>
@@ -149,7 +156,7 @@ export default function Biblioteca({ datos }) {
           { i: Library, t: "Guardadas", v: items.length, p: `${puntuadas} puntuadas por uso` },
           { i: Layers, t: "Familias", v: familias, p: "grupos de estrategias que se mueven parecido" },
           { i: Sparkles, t: "En papel", v: enPapel, p: "las que el trabajador sigue cada día" },
-          { i: Target, t: "Cuentas comparadas", v: firmas.length, p: "programas de 50K con reglas verificadas" },
+          { i: Target, t: "Cuentas comparadas", v: firmas.length, p: "programas de 50K con sus reglas investigadas" },
         ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
             <div className="etq"><k.i size={14} strokeWidth={1.8} />{k.t}</div>
@@ -239,7 +246,7 @@ export default function Biblioteca({ datos }) {
                           )}
                           {uso !== "real" && (
                             <>
-                              <td className="nowrap">{r.f.firma} <span className="muted">{r.f.programa.replace(/\s*\(.*\)$/, "")}</span>{r.f.mercado === "cfd" && <span style={{ marginLeft: 6 }}><Insignia clase="neutra">CFD</Insignia></span>}</td>
+                              <td className="nowrap">{r.f.firma} <span className="muted">{prog(r.f)}</span>{r.f.mercado === "cfd" && <span style={{ marginLeft: 6 }}><Insignia clase="neutra">CFD</Insignia></span>}</td>
                               {uso === "evaluacion" ? (
                                 <>
                                   <td className="der"><div className="bib-celda-barra"><Barra v={r.d.pasa_pct} max={100} color={colUso} /><span className="num">{num(r.d.pasa_pct, 0)} %</span></div></td>
@@ -316,7 +323,7 @@ function Detalle({ x }) {
           <tbody>
             {(u.firmas || []).slice().sort((a, b) => (b.evaluacion?.puntaje ?? -1) - (a.evaluacion?.puntaje ?? -1)).map((f) => (
               <tr key={f.regla}>
-                <td className="nowrap">{f.firma} <span className="muted">{f.programa.replace(/\s*\(.*\)$/, "")}</span>{f.no_verificado > 0 && <span className="warn" title="datos de la regla sin verificar"> *</span>}</td>
+                <td className="nowrap">{f.firma} <span className="muted">{prog(f)}</span>{f.no_verificado > 0 && <span className="warn" title="datos de la regla sin verificar"> *</span>}</td>
                 <td className="der num">{num(f.evaluacion?.pasa_pct, 0)} %</td>
                 <td className="der num">{num(f.evaluacion?.ses, 0)}</td>
                 <td className="der num">{f.fondeada ? usd(f.fondeada.cobrado) : "—"}</td>
