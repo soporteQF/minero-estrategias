@@ -1,0 +1,47 @@
+name: Probar mercados nuevos
+
+# Baja las velas de 1 minuto de cripto y forex, arma el almacén, corre una prueba rápida y deja los
+# archivos armados en la release "datos-mercados" (privada, como el repo) para usarlos fuera de GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      simbolos:
+        description: "Símbolos"
+        default: "BTC ETH EURUSD GBPUSD USDJPY"
+
+permissions:
+  contents: write
+
+jobs:
+  mercados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MINERO_DATA: ${{ github.workspace }}/../minero_datos
+      MINERO_PROCESOS: "2"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Recuperar velas de cripto y forex
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}/../minero_datos/raw/binance
+            ${{ github.workspace }}/../minero_datos/raw/dukascopy
+          key: cripto-forex-${{ github.run_id }}
+          restore-keys: cripto-forex-
+      - name: Bajar y armar
+        run: python -m minero.data.mercados ${{ inputs.simbolos }}
+      - name: Prueba rápida
+        run: python scripts/probar_mercados.py ${{ inputs.simbolos }}
+      - name: Publicar el almacén en la release datos-mercados
+        run: |
+          cd "$MINERO_DATA/store"
+          gh release view datos-mercados >/dev/null 2>&1 || gh release create datos-mercados --title "Datos de mercados (no es una versión)" --notes "Velas de 1 minuto armadas por el flujo Probar mercados nuevos."
+          for s in ${{ inputs.simbolos }}; do gh release upload datos-mercados "${s}_M1.parquet" "${s}_meta.json" --clobber; done

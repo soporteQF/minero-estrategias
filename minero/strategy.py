@@ -213,6 +213,14 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
     perfil = perfil or {}
     spec = SPECS[sym]
     qty = perfil.get("contratos", 1)
+    # costos: el perfil está pensado para micros de índices; en cripto y forex se usan los costos del
+    # instrumento, escalados igual que el perfil (así la prueba de costos dobles también los dobla)
+    if spec.get("clase", "indices") == "indices":
+        comm_u = perfil.get("comision", spec["comm"]); slip_t = perfil.get("slip_ticks", 1)
+    else:
+        comm_u = spec["comm"] * perfil.get("comision", 1.5) / 1.5
+        slip_t = spec.get("slip_ticks", 1) * perfil.get("slip_ticks", 1)
+    pv_ref = float(spec["nocional"]) * qty if "nocional" in spec else float(C[-1]) * spec["pv"] * qty
     args = dict(
         sig=a_m1(sig_tf, 0, np.int8), lvl=a_m1(lvl_tf, np.nan, float), etype=etype,
         valid=int(orden.get("validez", 1) * tfmin), xsig=a_m1(xs_tf, 0, np.int8),
@@ -221,8 +229,8 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
         maxbars=int(s.get("max_barras", 0) * tfmin),
         rel_start=rel(ses.get("inicio", "09:30")), rel_last=rel(ses.get("ultima_entrada", "15:30")),
         rel_flat=rel(ses.get("cierre", "15:58")), max_tr_dia=int(s.get("max_ops_dia", 1)),
-        slip=perfil.get("slip_ticks", 1) * spec["tick"], tick=spec["tick"],
-        pv_ref=float(C[-1]) * spec["pv"] * qty, comm=perfil.get("comision", spec["comm"]) * qty,
+        slip=slip_t * spec["tick"], tick=spec["tick"],
+        pv_ref=pv_ref, comm=comm_u * qty,
         day_stop=float(perfil.get("stop_dia", 0.0)), day_tgt=float(perfil.get("objetivo_dia", 0.0)),
     )
     return (O, H, L, C, mod, tday), args

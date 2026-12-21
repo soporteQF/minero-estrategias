@@ -155,9 +155,15 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
     log("== ciclo del trabajador ==")
     from .data.actualizar import actualizar
     datos = []
+    from .config import clase_de
+    from .data import mercados
     for sym in conf["datos"]["simbolos"]:
         try:
-            r = actualizar(sym, conf["datos"]["fuentes"]); datos.append(r)
+            if clase_de(sym) == "indices":
+                r = actualizar(sym, conf["datos"]["fuentes"])
+            else:
+                r = mercados.actualizar(sym, log)
+            datos.append(r)
             log(f"datos {sym}: +{r['nuevas_barras']} barras, hasta {r['hasta']}")
         except Exception as e:
             log(f"datos {sym}: error {e}")

@@ -1,6 +1,6 @@
 {
   "datos": {
-    "simbolos": ["NQ", "ES", "YM"],
+    "simbolos": ["NQ", "ES", "YM", "BTC", "ETH", "EURUSD", "GBPUSD", "USDJPY"],
     "fuentes": ["github_nqdata", "yfinance"]
   },
   "perfil": "dinero_real",

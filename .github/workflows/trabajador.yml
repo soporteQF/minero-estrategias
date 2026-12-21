@@ -45,6 +45,15 @@ jobs:
           path: ${{ github.workspace }}/../minero_datos/raw
           key: datos-crudos-v1
 
+      - name: Recuperar velas de cripto y forex
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}/../minero_datos/raw/binance
+            ${{ github.workspace }}/../minero_datos/raw/dukascopy
+          key: cripto-forex-${{ github.run_id }}
+          restore-keys: cripto-forex-
+
       - name: Descargar datos crudos (solo la primera vez)
         run: python -m minero.data.descargar
 
