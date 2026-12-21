@@ -85,7 +85,8 @@ def paso_busqueda(c, conf, log, semanal):
     from .validate import sesiones, recorte
     b = conf["busqueda"]; p = b["semanal"] if semanal else b["cada_noche"]
     # el mercado de cada noche rota según minero.json -> busqueda -> simbolos
-    rot = b.get("simbolos") or ["NQ"]
+    from .config import STORE_DIR
+    rot = [x for x in (b.get("simbolos") or ["NQ"]) if (STORE_DIR / f"{x}_M1.parquet").exists()] or ["NQ"]
     hoy = time.localtime()
     sym = rot[(hoy.tm_yday // 7 if semanal else hoy.tm_yday) % len(rot)]
     log(f"  mercado de esta búsqueda: {sym}")
