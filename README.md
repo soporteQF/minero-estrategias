@@ -108,3 +108,18 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 - Desde el 9 oct 2026: mihaixc/nq-data (NQ de Yahoo; 5 minutos de los últimos 60 días y 1 minuto de la última semana).
   Se limpian picos falsos. Las sesiones que solo tienen 5 minutos se ejecutan a 5 minutos.
 - Hueco sin datos: 15 mar - 20 jun 2024 (NQ) y mar 2024 - jun 2025 (ES). Para producción conviene Databento.
+
+### Cripto y forex
+
+- **Cripto (BTC, ETH):** velas de 1 minuto de Binance spot (`data.binance.vision`, archivos mensuales y diarios), desde ago 2017.
+- **Forex (EURUSD, GBPUSD, USDJPY):** velas de 1 minuto BID de Dukascopy, desde 2017.
+- Se bajan y arman en GitHub Actions (`python -m minero.data.mercados BTC ETH EURUSD GBPUSD USDJPY`), porque esas
+  fuentes no siempre abren desde cualquier máquina. Los archivos crudos quedan en la caché de Actions y el almacén
+  armado (`store/{SYM}_M1.parquet`) se publica en la release `datos-mercados`. El flujo "Probar mercados nuevos" lo hace a mano.
+- **Tamaño y costos:** en cripto y forex una unidad es una posición fija de $10.000. Comisión por unidad: $8 en cripto
+  (0,04 % por lado) y $0,70 en forex; deslizamiento de 1-3 ticks en cripto y 3-4 en forex (`minero/config.py`).
+- **Sesiones:** se cortan a las 18:00 de Nueva York, igual que los índices. Cripto opera los 7 días; las
+  estadísticas se anualizan con el calendario real. Señales en M5 o más, ejecución en M1, como siempre.
+- **Validación:** la prueba multi-mercado compara con los mercados de la misma clase (BTC con ETH, EURUSD con GBPUSD y USDJPY).
+- **Búsqueda:** cada noche usa un mercado de `minero.json` → `busqueda` → `simbolos`, en rotación.
+- **Fondeo:** índices se cruzan con cuentas de futuros y CFD, forex con CFD y cripto con perpetuos.
