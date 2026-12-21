@@ -223,7 +223,7 @@ export default function Resumen({ datos, colores, abrir }) {
             <tbody>
               {datos.datos.map((d) => (
                 <tr key={d.sym}>
-                  <td><b>{d.sym}</b></td>
+                  <td><b>{d.sym}</b> <span className="dim" style={{ fontSize: 11 }}>{{ indices: "índice", cripto: "cripto", forex: "forex" }[d.clase || "indices"]}</span></td>
                   <td className="num muted">{fechaHora(d.desde).split(" · ")[0]}</td>
                   <td className="num">{fechaHora(d.hasta)}</td>
                   <td className="num der muted">{num(d.filas)}</td>

@@ -21,13 +21,19 @@ def _firma(spec, ids):
     return hashlib.md5(t.encode()).hexdigest()[:12]
 
 
-def reglas_aplicables(conf):
-    excl = set(conf.get("excluir_mercados", ["perpetuos"]))
-    return [i for i in R.lista() if R.cargar(i)["mercado"] not in excl]
+# qué tipo de cuenta de fondeo sirve para cada clase de activo
+MERCADOS_POR_CLASE = {"indices": ("futuros", "cfd"), "forex": ("cfd",), "cripto": ("perpetuos",)}
+
+
+def reglas_aplicables(conf, sym="NQ"):
+    from ..config import clase_de
+    excl = set(conf.get("excluir_mercados", []))
+    sirven = set(MERCADOS_POR_CLASE.get(clase_de(sym), ("futuros", "cfd"))) - excl
+    return [i for i in R.lista() if R.cargar(i)["mercado"] in sirven]
 
 
 def calcular(spec, nombre, conf, log=print, forzar=False):
-    ids = reglas_aplicables(conf)
+    ids = reglas_aplicables(conf, spec.get("simbolo", "NQ"))
     firma = _firma(spec, ids)
     p = CARPETA / f"{nombre}_valor.json"
     if p.exists() and not forzar:

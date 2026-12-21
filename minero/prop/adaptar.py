@@ -30,8 +30,16 @@ def historial_de(estrategia: dict) -> Historial:
     from ..strategy import backtest
     from ..validate import sesiones
     from .. import profiles
-    tr = backtest(estrategia, perfil=profiles.cargar("dinero_real"))
-    return Historial(tr, sesiones(estrategia.get("simbolo", "NQ")))
+    from ..config import SPECS
+    perfil = profiles.cargar("dinero_real")
+    sym = estrategia.get("simbolo", "NQ")
+    spec = SPECS[sym]
+    if spec.get("clase", "indices") == "indices":
+        comm = perfil.get("comision", spec["comm"])
+    else:
+        comm = spec["comm"] * perfil.get("comision", 1.5) / 1.5
+    tr = backtest(estrategia, perfil=perfil)
+    return Historial(tr, sesiones(sym), comm=comm)
 
 
 def _rejilla(regla, fase, fondeada):

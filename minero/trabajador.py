@@ -81,28 +81,34 @@ def paso_papel(c, conf, log):
 def paso_busqueda(c, conf, log, semanal):
     from .pipeline import correr
     from .strategy import backtest
-    from .metrics import diario
+    from .metrics import diario_en
     from .validate import sesiones, recorte
     b = conf["busqueda"]; p = b["semanal"] if semanal else b["cada_noche"]
+    # el mercado de cada noche rota según minero.json -> busqueda -> simbolos
+    rot = b.get("simbolos") or ["NQ"]
+    hoy = time.localtime()
+    sym = rot[(hoy.tm_yday // 7 if semanal else hoy.tm_yday) % len(rot)]
+    log(f"  mercado de esta búsqueda: {sym}")
     act = reg.activas(c)
-    inicial = [json.loads(e["spec"]) for e in act]
+    # las activas siembran la evolución, llevadas al mercado de hoy
+    inicial = [dict(json.loads(e["spec"]), simbolo=sym) for e in act]
     semilla = int(time.strftime("%Y%m%d"))
     res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
-                                     b["procesos"], b["max_examen"], inicial=inicial, tfs=tuple(b["tfs"]))
+                                     b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]))
     hasta = ultimo_tday()
     perfil = profiles.cargar(conf["perfil"])
     dias = sesiones("NQ", 20170101, hasta)
-    activos_pnl = [diario(recorte(backtest(json.loads(e["spec"]), perfil=perfil), 20170101, hasta), dias) for e in act]
+    activos_pnl = [diario_en(recorte(backtest(json.loads(e["spec"]), perfil=perfil), 20170101, hasta), dias) for e in act]
     nuevas = []
     for spec, R in aprobadas:
         if len(reg.activas(c)) >= conf["max_activas"]:
             break
-        d = diario(recorte(backtest(spec, perfil=perfil), 20170101, hasta), dias)
+        d = diario_en(recorte(backtest(spec, perfil=perfil), 20170101, hasta), dias)
         corr = max([float(np.corrcoef(d.values, a.values)[0, 1]) for a in activos_pnl] or [0.0])
         if corr > conf["diversidad"]["correlacion_max"]:
             log(f"  {spec['nombre']} aprobada pero se parece a una activa (correlación {corr:.2f}); no entra")
             continue
-        eid = dar_alta(c, spec, f"búsqueda {carpeta.name}", conf["perfil"], hasta + 1,
+        eid = dar_alta(c, spec, f"búsqueda {carpeta.name}", conf["perfil"], ultimo_tday(sym) + 1,
                        validacion={k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas", "temporalidades", "embudo_basico", "robusta") if k in R})
         if eid:
             activos_pnl.append(d); nuevas.append(spec["nombre"])

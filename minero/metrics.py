@@ -9,12 +9,38 @@ def diario(tr: pd.DataFrame, dias: np.ndarray) -> pd.Series:
     return d.reindex(dias, fill_value=0.0)
 
 
+def diario_en(tr: pd.DataFrame, dias: np.ndarray) -> pd.Series:
+    """Como diario(), pero para comparar mercados con calendarios distintos (cripto opera los fines de
+    semana): cada sesión se suma a la primera sesión de 'dias' que no sea anterior a ella."""
+    dias = np.asarray(dias)
+    if len(tr) == 0:
+        return pd.Series(0.0, index=dias)
+    i = np.searchsorted(dias, tr["tday"].to_numpy(), "left")
+    ok = i < len(dias)
+    d = pd.Series(tr["pnl"].to_numpy()[ok]).groupby(dias[i[ok]]).sum()
+    return d.reindex(dias, fill_value=0.0)
+
+
 def racha_max(v):
     m = c = 0
     for x in v:
         c = c + 1 if x < 0 else 0
         m = max(m, c)
     return m
+
+
+def anios_de(dias) -> float:
+    """Años de calendario que cubren las sesiones (sirve igual para índices, forex y cripto)."""
+    dias = np.asarray(dias)
+    if len(dias) < 2:
+        return max(len(dias), 1) / 252.0
+    a = pd.Timestamp(str(int(dias[0]))); b = pd.Timestamp(str(int(dias[-1])))
+    return max((b - a).days + 1, 1) / 365.25
+
+
+def sesiones_anio(dias) -> float:
+    """Sesiones por año: ~252 en índices, ~260 en forex, ~365 en cripto."""
+    return len(dias) / anios_de(dias) if len(dias) >= 30 else 252.0
 
 
 def stats(tr: pd.DataFrame, dias: np.ndarray) -> dict:
@@ -26,7 +52,8 @@ def stats(tr: pd.DataFrame, dias: np.ndarray) -> dict:
     w = g[g > 0].sum(); l = -g[g < 0].sum()
     eq = d.cumsum().values
     dd = float((eq - np.maximum.accumulate(np.r_[0.0, eq])[1:]).min())
-    anios = len(dias) / 252.0
+    anios = anios_de(dias) if len(dias) >= 30 else len(dias) / 252.0
+    spa = sesiones_anio(dias)
     neto = float(g.sum())
     sd = d.std()
     por_anio = d.groupby(d.index // 10000).sum()
@@ -34,11 +61,11 @@ def stats(tr: pd.DataFrame, dias: np.ndarray) -> dict:
     r2 = float(np.corrcoef(t, eq)[0, 1] ** 2) if len(eq) > 2 and np.std(eq) > 0 else 0.0
     ganadores = d[d > 0]
     r = dict(
-        ops=int(n), ops_semana=round(n / max(len(dias), 1) * 5, 2), neto=round(neto, 0),
+        ops=int(n), ops_semana=round(n / max(anios * 52.18, 1e-9), 2), neto=round(neto, 0),
         neto_anual=round(neto / max(anios, 1e-9), 0), pf=round(w / l, 3) if l > 0 else np.inf,
         acierto=round(100 * (g > 0).mean(), 1), media_op=round(g.mean(), 1),
         dd=round(dd, 0), ret_dd=round(neto / max(anios, 1e-9) / abs(dd), 2) if dd < 0 else np.inf,
-        sharpe=round(d.mean() / sd * np.sqrt(252), 2) if sd > 0 else np.nan,
+        sharpe=round(d.mean() / sd * np.sqrt(spa), 2) if sd > 0 else np.nan,
         anios_pos=round(100 * (por_anio > 0).mean(), 0), r2=round(r2, 3),
         racha_dias=int(racha_max(d[d != 0].values)),
         mejor_dia_pct=round(100 * ganadores.max() / ganadores.sum(), 1) if len(ganadores) else np.nan,
@@ -58,11 +85,11 @@ def por_anio(tr, dias):
     return pd.DataFrame(out)
 
 
-def sharpe_deflactado(sr_anual, n_dias, n_pruebas, sesgo=0.0, curt=3.0, var_sr_pruebas=None):
+def sharpe_deflactado(sr_anual, n_dias, n_pruebas, sesgo=0.0, curt=3.0, var_sr_pruebas=None, periodos=252.0):
     """Sharpe deflactado (Bailey y López de Prado, 2014): probabilidad de que el Sharpe real sea > 0
     habiendo probado n_pruebas estrategias. Devuelve un valor entre 0 y 1 (>0,95 es bueno)."""
     from math import erf, sqrt, log, e
-    sr = sr_anual / np.sqrt(252)
+    sr = sr_anual / np.sqrt(periodos)
     if n_pruebas <= 1:
         sr0 = 0.0
     else:

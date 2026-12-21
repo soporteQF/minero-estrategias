@@ -195,11 +195,10 @@ def vector(fase: dict, pago: dict | None, ses_max: int) -> tuple:
 class Historial:
     """Operaciones de 1 micro agrupadas por sesión (incluye sesiones sin operar)."""
 
-    def __init__(self, tr, dias):
+    def __init__(self, tr, dias, comm=1.5):
         tr = tr.sort_values("entrada")
         den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
         ok = den.abs() > 1e-9
-        comm = 1.5
         pv_ref = float(np.median(((tr["pnl"] + comm) / den)[ok])) if ok.any() else 0.0
         self.pv_ref = pv_ref
         self.pnl = tr["pnl"].to_numpy(float)

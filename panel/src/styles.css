@@ -336,3 +336,13 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
   .g-cuentas, .detalle-cuenta { grid-template-columns: 1fr; }
   .mc-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* filtro por clase de activo */
+.filtro-clase { margin-top: 26px; display: flex; align-items: center; gap: 12px; }
+.filtro-clase .cnt { margin-left: 5px; font-size: 10.5px; color: var(--dim); }
+.filtro-clase .seg button.on .cnt { color: var(--muted); }
+.vacio-clase { margin-top: 16px; display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; }
+.vacio-clase b { font-weight: 550; }
+.vacio-clase p { margin: 6px 0 0; max-width: 62ch; line-height: 1.55; }
+.chip-mercado { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); color: var(--muted); }
+.chip-mercado i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }

@@ -71,7 +71,7 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
             (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False))
             aprobadas.append((s, R))
     pd.DataFrame(filas).to_csv(carpeta / "embudo.csv", index=False)
-    resumen_run = dict(perfil=perfil, evaluadas=n_pruebas, positivas_is=len(cand), examinadas=examinadas,
+    resumen_run = dict(perfil=perfil, simbolo=sym, evaluadas=n_pruebas, positivas_is=len(cand), examinadas=examinadas,
                        robustas=sum(1 for f in filas if f.get("robusta")), aprobadas=len(aprobadas), pbo=prob,
                        nombres_aprobadas=[s["nombre"] for s, _ in aprobadas])
     (carpeta / "resumen.json").write_text(json.dumps(resumen_run, indent=1, default=str))

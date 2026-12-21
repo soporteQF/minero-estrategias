@@ -44,10 +44,21 @@ function Regla({ icono: I, color, children }) {
   );
 }
 
+const CLASES = [
+  { v: "todas", t: "Todas" },
+  { v: "indices", t: "Índices" },
+  { v: "cripto", t: "Cripto" },
+  { v: "forex", t: "Forex" },
+];
+const NOMBRE_CLASE = { indices: "índices", cripto: "cripto", forex: "forex" };
+
 export default function Estrategias({ datos, colores, elegida, setElegida }) {
   const enVista = useEnVista();
-  const ests = datos.estrategias;
-  const s = ests.find((x) => x.nombre === elegida) || ests[0];
+  const todas = datos.estrategias;
+  const [clase, setClase] = useState("todas");
+  const cuenta = (c) => (c === "todas" ? todas.length : todas.filter((x) => (x.clase || "indices") === c).length);
+  const ests = clase === "todas" ? todas : todas.filter((x) => (x.clase || "indices") === clase);
+  const s = ests.find((x) => x.nombre === elegida) || ests[0] || todas[0];
   const [rango, setRango] = useState("todo");
   const [verOps, setVerOps] = useState(12);
   const color = colores[s.nombre];
@@ -83,10 +94,34 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
     tieneMM && { t: "En otros mercados (PF)", v: Object.entries(v.multimercado).map(([k, x]) => `${k} ${num(x.pf, 2)}`).join(" · "), c: "" },
   ].filter(Boolean);
 
+  const filtro = (
+    <div className="filtro-clase">
+      <Segmentado id="clase-est" valor={clase} onChange={setClase}
+        opciones={CLASES.map((c) => ({ v: c.v, t: <>{c.t} <span className="cnt num">{cuenta(c.v)}</span></> }))} />
+    </div>
+  );
+
+  if (!ests.length) {
+    const rot = (datos.config?.busqueda?.simbolos || []).filter((x) => (datos.datos || []).some((d) => d.sym === x && d.clase === clase));
+    return (
+      <>
+        {filtro}
+        <Panel className="vacio-clase" retraso={0.05}>
+          <Sparkles size={20} className="dim" />
+          <div>
+            <b>Todavía no hay estrategias de {NOMBRE_CLASE[clase]}.</b>
+            <p className="muted">La búsqueda de cada noche va rotando de mercado{rot.length ? ` y pasa por ${rot.join(", ")}` : ""}. Cuando una estrategia de {NOMBRE_CLASE[clase]} apruebe las 16 pruebas y no se parezca a las que ya están, aparece aquí.</p>
+          </div>
+        </Panel>
+      </>
+    );
+  }
+
   return (
     <>
+      {filtro}
       <LayoutGroup id="sel-estrategia">
-        <div className="selector" style={{ marginTop: 28 }}>
+        <div className="selector" style={{ marginTop: 14 }}>
           {ests.map((x) => {
             const ex = estadoDe(x);
             const on = x.nombre === s.nombre;
@@ -97,7 +132,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
                 <span className={`punto ${ex.punto}`} style={{ position: "relative" }} />
                 <span className="txt">
                   <b>{nombreBonito(x.nombre)}</b>
-                  <small className="num">{x.tf} · papel <span className={signoClase(ac[ac.length - 1] || 0)}>{usd(ac[ac.length - 1] || 0, { signo: true })}</span></small>
+                  <small className="num">{x.simbolo} · {x.tf} · papel <span className={signoClase(ac[ac.length - 1] || 0)}>{usd(ac[ac.length - 1] || 0, { signo: true })}</span></small>
                 </span>
                 <span style={{ width: 54, position: "relative" }}>
                   <Sparkline valores={[0, ...ac]} color={colores[x.nombre]} alto={22} relleno={false} />

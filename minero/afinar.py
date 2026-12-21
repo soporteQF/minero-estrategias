@@ -35,7 +35,7 @@ from pathlib import Path
 from .config import ESTADO_DIR
 from .generator import huella, puntaje, _init
 from .strategy import backtest, espejo
-from .metrics import stats, diario, pbo, sharpe_deflactado
+from .metrics import stats, diario, pbo, sharpe_deflactado, sesiones_anio
 from .validate import validar, sesiones, recorte, PERIODOS
 from . import profiles
 
@@ -465,7 +465,7 @@ def elegir_final(nombre_base, base, g0, ensayos, estado, perfil, perfil_nombre, 
     estado["ensayos_total_meseta"] = estado.get("ensayos_total_meseta", 0) + 12 * len(filas)
     filas.sort(key=lambda f: -(f["meseta"] * (f["vecinas_pos"] / 100)))
     # 3) Sharpe deflactado con todos los ensayos y la varianza real de sus Sharpes
-    srs = np.array([v[2].get("sharpe") or 0 for v in ensayos.values() if v[2].get("sharpe") == v[2].get("sharpe")]) / np.sqrt(252)
+    srs = np.array([v[2].get("sharpe") or 0 for v in ensayos.values() if v[2].get("sharpe") == v[2].get("sharpe")]) / np.sqrt(sesiones_anio(sesiones(sym, a, b)))
     var_sr = float(np.var(srs)) if len(srs) > 10 else None
     n_total = estado["ensayos_total"] + estado.get("ensayos_total_meseta", 0)
     # 4) examen completo de las 6 mejores mesetas, en orden; la primera que pasa las 16 pruebas es la final
@@ -484,7 +484,8 @@ def elegir_final(nombre_base, base, g0, ensayos, estado, perfil, perfil_nombre, 
         return dict(huella=None, examinadas=examinadas)
     f, s, R, tr = elegido
     # 5) recién ahora se mira el ciego y el papel, de la final y de la original
-    dsr = sharpe_deflactado(stats(recorte(tr, a, b), sesiones(sym, a, b))["sharpe"], len(sesiones(sym, a, b)), n_total, var_sr_pruebas=var_sr)
+    dsr = sharpe_deflactado(stats(recorte(tr, a, b), sesiones(sym, a, b))["sharpe"], len(sesiones(sym, a, b)), n_total, var_sr_pruebas=var_sr,
+                             periodos=sesiones_anio(sesiones(sym, a, b)))
     comp = comparar(base, s, perfil)
     M = []
     dias = sesiones(sym, a, b)

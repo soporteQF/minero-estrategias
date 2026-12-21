@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from .strategy import backtest
 from .data.store import m1
-from .metrics import stats, por_anio, diario, sharpe_deflactado
+from .metrics import stats, por_anio, diario, sharpe_deflactado, sesiones_anio
 from . import profiles
 
 PERIODOS = {"IS": (20170101, 20211231), "OOS": (20220101, 20231231), "CIEGO": (20240101, 20991231)}
@@ -376,13 +376,14 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         st2 = stats(recorte(backtest(s, perfil=p2), a, b), dias_io); R["costos_x2"] = st2
         c("Costos dobles: PF", st2["pf"], rb["costos_x2_pf_min"])
         mm = {}
-        for otro in ("ES", "YM", "NQ"):
-            if otro == sym:
+        from .config import CLASES, clase_de, STORE_DIR
+        for otro in CLASES[clase_de(sym)]:
+            if otro == sym or not (STORE_DIR / f"{otro}_M1.parquet").exists():
                 continue
             t2 = backtest(s, simbolo=otro, perfil=perfil)
             mm[otro] = stats(recorte(t2, a, b), sesiones(otro, a, b))
         R["multimercado"] = mm
-        c("Multi-mercado: PF mediano", float(np.median([m["pf"] for m in mm.values()])), rb["multimercado_pf_med_min"])
+        c("Multi-mercado: PF mediano", float(np.median([m["pf"] for m in mm.values()])) if mm else 0.0, rb["multimercado_pf_med_min"])
         wf, trs = walk_forward(s, perfil)
         R["walk_forward"] = wf
         c("Walk-forward 2020-2023: PF", wf["pf"], rb["wf_pf_min"])
@@ -403,7 +404,7 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         ventaja = sti["media_op"] - max(stb["media_op"], 0)
         c("Ventaja por operación sobre entrar siempre (USD)", round(ventaja, 1), rb.get("ventaja_base_min", 10))
         sh_io = sti["sharpe"]
-        R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas), 3)
+        R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas, periodos=sesiones_anio(dias_io)), 3)
     robusto = all(x["pasa"] for x in chk)
     R["robusta"] = robusto and embudo_ok and not rapido
     cg = R["CIEGO"]

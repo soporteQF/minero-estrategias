@@ -221,7 +221,7 @@ def _diag_num(pdias, b):
 def exportar(c=None, log=print):
     t0 = time.time()
     from .strategy import backtest
-    from .metrics import diario
+    from .metrics import diario, diario_en
     from .validate import sesiones, PERIODOS
     from .data.store import m1
     c = c or reg.conectar()
@@ -244,7 +244,8 @@ def exportar(c=None, log=print):
             log(f"panel: {e['nombre']} no se pudo simular ({ex})")
             continue
         sym = spec.get("simbolo", "NQ")
-        d = diario(tr, ses) if sym == sym_base else diario(tr, ses).fillna(0)
+        # otros mercados tienen otro calendario: cada día se lleva a la sesión de NQ que lo contiene
+        d = diario(tr, ses) if sym == sym_base else diario_en(tr, ses)
         diarios[e["nombre"]] = d
         eq = np.round(np.cumsum(d.values)).astype(int).tolist()
         papel = reg.papel(c, e["id"])
@@ -283,7 +284,8 @@ def exportar(c=None, log=print):
         anual = np.array(anual)
         hist, bordes = np.histogram(anual, bins=36)
         from .config import SPECS
-        kusd = float(m1(sym)["c"].values[-1]) * SPECS[sym]["pv"] * perfil.get("contratos", 1)
+        sp = SPECS[sym]
+        kusd = (float(sp["nocional"]) if "nocional" in sp else float(m1(sym)["c"].values[-1]) * sp["pv"]) * perfil.get("contratos", 1)
         ops = tr.copy()
         ops = ops.sort_values("entrada")
         recientes = ops.tail(30)
@@ -292,7 +294,7 @@ def exportar(c=None, log=print):
             alta=int(e["alta_tday"]), creada=e["creada"], actualizada=e["actualizada"], nota=e["nota"],
             diagnostico=diag, diagnostico_texto=diag_txt, diagnostico_num=_diag_num(pdias, json.loads(e["banda"]) if e["banda"] else None),
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
-            simbolo=sym, tf=spec.get("tf"), lados=spec.get("lados"),
+            simbolo=sym, clase=SPECS[sym].get("clase", "indices"), tf=spec.get("tf"), lados=spec.get("lados"),
             equity=eq,
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
@@ -352,11 +354,17 @@ def exportar(c=None, log=print):
     for r in c.execute("SELECT inicio, fin, resumen FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
         out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2]))
 
-    for sym in ("NQ", "ES", "YM"):
+    from .config import SPECS as _SP
+    try:
+        from .trabajador import cfg as _cfgd
+        _syms = _cfgd().get("datos", {}).get("simbolos") or list(_SP)
+    except Exception:
+        _syms = list(_SP)
+    for sym in _syms:
         p = STORE_DIR / f"{sym}_meta.json"
         if p.exists():
             mt = json.loads(p.read_text())
-            out["datos"].append(dict(sym=sym, desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
+            out["datos"].append(dict(sym=sym, clase=_SP.get(sym, {}).get("clase", "indices"), desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
                                      sesiones=mt.get("sesiones"), actualizaciones=len(mt["actualizaciones"]) if isinstance(mt.get("actualizaciones"), list) else mt.get("actualizaciones")))
     # modo afinar: estado de cada estrategia de la cola y la versión final contra la original
     out["afinar"] = []
@@ -374,7 +382,7 @@ def exportar(c=None, log=print):
                 try:
                     perfil_a = profiles.cargar(ea.get("perfil", "dinero_real"))
                     tr_a = backtest(fa["spec"], perfil=perfil_a)
-                    fa["equity"] = np.round(np.cumsum(diario(tr_a, ses).values)).astype(int).tolist()
+                    fa["equity"] = np.round(np.cumsum(diario_en(tr_a, ses).values)).astype(int).tolist()
                     fa["reglas"] = describir(fa["spec"])
                 except Exception as ex:
                     log(f"panel: afinado de {n} no se pudo simular ({ex})")

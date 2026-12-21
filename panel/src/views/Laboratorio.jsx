@@ -74,6 +74,11 @@ export default function Laboratorio({ datos, abrir }) {
           <div className="ojo">Búsquedas desde cero</div>
           <h2 className="afinado-tit">Estrategias nuevas, de reglas al azar</h2>
         </div>
+        {(bq.simbolos || []).length > 1 && (
+          <div className="muted" style={{ fontSize: 12.5, maxWidth: 420, textAlign: "right" }}>
+            Cada noche cambia de mercado: {bq.simbolos.join(" · ")}
+          </div>
+        )}
       </div>
 
       <div className="selector">
@@ -82,7 +87,7 @@ export default function Laboratorio({ datos, abrir }) {
             {sel === i && <motion.div layoutId="marco-b" className="marco" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
             <span className="txt">
               <b>Búsqueda del {fechaHora(x.fecha)}</b>
-              <small className="num">{num(x.evaluadas)} probadas · {x.aprobadas} aprobadas</small>
+              <small className="num">{x.simbolo || "NQ"} · {num(x.evaluadas)} probadas · {x.aprobadas} aprobadas</small>
             </span>
           </button>
         ))}
