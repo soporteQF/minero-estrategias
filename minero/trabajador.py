@@ -99,6 +99,13 @@ def paso_busqueda(c, conf, log, semanal):
     perfil = profiles.cargar(conf["perfil"])
     dias = sesiones("NQ", 20170101, hasta)
     activos_pnl = [diario_en(recorte(backtest(json.loads(e["spec"]), perfil=perfil), 20170101, hasta), dias) for e in act]
+    # toda aprobada queda en la biblioteca, se parezca o no a una activa; el parecido solo decide el papel
+    try:
+        from . import biblioteca
+        nb = sum(biblioteca.agregar(c, spec, R, f"búsqueda {carpeta.name}") for spec, R in aprobadas)
+        log(f"  {nb} aprobadas nuevas en la biblioteca")
+    except Exception as e:
+        log(f"  biblioteca: error al guardar ({e})")
     nuevas = []
     for spec, R in aprobadas:
         if len(reg.activas(c)) >= conf["max_activas"]:
@@ -116,7 +123,7 @@ def paso_busqueda(c, conf, log, semanal):
     return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
 
 
-def escribir_resumen(datos, papel, busqueda, conf, afin=None):
+def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None):
     hoy = time.strftime("%Y-%m-%d")
     L = [f"# Resumen del minero, {hoy}", ""]
     L.append("## Datos")
@@ -136,6 +143,8 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None):
               f"- Versión final: {f.get('huella') or 'todavía ninguna pasa las 16 pruebas'}"]
         if f.get("cambios"):
             L.append(f"- Cambios: {'; '.join(f['cambios'])}")
+    if bib:
+        L += ["", "## Biblioteca", f"- {bib['total']} estrategias guardadas, {bib['nuevas']} nuevas hoy, {bib['puntuadas']} puntuadas por uso"]
     texto = "\n".join(L)
     ia = comentar(texto, conf.get("ia"))
     if ia:
@@ -193,7 +202,14 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
             afin = paso_afinar(conf, log)
         except Exception as e:
             log(f"afinar: error {e}")
-    texto = escribir_resumen(datos, papel, busq, conf, afin)
+    bib = None
+    try:
+        from .biblioteca import paso_biblioteca
+        log("biblioteca")
+        bib = paso_biblioteca(c, conf, log=log)
+    except Exception as e:
+        log(f"biblioteca: error {e}")
+    texto = escribir_resumen(datos, papel, busq, conf, afin, bib)
     c.execute("INSERT INTO corridas (inicio, fin, resumen) VALUES (?,?,?)", (inicio, reg.ahora(), texto))
     c.commit()
     try:

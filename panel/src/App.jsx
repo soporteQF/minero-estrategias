@@ -8,6 +8,7 @@ import { EASE } from "./ui/base";
 import Resumen from "./views/Resumen";
 import Estrategias from "./views/Estrategias";
 import Laboratorio from "./views/Laboratorio";
+import Biblioteca from "./views/Biblioteca";
 import Actividad from "./views/Actividad";
 
 import { COLORES } from "./lib/colores";
@@ -15,6 +16,7 @@ import { COLORES } from "./lib/colores";
 const PESTANAS = [
   { k: "resumen", t: "Resumen" },
   { k: "estrategias", t: "Estrategias" },
+  { k: "biblioteca", t: "Biblioteca" },
   { k: "laboratorio", t: "Laboratorio" },
   { k: "actividad", t: "Actividad" },
 ];
@@ -147,6 +149,7 @@ export default function App() {
           >
             {vista === "resumen" && <Resumen {...ctx} />}
             {vista === "estrategias" && <Estrategias {...ctx} elegida={elegida} setElegida={setElegida} />}
+            {vista === "biblioteca" && <Biblioteca {...ctx} />}
             {vista === "laboratorio" && <Laboratorio {...ctx} />}
             {vista === "actividad" && <Actividad {...ctx} />}
           </motion.main>

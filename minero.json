@@ -25,6 +25,10 @@
     "nota_mercados": "Índices se prueban en futuros y CFD, forex en CFD y cripto en perpetuos.",
     "nota": "Cada noche cruza las estrategias activas con las reglas de reglas/ (50K) y con dinero real. Se recalcula si cambia la estrategia o una regla, o cada 'recalcular_dias'. Cada estrategia solo se cruza con las cuentas que sirven para su mercado (ver nota_mercados)."
   },
+  "biblioteca": {
+    "activo": true, "caminos": 1000, "por_noche": 40,
+    "nota": "Toda estrategia que aprueba queda guardada y se puntúa para capital propio, evaluación y fondeada (por firma). Las muy parecidas forman familias."
+  },
   "afinar": {
     "activo": true,
     "cola": ["zona_de_ruido_A", "ruptura_gap_ruido_M15"],

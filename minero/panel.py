@@ -366,6 +366,20 @@ def exportar(c=None, log=print):
             mt = json.loads(p.read_text())
             out["datos"].append(dict(sym=sym, clase=_SP.get(sym, {}).get("clase", "indices"), desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
                                      sesiones=mt.get("sesiones"), actualizaciones=len(mt["actualizaciones"]) if isinstance(mt.get("actualizaciones"), list) else mt.get("actualizaciones")))
+    # biblioteca: todo lo aprobado, puntuado por uso, con rankings y representantes por familia
+    try:
+        from . import biblioteca as bib
+        items = bib.listar(c)
+        for x in items:
+            try:
+                x["reglas"] = describir(x["spec"])
+            except Exception:
+                x["reglas"] = None
+            x.pop("spec", None)
+        out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
+    except Exception as ex:
+        log(f"panel: biblioteca no se pudo exportar ({ex})")
+        out["biblioteca"] = dict(items=[], rankings={})
     # modo afinar: estado de cada estrategia de la cola y la versión final contra la original
     out["afinar"] = []
     try:

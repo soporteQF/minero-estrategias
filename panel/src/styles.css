@@ -346,3 +346,51 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .vacio-clase p { margin: 6px 0 0; max-width: 62ch; line-height: 1.55; }
 .chip-mercado { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); color: var(--muted); }
 .chip-mercado i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+/* biblioteca */
+.tabla-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.nowrap { white-space: nowrap; }
+.boton-sec { font-size: 12.5px; color: var(--muted); padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); transition: all .25s var(--ease); }
+.boton-sec:hover { color: var(--text); border-color: var(--line-hi); background: var(--panel-hi); }
+.tabla.compacta td, .tabla.compacta th { padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
+.bib-controles { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 28px 0 12px; }
+.bib-usos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+.bib-usos button { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; font-size: 13.5px; color: var(--muted); transition: color .25s var(--ease); }
+.bib-usos button > svg, .bib-usos button > span { position: relative; z-index: 1; }
+.bib-usos button.on { color: var(--text); }
+.bib-uso-sel { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(180deg, rgba(139,155,255,0.18), rgba(139,155,255,0.06)); border: 1px solid rgba(139,155,255,0.3); box-shadow: 0 6px 24px -10px rgba(139,155,255,0.55); }
+.bib-toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; }
+.bib-toggle input { display: none; }
+.bib-toggle-riel { width: 34px; height: 20px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid var(--line); position: relative; transition: background .3s var(--ease); }
+.bib-toggle-riel span { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .3s var(--ease), background .3s var(--ease); }
+.bib-toggle input:checked + .bib-toggle-riel { background: rgba(46,230,166,0.2); border-color: rgba(46,230,166,0.35); }
+.bib-toggle input:checked + .bib-toggle-riel span { transform: translateX(14px); background: var(--up); }
+.bib-explica { font-size: 13px; line-height: 1.6; max-width: 86ch; margin-bottom: 14px; }
+.bib-firmas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.bib-firmas button { font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,0.015); transition: all .25s var(--ease); }
+.bib-firmas button:hover { color: var(--text); border-color: var(--line-hi); }
+.bib-firmas button.on { color: var(--text); border-color: rgba(139,155,255,0.45); background: rgba(139,155,255,0.12); }
+.bib-podio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 860px) { .bib-podio { grid-template-columns: 1fr; } }
+.bib-carta { position: relative; overflow: hidden; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
+.bib-carta.oro { border-color: color-mix(in srgb, var(--fam) 40%, transparent); box-shadow: 0 18px 50px -28px var(--fam); }
+.bib-carta-brillo { position: absolute; inset: -40% -20% auto auto; width: 70%; height: 140%; background: radial-gradient(closest-side, color-mix(in srgb, var(--fam) 22%, transparent), transparent); pointer-events: none; }
+.bib-carta-cab { display: flex; justify-content: space-between; align-items: center; position: relative; }
+.bib-puesto { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 8px; font-size: 12px; color: var(--text); background: rgba(255,255,255,0.06); }
+.bib-carta.oro .bib-puesto { color: #1a1406; background: linear-gradient(180deg, #ffd977, #f5b544); }
+.bib-carta-nombre { position: relative; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin-top: 12px; }
+.bib-carta-cifra { position: relative; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; margin-top: 14px; color: var(--fam); }
+.chip-fam { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--fam); border: 1px solid color-mix(in srgb, var(--fam) 35%, transparent); background: color-mix(in srgb, var(--fam) 10%, transparent); }
+.bib-nombre { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bib-nombre b { font-weight: 550; }
+.bib-fila { cursor: pointer; transition: background .2s var(--ease); }
+.bib-fila:hover, .bib-fila.abierta { background: rgba(255,255,255,0.025); }
+.bib-celda-barra { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.bib-celda-barra .num { min-width: 58px; text-align: right; }
+.bib-riel { width: 90px; height: 6px; border-radius: 4px; background: rgba(255,255,255,0.05); overflow: hidden; }
+.bib-barra { height: 100%; border-radius: 4px; }
+.bib-detalle > td { padding: 0 !important; background: rgba(255,255,255,0.015); }
+.bib-det { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; padding: 16px 18px 18px; }
+@media (max-width: 900px) { .bib-det { grid-template-columns: 1fr; } }
+.bib-det-tit { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.bib-reglas { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
