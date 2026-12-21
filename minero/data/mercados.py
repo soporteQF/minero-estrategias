@@ -135,9 +135,15 @@ def descargar_dukascopy(sym, log=print, desde=date(2017, 1, 1)):
             pend.append((d, p))
 
     fallos = []
+    # presupuesto de tiempo: lo que no alcance se baja en la próxima corrida (lo bajado queda guardado)
+    limite = time.time() + 60 * float(os.environ.get("MINERO_MIN_DUKAS", "0") or 1e9)
+    sin_tiempo = []
 
     def uno(t):
         d, p = t
+        if time.time() > limite:
+            sin_tiempo.append(d)
+            return 0
         url = f"{DUKAS}/{sym}/{d.year}/{d.month - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5"
         try:
             b = _bajar(url, intentos=5, espera=2.0)
@@ -151,10 +157,13 @@ def descargar_dukascopy(sym, log=print, desde=date(2017, 1, 1)):
     # Dukascopy corta si se le pide mucho a la vez: pocos hilos
     with ThreadPoolExecutor(int(os.environ.get("MINERO_HILOS_DUKAS", "4"))) as ex:
         n = sum(ex.map(uno, pend))
-    log(f"  {sym}: {n} días nuevos de Dukascopy ({len(pend)} pedidos, {len(fallos)} fallaron)")
+    log(f"  {sym}: {n} días nuevos de Dukascopy ({len(pend)} pedidos, {len(fallos)} fallaron, {len(sin_tiempo)} quedan para la próxima)")
     if fallos:
         log(f"    ejemplo de fallo: {fallos[0]}")
-    if pend and len(fallos) > 0.2 * len(pend):
+    if sin_tiempo:
+        raise RuntimeError(f"{sym}: faltan {len(sin_tiempo)} días de Dukascopy; se siguen bajando en la próxima corrida")
+    hechos = len(pend) - len(sin_tiempo)
+    if hechos and len(fallos) > 0.2 * hechos:
         raise RuntimeError(f"{sym}: Dukascopy no respondió en {len(fallos)} de {len(pend)} días")
     return n
 

@@ -15,10 +15,12 @@ permissions:
 jobs:
   mercados:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     env:
       MINERO_DATA: ${{ github.workspace }}/../minero_datos
       MINERO_PROCESOS: "2"
+      MINERO_MIN_DUKAS: "60"
+      MINERO_HILOS_DUKAS: "8"
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

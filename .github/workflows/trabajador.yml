@@ -28,6 +28,7 @@ jobs:
     env:
       MINERO_DATA: ${{ github.workspace }}/../minero_datos
       MINERO_PROCESOS: "2"
+      MINERO_MIN_DUKAS: "8"
     steps:
       - uses: actions/checkout@v4
 
