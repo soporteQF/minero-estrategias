@@ -71,7 +71,8 @@ export default function Resumen({ datos, colores, abrir }) {
   const [ocultas, setOcultas] = useState({});
   const ests = datos.estrategias;
   const activas = ests.filter((s) => s.estado !== "retirada");
-  const vivas = activas.filter((s) => s.estado === "viva" && s.diagnostico !== "alerta").length;
+  const listas = activas.filter((s) => etapaDe(s) >= 3 && s.diagnostico !== "alerta").length;
+  const mercadosAct = [...new Set(activas.map((s) => s.simbolo).filter(Boolean))].join(" y ");
   const enAlerta = activas.filter((s) => s.diagnostico === "alerta");
   const cart = datos.cartera;
   const papelCart = cart ? acumular(cart.papel.map((p) => p[1])) : [];
@@ -104,7 +105,7 @@ export default function Resumen({ datos, colores, abrir }) {
     { i: Wallet, t: "En papel desde " + fecha(papelDesde, false), v: papelTot, tipo: "usd", signo: true, clase: signoClase(papelTot), spark: [0, ...papelCart], pie: `${activas.length} estrategias, 1 MNQ cada una` },
     { i: Activity, t: "Cartera en 10 años (simulada)", v: cart?.stats.neto, tipo: "usd", spark: muestreo(cart?.equity, 90), pie: `PF ${num(cart?.stats.pf, 2)} · Sharpe ${num(cart?.stats.sharpe, 2)}` },
     { i: TrendingDown, t: "Peor caída de la cartera", v: cart?.stats.dd, tipo: "usd", clase: "down", pie: "desde un máximo, en dinero" },
-    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <><span className="up">{vivas} vivas</span>{enAlerta.length > 0 && <> · <span className="warn">{enAlerta.length} en alerta</span></>}</> },
+    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <><span className="up">{listas} {listas === 1 ? "lista" : "listas"} para 1 micro</span>{enAlerta.length > 0 && <> · <span className="warn">{enAlerta.length} en alerta</span></>}</> },
     { i: FlaskConical, t: "Estrategias probadas", v: evaluadas, tipo: "num", pie: `${num(aprobadas)} aprobadas en ${datos.busquedas.length} búsquedas` },
   ];
 
@@ -113,7 +114,7 @@ export default function Resumen({ datos, colores, abrir }) {
       <Cabecera
         ojo={`Resumen · datos hasta ${fecha(fin)}`}
         titulo={<span className="grad">El minero, de un vistazo</span>}
-        texto={`${activas.length} estrategias en papel sobre NQ: ${vivas} vivas${enAlerta.length ? ` y ${enAlerta.length} en alerta` : ""}. Todo lo que ves sale de la última corrida del trabajador.`}
+        texto={`${activas.length} estrategias en papel${mercadosAct ? ` sobre ${mercadosAct}` : ""}: ${listas} ${listas === 1 ? "lista" : "listas"} para 1 micro${enAlerta.length ? ` y ${enAlerta.length} en alerta` : ""}. Todo lo que ves sale de la última corrida del trabajador.`}
       />
 
       {enAlerta.map((s) => (
