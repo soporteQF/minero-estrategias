@@ -134,10 +134,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .g-kpi { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .g-2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .g-2b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.g-cart { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1100px) {
   .g-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .g-2, .g-2b, .g-3 { grid-template-columns: 1fr; }
+  .g-2, .g-2b, .g-3, .g-cart { grid-template-columns: 1fr; }
   .pestanas { margin-left: 0; }
   .barra { flex-wrap: wrap; }
 }

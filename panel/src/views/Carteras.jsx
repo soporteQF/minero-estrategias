@@ -81,7 +81,7 @@ export default function Carteras({ datos, colores, abrir }) {
         <motion.div key={k.uso} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}>
           <div className="muted bib-explica">{EXPLICA[k.uso]}</div>
 
-          <div className="rejilla g-2">
+          <div className="rejilla g-2 g-cart">
             <Panel>
               <div className="panel-cab">
                 <div>

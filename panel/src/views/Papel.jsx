@@ -21,6 +21,8 @@ function origenCorto(o) {
   if (!o) return "";
   const m = o.match(/familia (F\d+) para (.+)$/);
   if (m) return `${m[1]} · ${m[2]}`;
+  const b = o.match(/busqueda_(\d{4})(\d{2})(\d{2})/);
+  if (b) return `búsqueda del ${fecha(Number(b[1] + b[2] + b[3]), false)}`;
   return o.length > 40 ? o.slice(0, 40) + "…" : o;
 }
 

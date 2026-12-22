@@ -153,7 +153,7 @@ def paso_cartera(c, conf, log=print):
                 break
             sel.append(n); v0 = v
         r = firma_eval(sel, rg, uso); r1 = firma_eval([mejor_n], rg, uso)
-        out["carteras"].append(dict(uso=uso, estrategias=sel, regla=rg["id"], firma=f"{rg['firma']} {rg['programa']}",
+        out["carteras"].append(dict(uso=uso, estrategias=sel, regla=rg["id"], firma=(rg["programa"] if rg["programa"].lower().startswith(rg["firma"].lower()) else f"{rg['firma']} {rg['programa']}"),
                                     combinada=r.get(uso), mejor_sola=dict(nombre=mejor_n, resultado=r1.get(uso)),
                                     correlacion_max=round(float(max([corr.loc[a, b] for a in sel for b in sel if a != b] or [0])), 2)))
         log(f"  cartera {uso}: {', '.join(sel)} en {rg['id']}")
