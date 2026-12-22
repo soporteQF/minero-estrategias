@@ -207,7 +207,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           { t: "En papel", v: papelTot, tipo: "usd", signo: true, c: signoClase(papelTot), p: `${s.papel.length} sesiones · ${opsPapel} operaciones` },
           { t: "Neto histórico", v: s.stats.neto, tipo: "usd", p: `${num(s.ops_total)} operaciones desde 2016` },
           { t: "Factor de beneficio", v: s.stats.pf, tipo: "num", d: 2, p: "ganancias entre pérdidas" },
-          { t: "Sharpe anual", v: s.stats.sharpe, tipo: "num", d: 2, p: v.sharpe_deflactado !== undefined ? `deflactado ${num(v.sharpe_deflactado, 2)}: probabilidad de que la ventaja sea real` : `${num(s.stats.dias_pos, 0)}% de días con operación en verde` },
+          { t: "Sharpe anual", v: s.stats.sharpe, tipo: "num", d: 2, p: v.sharpe_deflactado !== undefined ? `deflactado ${num(v.sharpe_deflactado, 2)}` : `${num(s.stats.dias_pos, 0)}% de días con operación en verde` },
           { t: "Peor caída", v: s.stats.dd, tipo: "usd", c: "down", p: "desde un máximo, en 10 años" },
         ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
