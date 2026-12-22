@@ -524,7 +524,7 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 
 /* ---------- encabezado sin saltos ---------- */
 .pestana { white-space: nowrap; }
-@media (max-width: 1560px) { .pastilla-hace { display: none; } }
+.pastilla-hace { display: none; }
 @media (max-width: 1440px) { .ticker-spark { display: none; } .barra { gap: 16px; } .pestanas { margin-left: 4px; } .pestana { padding: 7px 12px; } }
 @media (max-width: 1260px) { .marca small { display: none; } .ticker { display: none; } }
 
