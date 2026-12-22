@@ -58,7 +58,7 @@ GRILLA = {
     "inicio": ["09:30", "09:45", "10:00", "10:30", "11:00"],
     "ultima": ["11:00", "12:00", "13:00", "14:00", "15:00", "15:29"],
     "cierre": ["14:00", "15:00", "15:30", "15:45", "15:59"],
-    "salida": ["banda_o_vwap", "banda", "vwap", "ema", "ninguna"],
+    "salida": ["banda_o_vwap", "banda", "vwap", "ema", "ninguna", "extremo", "nivel_previo"],
     "salida_ema": [9, 20, 50],
     "stop_tipo": ["pts", "atr"],
     "stop_pts": list(range(30, 205, 5)),
@@ -82,10 +82,19 @@ FILTROS = {   # tipo -> (parámetros con su grilla, es direccional)
     "rsi": ({"n": [5, 9, 14, 21], "v": [50, 55, 60, 65]}, True),
     "rango": ({"v": rango(1.0, 3.0, 0.25)}, False),
     "dia": ({"d": [0, 1, 2, 3, 4]}, False),
+    # rango estadístico del día y niveles de revisita
+    "no_tarde": ({"v": [50, 60, 70, 80, 90], "look": [10, 20, 40]}, False),
+    "min_hecho": ({"v": [0.5, 0.6, 0.7, 0.8], "look": [120, 250]}, True),
+    "max_abierto": ({"v": [0.3, 0.4, 0.5], "look": [120, 250]}, True),
+    "espacio": ({"m": [0.2, 0.5, 1.0], "look": [10, 20, 40]}, True),
+    "revisita": ({"nivel": ["pdh", "pwh", "onh"], "v": [0.4, 0.5, 0.6, 0.7], "look": [120, 250]}, True),
 }
 NOMBRE_FILTRO = {"gap": "gap a favor", "vwap": "cierre del lado bueno del VWAP", "vwaps": "VWAP de la sesión sobre el de 24 h",
                  "ema": "cruce de medias a favor", "onh": "cierre fuera del rango nocturno", "pdh": "cierre fuera del rango de ayer",
-                 "roc": "momentum a favor", "rsi": "RSI a favor", "rango": "vela no demasiado grande", "dia": "sin operar un día de la semana"}
+                 "roc": "momentum a favor", "rsi": "RSI a favor", "rango": "vela no demasiado grande", "dia": "sin operar un día de la semana",
+                 "no_tarde": "no entrar si el día ya recorrió mucho de su rango típico",
+                 "min_hecho": "el mínimo del día probablemente ya se hizo", "max_abierto": "el máximo del día probablemente no se hizo",
+                 "espacio": "queda recorrido hasta el extremo proyectado", "revisita": "nivel previo que suele volver a tocarse"}
 
 
 def cond_filtro(f):
@@ -110,6 +119,16 @@ def cond_filtro(f):
         return {"lt": [{"i": "range_atr"}, {"v": f["v"]}]}
     if t == "dia":
         return {"no": {"dia": [f["d"]]}}
+    if t == "no_tarde":
+        return {"lt": [{"i": "rango_pct", "look": f["look"]}, {"v": f["v"]}]}
+    if t == "min_hecho":
+        return {"gt": [{"i": "p_min", "look": f["look"]}, {"v": f["v"]}]}
+    if t == "max_abierto":
+        return {"lt": [{"i": "p_max", "look": f["look"]}, {"v": f["v"]}]}
+    if t == "espacio":
+        return {"lt": [{"i": "close"}, {"i": "ext_up", "look": f["look"]}], "atr": f["m"]}
+    if t == "revisita":
+        return {"gt": [{"i": "rev_up", "nivel": f["nivel"], "look": f["look"]}, {"v": f["v"]}]}
     raise ValueError(t)
 
 
@@ -142,6 +161,10 @@ def a_estrategia(g, base):
         s["salida_larga"] = {"lt": [{"i": "close"}, {"i": "vwap"}]}
     elif g["salida"] == "ema":
         s["salida_larga"] = {"xb": [{"i": "close"}, {"i": "ema", "n": int(g["salida_ema"])}]}
+    elif g["salida"] == "extremo":       # sale al llegar al extremo proyectado del día
+        s["salida_larga"] = {"gt": [{"i": "close"}, {"i": "ext_up", "look": 20}]}
+    elif g["salida"] == "nivel_previo":  # sale al tocar el máximo de ayer
+        s["salida_larga"] = {"xa": [{"i": "high"}, {"i": "pdh"}]}
     if g["obj"] > 0:
         s["objetivo"] = {"r": g["obj"]}
     if g["tr_act"] > 0:
@@ -317,7 +340,8 @@ def describir_genes(g, g0):
             c.append(f"sin el filtro {NOMBRE_FILTRO[f['tipo']]}")
     if g["salida"] != g0["salida"]:
         c.append({"banda_o_vwap": "sale al volver a la zona o cruzar el VWAP", "banda": "sale al volver a la zona de ruido",
-                  "vwap": "sale al cruzar el VWAP", "ema": f"sale al cruzar la media de {g['salida_ema']}", "ninguna": "sin salida por regla"}[g["salida"]])
+                  "vwap": "sale al cruzar el VWAP", "ema": f"sale al cruzar la media de {g['salida_ema']}", "ninguna": "sin salida por regla",
+                  "extremo": "sale al llegar al extremo proyectado del día", "nivel_previo": "sale al tocar el máximo de ayer"}[g["salida"]])
     sg = (g["stop_tipo"], g["stop_pts"] if g["stop_tipo"] == "pts" else g["stop_atr"])
     s0 = (g0["stop_tipo"], g0["stop_pts"] if g0["stop_tipo"] == "pts" else g0["stop_atr"])
     if sg != s0:

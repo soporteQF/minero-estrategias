@@ -30,7 +30,9 @@ from .engine import correr
 
 ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "donch_lo": "donch_hi",
           "bb_up": "bb_dn", "bb_dn": "bb_up", "pdh": "pdl", "pdl": "pdh", "onh": "onl", "onl": "onh",
-          "noise_up": "noise_dn", "noise_dn": "noise_up", "high": "low", "low": "high"}
+          "noise_up": "noise_dn", "noise_dn": "noise_up", "high": "low", "low": "high",
+          "ext_up": "ext_dn", "ext_dn": "ext_up", "p_max": "p_min", "p_min": "p_max",
+          "rev_up": "rev_dn", "rev_dn": "rev_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
 OSC_0 = {"roc", "body"}          # centrados en 0: el espejo de x es -x
 
@@ -54,6 +56,8 @@ def espejo(c):
     if "i" in c:
         if c["i"] in ESPEJO:
             c["i"] = ESPEJO[c["i"]]
+        if isinstance(c.get("nivel"), str) and c["nivel"] in ESPEJO:   # rev_up sobre pdh -> rev_dn sobre pdl
+            c["nivel"] = ESPEJO[c["nivel"]]
         return c
     for op_a, op_b in (("gt", "lt"), ("xa", "xb")):
         for a, b in ((op_a, op_b), (op_b, op_a)):

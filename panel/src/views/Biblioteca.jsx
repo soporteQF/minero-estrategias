@@ -233,6 +233,7 @@ export default function Biblioteca({ datos }) {
                               <span className="chip-fam" style={{ "--fam": col }}>{x.familia}</span>
                               <b>{nombreBonito(x.nombre)}</b>
                               {x.estado !== "en biblioteca" && <Insignia clase={x.estado}>{x.estado === "viva" ? "en papel" : x.estado}</Insignia>}
+                              {(x.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
                             </div>
                             <div className="dim" style={{ fontSize: 11, marginTop: 2 }}>{x.simbolo} · {x.tf} · {x.resumen?.pruebas || "—"} pruebas</div>
                           </td>

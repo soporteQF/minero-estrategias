@@ -166,6 +166,176 @@ def _ruido(c, tday, mod, tf, rth_open, pdc, k, look):
     return up, dn
 
 
+# ---------------------------------------------------------------- rango estadístico del día y niveles de revisita
+# Todo usa solo días ya cerrados (ventana móvil) y lo visto hasta el cierre de la barra actual.
+
+@nb.njit(cache=True)
+def _dia_rango(h, l, tday, look):
+    """Máximo y mínimo del día hasta la barra actual (el día empieza a las 18:00 de Nueva York) y rango
+    típico: mediana del rango completo de los 'look' días anteriores."""
+    n = len(h)
+    dh = np.full(n, np.nan); dl = np.full(n, np.nan); rt = np.full(n, np.nan)
+    hist = np.full(look, np.nan); pos = 0; lleno = 0
+    dia = -1; hh = np.nan; ll = np.nan; tip = np.nan
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1 and not np.isnan(hh):
+                hist[pos % look] = hh - ll; pos += 1; lleno = min(lleno + 1, look)
+                if lleno >= look // 2:
+                    tip = np.median(hist[:lleno]) if lleno < look else np.median(hist)
+            dia = tday[i]; hh = np.nan; ll = np.nan
+        hh = h[i] if np.isnan(hh) else max(hh, h[i])
+        ll = l[i] if np.isnan(ll) else min(ll, l[i])
+        dh[i] = hh; dl[i] = ll; rt[i] = tip
+    return dh, dl, rt
+
+
+@nb.njit(cache=True)
+def _cubo_pct(p):
+    if p < 50:
+        return 0
+    if p < 80:
+        return 1
+    if p < 110:
+        return 2
+    return 3
+
+
+@nb.njit(cache=True)
+def _prob_extremo(h, l, tday, rel, dh, dl, rt, look):
+    """Probabilidad de que el máximo (y el mínimo) del día ya esté hecho, según la hora y cuánto del rango
+    típico ya se recorrió, medida en los 'look' días anteriores. Devuelve (p_max, p_min)."""
+    n = len(h)
+    pmax = np.full(n, np.nan); pmin = np.full(n, np.nan)
+    H = 24
+    hc = np.full((look, H), -1); hmx = np.zeros((look, H), np.bool_); hmn = np.zeros((look, H), np.bool_)
+    pos = 0; lleno = 0
+    # foto de hoy al final de cada hora: cubo y máximo/mínimo que había en ese momento
+    hoy_c = np.full(H, -1); hoy_dh = np.full(H, np.nan); hoy_dl = np.full(H, np.nan)
+    dia = -1; fin_h = np.nan; fin_l = np.nan
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1:
+                k = pos % look
+                for j in range(H):
+                    hc[k, j] = hoy_c[j]
+                    hmx[k, j] = hoy_c[j] >= 0 and hoy_dh[j] >= fin_h
+                    hmn[k, j] = hoy_c[j] >= 0 and hoy_dl[j] <= fin_l
+                pos += 1; lleno = min(lleno + 1, look)
+            dia = tday[i]
+            for j in range(H):
+                hoy_c[j] = -1; hoy_dh[j] = np.nan; hoy_dl[j] = np.nan
+        fin_h = dh[i]; fin_l = dl[i]
+        if np.isnan(rt[i]) or rt[i] <= 0:
+            continue
+        hr = rel[i] // 60
+        cb = _cubo_pct(100.0 * (dh[i] - dl[i]) / rt[i])
+        hoy_c[hr] = cb; hoy_dh[hr] = dh[i]; hoy_dl[hr] = dl[i]
+        if lleno < 30:
+            continue
+        tot = 0; mx = 0; mn = 0
+        for k in range(lleno):
+            if hc[k, hr] == cb:
+                tot += 1
+                if hmx[k, hr]:
+                    mx += 1
+                if hmn[k, hr]:
+                    mn += 1
+        if tot < 8:       # pocos casos con ese cubo: se usa solo la hora
+            tot = 0; mx = 0; mn = 0
+            for k in range(lleno):
+                if hc[k, hr] >= 0:
+                    tot += 1
+                    if hmx[k, hr]:
+                        mx += 1
+                    if hmn[k, hr]:
+                        mn += 1
+        if tot >= 8:
+            pmax[i] = mx / tot; pmin[i] = mn / tot
+    return pmax, pmin
+
+
+@nb.njit(cache=True)
+def _cubo_dist(d):
+    if d < 0.15:
+        return 0
+    if d < 0.3:
+        return 1
+    if d < 0.6:
+        return 2
+    if d < 1.0:
+        return 3
+    return 4
+
+
+@nb.njit(cache=True)
+def _revisita(h, l, c, tday, rel, lvl, rt, look, arriba):
+    """Probabilidad de que el precio toque 'lvl' más tarde en el día, si todavía no lo tocó, según la hora y
+    la distancia en rangos típicos, medida en los 'look' días anteriores. NaN si ya lo tocó hoy."""
+    n = len(c)
+    out = np.full(n, np.nan)
+    H = 24
+    hc = np.full((look, H), -1); ht = np.zeros((look, H), np.bool_)
+    pos = 0; lleno = 0
+    hoy_c = np.full(H, -1); tocado = False
+    dia = -1
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1:
+                k = pos % look
+                for j in range(H):
+                    hc[k, j] = hoy_c[j]
+                    ht[k, j] = hoy_c[j] >= 0 and tocado   # no tocado en esa hora y tocado al final = revisita
+                pos += 1; lleno = min(lleno + 1, look)
+            dia = tday[i]; tocado = False
+            for j in range(H):
+                hoy_c[j] = -1
+        if np.isnan(lvl[i]) or np.isnan(rt[i]) or rt[i] <= 0:
+            continue
+        if arriba:
+            toca = h[i] >= lvl[i]
+        else:
+            toca = l[i] <= lvl[i]
+        hr = rel[i] // 60
+        if toca:
+            tocado = True
+            hoy_c[hr] = -1
+            continue
+        if tocado:
+            continue
+        d = (lvl[i] - c[i]) / rt[i] if arriba else (c[i] - lvl[i]) / rt[i]
+        cb = _cubo_dist(d)
+        hoy_c[hr] = cb
+        if lleno < 30:
+            continue
+        tot = 0; si = 0
+        for k in range(lleno):
+            if hc[k, hr] == cb:
+                tot += 1
+                if ht[k, hr]:
+                    si += 1
+        if tot >= 8:
+            out[i] = si / tot
+    return out
+
+
+@nb.njit(cache=True)
+def _semana_previa(h, l, semana):
+    """Máximo y mínimo de la semana anterior (semanas por fecha de sesión)."""
+    n = len(h)
+    pwh = np.full(n, np.nan); pwl = np.full(n, np.nan)
+    actual = -1; hh = np.nan; ll = np.nan; ant_h = np.nan; ant_l = np.nan
+    for i in range(n):
+        if semana[i] != actual:
+            if actual != -1:
+                ant_h = hh; ant_l = ll
+            actual = semana[i]; hh = np.nan; ll = np.nan
+        hh = h[i] if np.isnan(hh) else max(hh, h[i])
+        ll = l[i] if np.isnan(ll) else min(ll, l[i])
+        pwh[i] = ant_h; pwl[i] = ant_l
+    return pwh, pwl
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras."""
     def __init__(self, b):
@@ -223,6 +393,40 @@ class Indicadores:
             up, dn = _ruido(b.c.astype(float), b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, ap, pdc,
                             float(p.get("k", 1.0)), int(p.get("look", 14)))
             return up if nombre == "noise_up" else dn
+        # rango estadístico del día
+        if nombre in ("dia_h", "dia_l", "rango_tip"):
+            r = _dia_rango(b.h.astype(float), b.l.astype(float), b.tday.astype(np.int64), int(p.get("look", 20)))
+            return r[("dia_h", "dia_l", "rango_tip").index(nombre)]
+        if nombre == "rango_pct":   # % del rango típico que el día ya recorrió
+            lk = int(p.get("look", 20))
+            dh = self.get("dia_h", look=lk); dl = self.get("dia_l", look=lk); rt = self.get("rango_tip", look=lk)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                return 100 * (dh - dl) / rt
+        if nombre in ("ext_up", "ext_dn"):   # extremo proyectado: mínimo + rango típico (o máximo - rango típico)
+            lk = int(p.get("look", 20))
+            dh = self.get("dia_h", look=lk); dl = self.get("dia_l", look=lk); rt = self.get("rango_tip", look=lk)
+            return dl + rt if nombre == "ext_up" else dh - rt
+        if nombre in ("p_max", "p_min"):     # probabilidad de que el máximo / mínimo del día ya esté hecho
+            dh = self.get("dia_h", look=20); dl = self.get("dia_l", look=20); rt = self.get("rango_tip", look=20)
+            rel = ((b.mod.astype(np.int64) - 1080) % 1440)
+            pm, pn = _prob_extremo(b.h.astype(float), b.l.astype(float), b.tday.astype(np.int64), rel, dh, dl, rt,
+                                   int(p.get("look", 250)))
+            return pm if nombre == "p_max" else pn
+        if nombre in ("pwh", "pwl"):
+            t = b.tday.astype(np.int64)
+            import pandas as _pd
+            dd = _pd.to_datetime(_pd.Series(t).astype(str), format="%Y%m%d")
+            iso = dd.dt.isocalendar()
+            semana = (iso["year"].astype(np.int64) * 100 + iso["week"].astype(np.int64)).to_numpy()
+            r = _semana_previa(b.h.astype(float), b.l.astype(float), semana)
+            return r[0] if nombre == "pwh" else r[1]
+        if nombre in ("rev_up", "rev_dn"):   # probabilidad de volver a tocar un nivel previo hoy
+            nivel = p.get("nivel", "pdh" if nombre == "rev_up" else "pdl")
+            lvl = self.get(nivel)
+            rt = self.get("rango_tip", look=20)
+            rel = ((b.mod.astype(np.int64) - 1080) % 1440)
+            return _revisita(b.h.astype(float), b.l.astype(float), b.c.astype(float), b.tday.astype(np.int64), rel,
+                             lvl, rt, int(p.get("look", 250)), nombre == "rev_up")
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":

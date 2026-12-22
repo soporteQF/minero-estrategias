@@ -32,6 +32,7 @@ NIVELES = [  # niveles de precio con los que se compara el cierre (el corto usa 
     lambda r: {"i": "donch_hi", "n": r.choice([5, 10, 20, 40])},
     lambda r: {"i": "bb_up", "n": r.choice([20, 40]), "k": r.choice([1.5, 2.0, 2.5])},
     lambda r: {"i": "noise_up", "k": r.choice([0.8, 1.0, 1.2, 1.5]), "look": r.choice([10, 14, 20])},
+    lambda r: {"i": "pwh"},
 ]
 
 
@@ -75,7 +76,32 @@ def _cond_estructura(r):
     return {"gt": [{"i": "close"}, {"i": "pdh"}]}
 
 
-BLOQUES = [(_cond_precio, 0.5), (_cond_osc, 0.25), (_cond_estructura, 0.25)]
+NIVELES_REVISITA = ["pdh", "pwh", "onh"]
+
+
+def _cond_estadistica(r):
+    """Rango estadístico del día y niveles que el precio suele volver a tocar (sin mirar el futuro)."""
+    t = r.choice(["no_tarde", "no_tarde", "minimo_hecho", "maximo_abierto", "espacio", "revisita"])
+    if t == "no_tarde":       # no entrar si el día ya recorrió buena parte de su rango típico
+        return {"lt": [{"i": "rango_pct", "look": r.choice([10, 20, 40])}, {"v": r.choice([50, 60, 70, 80, 90])}]}
+    if t == "minimo_hecho":   # para comprar: el mínimo del día probablemente ya se hizo
+        return {"gt": [{"i": "p_min", "look": r.choice([120, 250])}, {"v": r.choice([0.5, 0.6, 0.7, 0.8])}]}
+    if t == "maximo_abierto":  # para comprar: el máximo del día probablemente todavía no se hizo
+        return {"lt": [{"i": "p_max", "look": r.choice([120, 250])}, {"v": r.choice([0.3, 0.4, 0.5])}]}
+    if t == "espacio":        # todavía hay recorrido hasta el extremo proyectado del día
+        # cierre por debajo del extremo proyectado, con un margen en ATR
+        return {"lt": [{"i": "close"}, {"i": "ext_up", "look": r.choice([10, 20, 40])}], "atr": round(r.uniform(0.2, 1.5), 2)}
+    return {"gt": [{"i": "rev_up", "nivel": r.choice(NIVELES_REVISITA), "look": r.choice([120, 250])},
+                   {"v": r.choice([0.4, 0.5, 0.6, 0.7])}]}
+
+
+SALIDAS_ESTADISTICAS = [
+    lambda r: {"gt": [{"i": "close"}, {"i": "ext_up", "look": r.choice([10, 20, 40])}]},   # llegó al extremo proyectado
+    lambda r: {"xa": [{"i": "high"}, {"i": r.choice(["pdh", "pwh", "onh"])}]},               # tocó el nivel previo
+    lambda r: {"gt": [{"i": "p_max", "look": r.choice([120, 250])}, {"v": r.choice([0.7, 0.8, 0.9])}]},  # el máximo ya se hizo
+]
+
+BLOQUES = [(_cond_precio, 0.45), (_cond_osc, 0.2), (_cond_estructura, 0.2), (_cond_estadistica, 0.15)]
 
 
 def bloque(r):
@@ -142,11 +168,17 @@ def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
         s["orden"] = {"tipo": "stop", "nivel": r.choice([{"i": "high"}, {"i": "donch_hi", "n": r.choice([3, 5, 10])},
                                                           {"i": "or_high", "min": r.choice([15, 30])}]),
                       "atr": round(r.uniform(0.0, 0.3), 2), "validez": r.choice([1, 2, 3])}
-    if r.random() < 0.25:
-        s["salida_larga"] = r.choice([{"xb": [{"i": "close"}, {"i": "vwap"}]},
-                                      {"xb": [{"i": "close"}, {"i": "ema", "n": r.choice([9, 20, 50])}]},
-                                      {"lt": [{"i": "close"}, {"i": "rth_open"}]}])
+    if r.random() < 0.3:
+        s["salida_larga"] = _salida(r)
     return s
+
+
+def _salida(r):
+    if r.random() < 0.4:
+        return r.choice(SALIDAS_ESTADISTICAS)(r)
+    return r.choice([{"xb": [{"i": "close"}, {"i": "vwap"}]},
+                     {"xb": [{"i": "close"}, {"i": "ema", "n": r.choice([9, 20, 50])}]},
+                     {"lt": [{"i": "close"}, {"i": "rth_open"}]}])
 
 
 def normalizar(s):
@@ -222,11 +254,16 @@ def mutar(s, r):
         conds.pop(r.randrange(len(conds)))
     elif t < 0.82:
         s["sesion"] = _sesion(r, s.get("simbolo", "NQ"), s["sesion"])
-    elif t < 0.9:
+    elif t < 0.87:
         if "objetivo" in s and r.random() < 0.5:
             s.pop("objetivo")
         else:
             s["objetivo"] = {"r": round(r.uniform(0.8, 4.0), 2)}
+    elif t < 0.94:
+        if "salida_larga" in s and r.random() < 0.4:
+            s.pop("salida_larga")
+        else:
+            s["salida_larga"] = _salida(r)
     else:
         s["tf"] = r.choice(["M5", "M15", "M30"])
     return s

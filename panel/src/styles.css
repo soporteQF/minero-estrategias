@@ -394,3 +394,7 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 @media (max-width: 900px) { .bib-det { grid-template-columns: 1fr; } }
 .bib-det-tit { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
 .bib-reglas { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+
+/* bloques estadísticos (rango del día, niveles de revisita) */
+.chip-est { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0; color: #c9b8ff; border: 1px solid rgba(180,140,255,0.32); background: linear-gradient(180deg, rgba(180,140,255,0.16), rgba(180,140,255,0.05)); white-space: nowrap; }
+.chip-est::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 8px var(--violet); }

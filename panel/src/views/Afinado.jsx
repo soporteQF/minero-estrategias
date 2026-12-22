@@ -256,7 +256,8 @@ export default function Afinado({ datos, colores }) {
 
               {f.reglas && (
                 <Panel style={{ marginTop: 16 }}>
-                  <div className="panel-cab"><div><h3>Reglas de la versión final</h3><div className="sub">Lo que operaría, en palabras</div></div></div>
+                  <div className="panel-cab"><div><h3>Reglas de la versión final</h3><div className="sub">Lo que operaría, en palabras</div></div>
+                    {(f.estadisticos || []).length > 0 && <div style={{ display: "flex", gap: 6 }}>{f.estadisticos.map((t) => <span key={t} className="chip-est">{t}</span>)}</div>}</div>
                   <div className="reglas-final">
                     <div><div className="dim ojo-mini">Horario</div><div>{f.reglas.horario}</div></div>
                     <div><div className="dim ojo-mini">Entra si</div>{f.reglas.entrada.map((r) => <div key={r} className="rf"><Check size={12} className="up" />{r}</div>)}</div>

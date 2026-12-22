@@ -23,7 +23,28 @@ NOMBRES = {
     "vwap": "el VWAP", "vwap_eth": "el VWAP de 24 horas", "rth_open": "la apertura de las 9:30",
     "pdc": "el cierre de ayer", "pdh": "el máximo de ayer", "pdl": "el mínimo de ayer",
     "onh": "el máximo nocturno", "onl": "el mínimo nocturno",
+    "pwh": "el máximo de la semana pasada", "pwl": "el mínimo de la semana pasada",
 }
+RANGO_DIA = {"rango_pct", "ext_up", "ext_dn", "p_max", "p_min", "dia_h", "dia_l", "rango_tip"}
+REVISITA = {"rev_up", "rev_dn", "pwh", "pwl"}
+
+
+def bloques_estadisticos(spec):
+    """Qué familias de bloques estadísticos usa una estrategia (para marcarlo en el panel)."""
+    usados = set()
+    def ver(x):
+        if isinstance(x, dict):
+            if x.get("i") in RANGO_DIA:
+                usados.add("rango del día")
+            if x.get("i") in REVISITA:
+                usados.add("niveles de revisita")
+            for v in x.values():
+                ver(v)
+        elif isinstance(x, list):
+            for v in x:
+                ver(v)
+    ver(spec)
+    return sorted(usados)
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes"]
 RAZON = {1: "stop", 2: "objetivo", 3: "regla de salida", 4: "tiempo", 5: "cierre de sesión", 6: "stop diario",
          7: "objetivo diario", 8: "trailing", 9: "giro"}
@@ -64,6 +85,9 @@ def nombre_expr(e):
         return "el cuerpo de la vela en ATR"
     if i == "range_atr":
         return "el rango de la vela en ATR"
+    if i in ("ext_up", "ext_dn"):
+        return (f"el extremo {'alto' if i == 'ext_up' else 'bajo'} proyectado del día "
+                f"({'mínimo' if i == 'ext_up' else 'máximo'} del día {'+' if i == 'ext_up' else '−'} rango típico de {e.get('look', 20)} días)")
     return i
 
 
@@ -79,6 +103,20 @@ def describir_cond(c):
         return ["El VWAP de la sesión sobre el VWAP de 24 horas"]
     if "lt" in c and c["lt"][0].get("i") == "range_atr" and "v" in c["lt"][1]:
         return [f"La vela mide menos de {_num(c['lt'][1]['v'])} ATR"]
+    for k in ("gt", "lt"):
+        if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
+            A, v = c[k][0], c[k][1]["v"]
+            mas = "más" if k == "gt" else "menos"
+            if A.get("i") == "rango_pct":
+                return [f"El día lleva {mas} del {_num(v)} % de su rango típico ({A.get('look', 20)} días)"]
+            if A.get("i") in ("p_max", "p_min"):
+                que = "máximo" if A["i"] == "p_max" else "mínimo"
+                return [f"Probabilidad de que el {que} del día ya esté hecho: {mas} de {_num(round(100 * v))} % "
+                        f"(según la hora y lo recorrido, últimos {A.get('look', 250)} días)"]
+            if A.get("i") in ("rev_up", "rev_dn"):
+                nivel = NOMBRES.get(A.get("nivel", "pdh"), A.get("nivel"))
+                return [f"Probabilidad de volver a tocar {nivel} hoy: {mas} de {_num(round(100 * v))} % "
+                        f"(últimos {A.get('look', 250)} días)"]
     if "no" in c and isinstance(c["no"], dict) and "dia" in c["no"]:
         return ["No opera los " + " ni los ".join(DIAS[d] for d in c["no"]["dia"])]
     for k, palabra in (("gt", "sobre"), ("lt", "bajo"), ("xa", "cruza hacia arriba"), ("xb", "cruza hacia abajo")):
@@ -295,6 +333,7 @@ def exportar(c=None, log=print):
             diagnostico=diag, diagnostico_texto=diag_txt, diagnostico_num=_diag_num(pdias, json.loads(e["banda"]) if e["banda"] else None),
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
             simbolo=sym, clase=SPECS[sym].get("clase", "indices"), tf=spec.get("tf"), lados=spec.get("lados"),
+            estadisticos=bloques_estadisticos(spec),
             equity=eq,
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
@@ -375,6 +414,7 @@ def exportar(c=None, log=print):
                 x["reglas"] = describir(x["spec"])
             except Exception:
                 x["reglas"] = None
+            x["estadisticos"] = bloques_estadisticos(x["spec"])
             x.pop("spec", None)
         out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
     except Exception as ex:
@@ -398,6 +438,7 @@ def exportar(c=None, log=print):
                     tr_a = backtest(fa["spec"], perfil=perfil_a)
                     fa["equity"] = np.round(np.cumsum(diario_en(tr_a, ses).values)).astype(int).tolist()
                     fa["reglas"] = describir(fa["spec"])
+                    fa["estadisticos"] = bloques_estadisticos(fa["spec"])
                 except Exception as ex:
                     log(f"panel: afinado de {n} no se pudo simular ({ex})")
             ea["final"] = fa

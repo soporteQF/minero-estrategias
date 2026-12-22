@@ -149,6 +149,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <span style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <span className="grad">{nombreBonito(s.nombre)}</span>
             <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
+            {(s.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
           </span>
         }
         texto={s.descripcion}
