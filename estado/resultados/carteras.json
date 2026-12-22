@@ -1,7 +1,7 @@
 {
- "calculado": "2026-12-22 21:17:31",
+ "calculado": "2026-12-22 22:04:52",
  "confirmadas": 1,
- "candidatas": 12,
+ "candidatas": 13,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
@@ -14,66 +14,66 @@
    ],
    "entreno": {
     "sharpe": 2.14,
-    "anual": 13414.0,
-    "dd": -3314.0
+    "anual": 13402.0,
+    "dd": -3313.0
    },
    "ciego": {
     "sharpe": 1.6,
-    "anual": 8992.0,
-    "dd": -3691.0
+    "anual": 9032.0,
+    "dd": -3693.0
    },
-   "capital_para_1_micro": 22942,
+   "capital_para_1_micro": 23066,
    "sola": [
     {
      "nombre": "gen_7c9cb6aeed",
      "entreno": {
       "sharpe": 1.61,
-      "anual": 3781.0,
-      "dd": -1806.0
+      "anual": 3788.0,
+      "dd": -1810.0
      },
      "ciego": {
       "sharpe": 1.22,
-      "anual": 2187.0,
-      "dd": -2054.0
+      "anual": 2191.0,
+      "dd": -2058.0
      }
     },
     {
      "nombre": "zona_de_ruido_A",
      "entreno": {
-      "sharpe": 1.58,
-      "anual": 6318.0,
-      "dd": -2784.0
+      "sharpe": 1.57,
+      "anual": 6293.0,
+      "dd": -2782.0
      },
      "ciego": {
-      "sharpe": 1.26,
-      "anual": 5567.0,
-      "dd": -2716.0
+      "sharpe": 1.27,
+      "anual": 5601.0,
+      "dd": -2717.0
      }
     },
     {
      "nombre": "gen_b834892497",
      "entreno": {
       "sharpe": 1.58,
-      "anual": 2238.0,
-      "dd": -1241.0
+      "anual": 2243.0,
+      "dd": -1243.0
      },
      "ciego": {
       "sharpe": 0.91,
-      "anual": 1027.0,
-      "dd": -970.0
+      "anual": 1029.0,
+      "dd": -972.0
      }
     },
     {
      "nombre": "gen_68e258765c",
      "entreno": {
       "sharpe": 0.84,
-      "anual": 1077.0,
-      "dd": -1143.0
+      "anual": 1078.0,
+      "dd": -1144.0
      },
      "ciego": {
       "sharpe": 0.34,
       "anual": 211.0,
-      "dd": -1011.0
+      "dd": -1012.0
      }
     }
    ],
@@ -89,12 +89,12 @@
     "mu_esperado": 45.7,
     "ops_por_sesion": 1.46,
     "sesiones_para_etapa3": 30,
-    "z": 1.32,
-    "p_consistencia": 0.9065,
+    "z": 1.33,
+    "p_consistencia": 0.9077,
     "p_positiva": 1.0,
     "alfa": 0.01667,
-    "mu_papel": 101.0,
-    "rinde_pct": 221.0,
+    "mu_papel": 101.3,
+    "rinde_pct": 222.0,
     "sin_papel": [
      "gen_7c9cb6aeed",
      "gen_b834892497",
@@ -107,24 +107,24 @@
    "estrategias": [
     "gen_b834892497",
     "zona_de_ruido_A",
-    "gen_ff8e8f18c4"
+    "gen_7c9cb6aeed"
    ],
    "regla": "ftmo_2step_50k",
    "firma": "FTMO Challenge 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
      "micros": 6,
-     "stop_dia": 1750,
+     "stop_dia": 1000,
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 46.3,
-     "ses": 21.0
+     "pasa_pct": 46.7,
+     "ses": 22.0
     },
-    "pasa_pct": 32.3,
-    "ses": 29.0,
-    "quema_pct": 67.7,
-    "puntaje": 22.3
+    "pasa_pct": 29.3,
+    "ses": 24.0,
+    "quema_pct": 70.7,
+    "puntaje": 23.9
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -144,7 +144,7 @@
      "puntaje": 7.7
     }
    },
-   "correlacion_max": 0.26,
+   "correlacion_max": 0.48,
    "consistencia": {
     "prueba": "consistencia",
     "ops": 48,
@@ -153,18 +153,18 @@
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 36.4,
-    "ops_por_sesion": 1.33,
+    "mu_esperado": 43.4,
+    "ops_por_sesion": 1.24,
     "sesiones_para_etapa3": 30,
     "z": 1.33,
-    "p_consistencia": 0.9077,
+    "p_consistencia": 0.9081,
     "p_positiva": 1.0,
     "alfa": 0.01667,
-    "mu_papel": 91.7,
-    "rinde_pct": 252.0,
+    "mu_papel": 99.0,
+    "rinde_pct": 228.0,
     "sin_papel": [
      "gen_b834892497",
-     "gen_ff8e8f18c4"
+     "gen_7c9cb6aeed"
     ]
    }
   },
@@ -183,12 +183,12 @@
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 16376.0,
-    "cobrado": 9311.0,
+    "entreno_cobrado": 16381.0,
+    "cobrado": 9330.0,
     "cobra_pct": 93.8,
     "retiros": 7.79,
     "quema_pct": 52.0,
-    "puntaje": 9311.0
+    "puntaje": 9330.0
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -198,12 +198,12 @@
       "stop_dia": 0,
       "meta_dia": 0
      },
-     "entreno_cobrado": 10510.0,
-     "cobrado": 6094.0,
+     "entreno_cobrado": 10521.0,
+     "cobrado": 6091.0,
      "cobra_pct": 91.7,
-     "retiros": 6.19,
-     "quema_pct": 58.0,
-     "puntaje": 6094.0
+     "retiros": 6.17,
+     "quema_pct": 58.7,
+     "puntaje": 6091.0
     }
    },
    "correlacion_max": 0.34,
