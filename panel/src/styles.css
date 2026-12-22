@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .panel-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
 
 .rejilla { display: grid; gap: 16px; }
-.g-kpi { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g-kpi { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .g-2 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .g-2b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .g-cart { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
