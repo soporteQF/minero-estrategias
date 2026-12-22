@@ -56,6 +56,7 @@ export function ponerTitulos(t) {
 // nombre en español para mostrar; el id interno queda como dato secundario
 export function nombreBonito(n) {
   if (n && TITULOS[n]) return TITULOS[n];
+  if (n && n.startsWith("gen_")) return "Candidata descartada";
   return (n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 }
 
