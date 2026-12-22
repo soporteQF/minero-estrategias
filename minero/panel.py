@@ -256,6 +256,14 @@ def _diag_num(pdias, b):
                 retiro=round(b["p1"][k]), caida=round(dd), caida_alerta=round(b["dd_p95"][k]), caida_retiro=round(b["dd_p99"][k]))
 
 
+def _pine(nombre):
+    try:
+        from .pine import para_panel
+        return para_panel(nombre)
+    except Exception:
+        return None
+
+
 def exportar(c=None, log=print):
     t0 = time.time()
     from .strategy import backtest
@@ -341,7 +349,7 @@ def exportar(c=None, log=print):
             equity=eq,
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
-            banda=banda, validacion=val, prop=_prop(e["nombre"], log),
+            banda=banda, validacion=val, prop=_prop(e["nombre"], log), pine=_pine(e["nombre"]),
             meses=[[int(k), int(v)] for k, v in meses.items()],
             por_hora=[[int(r.iloc[0]), round(float(r["sum"])), int(r["count"])] for _, r in por_hora.iterrows()],
             mc_anual=dict(hist=hist.tolist(), desde=float(bordes[0]), hasta=float(bordes[-1]),

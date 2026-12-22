@@ -272,6 +272,13 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
             paso_cartera(c, conf, log)
         except Exception as e:
             log(f"carteras: error {e}")
+    if modo == "nocturno":
+        try:
+            from .pine import paso_pine
+            log("pine script")
+            paso_pine(c, conf, log)
+        except Exception as e:
+            log(f"pine: error {e}")
     texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo)
     c.execute("INSERT INTO corridas (inicio, fin, resumen, modo) VALUES (?,?,?,?)", (inicio, reg.ahora(), texto, modo))
     c.commit()

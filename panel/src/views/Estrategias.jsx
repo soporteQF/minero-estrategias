@@ -10,6 +10,7 @@ import { acumular } from "./Resumen";
 import { NombreEst, Evidencia } from "../ui/etapas";
 import Temporalidades from "./Temporalidades";
 import Cuentas from "./Cuentas";
+import { BotonPine, PanelPine } from "../ui/Pine";
 
 function Prueba({ p, i }) {
   const enVista = useEnVista();
@@ -160,6 +161,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
                         <NombreEst n={x.nombre} />
                         <span className="tarjeta-pie num">
                           <span>{x.simbolo} · {x.tf}</span>
+                          {x.pine?.codigo && <span className="chip-pine" title="Tiene Pine Script para TradingView">PINE</span>}
                           <span className={signoClase(tot)}>{usd(tot, { signo: true })}</span>
                           <span className="tarjeta-spark"><Sparkline valores={[0, ...ac]} color={colores[x.nombre]} alto={18} relleno={false} /></span>
                         </span>
@@ -183,6 +185,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           </span>
         }
         texto={s.descripcion}
+        derecha={s.pine?.codigo ? <BotonPine pine={s.pine} /> : null}
       />
 
       {s.diagnostico_texto && (
@@ -204,6 +207,8 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <Evidencia ev={s.evidencia} estado={s.estado} />
         </Panel>
       )}
+
+      <PanelPine pine={s.pine} nombre={s.nombre} />
 
       <div className="rejilla g-kpi">
         {[

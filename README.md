@@ -178,3 +178,20 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 - **Validación:** la prueba multi-mercado compara con los mercados de la misma clase (BTC con ETH, EURUSD con GBPUSD y USDJPY).
 - **Búsqueda:** cada noche usa un mercado de `minero.json` → `busqueda` → `simbolos`, en rotación.
 - **Fondeo:** índices se cruzan con cuentas de futuros y CFD, forex con CFD y cripto con perpetuos.
+
+## Pine Script para TradingView
+
+Cuando una estrategia llega a la etapa "lista para 1 micro o evaluación barata", el ciclo nocturno genera su
+Pine Script v6 (`minero/pine.py`) y lo guarda en `estado/pine/<estrategia>.pine`, junto a un `.json` con:
+
+- la **lista de control**: las operaciones que el minero espera en las últimas semanas (fecha, hora de Nueva York,
+  dirección, precios), para compararlas con el Probador de estrategias de TradingView;
+- la **concordancia vela a vela**: el minero simula la estrategia con las reglas de llenado de TradingView y cuenta
+  cuántas entradas y salidas coinciden con su motor minuto a minuto (2024 en adelante);
+- la revisión de **sintaxis** con `pynescript` (TradingView no permite compilar desde fuera).
+
+Cada bloque del generador tiene su traducción. Las probabilidades de máximo/mínimo hecho y de revisita
+(`p_max`, `p_min`, `rev_up`, `rev_dn`) no se traducen porque necesitan 250 días de historia por hora, más de lo
+que TradingView carga en velas cortas: si una estrategia las usa, no se genera script y el panel dice por qué.
+El script se vuelve a generar solo si la estrategia cambia o el precio de referencia se mueve más de un 2 %.
+En el panel: botón "Copiar Pine" en la ficha de la estrategia y la lista de control debajo de la escalera.
