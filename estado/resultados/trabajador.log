@@ -209,3 +209,95 @@
 [2026-12-22 07:58:47] biblioteca: 33 estrategias, 0 nuevas hoy, 0 puntuadas
 [2026-12-22 07:58:48] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (512 KB) en 1 s
 [2026-12-22 07:58:48] == fin del ciclo ==
+[2026-12-22 20:09:51] == ciclo del trabajador (nocturno) ==
+[2026-12-22 20:09:56] datos NQ: +22305 barras, hasta 2026-12-22 14:59:00
+[2026-12-22 20:09:59] datos ES: +9444 barras, hasta 2026-12-22 14:59:00
+[2026-12-22 20:10:01] datos YM: +9310 barras, hasta 2026-12-22 14:59:00
+[2026-12-22 20:10:01]   BTC: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 20:10:08]   BTC: 4.906.759 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 20:10:08] datos BTC: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 20:10:08]   ETH: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 20:10:14]   ETH: 4.906.758 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 20:10:14] datos ETH: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 20:10:18]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:10:26]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:10:26] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:10:30]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:10:38]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:10:38] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:10:42]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:10:50]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:10:50] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:10:55]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 51 sesiones en papel: acumulado -1015 USD (esperado 668, malo -641); caída -1553 (límite -1142)
+[2026-12-22 20:10:55]   tendencia_tras_gap_M30: viva -> incubando. vuelve a incubando: con la regla nueva hacen falta 30 operaciones en papel. evidencia 0.25 de 4.4 para confirmar (retiro bajo -1.6), 12 operaciones en 51 sesiones; si rinde como prometía, confirmarla toma unas 1153 sesiones
+[2026-12-22 20:10:55] reglas de fondeo
+[2026-12-22 20:11:04]   prop gen_03bdda1a93: 10 cuentas en 8 s
+[2026-12-22 20:11:04] prop: 1 estrategias recalculadas
+[2026-12-22 20:11:04] búsqueda nocturna
+[2026-12-22 20:11:04]   mercado de esta búsqueda: ES
+[2026-12-22 20:11:04]   aprendizaje: precio contra un nivel 41 %, osciladores 21 %, estructura del día 21 %, rango del día y niveles previos 17 % (exploración 25 %)
+[2026-12-22 20:12:06]   0 aprobadas nuevas en la biblioteca
+[2026-12-22 20:12:06] afinar
+[2026-12-22 20:12:06] Afinando ruptura_gap_ruido_M15: 2017 ensayos previos; esta tanda: 2000
+[2026-12-22 20:12:38]   gen 5: 633 ensayos nuevos, mejor puntaje en 2017-2021 6.766 (PF 4.134), 31 s
+[2026-12-22 20:13:15]   gen 10: 1389 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 68 s
+[2026-12-22 20:13:46]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-22 20:13:47]   la original: meseta 1.63 en 2022-2023, vecinas rentables 100 %
+[2026-12-22 20:14:11]   candidata c31eea65a6: meseta 3.42, vecinas rentables 100 %, examen 16/16
+[2026-12-22 20:14:13]   FINAL c31eea65a6: zona de ruido 1,15× con 37 días (antes 1,15× y 24); entra 0,2 ATR más allá del borde; entradas de 09:45 a 12:00; stop a 2,5 ATR; trailing desde 2,5 ATR a 2,3 ATR
+[2026-12-22 20:14:13]   Sharpe deflactado con 4738 ensayos: 0.864 | PBO del lote: 0.4714285714285714
+[2026-12-22 20:14:14] Tanda lista: 2001 ensayos nuevos (4018 en total) en 127 s
+[2026-12-22 20:14:14] biblioteca
+[2026-12-22 20:14:16]   biblioteca ruptura_gap_ruido_M15: puntuada en 2 s
+[2026-12-22 20:14:18]   biblioteca tendencia_tras_gap_M30: puntuada en 3 s
+[2026-12-22 20:14:21]   biblioteca zona_de_ruido_A: puntuada en 3 s
+[2026-12-22 20:14:24]   biblioteca gen_070fee9006: puntuada en 2 s
+[2026-12-22 20:14:26]   biblioteca gen_11aca756a7: puntuada en 2 s
+[2026-12-22 20:14:28]   biblioteca gen_30d1a08a20: puntuada en 2 s
+[2026-12-22 20:14:31]   biblioteca gen_3ef2e1e389: puntuada en 2 s
+[2026-12-22 20:14:33]   biblioteca gen_49a0153e69: puntuada en 2 s
+[2026-12-22 20:14:35]   biblioteca gen_5170194f77: puntuada en 2 s
+[2026-12-22 20:14:38]   biblioteca gen_9df76ca4d4: puntuada en 2 s
+[2026-12-22 20:14:40]   biblioteca gen_a2ee262f61: puntuada en 2 s
+[2026-12-22 20:14:43]   biblioteca gen_a5f1b6680a: puntuada en 2 s
+[2026-12-22 20:14:45]   biblioteca gen_bd16162a10: puntuada en 2 s
+[2026-12-22 20:14:47]   biblioteca gen_cdd91a91cc: puntuada en 2 s
+[2026-12-22 20:14:50]   biblioteca gen_d08baa187e: puntuada en 2 s
+[2026-12-22 20:14:52]   biblioteca gen_dabe95a32f: puntuada en 2 s
+[2026-12-22 20:14:55]   biblioteca gen_e18eac76bd: puntuada en 2 s
+[2026-12-22 20:14:57]   biblioteca gen_f512f91407: puntuada en 2 s
+[2026-12-22 20:15:00]   biblioteca gen_044ab9489d: puntuada en 3 s
+[2026-12-22 20:15:02]   biblioteca gen_1ebbb9203b: puntuada en 2 s
+[2026-12-22 20:15:04]   biblioteca gen_20522835a7: puntuada en 2 s
+[2026-12-22 20:15:07]   biblioteca gen_220c7307f4: puntuada en 2 s
+[2026-12-22 20:15:09]   biblioteca gen_2b1c19d036: puntuada en 2 s
+[2026-12-22 20:15:12]   biblioteca gen_423fdf74ae: puntuada en 2 s
+[2026-12-22 20:15:14]   biblioteca gen_569b3360df: puntuada en 2 s
+[2026-12-22 20:15:16]   biblioteca gen_6e0093dc31: puntuada en 2 s
+[2026-12-22 20:15:19]   biblioteca gen_87badcb7b9: puntuada en 2 s
+[2026-12-22 20:15:21]   biblioteca gen_8f664cc1d1: puntuada en 2 s
+[2026-12-22 20:15:23]   biblioteca gen_a4d7a23512: puntuada en 2 s
+[2026-12-22 20:15:26]   biblioteca gen_b167dd8c9a: puntuada en 3 s
+[2026-12-22 20:15:29]   biblioteca gen_e77b7d48bf: puntuada en 3 s
+[2026-12-22 20:15:31]   biblioteca gen_f06100b4b6: puntuada en 2 s
+[2026-12-22 20:15:34]   biblioteca gen_fb56540461: puntuada en 3 s
+[2026-12-22 20:15:36]   biblioteca gen_01a9b75d60: puntuada en 2 s
+[2026-12-22 20:15:38]   biblioteca gen_0acc774978: puntuada en 2 s
+[2026-12-22 20:15:40]   biblioteca gen_10c7927526: puntuada en 2 s
+[2026-12-22 20:15:43]   biblioteca gen_2ea973c571: puntuada en 2 s
+[2026-12-22 20:15:45]   biblioteca gen_35198e1aa8: puntuada en 2 s
+[2026-12-22 20:15:48]   biblioteca gen_357a9b1f87: puntuada en 3 s
+[2026-12-22 20:15:50]   biblioteca gen_43b29a881b: puntuada en 2 s
+[2026-12-22 20:15:53] biblioteca: 75 estrategias en 9 familias
+[2026-12-22 20:15:53]   papel: entra gen_7c9cb6aeed (familia F05, capital propio, correlación máx. 0.58)
+[2026-12-22 20:15:54]   papel: entra gen_6601edd69c (familia F07, evaluación, correlación máx. 0.47)
+[2026-12-22 20:15:54]   papel: entra gen_b834892497 (familia F06, cuenta fondeada, correlación máx. 0.53)
+[2026-12-22 20:15:54]   papel: entra gen_33492ca588 (familia F08, capital propio, correlación máx. 0.43)
+[2026-12-22 20:15:55]   papel: entra gen_a0dca348b4 (familia F09, evaluación, correlación máx. 0.55)
+[2026-12-22 20:15:55] biblioteca: 75 estrategias, 0 nuevas hoy, 40 puntuadas, 5 al papel
+[2026-12-22 20:15:55] carteras
+[2026-12-22 20:15:55]   cartera capital propio: ruptura_gap_ruido_M15, tendencia_tras_gap_M30, zona_de_ruido_A
+[2026-12-22 20:16:10]   cartera evaluacion: gen_b834892497, zona_de_ruido_A, ruptura_gap_ruido_M15 en ftmo_2step_50k
+[2026-12-22 20:16:25]   cartera fondeada: gen_b834892497, zona_de_ruido_A, gen_7c9cb6aeed en ftmo_2step_50k
+[2026-12-22 20:16:26] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1088 KB) en 1 s
+[2026-12-22 20:16:26] == fin del ciclo ==

@@ -1,0 +1,153 @@
+{
+ "calculado": "2026-12-22 20:15:55",
+ "confirmadas": 0,
+ "candidatas": 9,
+ "nota": "con las que están en papel, mientras se confirman",
+ "carteras": [
+  {
+   "uso": "real",
+   "estrategias": [
+    "ruptura_gap_ruido_M15",
+    "tendencia_tras_gap_M30",
+    "zona_de_ruido_A"
+   ],
+   "entreno": {
+    "sharpe": 2.17,
+    "anual": 12144.0,
+    "dd": -4030.0
+   },
+   "ciego": {
+    "sharpe": 1.68,
+    "anual": 9115.0,
+    "dd": -2889.0
+   },
+   "capital_para_1_micro": 22213,
+   "sola": [
+    {
+     "nombre": "ruptura_gap_ruido_M15",
+     "entreno": {
+      "sharpe": 1.89,
+      "anual": 3353.0,
+      "dd": -1783.0
+     },
+     "ciego": {
+      "sharpe": 0.88,
+      "anual": 1355.0,
+      "dd": -1940.0
+     }
+    },
+    {
+     "nombre": "tendencia_tras_gap_M30",
+     "entreno": {
+      "sharpe": 1.6,
+      "anual": 2525.0,
+      "dd": -1537.0
+     },
+     "ciego": {
+      "sharpe": 1.62,
+      "anual": 2158.0,
+      "dd": -986.0
+     }
+    },
+    {
+     "nombre": "zona_de_ruido_A",
+     "entreno": {
+      "sharpe": 1.57,
+      "anual": 6266.0,
+      "dd": -2785.0
+     },
+     "ciego": {
+      "sharpe": 1.27,
+      "anual": 5603.0,
+      "dd": -2715.0
+     }
+    }
+   ],
+   "correlacion_max": 0.45
+  },
+  {
+   "uso": "evaluacion",
+   "estrategias": [
+    "gen_b834892497",
+    "zona_de_ruido_A",
+    "ruptura_gap_ruido_M15"
+   ],
+   "regla": "ftmo_2step_50k",
+   "firma": "FTMO FTMO Challenge 2-Step 50K (CFD)",
+   "combinada": {
+    "manejo": {
+     "micros": 6,
+     "stop_dia": 1000,
+     "meta_dia": 0
+    },
+    "entreno": {
+     "pasa_pct": 57.7,
+     "ses": 24.0
+    },
+    "pasa_pct": 35.8,
+    "ses": 28.0,
+    "quema_pct": 64.2,
+    "puntaje": 25.6
+   },
+   "mejor_sola": {
+    "nombre": "gen_b834892497",
+    "resultado": {
+     "manejo": {
+      "micros": 8,
+      "stop_dia": 0,
+      "meta_dia": 0
+     },
+     "entreno": {
+      "pasa_pct": 58.0,
+      "ses": 82.0
+     },
+     "pasa_pct": 34.3,
+     "ses": 90.0,
+     "quema_pct": 44.7,
+     "puntaje": 7.6
+    }
+   },
+   "correlacion_max": 0.47
+  },
+  {
+   "uso": "fondeada",
+   "estrategias": [
+    "gen_b834892497",
+    "zona_de_ruido_A",
+    "gen_7c9cb6aeed"
+   ],
+   "regla": "ftmo_2step_50k",
+   "firma": "FTMO FTMO Challenge 2-Step 50K (CFD)",
+   "combinada": {
+    "manejo": {
+     "micros": 2,
+     "stop_dia": 1000,
+     "meta_dia": 0
+    },
+    "entreno_cobrado": 16924.0,
+    "cobrado": 12474.0,
+    "cobra_pct": 95.8,
+    "retiros": 9.32,
+    "quema_pct": 58.8,
+    "puntaje": 12474.0
+   },
+   "mejor_sola": {
+    "nombre": "gen_b834892497",
+    "resultado": {
+     "manejo": {
+      "micros": 6,
+      "stop_dia": 0,
+      "meta_dia": 0
+     },
+     "entreno_cobrado": 10496.0,
+     "cobrado": 6079.0,
+     "cobra_pct": 91.7,
+     "retiros": 6.19,
+     "quema_pct": 57.8,
+     "puntaje": 6079.0
+    }
+   },
+   "correlacion_max": 0.48
+  }
+ ]
+}

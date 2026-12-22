@@ -1,0 +1,187 @@
+{
+ "bloques": {
+  "_cond_precio": 0.4059241159177292,
+  "_cond_osc": 0.2113622910518356,
+  "_cond_estructura": 0.20856687474155852,
+  "_cond_estadistica": 0.17414671828887668
+ },
+ "niveles": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.985916095890411,
+  1.0,
+  0.985916095890411,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0183341487279844,
+  1.0
+ ],
+ "info_bloques": [
+  {
+   "bloque": "precio contra un nivel",
+   "clave": "_cond_precio",
+   "peso": 0.406,
+   "base": 0.45,
+   "nota": 0.05,
+   "evidencia": 1.8,
+   "estrategias": 3
+  },
+  {
+   "bloque": "osciladores",
+   "clave": "_cond_osc",
+   "peso": 0.211,
+   "base": 0.2,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "bloque": "estructura del día",
+   "clave": "_cond_estructura",
+   "peso": 0.209,
+   "base": 0.2,
+   "nota": -0.04,
+   "evidencia": 0.8,
+   "estrategias": 2
+  },
+  {
+   "bloque": "rango del día y niveles previos",
+   "clave": "_cond_estadistica",
+   "peso": 0.174,
+   "base": 0.15,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  }
+ ],
+ "info_niveles": [
+  {
+   "nivel": "vwap",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "vwap_eth",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "or_high",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "pdh",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "pdc",
+   "peso": 0.986,
+   "nota": -0.04,
+   "evidencia": 0.8,
+   "estrategias": 2
+  },
+  {
+   "nivel": "onh",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "rth_open",
+   "peso": 0.986,
+   "nota": -0.04,
+   "evidencia": 0.8,
+   "estrategias": 2
+  },
+  {
+   "nivel": "ema",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "sma",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "donch_hi",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "bb_up",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  },
+  {
+   "nivel": "noise_up",
+   "peso": 1.018,
+   "nota": 0.05,
+   "evidencia": 1.4,
+   "estrategias": 2
+  },
+  {
+   "nivel": "pwh",
+   "peso": 1.0,
+   "nota": 0.0,
+   "evidencia": 0,
+   "estrategias": 0
+  }
+ ],
+ "estrategias": [
+  {
+   "nombre": "ruptura_gap_ruido_M15",
+   "estado": "incubando",
+   "nota": -0.13,
+   "peso": 0.4,
+   "bloques": [
+    "estructura del día",
+    "precio contra un nivel"
+   ]
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30",
+   "estado": "incubando",
+   "nota": 0.06,
+   "peso": 0.4,
+   "bloques": [
+    "estructura del día",
+    "precio contra un nivel"
+   ]
+  },
+  {
+   "nombre": "zona_de_ruido_A",
+   "estado": "viva",
+   "nota": 0.12,
+   "peso": 1.0,
+   "bloques": [
+    "precio contra un nivel"
+   ]
+  }
+ ],
+ "exploracion": 0.25,
+ "calculado": "2026-12-22 20:11:04"
+}
