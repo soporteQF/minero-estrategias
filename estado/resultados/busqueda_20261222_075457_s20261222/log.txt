@@ -1,0 +1,10 @@
+Perfil dinero_real; islas 2 x 30, 6 generaciones, semilla 20261222
+gen 1/6: evaluadas 223, mejor puntaje -0.51 (PF 0.973, ops 209), 20 s
+gen 2/6: evaluadas 274, mejor puntaje -0.51 (PF 0.973, ops 209), 24 s
+gen 3/6: evaluadas 325, mejor puntaje -0.51 (PF 0.973, ops 209), 28 s
+gen 4/6: evaluadas 382, mejor puntaje -0.51 (PF 0.973, ops 209), 32 s
+gen 5/6: evaluadas 427, mejor puntaje -0.51 (PF 0.973, ops 209), 35 s
+gen 6/6: evaluadas 477, mejor puntaje -0.51 (PF 0.973, ops 209), 39 s
+Evaluadas 477; con puntaje positivo en IS: 18
+PBO del lote (top 18, 2017-2023): 0.56  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+{"perfil": "dinero_real", "simbolo": "USDJPY", "evaluadas": 477, "positivas_is": 18, "examinadas": 0, "robustas": 0, "aprobadas": 0, "pbo": 0.5571428571428572, "nombres_aprobadas": []}
