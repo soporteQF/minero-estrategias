@@ -126,7 +126,8 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 ### Cripto y forex
 
 - **Cripto (BTC, ETH):** velas de 1 minuto de Binance spot (`data.binance.vision`, archivos mensuales y diarios), desde ago 2017.
-- **Forex (EURUSD, GBPUSD, USDJPY):** velas de 1 minuto BID de Dukascopy, desde 2017.
+- **Forex (EURUSD, GBPUSD, USDJPY):** velas de 1 minuto de HistData (archivos por año y por mes), desde 2017.
+  Dukascopy queda como opción (`MINERO_FOREX=dukascopy`), pero no responde desde GitHub Actions.
 - Se bajan y arman en GitHub Actions (`python -m minero.data.mercados BTC ETH EURUSD GBPUSD USDJPY`), porque esas
   fuentes no siempre abren desde cualquier máquina. Los archivos crudos quedan en la caché de Actions y el almacén
   armado (`store/{SYM}_M1.parquet`) se publica en la release `datos-mercados`. El flujo "Probar mercados nuevos" lo hace a mano.

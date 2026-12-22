@@ -4,3 +4,4 @@ __pycache__/
 /resultados/
 .ipynb_checkpoints/
 !estado/datos/*.parquet
+.minero_datos/

@@ -196,10 +196,106 @@ def serie_dukascopy(sym):
     return pd.concat(partes, ignore_index=True)
 
 
+
+# ---------------------------------------------------------------- HistData (forex)
+HISTDATA = "https://www.histdata.com"
+
+
+def _histdata_zip(par, anio, mes=None):
+    """Pide un archivo de velas de 1 minuto (ASCII) a HistData. La página da un token y el archivo sale
+    de un POST a get.php con ese token. Devuelve los bytes del zip o None si no hay archivo."""
+    import http.cookiejar
+    import re
+    import urllib.parse
+    ruta = f"/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/{par.lower()}/{anio}" + (f"/{mes}" if mes else "")
+    cj = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    ult = None
+    for k in range(4):
+        try:
+            html = op.open(urllib.request.Request(HISTDATA + ruta, headers=UA), timeout=60).read().decode("utf-8", "ignore")
+            m = re.search(r'id="tk"\s+value="([^"]+)"', html) or re.search(r'name="tk"[^>]*value="([^"]+)"', html)
+            if not m:
+                return None
+            datos = urllib.parse.urlencode(dict(tk=m.group(1), date=str(anio), datemonth=f"{anio}{mes:02d}" if mes else str(anio),
+                                                platform="ASCII", timeframe="M1", fxpair=par.upper())).encode()
+            hd = dict(UA, Origin=HISTDATA, Referer=HISTDATA + ruta)
+            hd["Content-Type"] = "application/x-www-form-urlencoded"
+            b = op.open(urllib.request.Request(HISTDATA + "/get.php", data=datos, headers=hd), timeout=120).read()
+            if b[:2] == b"PK":
+                return b
+            ult = f"respuesta sin zip ({len(b)} bytes)"
+        except Exception as e:
+            ult = f"{type(e).__name__}: {e}"
+        time.sleep(3 * (k + 1))
+    raise RuntimeError(f"HistData {par} {anio}{'-' + str(mes) if mes else ''}: {ult}")
+
+
+def descargar_histdata(sym, log=print, desde=2017):
+    carpeta = RAW_DIR / "histdata" / sym
+    carpeta.mkdir(parents=True, exist_ok=True)
+    hoy = date.today()
+    pedidos = [(a, None) for a in range(desde, hoy.year)]
+    # el año en curso va por meses; el mes actual y el anterior se vuelven a pedir siempre
+    pedidos += [(hoy.year, m) for m in range(1, hoy.month + 1)]
+    n = 0; vacios = []
+    for a, m in pedidos:
+        p = carpeta / (f"{a}.zip" if m is None else f"{a}{m:02d}.zip")
+        reciente = m is not None and (hoy.year * 12 + hoy.month) - (a * 12 + m) <= 1
+        if p.exists() and p.stat().st_size > 0 and not reciente:
+            continue
+        b = _histdata_zip(SPECS[sym].get("par_histdata", sym), a, m)
+        if b is None and m is None:
+            # el año recién cerrado puede no estar todavía en un solo archivo: se piden sus meses
+            for mm in range(1, 13):
+                pm = carpeta / f"{a}{mm:02d}.zip"
+                if pm.exists() and pm.stat().st_size > 0:
+                    continue
+                bm = _histdata_zip(SPECS[sym].get("par_histdata", sym), a, mm)
+                if bm:
+                    pm.write_bytes(bm); n += 1
+            continue
+        if b is None:
+            vacios.append(f"{a}-{m:02d}" if m else str(a))
+            continue
+        p.write_bytes(b); n += 1
+        time.sleep(1.0)
+    log(f"  {sym}: {n} archivos nuevos de HistData" + (f" (sin archivo todavía: {', '.join(vacios)})" if vacios else ""))
+    return n
+
+
+def serie_histdata(sym):
+    carpeta = RAW_DIR / "histdata" / sym
+    partes = []
+    for p in sorted(carpeta.glob("*.zip")):
+        with zipfile.ZipFile(p) as z:
+            for nombre in z.namelist():
+                if not nombre.lower().endswith(".csv"):
+                    continue
+                x = pd.read_csv(z.open(nombre), sep=";", header=None, names=["t", "o", "h", "l", "c", "v"],
+                                dtype={"t": str})
+                partes.append(x)
+    if not partes:
+        raise RuntimeError(f"{sym}: no hay archivos de HistData")
+    d = pd.concat(partes, ignore_index=True)
+    # HistData da la hora del este de EE. UU. sin horario de verano (UTC-5 fija)
+    ts = pd.to_datetime(d["t"], format="%Y%m%d %H%M%S") + pd.Timedelta(hours=5)
+    return pd.DataFrame({"ts": ts.dt.tz_localize("UTC"), "o": d["o"].astype(float), "h": d["h"].astype(float),
+                         "l": d["l"].astype(float), "c": d["c"].astype(float), "v": d["v"].astype(float)})
+
 # ---------------------------------------------------------------- almacén
+def _fuente(sym):
+    """Cripto sale de Binance. Forex sale de HistData: Dukascopy no responde desde GitHub Actions
+    (HTTP 503 y cortes), aunque su descarga queda disponible con MINERO_FOREX=dukascopy."""
+    if SPECS[sym]["clase"] == "cripto":
+        return "binance"
+    return os.environ.get("MINERO_FOREX", SPECS[sym].get("fuente", "histdata"))
+
+
 def construir(sym, log=print):
     clase = SPECS[sym]["clase"]
-    s = serie_binance(sym) if clase == "cripto" else serie_dukascopy(sym)
+    fuente = _fuente(sym)
+    s = serie_binance(sym) if fuente == "binance" else serie_histdata(sym) if fuente == "histdata" else serie_dukascopy(sym)
     s["ts"] = s["ts"].dt.tz_convert(NY).dt.tz_localize(None)
     s = s.dropna().drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
     s = s[(s[["o", "h", "l", "c"]] > 0).all(axis=1)]
@@ -212,7 +308,7 @@ def construir(sym, log=print):
     s = s.reset_index(drop=True)
     STORE_DIR.mkdir(parents=True, exist_ok=True)
     s.to_parquet(STORE_DIR / f"{sym}_M1.parquet", index=False)
-    meta = dict(sym=sym, clase=clase, fuente="binance" if clase == "cripto" else "dukascopy",
+    meta = dict(sym=sym, clase=clase, fuente=fuente,
                 filas=len(s), desde=str(s.ts.min()), hasta=str(s.ts.max()), sesiones=int(s.tday.nunique()),
                 actualizaciones=[dict(fecha=str(pd.Timestamp.now())[:19], hasta=str(s.ts.max()))])
     (STORE_DIR / f"{sym}_meta.json").write_text(json.dumps(meta, indent=1))
@@ -226,8 +322,11 @@ def actualizar(sym, log=print):
     p = STORE_DIR / f"{sym}_meta.json"
     if p.exists():
         antes = json.loads(p.read_text()).get("filas")
-    if SPECS[sym]["clase"] == "cripto":
+    f = _fuente(sym)
+    if f == "binance":
         descargar_binance(sym, log)
+    elif f == "histdata":
+        descargar_histdata(sym, log)
     else:
         descargar_dukascopy(sym, log)
     m = construir(sym, log)

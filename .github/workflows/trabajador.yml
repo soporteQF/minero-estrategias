@@ -26,9 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
-      MINERO_DATA: ${{ github.workspace }}/../minero_datos
+      MINERO_DATA: ${{ github.workspace }}/.minero_datos
       MINERO_PROCESOS: "2"
-      MINERO_MIN_DUKAS: "8"
     steps:
       - uses: actions/checkout@v4
 
@@ -43,15 +42,15 @@ jobs:
       - name: Recuperar datos crudos guardados
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/../minero_datos/raw
+          path: ${{ github.workspace }}/.minero_datos/raw
           key: datos-crudos-v1
 
       - name: Recuperar velas de cripto y forex
         uses: actions/cache@v4
         with:
           path: |
-            ${{ github.workspace }}/../minero_datos/raw/binance
-            ${{ github.workspace }}/../minero_datos/raw/dukascopy
+            ${{ github.workspace }}/.minero_datos/raw/binance
+            ${{ github.workspace }}/.minero_datos/raw/histdata
           key: cripto-forex-${{ github.run_id }}
           restore-keys: cripto-forex-
 
