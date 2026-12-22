@@ -375,3 +375,45 @@
 [2026-12-22 20:26:13] biblioteca: 75 estrategias, 0 nuevas hoy, 35 puntuadas, 0 al papel
 [2026-12-22 20:26:14] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1098 KB) en 1 s
 [2026-12-22 20:26:14] == fin del ciclo ==
+[2026-12-22 20:28:43] == ciclo del trabajador (mediodia) ==
+[2026-12-22 20:28:47] datos NQ: +22324 barras, hasta 2026-12-22 15:18:00
+[2026-12-22 20:28:50] datos ES: +9463 barras, hasta 2026-12-22 15:18:00
+[2026-12-22 20:28:52] datos YM: +9329 barras, hasta 2026-12-22 15:18:00
+[2026-12-22 20:28:52]   BTC: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 20:29:03]   BTC: 4.906.759 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 20:29:03] datos BTC: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 20:29:03]   ETH: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 20:29:13]   ETH: 4.906.758 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 20:29:13] datos ETH: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 20:29:16]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:29:29]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:29:29] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:29:31]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:29:44]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:29:44] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:29:47]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 20:30:02]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 20:30:02] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 20:30:02] búsqueda de mediodía
+[2026-12-22 20:30:02]   mercado de esta búsqueda: USDJPY
+[2026-12-22 20:30:02]   aprendizaje: precio contra un nivel 41 %, osciladores 21 %, estructura del día 21 %, rango del día y niveles previos 17 % (exploración 25 %)
+[2026-12-22 20:36:36]   0 aprobadas nuevas en la biblioteca
+[2026-12-22 20:36:36] afinar
+[2026-12-22 20:36:36] Afinando ruptura_gap_ruido_M15: 6057 ensayos previos; esta tanda: 2000
+[2026-12-22 20:36:36]   gen 5: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 0 s
+[2026-12-22 20:36:36]   gen 10: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 1 s
+[2026-12-22 20:36:37]   gen 15: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 1 s
+[2026-12-22 20:37:17]   gen 20: 548 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 41 s
+[2026-12-22 20:38:01]   gen 25: 1179 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 86 s
+[2026-12-22 20:38:58]   gen 30: 2008 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 142 s
+[2026-12-22 20:39:00]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-22 20:39:01]   la original: meseta 1.56 en 2022-2023, vecinas rentables 100 %
+[2026-12-22 20:39:36]   candidata 68f9f7aea5: meseta 3.09, vecinas rentables 100 %, examen 16/16
+[2026-12-22 20:39:39]   FINAL 68f9f7aea5: zona de ruido 1,15× con 35 días (antes 1,15× y 24); entradas de 09:45 a 12:00; stop a 2,5 ATR; trailing desde 2,51 ATR a 2,3 ATR
+[2026-12-22 20:39:39]   Sharpe deflactado con 9505 ensayos: 0.647 | PBO del lote: 0.4714285714285714
+[2026-12-22 20:39:39] Tanda lista: 2008 ensayos nuevos (8065 en total) en 184 s
+[2026-12-22 20:39:39] biblioteca
+[2026-12-22 20:39:44] biblioteca: 75 estrategias en 9 familias
+[2026-12-22 20:39:44] biblioteca: 75 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2026-12-22 20:39:45] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1105 KB) en 2 s
+[2026-12-22 20:39:45] == fin del ciclo ==

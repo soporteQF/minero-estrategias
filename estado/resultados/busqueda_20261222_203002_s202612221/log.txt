@@ -1,0 +1,24 @@
+Perfil dinero_real; islas 4 x 60, 20 generaciones, semilla 202612221
+gen 1/20: evaluadas 871, mejor puntaje 0.12 (PF 1.112, ops 231), 81 s
+gen 2/20: evaluadas 1077, mejor puntaje 0.12 (PF 1.112, ops 231), 95 s
+gen 3/20: evaluadas 1281, mejor puntaje 0.12 (PF 1.112, ops 231), 109 s
+gen 4/20: evaluadas 1511, mejor puntaje 0.12 (PF 1.112, ops 231), 126 s
+gen 5/20: evaluadas 1683, mejor puntaje 0.12 (PF 1.112, ops 231), 138 s
+gen 6/20: evaluadas 1879, mejor puntaje 0.12 (PF 1.112, ops 231), 152 s
+gen 7/20: evaluadas 2082, mejor puntaje 0.12 (PF 1.112, ops 231), 166 s
+gen 8/20: evaluadas 2313, mejor puntaje 0.12 (PF 1.112, ops 231), 182 s
+gen 9/20: evaluadas 2489, mejor puntaje 0.12 (PF 1.112, ops 231), 194 s
+gen 10/20: evaluadas 2697, mejor puntaje 0.12 (PF 1.112, ops 231), 208 s
+gen 11/20: evaluadas 2910, mejor puntaje 0.12 (PF 1.112, ops 231), 223 s
+gen 12/20: evaluadas 3128, mejor puntaje 0.12 (PF 1.112, ops 231), 239 s
+gen 13/20: evaluadas 3299, mejor puntaje 0.12 (PF 1.112, ops 231), 251 s
+gen 14/20: evaluadas 3497, mejor puntaje 0.12 (PF 1.112, ops 231), 265 s
+gen 15/20: evaluadas 3707, mejor puntaje 0.12 (PF 1.112, ops 231), 279 s
+gen 16/20: evaluadas 3931, mejor puntaje 0.12 (PF 1.112, ops 231), 296 s
+gen 17/20: evaluadas 4110, mejor puntaje 0.12 (PF 1.112, ops 231), 309 s
+gen 18/20: evaluadas 4312, mejor puntaje 0.12 (PF 1.112, ops 231), 323 s
+gen 19/20: evaluadas 4523, mejor puntaje 0.12 (PF 1.112, ops 231), 337 s
+gen 20/20: evaluadas 4736, mejor puntaje 0.12 (PF 1.112, ops 231), 353 s
+Evaluadas 4736; con puntaje positivo en IS: 179
+PBO del lote (top 60, 2017-2023): 0.46  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+{"perfil": "dinero_real", "simbolo": "USDJPY", "evaluadas": 4736, "positivas_is": 179, "examinadas": 0, "robustas": 0, "aprobadas": 0, "pbo": 0.45714285714285713, "nombres_aprobadas": []}
