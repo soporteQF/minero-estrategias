@@ -46,6 +46,17 @@ def _clave(e):
                             for k, v in sorted(e.items()) if k != "i")
 
 
+NOMBRES_NIVEL = {
+    "sma": "SMA", "ema": "EMA", "bb_up": "Bollinger arriba", "bb_dn": "Bollinger abajo",
+    "donch_hi": "Máximo del canal", "donch_lo": "Mínimo del canal", "vwap": "VWAP", "vwap_eth": "VWAP 24 h",
+    "rth_open": "Apertura 9:30", "pdh": "Máximo de ayer", "pdl": "Mínimo de ayer", "pdc": "Cierre de ayer",
+    "onh": "Máximo nocturno", "onl": "Mínimo nocturno", "or_high": "Máximo del rango de apertura",
+    "or_low": "Mínimo del rango de apertura", "noise_up": "Zona de ruido arriba", "noise_dn": "Zona de ruido abajo",
+    "dia_h": "Máximo del día", "dia_l": "Mínimo del día", "ext_up": "Extremo proyectado arriba",
+    "ext_dn": "Extremo proyectado abajo", "pwh": "Máximo de la semana pasada", "pwl": "Mínimo de la semana pasada",
+}
+
+
 class Traductor:
     def __init__(self, s, perfil=None, ref=None):
         self.s = s
@@ -58,6 +69,7 @@ class Traductor:
         self.conds = []          # variables auxiliares de condiciones (cruces)
         self.n_aux = 0
         self.usa_atr = False
+        self.niveles = []        # niveles de precio que usan las reglas (para dibujarlos en el indicador)
 
     # ------------------------------------------------------------------ indicadores
     def _bloque(self, clave, codigo):
@@ -305,6 +317,7 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
         for op in ("gt", "lt", "xa", "xb"):
             if op in c:
                 A = self.expr(c[op][0]); B = self.expr(c[op][1])
+                self._nivel(c[op][0], A); self._nivel(c[op][1], B)
                 k = float(c.get("atr", 0.0))
                 off = f" {'+' if op in ('gt', 'xa') else '-'} nz({_num(k)} * {self.atr14()})" if k else ""
                 sig = ">" if op in ("gt", "xa") else "<"
@@ -317,6 +330,20 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
                 return v
         self.faltantes.append(f"condición sin traducción: {json.dumps(c)}")
         return "false"
+
+    def _nivel(self, e, codigo):
+        """Guarda un nivel de precio para dibujarlo (no los precios crudos ni osciladores)."""
+        i = e.get("i") if isinstance(e, dict) else None
+        if i not in NOMBRES_NIVEL or codigo == "na":
+            return
+        if any(c == codigo for _, c, _ in self.niveles):
+            return
+        p = {k: v for k, v in e.items() if k != "i"}
+        nombre = NOMBRES_NIVEL[i]
+        if i in ("sma", "ema"):
+            nombre = f"{i.upper()} {int(p['n'])}"
+        sesion = i not in ("sma", "ema", "bb_up", "bb_dn", "donch_hi", "donch_lo", "pwh", "pwl")
+        self.niveles.append((nombre, codigo, sesion))
 
     def dist(self, d, sd_var=None):
         if d is None:
@@ -397,6 +424,7 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
         ref = self.ref if self.ref else float("nan")
         tv = SIMBOLO_TV.get(sym, sym)
         texto_lados = {"largo": "solo compras", "corto": "solo ventas", "ambos": "compras y ventas (las ventas son el espejo)"}[lados]
+        self.ctx = {k: v for k, v in locals().items() if k != "self"}
 
         cab = [
             "//@version=6",
@@ -546,8 +574,354 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
         return codigo, avisos
 
 
+PALETA_NIVELES = ["#7c8cff", "#46d4ff", "#c38bff", "#f5b14c", "#8fe3b0", "#ff8fa3"]
+
+
+def generar_indicador(t, titulo, id_estrategia):
+    """Indicador para operar en vivo con la MISMA lógica que el script de estrategia: los mismos bloques de
+    indicadores y reglas (salen del mismo traductor) y un simulador de posición que copia las reglas de llenado
+    del probador (entrada en la apertura de la vela siguiente; stop, objetivo y trailing dentro de la vela).
+    Las señales se confirman al cierre de la vela: no repinta."""
+    x = t.ctx
+    if x["tipo"] != "mercado":
+        return None, ["El indicador visual por ahora solo cubre entradas a mercado; esta usa órdenes "
+                      f"{x['tipo']}. Usa el script de estrategia."]
+    sym, tf, ses = x["sym"], x["tf"], x["ses"]
+    usd_punto = SPECS[sym]["pv"]
+    micro = SPECS[sym]["micro"]
+    tiene_obj = x["td"] != "na"
+    tiene_tr = x["ta_"] != "na"
+    cierre_ap = x["cierre_en_apertura"]
+    r_cierre = x["rel_cierre"]
+    ini_txt = ses.get("inicio", "09:30"); ult_txt = ses.get("ultima_entrada", "15:30"); cie_txt = ses.get("cierre", "15:58")
+    cab = [
+        "//@version=6",
+        "// " + "=" * 92,
+        f"// {titulo} · indicador para operar",
+        f"// Generado por el minero a partir de la estrategia '{id_estrategia}'. Usa exactamente las mismas reglas que",
+        "// el script de estrategia (probador); este dibuja las señales, la operación abierta y el estado de hoy.",
+        "//",
+        f"// Gráfico: {sym}1! o {micro}1! en velas de {tf} minutos, con horario extendido (ETH) activado.",
+        "// Las señales se confirman al CIERRE de la vela y la entrada es en la apertura de la siguiente: no repinta.",
+        f"// Ventana de entradas {ini_txt}-{ult_txt} y cierre obligatorio {cie_txt}, hora de Nueva York.",
+        "// Alertas: crea una alerta con 'Cualquier llamada a alert()' para recibir señal, entrada, stop y salida.",
+        "// " + "=" * 92,
+    ]
+    cuerpo = [
+        f'indicator("{titulo} · señales", overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 5000)',
+        "",
+        f"const int TF = {tf}",
+        f"const float PRECIO_REF = {_num(x['ref'])}   // precio de {sym} cuando se generó: escala las distancias en puntos",
+        f"const int REL_INI = {x['r_ini']}",
+        f"const int REL_ULT = {x['r_ult']}",
+        f"const int REL_CIERRE = {r_cierre}",
+        f"const int MAX_OPS = {x['max_ops']}",
+        f"const int MAX_BARRAS = {x['max_barras']}",
+        f"const float COMISION = {_num(x['comm'])}   // USD ida y vuelta por micro",
+        f"const float USD_PUNTO = {_num(usd_punto)}   // USD por punto de 1 {micro}",
+        f"float DESLIZ = {x['slip']} * syminfo.mintick",
+        'string NY = "America/New_York"',
+        "",
+        "// ---------------------------------------------------------------- apariencia",
+        'color cLargo = input.color(#2ee6a6, "Compras", group = "Colores", inline = "lados")',
+        'color cCorto = input.color(#ff5c7a, "Ventas", group = "Colores", inline = "lados")',
+        'color cStop = input.color(#ff5c7a, "Stop", group = "Colores", inline = "ops")',
+        'color cObj = input.color(#46d4ff, "Objetivo", group = "Colores", inline = "ops")',
+        'color cEnt = input.color(#c9d1e4, "Entrada", group = "Colores", inline = "ops")',
+        'color cVentana = input.color(color.new(#7c8cff, 94), "Ventana de entradas", group = "Colores")',
+        'bool verNiveles = input.bool(true, "Niveles de la estrategia", group = "Mostrar")',
+        'bool verVentana = input.bool(true, "Sombrear la ventana de entradas", group = "Mostrar")',
+        'bool verTabla = input.bool(true, "Tabla de hoy", group = "Mostrar")',
+        'bool verHistorial = input.bool(true, "Operaciones pasadas", group = "Mostrar")',
+        "",
+        "int mIni = hour(time, NY) * 60 + minute(time, NY)",
+        "int mFin = (mIni + TF - 1) % 1440",
+        "int relFin = (mFin - 1080 + 1440) % 1440",
+        "int diaSem = (dayofweek(time, NY) + 5) % 7",
+        "bool nuevoDia = bar_index == 0 or time_tradingday != time_tradingday[1]",
+        "bool enRth = mIni >= 570 and mIni < 960",
+        "",
+        "var bool hayEth = false",
+        "if not enRth",
+        "    hayEth := true",
+        "bool tfMal = timeframe.in_seconds() != TF * 60",
+        "var table aviso = table.new(position.bottom_right, 1, 1)",
+        "if barstate.islast and (tfMal or (not hayEth and bar_index > 50))",
+        f'    string txtAviso = tfMal ? "Este indicador es de velas de {tf} min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH)."',
+        "    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)",
+        "",
+        "fEma(float v, int n) =>",
+        "    var float s = na",
+        "    float a = 2.0 / (n + 1)",
+        "    s := na(v) ? s : na(s) ? v : a * v + (1 - a) * s",
+        "    s",
+        "",
+    ]
+    reglas = [
+        "// ---------------------------------------------------------------- reglas (idénticas al script de estrategia)",
+        *t.conds,
+        f"bool senalLarga = {x['larga']}",
+        f"bool senalCorta = {x['corta']}",
+        f"bool salidaLarga = {x['sal_l']}",
+        f"bool salidaCorta = {x['sal_c']}",
+        "if senalLarga and senalCorta",
+        "    senalLarga := false",
+        "    senalCorta := false",
+        f"float sdSig = {x['sd']}",
+        f"float tdSig = {x['td']}",
+        f"float taSig = {x['ta_']}",
+        f"float tdistSig = {x['tdist']}",
+        "",
+    ]
+    # niveles: hasta 6, solo en la sesión regular si son niveles del día
+    niv = t.niveles[:6]
+    dib = ["// ---------------------------------------------------------------- niveles y ventana"]
+    for k, (nombre, cod, de_sesion) in enumerate(niv):
+        col = PALETA_NIVELES[k % len(PALETA_NIVELES)]
+        vis = f"verNiveles{' and enRth' if de_sesion else ''}"
+        dib.append(f'plot({vis} ? {cod} : na, "{nombre}", color.new({col}, 15), 1, plot.style_linebr)')
+    dib += [
+        "bool enVentana = relFin >= REL_INI and relFin <= REL_ULT",
+        "bgcolor(verVentana and enVentana ? cVentana : na, title = \"Ventana de entradas\")",
+        "",
+    ]
+    hora_cierre = "relFin >= REL_CIERRE - 1 and relFin < 1320" if cierre_ap else "relFin >= REL_CIERRE and relFin < 1320"
+    sim = [
+        "// ---------------------------------------------------------------- simulador de la operación",
+        "// Copia las reglas de llenado del probador: entrada y salidas por regla en la apertura de la vela siguiente,",
+        "// stop/objetivo/trailing dentro de la vela (apertura, extremo más cercano, extremo lejano, cierre).",
+        "var int pos = 0",
+        "var float ent = na",
+        "var float stp = na",
+        "var float tgt = na",
+        "var float act = na",
+        "var float dst = na",
+        "var float best = na",
+        "var int entBar = na",
+        "var int pEnt = 0",
+        "var float pSd = na",
+        "var float pTd = na",
+        "var float pTa = na",
+        "var float pTdist = na",
+        "var bool pClose = false",
+        "var int opsHoy = 0",
+        "var int cerradasHoy = 0",
+        "var float ptsHoy = 0.0",
+        "var float usdHoy = 0.0",
+        'var string estado = "Esperando señal"',
+        "var float ultRes = na",
+        "var line lnEnt = na",
+        "var line lnStp = na",
+        "var line lnTgt = na",
+        "var label lbEnt = na",
+        "var label lbStp = na",
+        "var label lbTgt = na",
+        "",
+        "// cierre de una operación: dibuja el resultado y suma al día",
+        "cerrarOp(int p, float e, float px, string razon, int eb, line le, line ls, line lt, label a, label b, label c, bool ver) =>",
+        "    float pts = p * (px - e)",
+        "    float usd = pts * USD_PUNTO - COMISION",
+        "    if not na(le)",
+        "        line.set_x2(le, bar_index)",
+        "        line.set_x2(ls, bar_index)",
+        "        if not na(lt)",
+        "            line.set_x2(lt, bar_index)",
+        "        if not ver",
+        "            line.delete(le)",
+        "            line.delete(ls)",
+        "            line.delete(lt)",
+        "    label.delete(a)",
+        "    label.delete(b)",
+        "    label.delete(c)",
+        "    if ver",
+        '        label.new(bar_index, px, razon + "  " + (pts >= 0 ? "+" : "") + str.tostring(pts, "#.##") + " pts · " + (usd >= 0 ? "+$" : "-$") + str.tostring(math.abs(usd), "#,##0"), style = label.style_label_left, color = color.new(usd >= 0 ? #2ee6a6 : #ff5c7a, 20), textcolor = color.white, size = size.small)',
+        "    [pts, usd]",
+        "",
+        "if nuevoDia",
+        "    opsHoy := 0",
+        "    cerradasHoy := 0",
+        "    ptsHoy := 0.0",
+        "    usdHoy := 0.0",
+        '    estado := "Esperando señal"',
+        "",
+        "bool evEntrada = false",
+        "bool evStop = false",
+        "bool evSalida = false",
+        'string txtSalida = ""',
+        "",
+        "// 1) salida por regla pendiente: a mercado en la apertura",
+        "if pos != 0 and pClose",
+        '    [p1, u1] = cerrarOp(pos, ent, open - pos * DESLIZ, "salida", entBar, lnEnt, lnStp, lnTgt, lbEnt, lbStp, lbTgt, verHistorial)',
+        "    ptsHoy += p1",
+        "    usdHoy += u1",
+        "    cerradasHoy += 1",
+        "    ultRes := u1",
+        "    evSalida := true",
+        '    txtSalida := "salida por regla en " + str.tostring(open - pos * DESLIZ, format.mintick)',
+        "    pos := 0",
+        "pClose := false",
+        "// 2) entrada pendiente (y giro si es contraria)",
+        "if pEnt != 0",
+        "    if pos != 0 and pos == -pEnt",
+        '        [p2, u2] = cerrarOp(pos, ent, open - pos * DESLIZ, "giro", entBar, lnEnt, lnStp, lnTgt, lbEnt, lbStp, lbTgt, verHistorial)',
+        "        ptsHoy += p2",
+        "        usdHoy += u2",
+        "        cerradasHoy += 1",
+        "        ultRes := u2",
+        "        pos := 0",
+        "    if pos == 0",
+        "        pos := pEnt",
+        "        ent := open + pos * DESLIZ",
+        "        entBar := bar_index",
+        "        opsHoy += 1",
+        "        stp := ent - pos * pSd",
+        "        tgt := na(pTd) ? na : ent + pos * pTd",
+        "        act := pTa",
+        "        dst := pTdist",
+        "        best := ent",
+        "        color cLado = pos > 0 ? cLargo : cCorto",
+        "        lnEnt := line.new(bar_index, ent, bar_index, ent, color = cEnt, width = 1)",
+        "        lnStp := line.new(bar_index, stp, bar_index, stp, color = cStop, width = 1, style = line.style_dashed)",
+        "        lnTgt := na(tgt) ? na : line.new(bar_index, tgt, bar_index, tgt, color = cObj, width = 1, style = line.style_dashed)",
+        '        lbEnt := label.new(bar_index, ent, (pos > 0 ? "Compra " : "Venta ") + str.tostring(ent, format.mintick), style = label.style_label_right, color = color.new(cLado, 15), textcolor = color.white, size = size.small)',
+        '        lbStp := label.new(bar_index, stp, "Stop " + str.tostring(stp, format.mintick), style = label.style_label_right, color = color.new(cStop, 35), textcolor = color.white, size = size.tiny)',
+        '        lbTgt := na(tgt) ? na : label.new(bar_index, tgt, "Objetivo " + str.tostring(tgt, format.mintick), style = label.style_label_right, color = color.new(cObj, 35), textcolor = color.white, size = size.tiny)',
+        "        evEntrada := true",
+        "    pEnt := 0",
+        "// 3) stop, objetivo y trailing dentro de la vela",
+        "if pos != 0",
+        "    bool altoPrimero = math.abs(high - open) < math.abs(open - low)",
+        "    array<float> camino = altoPrimero ? array.from(open, high, low, close) : array.from(open, low, high, close)",
+        "    bool hecho = false",
+        "    for px in camino",
+        "        if pos * (px - stp) <= 0",
+        '            [p3, u3] = cerrarOp(pos, ent, stp, "stop", entBar, lnEnt, lnStp, lnTgt, lbEnt, lbStp, lbTgt, verHistorial)',
+        "            ptsHoy += p3",
+        "            usdHoy += u3",
+        "            cerradasHoy += 1",
+        "            ultRes := u3",
+        "            evStop := true",
+        '            txtSalida := "stop en " + str.tostring(stp, format.mintick)',
+        "            pos := 0",
+        "            hecho := true",
+        "            break",
+        "        if not na(tgt) and pos * (px - tgt) >= 0",
+        '            [p4, u4] = cerrarOp(pos, ent, tgt, "objetivo", entBar, lnEnt, lnStp, lnTgt, lbEnt, lbStp, lbTgt, verHistorial)',
+        "            ptsHoy += p4",
+        "            usdHoy += u4",
+        "            cerradasHoy += 1",
+        "            ultRes := u4",
+        "            evSalida := true",
+        '            txtSalida := "objetivo en " + str.tostring(tgt, format.mintick)',
+        "            pos := 0",
+        "            hecho := true",
+        "            break",
+        "        if pos * (px - best) > 0",
+        "            best := px",
+        "        if not na(act) and pos * (best - ent) >= act",
+        "            float ns = best - pos * dst",
+        "            if pos * (ns - stp) > 0",
+        "                stp := ns",
+        "    if not hecho and pos != 0",
+        "        line.set_x2(lnEnt, bar_index)",
+        "        line.set_xy1(lnStp, line.get_x1(lnStp), stp)",
+        "        line.set_xy2(lnStp, bar_index, stp)",
+        "        if not na(lnTgt)",
+        "            line.set_x2(lnTgt, bar_index)",
+        "        label.set_xy(lbEnt, bar_index + 1, ent)",
+        "        label.set_xy(lbStp, bar_index + 1, stp)",
+        '        label.set_text(lbStp, "Stop " + str.tostring(stp, format.mintick))',
+        "        if not na(lbTgt)",
+        "            label.set_xy(lbTgt, bar_index + 1, tgt)",
+    ]
+    if cierre_ap:
+        sim += [
+            "        // cierre obligatorio: a mercado en la apertura de la vela siguiente",
+            f"        if barstate.isconfirmed and {hora_cierre}",
+            "            pClose := true",
+        ]
+    else:
+        sim += [
+            "        // cierre obligatorio: al cierre de la vela que contiene la hora de cierre",
+            f"        if barstate.isconfirmed and {hora_cierre}",
+            '            [p5, u5] = cerrarOp(pos, ent, close - pos * DESLIZ, "cierre", entBar, lnEnt, lnStp, lnTgt, lbEnt, lbStp, lbTgt, verHistorial)',
+            "            ptsHoy += p5",
+            "            usdHoy += u5",
+            "            cerradasHoy += 1",
+            "            ultRes := u5",
+            "            evSalida := true",
+            '            txtSalida := "cierre de sesión en " + str.tostring(close - pos * DESLIZ, format.mintick)',
+            "            pos := 0",
+        ]
+    sim += [
+        "// 4) señales, solo con la vela cerrada (no repinta)",
+        f"bool horaCierre = {hora_cierre}",
+        "bool sigL = false",
+        "bool sigC = false",
+        "if barstate.isconfirmed and not horaCierre",
+        "    bool ventana = relFin >= REL_INI and relFin <= REL_ULT and opsHoy < MAX_OPS and sdSig > 0",
+        "    sigL := ventana and senalLarga and pos <= 0",
+        "    sigC := ventana and senalCorta and pos >= 0",
+        "    int entra = sigL ? 1 : sigC ? -1 : 0",
+        "    if pos != 0 and entra != -pos",
+        "        if (pos > 0 and salidaLarga) or (pos < 0 and salidaCorta) or (MAX_BARRAS > 0 and bar_index - entBar + 1 >= MAX_BARRAS)",
+        "            pClose := true",
+        "    if entra != 0",
+        "        pEnt := entra",
+        "        pSd := sdSig",
+        "        pTd := tdSig",
+        "        pTa := taSig",
+        "        pTdist := tdistSig",
+        '        label.new(bar_index, entra > 0 ? low : high, entra > 0 ? "LARGO" : "CORTO", style = entra > 0 ? label.style_label_up : label.style_label_down, color = entra > 0 ? cLargo : cCorto, textcolor = #071018, size = size.small)',
+        "estado := pos > 0 ? \"En compra\" : pos < 0 ? \"En venta\" : horaCierre ? (opsHoy > 0 ? \"Terminado por hoy\" : \"Sin operaciones hoy\") : relFin < REL_INI ? \"Esperando la ventana\" : relFin > REL_ULT ? \"Ventana cerrada\" : \"Esperando señal\"",
+        "",
+        "// ---------------------------------------------------------------- alertas",
+        f'string NOMBRE = "{titulo}"',
+        "if sigL",
+        '    alert(NOMBRE + ": señal LARGO. Compra en la apertura de la próxima vela, stop a " + str.tostring(sdSig, "#.##") + " pts", alert.freq_once_per_bar_close)',
+        "if sigC",
+        '    alert(NOMBRE + ": señal CORTO. Venta en la apertura de la próxima vela, stop a " + str.tostring(sdSig, "#.##") + " pts", alert.freq_once_per_bar_close)',
+        "if evEntrada",
+        '    alert(NOMBRE + ": " + (pos > 0 ? "COMPRA" : "VENTA") + " en " + str.tostring(ent, format.mintick) + " | stop " + str.tostring(stp, format.mintick) + (na(tgt) ? "" : " | objetivo " + str.tostring(tgt, format.mintick)), alert.freq_once_per_bar)',
+        "if evStop",
+        '    alert(NOMBRE + ": " + txtSalida, alert.freq_once_per_bar)',
+        "if evSalida",
+        '    alert(NOMBRE + ": " + txtSalida, alert.freq_once_per_bar)',
+        'alertcondition(sigL, "Señal LARGO", "Señal LARGO: compra en la apertura de la próxima vela")',
+        'alertcondition(sigC, "Señal CORTO", "Señal CORTO: venta en la apertura de la próxima vela")',
+        'alertcondition(evStop, "Stop tocado", "Stop tocado")',
+        'alertcondition(evSalida, "Salida", "Salida de la operación")',
+        "",
+        "// ---------------------------------------------------------------- tabla de hoy",
+        "var table tb = table.new(position.top_right, 2, 7, bgcolor = color.new(#0b0f17, 8), border_color = color.new(#2a3346, 0), border_width = 1, frame_color = color.new(#2a3346, 0), frame_width = 1)",
+        "if barstate.islast and verTabla",
+        "    color cTit = color.new(#9aa6bd, 0)",
+        "    color cTxt = color.new(#e8ecf4, 0)",
+        "    float ptsAb = pos != 0 ? pos * (close - ent) : na",
+        "    float usdAb = pos != 0 ? ptsAb * USD_PUNTO - COMISION : na",
+        "    color cEst = pos > 0 ? cLargo : pos < 0 ? cCorto : cTit",
+        f'    table.cell(tb, 0, 0, "{titulo}", text_color = cTxt, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 0, estado, text_color = cEst, text_size = size.small, text_halign = text.align_right)',
+        '    table.cell(tb, 0, 1, "Entrada", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 1, pos != 0 ? str.tostring(ent, format.mintick) : "—", text_color = cTxt, text_size = size.small, text_halign = text.align_right)',
+        '    table.cell(tb, 0, 2, "Stop", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 2, pos != 0 ? str.tostring(stp, format.mintick) : "—", text_color = cTxt, text_size = size.small, text_halign = text.align_right)',
+        '    table.cell(tb, 0, 3, "Objetivo", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 3, pos != 0 and not na(tgt) ? str.tostring(tgt, format.mintick) : (pos != 0 ? "por regla" : "—"), text_color = cTxt, text_size = size.small, text_halign = text.align_right)',
+        '    table.cell(tb, 0, 4, "Abierta", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 4, pos != 0 ? (ptsAb >= 0 ? "+" : "") + str.tostring(ptsAb, "#.##") + " pts · " + (usdAb >= 0 ? "+$" : "-$") + str.tostring(math.abs(usdAb), "#,##0") : "—", text_color = pos != 0 ? (usdAb >= 0 ? cLargo : cCorto) : cTxt, text_size = size.small, text_halign = text.align_right)',
+        f'    table.cell(tb, 0, 5, "Hoy (1 {micro})", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        '    table.cell(tb, 1, 5, str.tostring(cerradasHoy) + " cerradas · " + (usdHoy >= 0 ? "+$" : "-$") + str.tostring(math.abs(usdHoy), "#,##0") + " (" + (ptsHoy >= 0 ? "+" : "") + str.tostring(ptsHoy, "#.##") + " pts)", text_color = usdHoy > 0 ? cLargo : usdHoy < 0 ? cCorto : cTxt, text_size = size.small, text_halign = text.align_right)',
+        f'    table.cell(tb, 0, 6, "Ventana", text_color = cTit, text_size = size.small, text_halign = text.align_left)',
+        f'    table.cell(tb, 1, 6, "{ini_txt}-{ult_txt} · cierre {cie_txt} NY", text_color = cTxt, text_size = size.small, text_halign = text.align_right)',
+    ]
+    codigo = "\n".join(cab + [""] + cuerpo + ["// ---------------------------------------------------------------- indicadores"]
+                       + [b + "\n" for b in t.bloques] + reglas + dib + sim) + "\n"
+    return codigo, []
+
+
 # Súbelo cuando cambie el traductor: obliga a regenerar todos los scripts
-VERSION_TRADUCTOR = 2
+VERSION_TRADUCTOR = 3
 
 
 def huella(spec):
@@ -564,7 +938,8 @@ def traducir(spec, perfil=None, ref=None, titulo=None, id_estrategia=None):
     if r is None or faltantes:
         return {"codigo": None, "faltantes": faltantes, "avisos": []}
     codigo, avisos = r
-    return {"codigo": codigo, "faltantes": [], "avisos": avisos}
+    ind, av_ind = generar_indicador(t, titulo.replace('"', "'"), id_estrategia or spec.get("nombre", ""))
+    return {"codigo": codigo, "codigo_indicador": ind, "faltantes": [], "avisos": avisos + av_ind}
 
 
 def revisar_sintaxis(codigo):
@@ -713,7 +1088,11 @@ def concordancia(spec, perfil=None, desde="2024-01-01"):
     m = pd.merge(eng.assign(entrada=pd.to_datetime(eng["entrada"]), salida=pd.to_datetime(eng["salida"])),
                  bar, on=["entrada", "dir"], how="inner", suffixes=("_m", "_tv"))
     misma_salida = (abs((m["salida_m"] - m["salida_tv"]).dt.total_seconds()) <= tf * 60).sum()
-    return {"desde": desde, "ops_minero": int(len(eng)), "ops_tradingview": int(len(bar)),
+    # las últimas operaciones (las de la lista de control): entrada igual y salida en la misma vela
+    ult = eng.assign(entrada=pd.to_datetime(eng["entrada"]), salida=pd.to_datetime(eng["salida"])).tail(10)
+    mu = pd.merge(ult, bar, on=["entrada", "dir"], how="inner", suffixes=("_m", "_tv"))
+    control_igual = int((abs((mu["salida_m"] - mu["salida_tv"]).dt.total_seconds()) <= tf * 60).sum())
+    return {"desde": desde, "control_iguales": control_igual, "control_total": int(len(ult)), "ops_minero": int(len(eng)), "ops_tradingview": int(len(bar)),
             "entradas_iguales": int(len(m)),
             "pct_entradas": round(100 * len(m) / max(len(eng), len(bar)), 1),
             "pct_salidas": round(100 * float(misma_salida) / max(len(m), 1), 1)}
@@ -755,11 +1134,17 @@ def paso_pine(c, conf=None, log=print):
             if r["codigo"]:
                 meta["sintaxis"] = revisar_sintaxis(r["codigo"]) or "ok"
                 (carpeta / f"{nombre}.pine").write_text(r["codigo"])
+                if r.get("codigo_indicador"):
+                    meta["sintaxis_indicador"] = revisar_sintaxis(r["codigo_indicador"]) or "ok"
+                    (carpeta / f"{nombre}_indicador.pine").write_text(r["codigo_indicador"])
+                else:
+                    (carpeta / f"{nombre}_indicador.pine").unlink(missing_ok=True)
                 reg.evento(c, e["id"], "pine", f"Pine Script generado para TradingView ({spec.get('tf')}); "
                                                 f"revisión de sintaxis: {meta['sintaxis']}")
                 log(f"pine {nombre}: generado (sintaxis {meta['sintaxis']})")
             else:
                 (carpeta / f"{nombre}.pine").unlink(missing_ok=True)
+                (carpeta / f"{nombre}_indicador.pine").unlink(missing_ok=True)
                 reg.evento(c, e["id"], "pine", "Sin Pine Script: " + "; ".join(r["faltantes"]))
                 log(f"pine {nombre}: sin traducción fiel ({'; '.join(r['faltantes'])})")
         try:
@@ -775,6 +1160,7 @@ def paso_pine(c, conf=None, log=print):
     for p in carpeta.glob("*.json"):
         if p.stem not in activas:
             p.unlink(); (carpeta / f"{p.stem}.pine").unlink(missing_ok=True)
+            (carpeta / f"{p.stem}_indicador.pine").unlink(missing_ok=True)
             log(f"pine {p.stem}: ya no está lista para 1 micro, se quitó el script")
     c.commit()
     return hechos
@@ -789,4 +1175,6 @@ def para_panel(nombre):
     meta = json.loads(meta_p.read_text())
     pine_p = ESTADO_DIR / "pine" / f"{nombre}.pine"
     meta["codigo"] = pine_p.read_text() if pine_p.exists() else None
+    ind_p = ESTADO_DIR / "pine" / f"{nombre}_indicador.pine"
+    meta["codigo_indicador"] = ind_p.read_text() if ind_p.exists() else None
     return meta

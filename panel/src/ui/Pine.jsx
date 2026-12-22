@@ -23,19 +23,22 @@ function descargar(nombre, texto) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function BotonPine({ pine, compacto = false }) {
+export function BotonPine({ pine, compacto = false, tipo = "auto", secundario = false }) {
   const [ok, setOk] = useState(false);
-  if (!pine?.codigo) return null;
+  const usarInd = tipo === "indicador" || (tipo === "auto" && pine?.codigo_indicador);
+  const codigo = usarInd ? pine?.codigo_indicador : pine?.codigo;
+  if (!codigo) return null;
+  const etiqueta = usarInd ? "Copiar indicador" : (secundario ? "Copiar estrategia (probador)" : "Copiar Pine");
   return (
     <button
-      className={`boton-pine ${ok ? "hecho" : ""} ${compacto ? "compacto" : ""}`}
-      onClick={(ev) => { ev.stopPropagation(); copiar(pine.codigo, () => { setOk(true); setTimeout(() => setOk(false), 2200); }); }}
-      title="Copia el Pine Script para pegarlo en el editor de TradingView"
+      className={`${secundario ? "boton-sec" : "boton-pine"} ${ok ? "hecho" : ""} ${compacto ? "compacto" : ""}`}
+      onClick={(ev) => { ev.stopPropagation(); copiar(codigo, () => { setOk(true); setTimeout(() => setOk(false), 2200); }); }}
+      title={usarInd ? "Copia el indicador para operar en vivo en TradingView" : "Copia el script de estrategia para el Probador de estrategias de TradingView"}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={ok ? "s" : "n"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
           {ok ? <Check size={15} /> : <Copy size={15} />}
-          {ok ? "Copiado" : "Copiar Pine"}
+          {ok ? "Copiado" : etiqueta}
         </motion.span>
       </AnimatePresence>
     </button>
@@ -44,6 +47,7 @@ export function BotonPine({ pine, compacto = false }) {
 
 export function PanelPine({ pine, nombre }) {
   const [ver, setVer] = useState(false);
+  const [cual, setCual] = useState("indicador");
   if (!pine) return null;
   const cc = pine.concordancia;
   const ctl = pine.control || [];
@@ -60,8 +64,9 @@ export function PanelPine({ pine, nombre }) {
         </div>
         {pine.codigo && (
           <div className="pine-acciones">
-            <button className="boton-sec" onClick={() => descargar(nombre, pine.codigo)}><Download size={15} /> Descargar .pine</button>
-            <BotonPine pine={pine} />
+            <button className="boton-sec" title="Descarga los dos scripts" onClick={() => { descargar(nombre + "_estrategia", pine.codigo); if (pine.codigo_indicador) setTimeout(() => descargar(nombre + "_indicador", pine.codigo_indicador), 300); }}><Download size={15} /> Descargar</button>
+            {pine.codigo_indicador && <BotonPine pine={pine} tipo="estrategia" secundario />}
+            <BotonPine pine={pine} tipo={pine.codigo_indicador ? "indicador" : "estrategia"} />
           </div>
         )}
       </div>
@@ -73,9 +78,18 @@ export function PanelPine({ pine, nombre }) {
       {pine.codigo && (
         <>
           <ol className="pine-pasos">
-            <li>Abre <b>{pine.simbolo_tv}</b> en velas de <b>{pine.tf?.replace("M", "")} min</b> con el horario extendido activado. Para ver el resultado en dinero de 1 micro usa <b>{pine.micro_tv}</b>; las señales son las mismas.</li>
-            <li>En el Editor de Pine, pega el script, guárdalo y pulsa <b>Añadir al gráfico</b>. Si tu plan lo permite, activa <b>Bar Magnifier</b> en Propiedades.</li>
-            <li>En el Probador de estrategias, revisa que las operaciones de abajo aparezcan el mismo día, a la misma hora y en la misma dirección.</li>
+            <li>Abre <b>{pine.simbolo_tv}</b> o <b>{pine.micro_tv}</b> en velas de <b>{pine.tf?.replace("M", "")} min</b> con el horario extendido activado.</li>
+            {pine.codigo_indicador ? (
+              <>
+                <li><b>Para operar:</b> pega el <b>indicador</b> en el Editor de Pine y pulsa <b>Añadir al gráfico</b>. Marca las señales LARGO y CORTO al cierre de la vela, la entrada, el stop y la salida con sus precios, y una tabla con el estado de hoy. Para avisos, crea una alerta con <b>Cualquier llamada a alert()</b>.</li>
+                <li><b>Para comprobar:</b> pega también el <b>script de estrategia</b> y en el Probador de estrategias revisa que las operaciones de abajo salgan el mismo día, a la misma hora y en la misma dirección. Si tu plan lo permite, activa <b>Bar Magnifier</b>.</li>
+              </>
+            ) : (
+              <>
+                <li>En el Editor de Pine, pega el script, guárdalo y pulsa <b>Añadir al gráfico</b>. Si tu plan lo permite, activa <b>Bar Magnifier</b> en Propiedades.</li>
+                <li>En el Probador de estrategias, revisa que las operaciones de abajo aparezcan el mismo día, a la misma hora y en la misma dirección.</li>
+              </>
+            )}
           </ol>
 
           <div className="pine-datos">
@@ -83,13 +97,13 @@ export function PanelPine({ pine, nombre }) {
               <div className="pine-dato">
                 <span className="muted">Vela a vela contra el minero, 2024 en adelante</span>
                 <b className="num">{num(cc.pct_entradas, 1)} % <small>de entradas iguales</small></b>
-                <span className="muted">{num(cc.pct_salidas, 1)} % salen en la misma vela · {num(cc.ops_minero)} operaciones</span>
+                <span className="muted">{num(cc.pct_salidas, 1)} % salen en la misma vela · {num(cc.ops_minero)} operaciones{cc.control_total ? ` · lista de control ${cc.control_iguales} de ${cc.control_total}` : ""}</span>
               </div>
             )}
             <div className="pine-dato">
               <span className="muted">Revisión de sintaxis</span>
-              <b>{pine.sintaxis === "ok" ? "Sin errores" : pine.sintaxis}</b>
-              <span className="muted">con un analizador público de Pine; TradingView no permite compilar desde fuera</span>
+              <b>{pine.sintaxis === "ok" && (!pine.codigo_indicador || pine.sintaxis_indicador === "ok") ? "Sin errores" : (pine.sintaxis !== "ok" ? pine.sintaxis : pine.sintaxis_indicador)}</b>
+              <span className="muted">{pine.codigo_indicador ? "en los dos scripts, " : ""}con un analizador público de Pine; TradingView no permite compilar desde fuera</span>
             </div>
             <div className="pine-dato">
               <span className="muted">Distancias en puntos</span>
@@ -137,7 +151,13 @@ export function PanelPine({ pine, nombre }) {
           <AnimatePresence initial={false}>
             {ver && (
               <motion.pre className="pine-codigo" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
-                <code>{pine.codigo}</code>
+                {pine.codigo_indicador && (
+                  <div className="pine-pestanas">
+                    <button className={cual === "indicador" ? "activa" : ""} onClick={() => setCual("indicador")}>Indicador</button>
+                    <button className={cual === "estrategia" ? "activa" : ""} onClick={() => setCual("estrategia")}>Estrategia (probador)</button>
+                  </div>
+                )}
+                <code>{cual === "indicador" && pine.codigo_indicador ? pine.codigo_indicador : pine.codigo}</code>
               </motion.pre>
             )}
           </AnimatePresence>

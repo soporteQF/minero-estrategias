@@ -1,15 +1,16 @@
 {
  "nombre": "zona_de_ruido_A",
  "titulo": "Zona de ruido A",
- "huella": "d24242984f81",
+ "huella": "935d79da40a6",
  "ref": 27868.25,
- "generado": "2026-12-22 22:17 UTC",
+ "generado": "2026-12-22 22:34 UTC",
  "faltantes": [],
  "avisos": [],
  "simbolo_tv": "NQ1!",
  "micro_tv": "MNQ1!",
  "tf": "M30",
  "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
  "control": [
   {
    "fecha": "2026-11-19",
@@ -134,6 +135,8 @@
  ],
  "concordancia": {
   "desde": "2024-01-01",
+  "control_iguales": 10,
+  "control_total": 10,
   "ops_minero": 555,
   "ops_tradingview": 555,
   "entradas_iguales": 555,
