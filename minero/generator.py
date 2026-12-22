@@ -89,23 +89,51 @@ def bloque(r):
 
 HORAS_INICIO = ["09:30", "09:45", "10:00", "10:30", "11:00", "13:00"]
 HORAS_FIN = ["10:15", "10:30", "11:00", "11:30", "12:00", "13:00", "14:00", "15:00", "15:30"]
+# horarios por clase de activo (hora de Nueva York): forex se mueve más en Londres y en el cruce con Nueva York;
+# cripto opera las 24 horas
+HORARIOS = {
+    "indices": dict(inicio=HORAS_INICIO, fin=HORAS_FIN, cierre=["15:58", "15:58", "12:00", "13:00"], ultimo="15:58"),
+    "forex": dict(inicio=["02:00", "03:00", "04:00", "07:00", "08:00", "09:30"],
+                  fin=["04:00", "05:00", "06:00", "08:00", "09:00", "10:00", "11:00", "12:00", "14:00"],
+                  cierre=["11:58", "13:00", "15:58", "15:58"], ultimo="15:58"),
+    "cripto": dict(inicio=["20:00", "02:00", "04:00", "08:00", "09:30", "12:00"],
+                   fin=["06:00", "09:00", "10:00", "12:00", "14:00", "15:30"],
+                   cierre=["11:58", "15:58", "16:58", "16:58"], ultimo="16:58"),
+}
+
+
+def _rel(t):
+    """Minutos desde el inicio de la sesión (18:00 de Nueva York), para comparar horas que cruzan la medianoche."""
+    h, m = map(int, t.split(":"))
+    return (h * 60 + m - 1080) % 1440
+
+
+def _horario(sym):
+    from .config import clase_de
+    return HORARIOS.get(clase_de(sym), HORARIOS["indices"])
+
+
+def _sesion(r, sym, s=None):
+    H = _horario(sym)
+    ini = r.choice(H["inicio"])
+    fin = r.choice([h for h in H["fin"] if _rel(h) > _rel(ini)] or [H["fin"][-1]])
+    cierre = (s or {}).get("cierre") or r.choice(H["cierre"])
+    if _rel(cierre) <= _rel(fin):
+        cierre = H["ultimo"]
+    return {"inicio": ini, "ultima_entrada": fin, "cierre": cierre}
 
 
 def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
     n = r.choice([1, 1, 2, 2, 2, 3])
-    ini = r.choice(HORAS_INICIO)
-    fin = r.choice([h for h in HORAS_FIN if h > ini] or ["15:30"])
     s = {
         "simbolo": sym, "tf": r.choice(tfs),
-        "sesion": {"inicio": ini, "ultima_entrada": fin, "cierre": r.choice(["15:58", "15:58", "12:00", "13:00"]) },
+        "sesion": _sesion(r, sym),
         "lados": r.choice(["ambos", "ambos", "largo"]),
         "entrada_larga": {"y": [bloque(r) for _ in range(n)]},
         "orden": {"tipo": "mercado"},
         "stop": {"atr": round(r.uniform(0.5, 4.0), 2)},
         "max_ops_dia": r.choice([1, 1, 2, 3]),
     }
-    if s["sesion"]["cierre"] <= fin:
-        s["sesion"]["cierre"] = "15:58"
     if r.random() < 0.6:
         s["objetivo"] = {"r": round(r.uniform(0.8, 4.0), 2)}
     if r.random() < 0.3:
@@ -193,10 +221,7 @@ def mutar(s, r):
     elif t < 0.72 and len(conds) > 1:
         conds.pop(r.randrange(len(conds)))
     elif t < 0.82:
-        s["sesion"]["inicio"] = r.choice(HORAS_INICIO)
-        s["sesion"]["ultima_entrada"] = r.choice([h for h in HORAS_FIN if h > s["sesion"]["inicio"]] or ["15:30"])
-        if s["sesion"]["cierre"] <= s["sesion"]["ultima_entrada"]:
-            s["sesion"]["cierre"] = "15:58"
+        s["sesion"] = _sesion(r, s.get("simbolo", "NQ"), s["sesion"])
     elif t < 0.9:
         if "objetivo" in s and r.random() < 0.5:
             s.pop("objetivo")

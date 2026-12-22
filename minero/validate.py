@@ -102,6 +102,19 @@ BARRAS = {"n", "max_barras", "validez"}          # parámetros que cuentan velas
 ATR_MULT = {"atr", "act_atr", "dist_atr"}         # múltiplos del ATR(14) de la vela
 
 
+def escala_usd(sym):
+    """Tamaño en USD de 1 unidad del mercado frente a 1 micro de NQ (1 para índices)."""
+    from .config import SPECS
+    sp = SPECS.get(sym, {})
+    if "nocional" not in sp:
+        return 1.0
+    try:
+        nq = float(m1("NQ")["c"].values[-1]) * SPECS["NQ"]["pv"]
+        return float(sp["nocional"]) / nq if nq > 0 else 1.0
+    except Exception:
+        return 1.0
+
+
 def tfs_vecinas(tf):
     if tf not in ORDEN_TF:
         return []
@@ -402,7 +415,9 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         sti = stats(tr_io, dias_io)
         R["base_siempre"] = dict(media_op_base=stb["media_op"], media_op=sti["media_op"], pf_base=stb["pf"])
         ventaja = sti["media_op"] - max(stb["media_op"], 0)
-        c("Ventaja por operación sobre entrar siempre (USD)", round(ventaja, 1), rb.get("ventaja_base_min", 10))
+        # el umbral en USD está pensado para 1 micro de NQ; en mercados con otra posición se escala por su tamaño
+        c("Ventaja por operación sobre entrar siempre (USD)", round(ventaja, 1),
+          round(rb.get("ventaja_base_min", 10) * escala_usd(sym), 2))
         sh_io = sti["sharpe"]
         R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas, periodos=sesiones_anio(dias_io)), 3)
     robusto = all(x["pasa"] for x in chk)
