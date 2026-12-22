@@ -318,10 +318,12 @@ def construir(sym, log=print):
 
 def actualizar(sym, log=print):
     """Baja lo que falta y rearma el almacén. Devuelve lo mismo que data.actualizar.actualizar."""
-    antes = None
-    p = STORE_DIR / f"{sym}_meta.json"
-    if p.exists():
-        antes = json.loads(p.read_text()).get("filas")
+    from ..config import ESTADO_DIR
+    marca = ESTADO_DIR / "datos" / "mercados.json"   # hasta dónde llegaba cada mercado (se guarda en el repo)
+    try:
+        hasta_antes = json.loads(marca.read_text()).get(sym)
+    except Exception:
+        hasta_antes = None
     f = _fuente(sym)
     if f == "binance":
         descargar_binance(sym, log)
@@ -330,7 +332,18 @@ def actualizar(sym, log=print):
     else:
         descargar_dukascopy(sym, log)
     m = construir(sym, log)
-    nuevas = m["filas"] - (antes or 0)
+    if hasta_antes:
+        d = pd.read_parquet(STORE_DIR / f"{sym}_M1.parquet", columns=["ts"])
+        nuevas = int((d["ts"] > pd.Timestamp(hasta_antes)).sum())
+    else:
+        nuevas = m["filas"]
+    try:
+        todo = json.loads(marca.read_text()) if marca.exists() else {}
+        todo[sym] = m["hasta"]
+        marca.parent.mkdir(parents=True, exist_ok=True)
+        marca.write_text(json.dumps(todo, indent=1))
+    except Exception:
+        pass
     return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0)
 
 
