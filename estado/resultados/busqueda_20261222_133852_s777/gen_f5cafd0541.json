@@ -1,0 +1,59 @@
+{
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "09:45",
+  "ultima_entrada": "11:30",
+  "cierre": "15:58"
+ },
+ "lados": "ambos",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "vwap"
+     },
+     {
+      "i": "vwap_eth"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "range_atr"
+     },
+     {
+      "v": 0.98
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 1.0,
+      "look": 20
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "high"
+  },
+  "atr": 0.12,
+  "validez": 2
+ },
+ "stop": {
+  "atr": 2.06
+ },
+ "max_ops_dia": 1,
+ "nombre": "gen_f5cafd0541"
+}

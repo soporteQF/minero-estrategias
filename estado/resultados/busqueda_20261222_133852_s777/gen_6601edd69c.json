@@ -1,0 +1,53 @@
+{
+ "simbolo": "NQ",
+ "tf": "M15",
+ "sesion": {
+  "inicio": "10:30",
+  "ultima_entrada": "11:30",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "pdh"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "stoch",
+      "n": 21
+     },
+     {
+      "v": 80
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "or_high",
+   "min": 30
+  },
+  "atr": 0.15,
+  "validez": 3
+ },
+ "stop": {
+  "atr": 2.17
+ },
+ "max_ops_dia": 1,
+ "trailing": {
+  "act_atr": 0.63,
+  "dist_atr": 1.82
+ },
+ "nombre": "gen_6601edd69c"
+}

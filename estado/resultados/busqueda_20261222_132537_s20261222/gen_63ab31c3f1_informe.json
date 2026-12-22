@@ -1,0 +1,387 @@
+{
+ "nombre": "gen_63ab31c3f1",
+ "perfil": "dinero_real",
+ "IS": {
+  "ops": 219,
+  "ops_semana": 0.84,
+  "neto": 21166.0,
+  "neto_anual": 4238.0,
+  "pf": 2.686,
+  "acierto": 55.3,
+  "media_op": 96.6,
+  "dd": -816.0,
+  "ret_dd": 5.19,
+  "sharpe": 1.99,
+  "anios_pos": 100.0,
+  "r2": 0.986,
+  "racha_dias": 5,
+  "mejor_dia_pct": 6.4
+ },
+ "OOS": {
+  "ops": 78,
+  "ops_semana": 0.75,
+  "neto": 8080.0,
+  "neto_anual": 4065.0,
+  "pf": 2.02,
+  "acierto": 44.9,
+  "media_op": 103.6,
+  "dd": -2304.0,
+  "ret_dd": 1.76,
+  "sharpe": 1.69,
+  "anios_pos": 100.0,
+  "r2": 0.896,
+  "racha_dias": 7,
+  "mejor_dia_pct": 6.5
+ },
+ "CIEGO": {
+  "ops": 130,
+  "ops_semana": 0.84,
+  "neto": 3242.0,
+  "neto_anual": 1094.0,
+  "pf": 1.252,
+  "acierto": 47.7,
+  "media_op": 24.9,
+  "dd": -1818.0,
+  "ret_dd": 0.6,
+  "sharpe": 0.52,
+  "anios_pos": 67.0,
+  "r2": 0.691,
+  "racha_dias": 4,
+  "mejor_dia_pct": 5.9
+ },
+ "por_anio": [
+  {
+   "anio": 2016,
+   "ops": 9,
+   "neto": 41,
+   "pf": 0.81,
+   "dd": -257
+  },
+  {
+   "anio": 2017,
+   "ops": 45,
+   "neto": 3060,
+   "pf": 3.12,
+   "dd": -315
+  },
+  {
+   "anio": 2018,
+   "ops": 36,
+   "neto": 6206,
+   "pf": 4.1,
+   "dd": -580
+  },
+  {
+   "anio": 2019,
+   "ops": 45,
+   "neto": 3508,
+   "pf": 2.55,
+   "dd": -671
+  },
+  {
+   "anio": 2020,
+   "ops": 47,
+   "neto": 4230,
+   "pf": 1.95,
+   "dd": -816
+  },
+  {
+   "anio": 2021,
+   "ops": 46,
+   "neto": 4400,
+   "pf": 2.77,
+   "dd": -591
+  },
+  {
+   "anio": 2022,
+   "ops": 35,
+   "neto": 4738,
+   "pf": 2.16,
+   "dd": -909
+  },
+  {
+   "anio": 2023,
+   "ops": 43,
+   "neto": 3342,
+   "pf": 1.87,
+   "dd": -2304
+  },
+  {
+   "anio": 2024,
+   "ops": 39,
+   "neto": 2165,
+   "pf": 1.82,
+   "dd": -977
+  },
+  {
+   "anio": 2025,
+   "ops": 41,
+   "neto": -352,
+   "pf": 0.91,
+   "dd": -781
+  },
+  {
+   "anio": 2026,
+   "ops": 50,
+   "neto": 1048,
+   "pf": 1.17,
+   "dd": -1818
+  }
+ ],
+ "embudo_basico": true,
+ "mc_precios": {
+  "pf_med": 2.344,
+  "pf_min": 2.268,
+  "pf1_pct": 100.0,
+  "neto_med": 28474
+ },
+ "mc_saltar": {
+  "pf_p5": 2.228,
+  "pf_med": 2.416
+ },
+ "mc_dias": {
+  "dd_p50": -817,
+  "dd_p95": -1591,
+  "anual_p05": 1086,
+  "anual_p50": 4187,
+  "prob_anio_perdedor": 1.1
+ },
+ "costos_x2": {
+  "ops": 297,
+  "ops_semana": 0.81,
+  "neto": 28359.0,
+  "neto_anual": 4059.0,
+  "pf": 2.357,
+  "acierto": 51.5,
+  "media_op": 95.5,
+  "dd": -2342.0,
+  "ret_dd": 1.73,
+  "sharpe": 1.84,
+  "anios_pos": 100.0,
+  "r2": 0.991,
+  "racha_dias": 7,
+  "mejor_dia_pct": 4.4
+ },
+ "multimercado": {
+  "ES": {
+   "ops": 308,
+   "ops_semana": 0.84,
+   "neto": 7780.0,
+   "neto_anual": 1113.0,
+   "pf": 1.568,
+   "acierto": 48.7,
+   "media_op": 25.3,
+   "dd": -1472.0,
+   "ret_dd": 0.76,
+   "sharpe": 0.96,
+   "anios_pos": 86.0,
+   "r2": 0.964,
+   "racha_dias": 6,
+   "mejor_dia_pct": 5.6
+  },
+  "YM": {
+   "ops": 306,
+   "ops_semana": 0.84,
+   "neto": 547.0,
+   "neto_anual": 78.0,
+   "pf": 1.066,
+   "acierto": 38.2,
+   "media_op": 1.8,
+   "dd": -1492.0,
+   "ret_dd": 0.05,
+   "sharpe": 0.12,
+   "anios_pos": 43.0,
+   "r2": 0.045,
+   "racha_dias": 10,
+   "mejor_dia_pct": 7.1
+  }
+ },
+ "walk_forward": {
+  "ops": 162,
+  "ops_semana": 0.78,
+  "neto": 13923.0,
+  "neto_anual": 3488.0,
+  "pf": 1.907,
+  "acierto": 50.6,
+  "media_op": 85.9,
+  "dd": -2819.0,
+  "ret_dd": 1.24,
+  "sharpe": 1.49,
+  "anios_pos": 100.0,
+  "r2": 0.954,
+  "racha_dias": 5,
+  "mejor_dia_pct": 5.6,
+  "elegidos": [
+   0,
+   4,
+   4,
+   14
+  ]
+ },
+ "vecinos": {
+  "pos_pct": 100,
+  "pf_med": 2.282,
+  "neto_med": 28438
+ },
+ "temporalidades": {
+  "filas": [
+   {
+    "tf": "M5",
+    "original": false,
+    "ops": 334,
+    "pf": 1.801,
+    "neto": 19890.0,
+    "dd": -2212.0,
+    "sharpe": 1.42,
+    "ret_dd": 8.99,
+    "ciego_pf": 1.078,
+    "ciego_neto": 1148.0,
+    "ciego_ops": 145,
+    "aplica": true,
+    "aguanta": true
+   },
+   {
+    "tf": "M15",
+    "original": true,
+    "ops": 297,
+    "pf": 2.428,
+    "neto": 29246.0,
+    "dd": -2304.0,
+    "sharpe": 1.89,
+    "ret_dd": 12.69,
+    "ciego_pf": 1.252,
+    "ciego_neto": 3242.0,
+    "ciego_ops": 130,
+    "aplica": true,
+    "aguanta": true
+   },
+   {
+    "tf": "M30",
+    "original": false,
+    "ops": 281,
+    "pf": 2.493,
+    "neto": 29663.0,
+    "dd": -1904.0,
+    "sharpe": 1.94,
+    "ret_dd": 15.58,
+    "ciego_pf": 1.062,
+    "ciego_neto": 884.0,
+    "ciego_ops": 122,
+    "aplica": true,
+    "aguanta": true
+   }
+  ],
+  "vecinas_pct": 100,
+  "aguantan": 3,
+  "total": 3,
+  "mejor_tf": "M30",
+  "original": "M15"
+ },
+ "base_siempre": {
+  "media_op_base": 13.1,
+  "media_op": 98.5,
+  "pf_base": 1.135
+ },
+ "sharpe_deflactado": 0.929,
+ "robusta": true,
+ "ciego_ok": true,
+ "aprobada": true,
+ "pruebas": [
+  {
+   "prueba": "IS operaciones",
+   "valor": 219,
+   "umbral": 150,
+   "pasa": true
+  },
+  {
+   "prueba": "IS factor de beneficio",
+   "valor": 2.686,
+   "umbral": 1.2,
+   "pasa": true
+  },
+  {
+   "prueba": "IS % años positivos",
+   "valor": 100.0,
+   "umbral": 60,
+   "pasa": true
+  },
+  {
+   "prueba": "IS ganancia anual / caída máx.",
+   "valor": 5.19,
+   "umbral": 1.0,
+   "pasa": true
+  },
+  {
+   "prueba": "OOS factor de beneficio",
+   "valor": 2.02,
+   "umbral": 1.1,
+   "pasa": true
+  },
+  {
+   "prueba": "OOS neto",
+   "valor": 8080.0,
+   "umbral": 0,
+   "pasa": true
+  },
+  {
+   "prueba": "OOS Sharpe / IS Sharpe",
+   "valor": 0.85,
+   "umbral": 0.4,
+   "pasa": true
+  },
+  {
+   "prueba": "MC precios: PF mediano",
+   "valor": 2.344,
+   "umbral": 1.1,
+   "pasa": true
+  },
+  {
+   "prueba": "MC precios: % corridas con PF>1",
+   "valor": 100.0,
+   "umbral": 80,
+   "pasa": true
+  },
+  {
+   "prueba": "MC saltar 10% de operaciones: PF p5",
+   "valor": 2.228,
+   "umbral": 1.0,
+   "pasa": true
+  },
+  {
+   "prueba": "Costos dobles: PF",
+   "valor": 2.357,
+   "umbral": 1.05,
+   "pasa": true
+  },
+  {
+   "prueba": "Multi-mercado: PF mediano",
+   "valor": 1.3170000000000002,
+   "umbral": 1.0,
+   "pasa": true
+  },
+  {
+   "prueba": "Walk-forward 2020-2023: PF",
+   "valor": 1.907,
+   "umbral": 1.05,
+   "pasa": true
+  },
+  {
+   "prueba": "Parámetros vecinos: % rentables",
+   "valor": 100,
+   "umbral": 70,
+   "pasa": true
+  },
+  {
+   "prueba": "Temporalidades vecinas: % que aguantan",
+   "valor": 100,
+   "umbral": 50,
+   "pasa": true
+  },
+  {
+   "prueba": "Ventaja por operación sobre entrar siempre (USD)",
+   "valor": 85.4,
+   "umbral": 10.0,
+   "pasa": true
+  }
+ ]
+}
