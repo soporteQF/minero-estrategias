@@ -145,7 +145,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
             const xs = ests.filter((x) => grupoDe(x) === g.k).sort((a, b) => papelDe(b) - papelDe(a) || nombreBonito(a.nombre).localeCompare(nombreBonito(b.nombre)));
             if (!xs.length) return null;
             return (
-              <div key={g.k} className="grupo-est">
+              <div key={g.k} className="grupo-est" style={{ flex: `${Math.min(xs.length, 4)} 1 ${Math.min(xs.length, 4) * 262}px` }}>
                 <div className="grupo-cab"><span className={`punto ${g.punto}`} style={{ width: 6, height: 6 }} />{g.t}<span className="cnt num">{xs.length}</span><span className="grupo-sub">{g.s}</span></div>
                 <div className="tarjetas-est">
                   {xs.map((x) => {
