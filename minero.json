@@ -7,7 +7,7 @@
   "busqueda": {
     "cada_noche": {"islas": 2, "poblacion": 30, "generaciones": 6},
     "semanal": {"dia": 6, "islas": 4, "poblacion": 50, "generaciones": 16},
-    "mediodia": {"islas": 3, "poblacion": 40, "generaciones": 8},
+    "mediodia": {"islas": 4, "poblacion": 60, "generaciones": 20},
     "procesos": 4,
     "max_examen": 15,
     "tfs": ["M5", "M15", "M30"],
