@@ -29,9 +29,9 @@
    "estable": 0
   },
   {
-   "fecha": "2026-12-22 20:39",
+   "fecha": "2026-12-22 20:48",
    "nuevos": 2008,
-   "segundos": 183,
+   "segundos": 182,
    "mejor_is": 6.9102,
    "final": "68f9f7aea5",
    "estable": 0
@@ -507,7 +507,7 @@
    },
    {
     "prueba": "OOS neto",
-    "valor": 6599.0,
+    "valor": 6610.0,
     "umbral": 0,
     "pasa": true
    },
@@ -519,7 +519,7 @@
    },
    {
     "prueba": "MC precios: PF mediano",
-    "valor": 3.084,
+    "valor": 2.997,
     "umbral": 1.1,
     "pasa": true
    },
@@ -567,7 +567,7 @@
    },
    {
     "prueba": "Ventaja por operación sobre entrar siempre (USD)",
-    "valor": 111.4,
+    "valor": 111.5,
     "umbral": 10.0,
     "pasa": true
    }
@@ -579,12 +579,12 @@
      "original": false,
      "ops": 320,
      "pf": 2.093,
-     "neto": 23569.0,
-     "dd": -1889.0,
+     "neto": 23606.0,
+     "dd": -1892.0,
      "sharpe": 1.78,
      "ret_dd": 12.48,
      "ciego_pf": 1.23,
-     "ciego_neto": 2862.0,
+     "ciego_neto": 2867.0,
      "ciego_ops": 134,
      "aplica": true,
      "aguanta": true
@@ -594,12 +594,12 @@
      "original": true,
      "ops": 276,
      "pf": 3.028,
-     "neto": 31856.0,
-     "dd": -1363.0,
+     "neto": 31907.0,
+     "dd": -1366.0,
      "sharpe": 2.33,
-     "ret_dd": 23.37,
+     "ret_dd": 23.36,
      "ciego_pf": 1.337,
-     "ciego_neto": 3531.0,
+     "ciego_neto": 3536.0,
      "ciego_ops": 118,
      "aplica": true,
      "aguanta": true
@@ -609,12 +609,12 @@
      "original": false,
      "ops": 258,
      "pf": 2.757,
-     "neto": 29257.0,
-     "dd": -1651.0,
+     "neto": 29304.0,
+     "dd": -1654.0,
      "sharpe": 2.11,
      "ret_dd": 17.72,
      "ciego_pf": 1.095,
-     "ciego_neto": 1152.0,
+     "ciego_neto": 1154.0,
      "ciego_ops": 113,
      "aplica": true,
      "aguanta": true
@@ -639,17 +639,17 @@
     "hasta": 20211231,
     "original": {
      "ops": 222,
-     "neto": 17771.0,
+     "neto": 17800.0,
      "pf": 2.383,
-     "dd": -984.0,
+     "dd": -986.0,
      "sharpe": 2.11,
      "ret_dd": 3.62
     },
     "final": {
      "ops": 199,
-     "neto": 25257.0,
+     "neto": 25297.0,
      "pf": 3.974,
-     "dd": -661.0,
+     "dd": -662.0,
      "sharpe": 2.65,
      "ret_dd": 7.65
     }
@@ -661,17 +661,17 @@
     "hasta": 20231231,
     "original": {
      "ops": 79,
-     "neto": 5630.0,
+     "neto": 5639.0,
      "pf": 1.739,
-     "dd": -1781.0,
+     "dd": -1784.0,
      "sharpe": 1.47,
      "ret_dd": 1.59
     },
     "final": {
      "ops": 77,
-     "neto": 6599.0,
+     "neto": 6610.0,
      "pf": 1.914,
-     "dd": -1363.0,
+     "dd": -1366.0,
      "sharpe": 1.6,
      "ret_dd": 2.44
     }
@@ -683,17 +683,17 @@
     "hasta": 20261008,
     "original": {
      "ops": 116,
-     "neto": 5038.0,
+     "neto": 5046.0,
      "pf": 1.546,
-     "dd": -1687.0,
+     "dd": -1690.0,
      "sharpe": 1.09,
      "ret_dd": 1.08
     },
     "final": {
      "ops": 106,
-     "neto": 4126.0,
+     "neto": 4132.0,
      "pf": 1.487,
-     "dd": -1493.0,
+     "dd": -1495.0,
      "sharpe": 0.91,
      "ret_dd": 1.0
     }
@@ -705,17 +705,17 @@
     "hasta": 20261222,
     "original": {
      "ops": 12,
-     "neto": -1014.0,
+     "neto": -1016.0,
      "pf": 0.538,
-     "dd": -1551.0,
+     "dd": -1554.0,
      "sharpe": -2.02,
      "ret_dd": -3.18
     },
     "final": {
      "ops": 12,
-     "neto": -595.0,
+     "neto": -596.0,
      "pf": 0.7,
-     "dd": -1302.0,
+     "dd": -1304.0,
      "sharpe": -1.14,
      "ret_dd": -2.23
     }

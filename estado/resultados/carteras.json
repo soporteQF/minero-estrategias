@@ -1,7 +1,7 @@
 {
- "calculado": "2026-12-22 20:15:55",
+ "calculado": "2026-12-22 20:48:19",
  "confirmadas": 0,
- "candidatas": 9,
+ "candidatas": 10,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
@@ -9,43 +9,44 @@
    "estrategias": [
     "ruptura_gap_ruido_M15",
     "tendencia_tras_gap_M30",
-    "zona_de_ruido_A"
+    "zona_de_ruido_A",
+    "gen_e463d7b7b4"
    ],
    "entreno": {
-    "sharpe": 2.17,
-    "anual": 12144.0,
-    "dd": -4030.0
+    "sharpe": 2.22,
+    "anual": 13362.0,
+    "dd": -3890.0
    },
    "ciego": {
-    "sharpe": 1.68,
-    "anual": 9115.0,
-    "dd": -2889.0
+    "sharpe": 1.7,
+    "anual": 9582.0,
+    "dd": -3209.0
    },
-   "capital_para_1_micro": 22213,
+   "capital_para_1_micro": 23469,
    "sola": [
     {
      "nombre": "ruptura_gap_ruido_M15",
      "entreno": {
       "sharpe": 1.89,
-      "anual": 3353.0,
-      "dd": -1783.0
+      "anual": 3355.0,
+      "dd": -1784.0
      },
      "ciego": {
       "sharpe": 0.88,
-      "anual": 1355.0,
-      "dd": -1940.0
+      "anual": 1356.0,
+      "dd": -1941.0
      }
     },
     {
      "nombre": "tendencia_tras_gap_M30",
      "entreno": {
       "sharpe": 1.6,
-      "anual": 2525.0,
-      "dd": -1537.0
+      "anual": 2527.0,
+      "dd": -1538.0
      },
      "ciego": {
       "sharpe": 1.62,
-      "anual": 2158.0,
+      "anual": 2159.0,
       "dd": -986.0
      }
     },
@@ -53,13 +54,26 @@
      "nombre": "zona_de_ruido_A",
      "entreno": {
       "sharpe": 1.57,
-      "anual": 6266.0,
+      "anual": 6276.0,
       "dd": -2785.0
      },
      "ciego": {
-      "sharpe": 1.27,
-      "anual": 5603.0,
+      "sharpe": 1.26,
+      "anual": 5546.0,
       "dd": -2715.0
+     }
+    },
+    {
+     "nombre": "gen_e463d7b7b4",
+     "entreno": {
+      "sharpe": 1.07,
+      "anual": 1205.0,
+      "dd": -893.0
+     },
+     "ciego": {
+      "sharpe": 0.92,
+      "anual": 522.0,
+      "dd": -462.0
      }
     }
    ],
@@ -81,13 +95,13 @@
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 57.7,
+     "pasa_pct": 56.7,
      "ses": 24.0
     },
-    "pasa_pct": 35.8,
-    "ses": 28.0,
-    "quema_pct": 64.2,
-    "puntaje": 25.6
+    "pasa_pct": 36.5,
+    "ses": 29.0,
+    "quema_pct": 63.5,
+    "puntaje": 25.2
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -104,7 +118,7 @@
      "pasa_pct": 34.3,
      "ses": 90.0,
      "quema_pct": 44.7,
-     "puntaje": 7.6
+     "puntaje": 7.7
     }
    },
    "correlacion_max": 0.47
@@ -113,23 +127,23 @@
    "uso": "fondeada",
    "estrategias": [
     "gen_b834892497",
-    "zona_de_ruido_A",
-    "gen_7c9cb6aeed"
+    "gen_e463d7b7b4",
+    "ruptura_gap_ruido_M15"
    ],
    "regla": "ftmo_2step_50k",
    "firma": "FTMO FTMO Challenge 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
-     "micros": 2,
+     "micros": 3,
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 16924.0,
-    "cobrado": 12474.0,
-    "cobra_pct": 95.8,
-    "retiros": 9.32,
-    "quema_pct": 58.8,
-    "puntaje": 12474.0
+    "entreno_cobrado": 15775.0,
+    "cobrado": 9069.0,
+    "cobra_pct": 95.7,
+    "retiros": 8.88,
+    "quema_pct": 48.0,
+    "puntaje": 9069.0
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -139,15 +153,15 @@
       "stop_dia": 0,
       "meta_dia": 0
      },
-     "entreno_cobrado": 10496.0,
-     "cobrado": 6079.0,
+     "entreno_cobrado": 10502.0,
+     "cobrado": 6082.0,
      "cobra_pct": 91.7,
      "retiros": 6.19,
      "quema_pct": 57.8,
-     "puntaje": 6079.0
+     "puntaje": 6082.0
     }
    },
-   "correlacion_max": 0.48
+   "correlacion_max": 0.47
   }
  ]
 }
