@@ -7,6 +7,7 @@
   "busqueda": {
     "cada_noche": {"islas": 2, "poblacion": 30, "generaciones": 6},
     "semanal": {"dia": 6, "islas": 4, "poblacion": 50, "generaciones": 16},
+    "mediodia": {"islas": 3, "poblacion": 40, "generaciones": 8},
     "procesos": 4,
     "max_examen": 15,
     "tfs": ["M5", "M15", "M30"],
@@ -14,8 +15,10 @@
     "nota_simbolos": "Cada noche la búsqueda desde cero usa un mercado de esta lista, en rotación (el domingo, el de la semana)."
   },
   "diversidad": {"correlacion_max": 0.6},
-  "papel": {"min_sesiones_retiro": 10, "sesiones_para_viva": 20},
-  "max_activas": 12,
+  "papel": {"min_sesiones_retiro": 10, "sesiones_para_viva": 20, "max_candidatas": 25,
+            "min_ops_confirmar": 30, "min_ops_retirar": 10, "alfa": 0.05, "beta": 0.2, "recorte": 0.5,
+            "nota": "Prueba secuencial: confirma si rinde al menos el 50 % de lo prometido (alfa 5 % repartido entre las candidatas); retira si rinde como una estrategia sin ventaja o si cae bajo el 1 % de los caminos simulados."},
+  "max_activas": 25,
   "prop": {
     "activo": true,
     "caminos": 1500,

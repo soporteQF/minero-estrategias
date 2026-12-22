@@ -40,10 +40,8 @@ python -m minero.pipeline --perfil dinero_real --islas 4 --poblacion 50 --genera
 Cada ciclo (`python -m minero.trabajador`):
 1. Agrega los datos nuevos (NQ desde el repositorio público mihaixc/nq-data; NQ, ES y YM desde Yahoo con
    yfinance donde haya acceso). Los datos nuevos se guardan en `estado/datos/` para que cualquier equipo se ponga al día.
-2. Sigue en papel cada estrategia activa desde su alta y la compara con su banda de Monte Carlo:
-   alerta si está peor que el 95 % de lo esperado, la retira si está peor que el 99 %, y la pasa a "viva"
-   tras 20 sesiones dentro de lo esperado. Como recalcula todo desde el alta, si un día no corre, al día
-   siguiente se pone al día solo.
+2. Sigue en papel cada candidata desde su alta (ver "Papel y confirmación" más abajo). Como recalcula todo
+   desde el alta, si un día no corre, al día siguiente se pone al día solo.
 3. Busca estrategias nuevas (poca búsqueda cada noche y una grande el domingo), sembrando la evolución con
    las activas. Solo entran las aprobadas que no se parecen (correlación < 0,6) a las que ya hay.
 4. Escribe `estado/resultados/diario/ULTIMO.md`.
@@ -54,9 +52,43 @@ lo actualiza cada noche y tu PC lo comparte con `git pull` / `git push`.
 **No usa IA.** La capa de IA es opcional (`minero.json` -> `ia`): `ninguno`, `ollama` (modelo local en tu PC),
 `openai` o `anthropic`. Solo comenta el resumen; nunca aprueba ni retira estrategias.
 
-### En GitHub (automático)
-El flujo `.github/workflows/trabajador.yml` corre todos los días a las 01:30 UTC (20:30 NY en invierno) con 2
-núcleos, en unos 15 a 35 minutos. También se puede lanzar a mano en la pestaña Actions -> Trabajador nocturno.
+### En GitHub (automático), dos veces al día
+El flujo `.github/workflows/trabajador.yml` corre con 2 núcleos:
+- **Completa**, 01:30 UTC (20:30 NY en invierno): datos, papel, fondeo, búsqueda, afinado, biblioteca, carteras y panel.
+- **Mediodía**, 17:00 UTC (12:00 NY en invierno), `--modo mediodia`: busca en el mercado siguiente de la rotación
+  (con otra semilla) y sigue afinando; puntúa la biblioteca y actualiza el panel, pero no toca el papel ni el fondeo.
+
+GitHub suele arrancar las corridas programadas con retraso (a veces horas). También se lanzan a mano en Actions ->
+Trabajador nocturno, eligiendo el modo.
+
+## Papel y confirmación
+
+- **Candidatas:** la biblioteca manda al papel la mejor de cada familia para cada uso (capital propio, evaluación,
+  fondeada), por turnos, hasta 25, saltando las que se parecen (correlación > 0,6) a una que ya está en papel o
+  pierden de 2024 en adelante. Como cada familia agrupa estrategias que se mueven parecido, hoy entra una por familia.
+- **Prueba secuencial (SPRT de Wald)** sobre el resultado de cada sesión en papel: compara "rinde la mitad de lo que
+  prometía su historia antes del alta" contra "no tiene ventaja". Confirma con al menos 30 operaciones y evidencia
+  sobre el umbral; retira con al menos 10 operaciones si la evidencia cae bajo el umbral inferior. El error aceptado
+  (5 %) se reparte entre las candidatas que corren a la vez (Bonferroni).
+- **Estados:** incubando (menos de 30 operaciones), viva (30 o más, sin decisión), confirmada, retirada. La banda de
+  Monte Carlo sigue retirando rápido a la que se rompe de verdad (peor que el 99 % de lo esperado).
+- **Lo que tarda:** con las ventajas por sesión de estas estrategias (Sharpe diario de 0,07 a 0,11), confirmar solo
+  con papel lleva años, no semanas. El panel muestra para cada una cuánto tardaría si rinde lo prometido. Por eso
+  pesan también los mercados hermanos, que no hay que esperar.
+
+## Mercados hermanos, aprendizaje y carteras
+
+- **Mercados hermanos:** el examen y la biblioteca prueban la misma estrategia, sin tocarla, en los otros mercados
+  de su clase (NQ, ES, YM; BTC y ETH; pares de forex). En el examen es informativo (no bloquea); en la biblioteca
+  suma un 10 % al puntaje por cada hermano donde aguanta (PF >= 1,05 en 2017-2023 y no pierde de 2024 en adelante).
+- **Aprendizaje del generador** (`minero/aprendizaje.py`): antes de cada búsqueda mira cómo les va en papel a las
+  estrategias según sus tipos de bloque y niveles, y ajusta los pesos del generador (x(1 + 0,5 x nota)), con un 25 %
+  repartido siempre parejo para seguir explorando. Queda en `estado/aprendizaje.json`.
+- **Carteras** (`minero/cartera.py`): combinaciones de hasta 4 estrategias con correlación diaria < 0,5, elegidas
+  con 2017-2023 y medidas en 2024 en adelante, una por uso. Usa las confirmadas; mientras haya menos de 3, las que
+  están en papel. Queda en `estado/resultados/carteras.json`.
+- **Nombres:** cada estrategia generada recibe un nombre en español (idea, temporalidad, dirección, horario y, si
+  hace falta, cómo sale). El id `gen_...` sigue siendo la clave interna.
 
 ### En tu PC con Windows (corridas grandes a mano)
 1. Instala Python 3.11 o más nuevo (marca "Add Python to PATH") y Git.
@@ -111,7 +143,7 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 
 - **Acceso:** está protegido con Vercel Authentication. Solo entra quien inicia sesión con la cuenta de Vercel dueña del proyecto.
 - **Se actualiza solo:** cada ciclo del trabajador escribe `estado/panel/datos.json` (`python -m minero.panel` lo hace a mano). El commit nocturno dispara un nuevo despliegue en Vercel.
-- **Vistas:** Resumen (cartera, alertas, embudo, correlaciones), Estrategias (curva con periodos, reglas en palabras, papel contra su abanico de Monte Carlo, las 16 pruebas, cómo rinde en las temporalidades vecinas, mes a mes, año simulado, hora de entrada, MAE/MFE, operaciones), Laboratorio (búsquedas, embudo, PBO, candidatas) y Actividad (corridas, eventos, IA).
+- **Vistas:** Resumen (cartera, alertas, embudo, correlaciones), Estrategias (camino a la confirmación, curva con periodos, reglas en palabras, papel contra su abanico de Monte Carlo, las 16 pruebas, temporalidades vecinas, mes a mes, año simulado, hora de entrada, MAE/MFE, operaciones), Papel (candidatas con su evidencia), Biblioteca (rankings por uso y firma, mercados hermanos), Carteras (combinaciones por uso), Laboratorio (afinado, aprendizaje del generador, búsquedas) y Actividad (corridas completas y de mediodía, eventos, IA).
 - **En tu PC:** `cd panel`, `npm install` y `npm run dev` (necesita Node 20 o más). Abre http://localhost:5173.
 - Hecho con React, Vite, Motion y d3. El panel no calcula nada de trading: solo dibuja lo que exporta el minero.
 

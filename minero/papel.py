@@ -71,3 +71,60 @@ def diagnostico(dias, b, min_ses=10, ses_viva=20):
     if k >= ses_viva and acum >= b["p25"][i]:
         return "viva", "incubación superada: " + txt
     return None, txt
+
+
+# ---------------------------------------------------------------- confirmación estadística (prueba secuencial)
+def expectativa(spec, perfil, alta_tday):
+    """Lo que prometía la historia antes del alta: P&L medio y desvío por sesión, y operaciones por sesión."""
+    sym = spec.get("simbolo", "NQ")
+    tr = recorte(backtest(spec, perfil=perfil), 20170101, alta_tday - 1)
+    ses = sesiones(sym, 20170101, alta_tday - 1)
+    d = diario(tr, ses).values
+    return dict(mu=float(d.mean()), sd=float(d.std(ddof=1)) if len(d) > 1 else 0.0,
+                ops_ses=float(len(tr) / max(len(ses), 1)), sesiones=len(ses))
+
+
+def secuencial(dias, exp, n_candidatas, conf):
+    """Prueba secuencial de razón de verosimilitud (SPRT de Wald) sobre el P&L por sesión en papel.
+
+    H1: la estrategia rinde al menos una fracción ('recorte', 50 % por defecto) de lo que prometía su historia.
+    H0: no tiene ventaja (P&L medio 0).
+    Se confirma cuando la evidencia a favor de H1 supera log((1-beta)/alfa) con al menos 'min_ops_confirmar'
+    operaciones; se retira cuando cae por debajo de log(beta/(1-alfa)). El alfa se divide por el número de
+    candidatas que corren a la vez (Bonferroni), para que ninguna se confirme por suerte."""
+    alfa = conf.get("alfa", 0.05) / max(1, n_candidatas)
+    beta = conf.get("beta", 0.2)
+    A = float(np.log((1 - beta) / alfa)); B = float(np.log(beta / (1 - alfa)))
+    mu, sd = exp["mu"], exp["sd"]
+    ops = int(sum(o for _, _, o in dias))
+    out = dict(alfa=round(alfa, 5), beta=beta, umbral_confirmar=round(A, 2), umbral_retirar=round(B, 2), ops=ops,
+               sesiones=len(dias), llr=0.0, decision=None, sesiones_esperadas=None, candidatas=int(n_candidatas),
+               min_ops=int(conf.get("min_ops_confirmar", 30)))
+    if mu <= 0 or sd <= 0:
+        out["decision"] = None
+        return out
+    mu1 = conf.get("recorte", 0.5) * mu
+    x = np.clip(np.array([p for _, p, _ in dias], float), mu - 5 * sd, mu + 5 * sd)
+    llr = float(np.sum(mu1 * (x - mu1 / 2)) / sd ** 2) if len(x) else 0.0
+    # cuántas sesiones haría falta, en promedio, para confirmar si rinde como prometía
+    por_sesion = mu1 * (mu - mu1 / 2) / sd ** 2
+    out.update(llr=round(llr, 3), mu_esperado=round(mu, 1), mu_papel=round(float(x.mean()), 1) if len(x) else None,
+               sesiones_esperadas=int(np.ceil(A / por_sesion)) if por_sesion > 0 else None,
+               avance=round(max(0.0, min(1.0, llr / A)), 3) if A > 0 else 0.0)
+    if llr >= A and ops >= conf.get("min_ops_confirmar", 30):
+        out["decision"] = "confirmar"
+    elif llr <= B and ops >= conf.get("min_ops_retirar", 10):
+        out["decision"] = "retirar"
+    return out
+
+
+def texto_secuencial(sq):
+    if sq.get("decision") == "confirmar":
+        return f"confirmada: la evidencia ({sq['llr']:.1f}) superó el umbral {sq['umbral_confirmar']:.1f} con {sq['ops']} operaciones"
+    if sq.get("decision") == "retirar":
+        return f"retirada: la evidencia ({sq['llr']:.1f}) cayó bajo {sq['umbral_retirar']:.1f}; rinde como una estrategia sin ventaja"
+    falta = ""
+    if sq.get("sesiones_esperadas"):
+        falta = f"; si rinde como prometía, confirmarla toma unas {sq['sesiones_esperadas']} sesiones"
+    return (f"evidencia {sq['llr']:.2f} de {sq['umbral_confirmar']:.1f} para confirmar (retiro bajo {sq['umbral_retirar']:.1f}), "
+            f"{sq['ops']} operaciones en {sq['sesiones']} sesiones{falta}")

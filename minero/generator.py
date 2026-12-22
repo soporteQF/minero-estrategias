@@ -36,8 +36,11 @@ NIVELES = [  # niveles de precio con los que se compara el cierre (el corto usa 
 ]
 
 
+NIVELES_PESOS = [1.0] * len(NIVELES)   # el aprendizaje los ajusta según lo que aguanta en papel
+
+
 def _cond_precio(r):
-    nivel = r.choice(NIVELES)(r)
+    nivel = r.choices(NIVELES, weights=NIVELES_PESOS[:len(NIVELES)])[0](r)
     op = r.choice(["gt", "gt", "xa", "lt"])
     c = {op: [{"i": "close"}, nivel]}
     if r.random() < 0.3:
@@ -102,6 +105,17 @@ SALIDAS_ESTADISTICAS = [
 ]
 
 BLOQUES = [(_cond_precio, 0.45), (_cond_osc, 0.2), (_cond_estructura, 0.2), (_cond_estadistica, 0.15)]
+BLOQUES_BASE = {f.__name__: w for f, w in BLOQUES}
+
+
+def usar_pesos(pesos_bloques=None, pesos_niveles=None):
+    """Aplica los pesos aprendidos (ver aprendizaje.py). Sin pesos, vuelve a los de fábrica."""
+    global BLOQUES, NIVELES_PESOS
+    pb = pesos_bloques or BLOQUES_BASE
+    BLOQUES = [(f, float(pb.get(f.__name__, BLOQUES_BASE[f.__name__]))) for f, _ in BLOQUES]
+    tot = sum(w for _, w in BLOQUES)
+    BLOQUES = [(f, w / tot) for f, w in BLOQUES]
+    NIVELES_PESOS = list(pesos_niveles) if pesos_niveles and len(pesos_niveles) == len(NIVELES) else [1.0] * len(NIVELES)
 
 
 def bloque(r):

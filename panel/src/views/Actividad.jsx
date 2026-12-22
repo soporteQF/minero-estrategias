@@ -53,16 +53,18 @@ export default function Actividad({ datos }) {
       <Cabecera
         ojo="Actividad · historial del trabajador"
         titulo={<span className="grad">Qué hizo y cuándo</span>}
-        texto="Cada noche a las 20:30 de Nueva York (21:30 en verano) el trabajador agrega los datos nuevos, sigue cada estrategia en papel, busca nuevas y deja aquí su resumen."
+        texto="El trabajador corre dos veces al día. La corrida completa, a las 20:30 de Nueva York (21:30 en verano), agrega los datos nuevos, sigue cada estrategia en papel, busca y afina. La de mediodía (12:00 de Nueva York en invierno) solo busca en otro mercado y sigue afinando, sin tocar el papel."
       />
       <div className="rejilla g-2">
         <Panel>
-          <div className="panel-cab"><div><h3>Corridas</h3><div className="sub">Una por ciclo, con su resumen completo</div></div><Timer size={16} className="dim" /></div>
+          <div className="panel-cab"><div><h3>Corridas</h3><div className="sub">Completas y de mediodía, con su resumen</div></div><Timer size={16} className="dim" /></div>
+          <div className="corr-leyenda"><span><i className="completa" />Completa</span><span><i className="mediodia" />Mediodía</span></div>
           {datos.corridas.map((c, i) => (
             <div key={c.inicio + i} style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
               <button onClick={() => setAbierta(abierta === i ? -1 : i)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, textAlign: "left" }}>
-                <span className="punto up" style={{ width: 6, height: 6 }} />
+                <span className={`corr-punto ${c.modo === "mediodia" ? "mediodia" : "completa"}`} />
                 <span className="num" style={{ flex: 1 }}>{fechaHora(c.inicio)}</span>
+                <Insignia clase={c.modo === "mediodia" ? "incubando" : "neutra"}>{c.modo === "mediodia" ? "mediodía" : "completa"}</Insignia>
                 <span className="num dim">{duracion(c.inicio, c.fin)}</span>
                 <motion.span animate={{ rotate: abierta === i ? 180 : 0 }} transition={{ duration: 0.3 }} className="dim"><ChevronDown size={16} /></motion.span>
               </button>
@@ -82,10 +84,10 @@ export default function Actividad({ datos }) {
             <div className="linea-tiempo">
               {datos.eventos.map((ev, i) => (
                 <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: Math.min(i, 10) * 0.05, ease: EASE }}>
-                  <span className="bola" style={{ background: ev.tipo === "viva" ? "var(--up)" : ev.tipo === "retirada" ? "var(--down)" : "var(--accent)" }} />
+                  <span className="bola" style={{ background: ev.tipo === "viva" || ev.tipo === "confirmada" ? "var(--up)" : ev.tipo === "retirada" ? "var(--down)" : "var(--accent)" }} />
                   <div className="cab">
                     <b style={{ fontWeight: 550 }}>{nombreBonito(ev.estrategia || "minero")}</b>
-                    <Insignia clase={ev.tipo === "viva" ? "viva" : ev.tipo === "retirada" ? "retirada" : "incubando"}>{ev.tipo === "alta" ? "entra al papel" : ev.tipo}</Insignia>
+                    <Insignia clase={["viva", "retirada", "confirmada"].includes(ev.tipo) ? ev.tipo : "incubando"}>{ev.tipo === "alta" ? "entra al papel" : ev.tipo}</Insignia>
                   </div>
                   <div className="det">{ev.detalle}</div>
                   <div className="dim num" style={{ fontSize: 11, marginTop: 3 }}>{fechaHora(ev.fecha)}</div>
@@ -108,8 +110,10 @@ export default function Actividad({ datos }) {
                 <tr><td className="muted">Mercados</td><td className="der num">{(conf.datos?.simbolos || []).join(" · ")}</td></tr>
                 <tr><td className="muted">Velas que prueba</td><td className="der num">{(conf.busqueda?.tfs || []).join(" · ")}</td></tr>
                 <tr><td className="muted">Correlación máxima</td><td className="der num">{num(conf.diversidad?.correlacion_max, 2)}</td></tr>
-                <tr><td className="muted">Sesiones para pasar a viva</td><td className="der num">{conf.papel?.sesiones_para_viva}</td></tr>
-                <tr><td className="muted">Máximo de activas</td><td className="der num">{conf.max_activas}</td></tr>
+                <tr><td className="muted">Candidatas en papel</td><td className="der num">hasta {conf.papel?.max_candidatas || conf.max_activas}</td></tr>
+                <tr><td className="muted">Operaciones mínimas para confirmar</td><td className="der num">{conf.papel?.min_ops_confirmar}</td></tr>
+                <tr><td className="muted">Error aceptado al confirmar</td><td className="der num">{num(100 * (conf.papel?.alfa || 0.05), 0)} % repartido entre las candidatas</td></tr>
+                <tr><td className="muted">Corridas al día</td><td className="der num">2 · 20:30 y 12:00 de Nueva York</td></tr>
               </tbody>
             </table>
           </Panel>

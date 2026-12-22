@@ -52,33 +52,58 @@ def dar_alta(c, spec, origen, perfil_nombre, desde, validacion=None):
     from .papel import banda_de
     perfil = profiles.cargar(perfil_nombre)
     b = banda_de(spec, perfil, desde - 1)
+    from .papel import expectativa
+    b["esperado"] = expectativa(spec, perfil, desde)
     from .generator import huella
     return reg.alta(c, spec, origen, perfil_nombre, desde, validacion=validacion, banda=b, huella=huella(spec))
 
 
 def paso_papel(c, conf, log):
-    from .papel import seguir, diagnostico
+    """Papel de cada candidata y su estado: incubando, viva (30 operaciones o más y sin señales de rotura),
+    confirmada (prueba secuencial superada) o retirada (prueba secuencial fallida, o peor que el 1 % de los
+    caminos simulados en acumulado o caída)."""
+    from .papel import seguir, diagnostico, expectativa, secuencial, texto_secuencial
+    pc = conf["papel"]
+    act = reg.activas(c)
+    n_cand = max(len(act), 5)   # corrección por las que corren a la vez (mínimo 5)
     filas = []
-    for e in reg.activas(c):
+    for e in act:
         spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
         dias, _ = seguir(spec, perfil, e["alta_tday"])
         reg.guardar_papel(c, e["id"], dias)
         b = json.loads(e["banda"])
-        nuevo, txt = diagnostico(dias, b, conf["papel"]["min_sesiones_retiro"], conf["papel"]["sesiones_para_viva"])
+        if "esperado" not in b:   # lo que prometía la historia antes del alta (se guarda una vez)
+            b["esperado"] = expectativa(spec, perfil, e["alta_tday"])
+            c.execute("UPDATE estrategias SET banda=? WHERE id=?", (json.dumps(b), e["id"])); c.commit()
+        sq = secuencial(dias, b["esperado"], n_cand, pc)
+        reg.guardar_evidencia(c, e["id"], sq)
+        nuevo, txt = diagnostico(dias, b, pc["min_sesiones_retiro"], pc["sesiones_para_viva"])
+        txt_sq = texto_secuencial(sq)
         estado = e["estado"]
+        destino = None
+        if nuevo == "retirada":
+            destino, motivo = "retirada", txt
+        elif sq["decision"] == "retirar":
+            destino, motivo = "retirada", txt_sq + ". " + txt
+        elif sq["decision"] == "confirmar" and estado != "confirmada":
+            destino, motivo = "confirmada", txt_sq + ". " + txt
+        elif estado == "incubando" and sq["ops"] >= pc.get("min_ops_confirmar", 30) and nuevo != "alerta":
+            destino, motivo = "viva", f"{sq['ops']} operaciones en papel sin señales de rotura. " + txt_sq
+        elif estado == "viva" and sq["ops"] < pc.get("min_ops_confirmar", 30):
+            destino, motivo = "incubando", f"vuelve a incubando: con la regla nueva hacen falta {pc.get('min_ops_confirmar', 30)} operaciones en papel. " + txt_sq
         if nuevo == "alerta":
             log(f"  {e['nombre']}: {txt}")
-        if nuevo == "retirada" or (nuevo == "viva" and estado == "incubando"):
-            reg.cambiar_estado(c, e["id"], nuevo, txt)
-            log(f"  {e['nombre']}: {estado} -> {nuevo}. {txt}")
-            estado = nuevo
+        if destino and destino != estado:
+            reg.cambiar_estado(c, e["id"], destino, motivo)
+            log(f"  {e['nombre']}: {estado} -> {destino}. {motivo}")
+            estado = destino
         acum = sum(p for _, p, _ in dias)
-        filas.append(dict(nombre=e["nombre"], estado=estado, sesiones=len(dias), ops=sum(o for _, _, o in dias),
-                          acumulado=round(acum), detalle=txt))
+        filas.append(dict(nombre=e["nombre"], estado=estado, sesiones=len(dias), ops=sq["ops"],
+                          acumulado=round(acum), detalle=txt + " | " + txt_sq))
     return filas
 
 
-def paso_busqueda(c, conf, log, semanal):
+def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     from .pipeline import correr
     from .strategy import backtest
     from .metrics import diario_en
@@ -88,12 +113,20 @@ def paso_busqueda(c, conf, log, semanal):
     from .config import STORE_DIR
     rot = [x for x in (b.get("simbolos") or ["NQ"]) if (STORE_DIR / f"{x}_M1.parquet").exists()] or ["NQ"]
     hoy = time.localtime()
-    sym = rot[(hoy.tm_yday // 7 if semanal else hoy.tm_yday) % len(rot)]
+    # la corrida de mediodía busca en el mercado siguiente de la rotación, con otra semilla
+    k = (hoy.tm_yday // 7) if semanal else (2 * hoy.tm_yday + (1 if modo == "mediodia" else 0))
+    sym = rot[k % len(rot)]
     log(f"  mercado de esta búsqueda: {sym}")
+    try:   # el generador favorece los bloques que aguantan el papel (con exploración mínima)
+        from .aprendizaje import aplicar
+        aplicar(log, c)
+    except Exception as e:
+        log(f"  aprendizaje: error {e}")
     act = reg.activas(c)
     # las activas siembran la evolución, llevadas al mercado de hoy
     inicial = [dict(json.loads(e["spec"]), simbolo=sym) for e in act]
-    semilla = int(time.strftime("%Y%m%d"))
+    semilla = int(time.strftime("%Y%m%d")) * 10 + (1 if modo == "mediodia" else 0)
+    p = b.get("mediodia", p) if modo == "mediodia" else p
     res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
                                      b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]))
     hasta = ultimo_tday()
@@ -124,9 +157,9 @@ def paso_busqueda(c, conf, log, semanal):
     return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
 
 
-def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None):
+def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno"):
     hoy = time.strftime("%Y-%m-%d")
-    L = [f"# Resumen del minero, {hoy}", ""]
+    L = [f"# Resumen del minero, {hoy}" + (" (corrida de mediodía)" if modo == "mediodia" else ""), ""]
     L.append("## Datos")
     for d in datos:
         L.append(f"- {d['sym']}: {d['nuevas_barras']} barras nuevas, hasta {d['hasta']} ({d.get('fuente') or 'sin fuente'})")
@@ -156,7 +189,9 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None):
     return texto
 
 
-def ciclo(sin_busqueda=False, forzar_semanal=False):
+def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
+    """modo nocturno: datos, papel, fondeo, búsqueda, afinado, biblioteca, carteras y panel.
+    modo mediodia: solo busca, afina y puntúa (no toca el papel ni el fondeo)."""
     conf = cfg()
     c = reg.conectar()
     inicio = reg.ahora()
@@ -168,7 +203,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
         print(linea, flush=True)
         with open(log_p, "a") as f:
             f.write(linea + "\n")
-    log("== ciclo del trabajador ==")
+    log(f"== ciclo del trabajador ({modo}) ==")
     from .data.actualizar import actualizar
     datos = []
     from .config import clase_de
@@ -183,18 +218,20 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
             log(f"datos {sym}: +{r['nuevas_barras']} barras, hasta {r['hasta']}")
         except Exception as e:
             log(f"datos {sym}: error {e}")
-    papel = paso_papel(c, conf, log)
-    try:
-        from .prop.nocturno import paso_prop
-        log("reglas de fondeo")
-        paso_prop(c, conf, log)
-    except Exception as e:
-        log(f"prop: error {e}")
+    papel = []
+    if modo == "nocturno":
+        papel = paso_papel(c, conf, log)
+        try:
+            from .prop.nocturno import paso_prop
+            log("reglas de fondeo")
+            paso_prop(c, conf, log)
+        except Exception as e:
+            log(f"prop: error {e}")
     busq = None
     if not sin_busqueda:
-        semanal = forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"]
-        log(f"búsqueda {'semanal' if semanal else 'nocturna'}")
-        busq = paso_busqueda(c, conf, log, semanal)
+        semanal = modo == "nocturno" and (forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"])
+        log(f"búsqueda {'semanal' if semanal else ('de mediodía' if modo == 'mediodia' else 'nocturna')}")
+        busq = paso_busqueda(c, conf, log, semanal, modo)
     afin = None
     if not sin_busqueda and conf.get("afinar", {}).get("activo"):
         try:
@@ -207,11 +244,19 @@ def ciclo(sin_busqueda=False, forzar_semanal=False):
     try:
         from .biblioteca import paso_biblioteca
         log("biblioteca")
-        bib = paso_biblioteca(c, conf, log=log)
+        conf_b = conf if modo == "nocturno" else {**conf, "biblioteca": {**conf.get("biblioteca", {}), "llenar_papel": False}}
+        bib = paso_biblioteca(c, conf_b, log=log)
     except Exception as e:
         log(f"biblioteca: error {e}")
-    texto = escribir_resumen(datos, papel, busq, conf, afin, bib)
-    c.execute("INSERT INTO corridas (inicio, fin, resumen) VALUES (?,?,?)", (inicio, reg.ahora(), texto))
+    if modo == "nocturno":
+        try:
+            from .cartera import paso_cartera
+            log("carteras")
+            paso_cartera(c, conf, log)
+        except Exception as e:
+            log(f"carteras: error {e}")
+    texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo)
+    c.execute("INSERT INTO corridas (inicio, fin, resumen, modo) VALUES (?,?,?,?)", (inicio, reg.ahora(), texto, modo))
     c.commit()
     try:
         from .panel import exportar
@@ -230,6 +275,7 @@ def main():
     ap.add_argument("--perfil", default=None)
     ap.add_argument("--sin-busqueda", action="store_true")
     ap.add_argument("--semanal", action="store_true")
+    ap.add_argument("--modo", default="nocturno", choices=["nocturno", "mediodia"])
     a = ap.parse_args()
     if a.accion == "alta":
         c = reg.conectar()
@@ -243,7 +289,7 @@ def main():
             print(f"{e['nombre']:<30} {e['estado']:<10} papel desde {e['alta_tday']}: {len(p)} sesiones, "
                   f"{sum(x['pnl'] for x in p):.0f} USD  {e['nota'] or ''}")
     else:
-        print(ciclo(a.sin_busqueda, a.semanal))
+        print(ciclo(a.sin_busqueda, a.semanal, a.modo))
 
 
 if __name__ == "__main__":

@@ -23,6 +23,64 @@ function BarraPF({ v, max = 3 }) {
   );
 }
 
+const COL_BLOQUE = { _cond_precio: "#8b9bff", _cond_osc: "#5fd3ff", _cond_estructura: "#2ee6a6", _cond_estadistica: "#c49bff" };
+
+function Aprendizaje({ a }) {
+  const enVista = useEnVista();
+  if (!a) return null;
+  const info = a.info_bloques || [];
+  const conEv = (a.estrategias || []).length;
+  const max = Math.max(...info.map((x) => Math.max(x.peso, x.base)), 0.01);
+  return (
+    <>
+      <div className="afinado-cab" style={{ marginTop: 30, marginBottom: 14 }}>
+        <div>
+          <div className="ojo">Aprendizaje del generador</div>
+          <h2 className="afinado-tit">Qué está favoreciendo al crear reglas</h2>
+        </div>
+        <div className="muted" style={{ fontSize: 12.5, maxWidth: 440, textAlign: "right" }}>
+          Mira cómo les va en papel a las estrategias que usan cada tipo de bloque y le da más peso a lo que aguanta. Un {num(100 * (a.exploracion || 0.25), 0)} % se reparte siempre parejo para seguir explorando.
+        </div>
+      </div>
+      <div className="rejilla g-2">
+        <Panel>
+          <div className="panel-cab"><div><h3>Peso de cada tipo de bloque</h3><div className="sub">La raya es el peso de fábrica; la barra, el de hoy</div></div></div>
+          {info.map((x, i) => {
+            const col = COL_BLOQUE[x.clave] || "#8b9bff";
+            return (
+              <div key={x.clave} className="apr-fila">
+                <div className="apr-nom"><i style={{ background: col }} />{x.bloque}</div>
+                <div className="apr-riel">
+                  <motion.div className="apr-barra" initial={{ width: 0 }} animate={enVista ? { width: `${(x.peso / max) * 100}%` } : undefined}
+                    transition={{ duration: 1, ease: EASE, delay: i * 0.06 }} style={{ background: `linear-gradient(90deg, ${col}30, ${col})` }} />
+                  <div className="apr-base" style={{ left: `${(x.base / max) * 100}%` }} />
+                </div>
+                <div className="num apr-val">{num(100 * x.peso, 0)} %</div>
+                <div className={`num apr-nota ${x.nota > 0.05 ? "up" : x.nota < -0.05 ? "down" : "dim"}`}>{x.estrategias ? `${x.nota > 0 ? "+" : ""}${num(x.nota, 2)}` : "sin datos"}</div>
+              </div>
+            );
+          })}
+          <div className="dim" style={{ fontSize: 11.5, marginTop: 12 }}>La nota va de −1 (todas retiradas) a +1 (todas confirmadas). Mientras corren, cuenta el avance hacia la confirmación, pesado por cuántas operaciones llevan.</div>
+        </Panel>
+        <Panel>
+          <div className="panel-cab"><div><h3>De dónde sale la nota</h3><div className="sub">{conEv ? `${conEv} estrategias en papel con evidencia` : "Todavía ninguna estrategia en papel tiene evidencia suficiente"}</div></div></div>
+          <div style={{ maxHeight: 280, overflow: "auto" }}>
+            <table className="tabla compacta">
+              <thead><tr><th>Estrategia</th><th>Bloques</th><th className="der">Nota</th><th className="der">Peso</th></tr></thead>
+              <tbody>
+                {(a.estrategias || []).slice().sort((x, y) => y.nota - x.nota).map((x) => (
+                  <tr key={x.nombre}><td>{nombreBonito(x.nombre)}</td><td className="muted" style={{ fontSize: 11.5 }}>{x.bloques.join(", ")}</td>
+                    <td className={`der num ${x.nota > 0 ? "up" : x.nota < 0 ? "down" : "dim"}`}>{num(x.nota, 2)}</td><td className="der num dim">{num(x.peso, 2)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      </div>
+    </>
+  );
+}
+
 export default function Laboratorio({ datos, abrir }) {
   const enVista = useEnVista();
   const bs = [...datos.busquedas].reverse();
@@ -57,8 +115,9 @@ export default function Laboratorio({ datos, abrir }) {
           { i: Gauge, t: "Aprobadas", v: aprobadas, p: `${num((aprobadas / Math.max(1, evaluadas)) * 100, 2)} % de lo probado` },
           { i: Cpu, t: "En el registro", v: nuevas, p: "solo entran las distintas" },
           { i: CalendarClock, t: "Probadas cada noche", v: (bq.cada_noche?.islas || 0) * (bq.cada_noche?.poblacion || 0) * ((bq.cada_noche?.generaciones || 0) + 1), p: `${bq.cada_noche?.islas} islas × ${bq.cada_noche?.poblacion} × ${bq.cada_noche?.generaciones} generaciones` },
+          bq.mediodia && { i: CalendarClock, t: "Probadas a mediodía", v: (bq.mediodia.islas || 0) * (bq.mediodia.poblacion || 0) * ((bq.mediodia.generaciones || 0) + 1), p: `segunda corrida del día, en otro mercado` },
           { i: CalendarClock, t: "Probadas cada domingo", v: (bq.semanal?.islas || 0) * (bq.semanal?.poblacion || 0) * ((bq.semanal?.generaciones || 0) + 1), p: `${bq.semanal?.islas} islas × ${bq.semanal?.poblacion} × ${bq.semanal?.generaciones} generaciones` },
-        ].map((k, i) => (
+        ].filter(Boolean).map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
             <div className="etq"><k.i size={14} strokeWidth={1.8} />{k.t}</div>
             <div className="val"><Contador valor={k.v} tipo="num" /></div>
@@ -68,6 +127,8 @@ export default function Laboratorio({ datos, abrir }) {
       </div>
 
       <Afinado datos={datos} />
+
+      <Aprendizaje a={datos.aprendizaje} />
 
       <div className="afinado-cab" style={{ marginTop: 30, marginBottom: 14 }}>
         <div>
@@ -136,7 +197,7 @@ export default function Laboratorio({ datos, abrir }) {
                     return (
                       <motion.tr key={c.nombre + i} initial={{ opacity: 0, y: 4 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: Math.min(i, 15) * 0.03 }}
                         style={{ cursor: reg ? "pointer" : "default" }} onClick={() => reg && abrir(reg)}>
-                        <td className="num">{reg ? <b style={{ fontFamily: "var(--sans)", fontWeight: 550 }}>{nombreBonito(reg)}</b> : c.nombre}</td>
+                        <td>{reg ? <b style={{ fontWeight: 550 }}>{nombreBonito(reg)}</b> : <span>{nombreBonito(c.nombre)}</span>}{String(c.nombre).startsWith("gen_") && <div className="num dim" style={{ fontSize: 10.5 }}>id {c.nombre.slice(4)}</div>}</td>
                         <td className="num der muted">{num(c.complejidad)}</td>
                         <td className="der"><BarraPF v={c.is_pf} /></td>
                         <td className="der"><BarraPF v={c.oos_pf} /></td>

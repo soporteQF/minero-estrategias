@@ -37,6 +37,22 @@ function firmasDe(items) {
   return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1]));
 }
 
+// +10 % por cada mercado hermano donde la misma estrategia también aguanta (nunca resta)
+export function factorHermanos(x) {
+  const h = x.usos?.hermanos || {};
+  return 1 + 0.1 * Object.values(h).filter((v) => v.aguanta).length;
+}
+
+export function Hermanos({ h, sym }) {
+  const e = Object.entries(h || {});
+  if (!e.length) return null;
+  return (
+    <span className="hermanos" title={`La misma estrategia en otros mercados de su clase. Aguanta si gana en 2017-2023 (PF 1,05 o más) y no pierde de 2024 en adelante.`}>
+      {e.map(([k, v]) => <span key={k} className={`herm ${v.aguanta ? "si" : "no"}`}>{k}</span>)}
+    </span>
+  );
+}
+
 function fila(x, uso, regla) {
   const u = x.usos || {};
   if (uso === "real") {
@@ -125,7 +141,8 @@ export default function Biblioteca({ datos }) {
 
   const filas = useMemo(() => {
     const out = items.map((x) => ({ x, ...fila(x, uso, regla) })).filter((r) => r.puntaje !== null && r.puntaje !== undefined);
-    out.sort((a, b) => b.puntaje - a.puntaje);
+    out.forEach((r) => (r.orden = r.puntaje * factorHermanos(r.x)));
+    out.sort((a, b) => b.orden - a.orden);
     const vistas = new Set();
     out.forEach((r) => { r.rep = !vistas.has(r.x.familia); vistas.add(r.x.familia); });
     return soloRep ? out.filter((r) => r.rep) : out;
@@ -203,7 +220,7 @@ export default function Biblioteca({ datos }) {
             <div className="panel-cab">
               <div>
                 <h3>Ranking {USOS.find((u) => u.v === uso).t.toLowerCase()}</h3>
-                <div className="sub">{filas.length} estrategias{soloRep ? ", una por familia" : ""}. Cifras de 2024 en adelante, nunca usadas para elegir.</div>
+                <div className="sub">{filas.length} estrategias{soloRep ? ", una por familia" : ""}. Cifras de 2024 en adelante, nunca usadas para elegir. El orden suma un 10 % por cada mercado hermano (en verde) donde la misma estrategia también aguanta.</div>
               </div>
             </div>
             <div className="tabla-scroll">
@@ -235,7 +252,10 @@ export default function Biblioteca({ datos }) {
                               {x.estado !== "en biblioteca" && <Insignia clase={x.estado}>{x.estado === "viva" ? "en papel" : x.estado}</Insignia>}
                               {(x.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
                             </div>
-                            <div className="dim" style={{ fontSize: 11, marginTop: 2 }}>{x.simbolo} · {x.tf} · {x.resumen?.pruebas || "—"} pruebas</div>
+                            <div className="dim" style={{ fontSize: 11, marginTop: 2, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                              <span>{x.simbolo} · {x.tf} · {x.resumen?.pruebas || "—"} pruebas</span>
+                              <Hermanos h={x.usos?.hermanos} />
+                            </div>
                           </td>
                           {uso === "real" && (
                             <>
@@ -315,7 +335,21 @@ function Detalle({ x }) {
             ))}
           </tbody>
         </table>
-        <div className="dim" style={{ fontSize: 11, marginTop: 8 }}>Guardada {fechaHora(x.fecha)} · {x.origen}</div>
+        {u.hermanos && Object.keys(u.hermanos).length > 0 && (
+          <>
+            <div className="dim bib-det-tit" style={{ marginTop: 14 }}>En mercados hermanos (misma estrategia, sin tocar)</div>
+            <table className="tabla compacta">
+              <thead><tr><th>Mercado</th><th className="der">PF 2017-23</th><th className="der">PF 2024+</th><th className="der">Neto 2024+</th><th className="der">Aguanta</th></tr></thead>
+              <tbody>
+                {Object.entries(u.hermanos).map(([k, v]) => (
+                  <tr key={k}><td className="muted">{k}</td><td className="der num">{num(v.pf, 2)}</td><td className="der num">{num(v.pf_ciego, 2)}</td>
+                    <td className={`der num ${v.neto_ciego >= 0 ? "up" : "down"}`}>{usd(v.neto_ciego)}</td><td className="der">{v.aguanta ? <span className="up">sí</span> : <span className="dim">no</span>}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+        <div className="dim" style={{ fontSize: 11, marginTop: 8 }}>Guardada {fechaHora(x.fecha)} · {x.origen}{x.nombre.startsWith("gen_") ? ` · id ${x.nombre.slice(4)}` : ""}</div>
       </div>
       <div>
         <div className="dim bib-det-tit">En cada cuenta de 50K (2024 en adelante)</div>

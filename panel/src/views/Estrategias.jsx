@@ -35,6 +35,41 @@ function Prueba({ p, i }) {
   );
 }
 
+export function Evidencia({ ev, compacta = false }) {
+  const enVista = useEnVista();
+  if (!ev || ev.umbral_confirmar == null) return null;
+  const A = ev.umbral_confirmar, B = ev.umbral_retirar;
+  const pos = (x) => Math.max(0, Math.min(1, (x - B) / (A - B)));
+  const f = pos(ev.llr), cero = pos(0);
+  const opsF = Math.min(1, (ev.ops || 0) / (ev.min_ops || 30));
+  const anios = ev.sesiones_esperadas ? ev.sesiones_esperadas / 252 : null;
+  const col = ev.llr >= 0 ? "#2ee6a6" : "#ff5d73";
+  return (
+    <div className={`evidencia ${compacta ? "compacta" : ""}`}>
+      <div className="ev-riel">
+        <div className="ev-zona ret" style={{ width: `${cero * 100}%` }} />
+        <div className="ev-zona conf" style={{ left: `${cero * 100}%`, width: `${(1 - cero) * 100}%` }} />
+        <motion.div className="ev-marca" initial={{ left: `${cero * 100}%` }} animate={enVista ? { left: `${f * 100}%` } : undefined} transition={{ duration: 1.2, ease: EASE }}
+          style={{ background: col, boxShadow: `0 0 12px ${col}` }} />
+        <div className="ev-cero" style={{ left: `${cero * 100}%` }} />
+      </div>
+      <div className="ev-ejes num"><span>retirar</span><span>sin evidencia</span><span>confirmar</span></div>
+      {!compacta && (
+        <div className="ev-datos">
+          <div><div className="etq">Evidencia</div><div className="num v" style={{ color: col }}>{num(ev.llr, 2)} <span className="dim">de {num(A, 1)}</span></div></div>
+          <div>
+            <div className="etq">Operaciones en papel</div>
+            <div className="num v">{ev.ops} <span className="dim">de {ev.min_ops || 30} mínimas</span></div>
+            <div className="mini-riel"><motion.div initial={{ width: 0 }} animate={enVista ? { width: `${opsF * 100}%` } : undefined} transition={{ duration: 1, ease: EASE }} /></div>
+          </div>
+          <div><div className="etq">Por sesión en papel</div><div className={`num v ${signoClase(ev.mu_papel)}`}>{usd(ev.mu_papel, { signo: true, decimales: 1 })} <span className="dim">esperado {usd(ev.mu_esperado, { signo: true, decimales: 1 })}</span></div></div>
+          <div><div className="etq">Si rinde lo prometido</div><div className="num v">{anios ? (anios < 1 ? `${num(ev.sesiones_esperadas)} sesiones` : `${num(anios, 1)} años`) : "—"}</div><div className="dim" style={{ fontSize: 11 }}>para confirmarse con {num(100 * (1 - ev.alfa), ev.alfa < 0.01 ? 1 : 0)} % de confianza</div></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Regla({ icono: I, color, children }) {
   return (
     <div className="regla">
@@ -160,6 +195,19 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           {s.diagnostico === "alerta" ? <AlertTriangle size={18} className="warn" style={{ flex: "none" }} /> : <ShieldCheck size={18} className="up" style={{ flex: "none" }} />}
           <span><b style={{ fontWeight: 550 }}>{s.diagnostico === "alerta" ? "Va peor de lo esperado en papel." : "Va dentro de lo esperado."}</b> <span className="muted">{textoDiag(s)}</span></span>
         </motion.div>
+      )}
+
+      {s.evidencia && (
+        <Panel style={{ marginBottom: 16 }} retraso={0.1}>
+          <div className="panel-cab">
+            <div>
+              <h3>Camino a la confirmación</h3>
+              <div className="sub">Prueba secuencial: compara cada sesión en papel con lo que prometía su historia. Se confirma al cruzar la línea con al menos {s.evidencia.min_ops || 30} operaciones y se retira si cae del otro lado. La exigencia sube con el número de candidatas en papel ({s.evidencia.candidatas || 25}).</div>
+            </div>
+            <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
+          </div>
+          <Evidencia ev={s.evidencia} />
+        </Panel>
       )}
 
       <div className="rejilla g-kpi">

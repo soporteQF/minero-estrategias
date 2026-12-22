@@ -2,31 +2,40 @@ import { useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import datos from "./datos.json";
 import { useAhora } from "./lib/hooks";
-import { usd, pct, hace, fechaHora } from "./lib/fmt";
+import { usd, pct, hace, fechaHora, ponerTitulos } from "./lib/fmt";
 import { Sparkline } from "./charts/Graficos";
 import { EASE } from "./ui/base";
 import Resumen from "./views/Resumen";
 import Estrategias from "./views/Estrategias";
 import Laboratorio from "./views/Laboratorio";
 import Biblioteca from "./views/Biblioteca";
+import Papel from "./views/Papel";
+import Carteras from "./views/Carteras";
 import Actividad from "./views/Actividad";
 
 import { COLORES } from "./lib/colores";
 
+ponerTitulos(datos.titulos);
+
 const PESTANAS = [
   { k: "resumen", t: "Resumen" },
   { k: "estrategias", t: "Estrategias" },
+  { k: "papel", t: "Papel" },
   { k: "biblioteca", t: "Biblioteca" },
+  { k: "carteras", t: "Carteras" },
   { k: "laboratorio", t: "Laboratorio" },
   { k: "actividad", t: "Actividad" },
 ];
 
 function proximoCiclo(ahora) {
-  // el trabajador corre a las 01:30 UTC todos los días
+  // el trabajador corre dos veces al día: 01:30 UTC (completa) y 17:00 UTC (mediodía en Nueva York: busca y afina)
   const d = new Date(ahora);
-  const p = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 1, 30));
-  if (p.getTime() <= ahora) p.setUTCDate(p.getUTCDate() + 1);
-  return p.getTime() - ahora;
+  const op = [[1, 30, "completa"], [17, 0, "de mediodía"]].map(([h, m, t]) => {
+    const p = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, m));
+    if (p.getTime() <= ahora) p.setUTCDate(p.getUTCDate() + 1);
+    return { ms: p.getTime() - ahora, t };
+  });
+  return op.sort((a, b) => a.ms - b.ms)[0];
 }
 
 function Logo() {
@@ -78,7 +87,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const falta = proximoCiclo(ahora);
+  const prox = proximoCiclo(ahora);
+  const falta = prox.ms;
   const hh = Math.floor(falta / 3600000), mm = Math.floor((falta % 3600000) / 60000);
   const mk = datos.mercado;
   const alertas = datos.estrategias.filter((s) => s.diagnostico === "alerta").length;
@@ -132,7 +142,7 @@ export default function App() {
             <div className="pastilla" title={`Datos exportados ${fechaHora(datos.generado.replace("T", " ").slice(0, 16))} UTC`}>
               <span className="punto up" />
               <span>
-                Próximo ciclo en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
+                Próxima corrida {prox.t} en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
               </span>
               <span className="dim">· {hace(datos.generado)}</span>
             </div>
@@ -149,7 +159,9 @@ export default function App() {
           >
             {vista === "resumen" && <Resumen {...ctx} />}
             {vista === "estrategias" && <Estrategias {...ctx} elegida={elegida} setElegida={setElegida} />}
+            {vista === "papel" && <Papel {...ctx} />}
             {vista === "biblioteca" && <Biblioteca {...ctx} />}
+            {vista === "carteras" && <Carteras {...ctx} />}
             {vista === "laboratorio" && <Laboratorio {...ctx} />}
             {vista === "actividad" && <Actividad {...ctx} />}
           </motion.main>

@@ -151,6 +151,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- insignias ---------- */
 .insignia { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 550; letter-spacing: 0.01em; border: 1px solid transparent; white-space: nowrap; }
+.insignia.confirmada { color: #0b1210; background: linear-gradient(120deg, #2ee6a6, #8bf0ff); border-color: rgba(46,230,166,0.6); box-shadow: 0 0 14px rgba(46,230,166,0.35); }
 .insignia.viva { color: var(--up); background: var(--up-soft); border-color: rgba(46,230,166,0.25); }
 .insignia.alerta { color: var(--warn); background: var(--warn-soft); border-color: rgba(245,181,68,0.3); }
 .insignia.retirada { color: var(--down); background: var(--down-soft); border-color: rgba(255,93,115,0.3); }
@@ -398,3 +399,62 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 /* bloques estadísticos (rango del día, niveles de revisita) */
 .chip-est { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0; color: #c9b8ff; border: 1px solid rgba(180,140,255,0.32); background: linear-gradient(180deg, rgba(180,140,255,0.16), rgba(180,140,255,0.05)); white-space: nowrap; }
 .chip-est::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 8px var(--violet); }
+
+/* ---------- evidencia secuencial ---------- */
+.evidencia { padding: 4px 2px 0; }
+.ev-riel { position: relative; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); overflow: visible; }
+.ev-zona { position: absolute; top: 0; bottom: 0; }
+.ev-zona.ret { left: 0; border-radius: 999px 0 0 999px; background: linear-gradient(90deg, rgba(255,93,115,0.32), rgba(255,93,115,0.04)); }
+.ev-zona.conf { border-radius: 0 999px 999px 0; background: linear-gradient(90deg, rgba(46,230,166,0.04), rgba(46,230,166,0.32)); }
+.ev-cero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: rgba(255,255,255,0.35); }
+.ev-marca { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #0b0d14; z-index: 2; }
+.ev-ejes { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); margin-top: 7px; letter-spacing: 0.02em; }
+.ev-datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.ev-datos .etq { font-size: 11px; color: var(--dim); margin-bottom: 4px; }
+.ev-datos .v { font-size: 15px; font-weight: 560; }
+.ev-datos .v .dim { font-size: 11.5px; font-weight: 450; }
+.mini-riel { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.05); margin-top: 7px; overflow: hidden; }
+.mini-riel > div { height: 100%; background: linear-gradient(90deg, rgba(139,155,255,0.4), #8b9bff); border-radius: 4px; }
+.evidencia.compacta .ev-riel { height: 6px; }
+.evidencia.compacta .ev-marca { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.evidencia.compacta .ev-ejes { display: none; }
+@media (max-width: 760px) { .ev-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- mercados hermanos ---------- */
+.hermanos { display: inline-flex; gap: 4px; }
+.herm { font-size: 10px; font-weight: 600; letter-spacing: 0.03em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.herm.si { color: var(--up); background: var(--up-soft); border-color: rgba(46,230,166,0.3); }
+.herm.no { color: var(--dim); background: rgba(255,255,255,0.02); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+
+/* ---------- aprendizaje ---------- */
+.apr-fila { display: grid; grid-template-columns: 190px 1fr 48px 62px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.apr-fila:last-of-type { border-bottom: 0; }
+.apr-nom { font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.apr-nom i { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
+.apr-riel { position: relative; height: 8px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+.apr-barra { height: 100%; border-radius: 8px; }
+.apr-base { position: absolute; top: -4px; bottom: -4px; width: 2px; background: rgba(255,255,255,0.55); border-radius: 2px; }
+.apr-val { font-size: 13px; font-weight: 560; text-align: right; }
+.apr-nota { font-size: 11.5px; text-align: right; }
+@media (max-width: 760px) { .apr-fila { grid-template-columns: 1fr 44px 54px; } .apr-riel { grid-column: 1 / -1; order: 5; } }
+
+/* ---------- dos corridas ---------- */
+.corr-leyenda { display: flex; gap: 14px; font-size: 11.5px; color: var(--dim); margin: -4px 0 6px; }
+.corr-leyenda i, .corr-punto { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.corr-punto { margin: 0; flex: none; }
+.completa { background: var(--up); box-shadow: 0 0 8px rgba(46,230,166,0.6); }
+.mediodia { background: var(--accent); box-shadow: 0 0 8px rgba(139,155,255,0.6); }
+
+/* ---------- papel y carteras ---------- */
+.papel-fila { cursor: pointer; }
+.papel-fila:hover td { background: rgba(255,255,255,0.025); }
+.papel-tabla td { vertical-align: middle; }
+.cart-lista { display: flex; flex-direction: column; gap: 8px; }
+.cart-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); transition: border-color .2s, background .2s; }
+.cart-item:hover { border-color: rgba(139,155,255,0.35); background: rgba(139,155,255,0.05); }
+.cart-item b { display: block; font-weight: 550; font-size: 13px; }
+.cart-item small { font-size: 11px; }
+.cart-num { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+.cart-mets { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cart-met .etq { font-size: 11px; color: var(--dim); margin-bottom: 4px; }
+.cart-met .v { font-size: 16px; font-weight: 580; }

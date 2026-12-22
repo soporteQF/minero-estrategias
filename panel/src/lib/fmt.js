@@ -48,13 +48,25 @@ export function signoClase(n) {
   return "muted";
 }
 
+let TITULOS = {};
+export function ponerTitulos(t) {
+  TITULOS = t || {};
+}
+
+// nombre en español para mostrar; el id interno queda como dato secundario
 export function nombreBonito(n) {
-  return (n || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  if (n && TITULOS[n]) return TITULOS[n];
+  return (n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+}
+
+export function idDe(n) {
+  return n && n.startsWith("gen_") ? n.slice(4) : null;
 }
 
 export function estadoDe(s) {
   if (s.estado === "retirada") return { clase: "retirada", texto: "Retirada", punto: "down" };
   if (s.diagnostico === "alerta") return { clase: "alerta", texto: "En alerta", punto: "warn" };
+  if (s.estado === "confirmada") return { clase: "confirmada", texto: "Confirmada", punto: "up" };
   if (s.estado === "viva") return { clase: "viva", texto: "Viva", punto: "up" };
   return { clase: "incubando", texto: "Incubando", punto: "up" };
 }

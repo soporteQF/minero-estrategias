@@ -36,6 +36,13 @@ def conectar(ruta=None):
     c = sqlite3.connect(str(ruta or ESTADO_DIR / "registro.db"))
     c.row_factory = sqlite3.Row
     c.executescript(ESQUEMA)
+    cols = {r[1] for r in c.execute("PRAGMA table_info(estrategias)")}
+    if "evidencia" not in cols:   # resultado de la prueba secuencial del papel
+        c.execute("ALTER TABLE estrategias ADD COLUMN evidencia TEXT")
+        c.commit()
+    if "modo" not in {r[1] for r in c.execute("PRAGMA table_info(corridas)")}:   # nocturno o mediodía
+        c.execute("ALTER TABLE corridas ADD COLUMN modo TEXT DEFAULT 'nocturno'")
+        c.commit()
     return c
 
 
@@ -58,7 +65,7 @@ def evento(c, eid, tipo, detalle):
 
 
 def activas(c):
-    return [dict(r) for r in c.execute("SELECT * FROM estrategias WHERE estado IN ('incubando','viva') ORDER BY id")]
+    return [dict(r) for r in c.execute("SELECT * FROM estrategias WHERE estado IN ('incubando','viva','confirmada') ORDER BY id")]
 
 
 def todas(c):
@@ -68,6 +75,11 @@ def todas(c):
 def cambiar_estado(c, eid, estado, motivo):
     c.execute("UPDATE estrategias SET estado=?, actualizada=?, nota=? WHERE id=?", (estado, ahora(), motivo, eid))
     evento(c, eid, estado, motivo)
+    c.commit()
+
+
+def guardar_evidencia(c, eid, ev):
+    c.execute("UPDATE estrategias SET evidencia=? WHERE id=?", (json.dumps(ev, default=float), eid))
     c.commit()
 
 

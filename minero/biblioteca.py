@@ -181,6 +181,7 @@ def puntuar(spec, conf, K=1000, log=print):
                   micros_con_capital=int(capital // cap1) if cap1 and cap1 > 0 else 0, capital=capital,
                   puntaje=_num(100 * anual_c / cap1, 1) if anual_c is not None and cap1 and cap1 > 0 else None),
         firmas=[])
+    usos["hermanos"] = hermanos(spec)
     ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"))
     for i in ids:
         try:
@@ -198,11 +199,43 @@ def puntuar(spec, conf, K=1000, log=print):
     return usos, ids
 
 
+def hermanos(spec):
+    """La misma estrategia en los mercados hermanos de su clase (NQ, ES y YM; BTC y ETH; los pares de forex).
+    Es evidencia extra que no hay que esperar: si la idea también gana en otro mercado, pesa más.
+    Cuenta como hermano que aguanta el que tiene PF >= 1,05 en 2017-2023 y no pierde de 2024 en adelante."""
+    from .config import CLASES, clase_de, STORE_DIR
+    from .strategy import backtest
+    from .validate import sesiones, recorte
+    from .metrics import stats
+    from . import profiles
+    sym = spec.get("simbolo", "NQ")
+    perfil = profiles.cargar("dinero_real")
+    out = {}
+    for otro in CLASES.get(clase_de(sym), []):
+        if otro == sym or not (STORE_DIR / f"{otro}_M1.parquet").exists():
+            continue
+        try:
+            tr = backtest(spec, simbolo=otro, perfil=perfil)
+            a = stats(recorte(tr, *ENTRENO), sesiones(otro, *ENTRENO))
+            b = stats(recorte(tr, *CIEGO), sesiones(otro, *CIEGO))
+            ok = bool((a.get("pf") or 0) >= 1.05 and (b.get("neto") or 0) >= 0 and a.get("ops", 0) >= 30)
+            out[otro] = dict(pf=_num(a.get("pf"), 2), pf_ciego=_num(b.get("pf"), 2), neto_ciego=_num(b.get("neto"), 0), aguanta=ok)
+        except Exception:
+            continue
+    return out
+
+
+def factor_hermanos(usos):
+    """+10 % al puntaje por cada mercado hermano que aguanta. No resta: una idea de un solo mercado vale."""
+    h = (usos or {}).get("hermanos") or {}
+    return 1.0 + 0.1 * sum(1 for v in h.values() if v.get("aguanta"))
+
+
 def _firma_usos(spec, ids, conf):
     import hashlib
     from .prop import reglas as R
     t = json.dumps(dict(s={k: v for k, v in spec.items() if k != "nombre"}, r=[R.cargar(i).get("version") or R.cargar(i).get("verificado") for i in ids],
-                        ids=ids, cap=conf.get("prop", {}).get("capital_real", 10000), v=3), sort_keys=True, default=str)
+                        ids=ids, cap=conf.get("prop", {}).get("capital_real", 10000), v=4), sort_keys=True, default=str)
     return hashlib.md5(t.encode()).hexdigest()[:12]
 
 
@@ -309,14 +342,87 @@ def rankings(items):
     def p_fond(x): return ((x["usos"] or {}).get("fondeada") or {}).get("puntaje")
     out = {}
     for uso, f in (("real", p_real), ("evaluacion", p_eval), ("fondeada", p_fond)):
-        con = sorted([x for x in items if f(x) is not None], key=lambda x: -f(x))
+        # el orden premia a las que también ganan en mercados hermanos; el puntaje mostrado no cambia
+        con = sorted([x for x in items if f(x) is not None], key=lambda x: -f(x) * factor_hermanos(x["usos"]))
         vistas = set(); filas = []
         for pos, x in enumerate(con, 1):
             rep = x["familia"] not in vistas
             vistas.add(x["familia"])
-            filas.append(dict(huella=x["huella"], puesto=pos, puntaje=f(x), representante=rep))
+            filas.append(dict(huella=x["huella"], puesto=pos, puntaje=f(x), representante=rep,
+                              factor_hermanos=factor_hermanos(x["usos"])))
         out[uso] = filas
     return out
+
+
+def _informe(x):
+    """El examen completo guardado por la búsqueda que la encontró (para no repetirlo)."""
+    o = x.get("origen") or ""
+    if o.startswith("búsqueda "):
+        p = RESULTS_DIR / o.split(" ", 1)[1] / f"{x['nombre']}_informe.json"
+        if p.exists():
+            try:
+                R = json.loads(p.read_text())
+                return {k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas", "temporalidades", "embudo_basico", "robusta",
+                                          "multimercado", "sharpe_deflactado", "mc_dias", "base_siempre", "walk_forward",
+                                          "vecinos", "costos_x2", "mc_precios", "mc_saltar", "por_anio") if k in R}
+            except Exception:
+                pass
+    return None
+
+
+USOS = ("real", "evaluacion", "fondeada")
+NOMBRE_USO = {"real": "capital propio", "evaluacion": "evaluación", "fondeada": "cuenta fondeada"}
+
+
+def candidatas_papel(c, conf, log=print):
+    """Llena el papel hasta 'max_candidatas' con diversidad: por turnos entre los tres usos, la mejor de cada
+    familia que todavía no está en papel; se salta la que se parece demasiado a una que ya está."""
+    from .strategy import backtest
+    from .metrics import diario_en
+    from .validate import sesiones, recorte
+    from .trabajador import dar_alta, ultimo_tday
+    from . import profiles
+    pc = conf.get("papel", {})
+    tope = int(pc.get("max_candidatas", 25))
+    umbral = conf.get("diversidad", {}).get("correlacion_max", 0.6)
+    act = reg.activas(c)
+    if len(act) >= tope:
+        return []
+    perfil = profiles.cargar(conf["perfil"])
+    hasta = ultimo_tday()
+    dias = sesiones("NQ", 20170101, hasta)
+    en_registro = {r[0] for r in c.execute("SELECT nombre FROM estrategias")} | \
+                  {r[0] for r in c.execute("SELECT huella FROM estrategias") if r[0]}
+    serie = lambda spec: diario_en(recorte(backtest(spec, perfil=perfil), 20170101, hasta), dias).values
+    pnl = [serie(json.loads(e["spec"])) for e in act]
+    items = listar(c); idx = {x["huella"]: x for x in items}
+    rk = rankings(items)
+    colas = {u: [f for f in rk.get(u, []) if f["representante"]] for u in USOS}
+    nuevas = []
+    while len(act) + len(nuevas) < tope and any(colas.values()):
+        for u in USOS:
+            if len(act) + len(nuevas) >= tope:
+                break
+            while colas[u]:
+                f = colas[u].pop(0)
+                x = idx[f["huella"]]
+                if x["huella"] in en_registro or x["nombre"] in en_registro:
+                    continue
+                spec = dict(x["spec"]); spec["nombre"] = x["nombre"]
+                d = serie(spec)
+                corr = max([float(np.corrcoef(d, p)[0, 1]) for p in pnl] or [0.0])
+                if corr > umbral:
+                    continue
+                if (x["resumen"] or {}).get("CIEGO", {}).get("neto", 0) <= 0:
+                    continue
+                eid = dar_alta(c, spec, f"biblioteca: la mejor de la familia {x['familia']} para {NOMBRE_USO[u]}",
+                               conf["perfil"], ultimo_tday(spec.get("simbolo", "NQ")) + 1, validacion=_informe(x))
+                if eid:
+                    pnl.append(d); en_registro.add(x["huella"]); en_registro.add(x["nombre"])
+                    nuevas.append(x["nombre"])
+                    log(f"  papel: entra {x['nombre']} (familia {x['familia']}, {NOMBRE_USO[u]}, correlación máx. {corr:.2f})")
+                break
+    return nuevas
 
 
 def paso_biblioteca(c, conf, aprobadas=(), origen="", log=print):
@@ -331,8 +437,14 @@ def paso_biblioteca(c, conf, aprobadas=(), origen="", log=print):
         nuevas += agregar(c, spec, R, origen)
     hechas = puntuar_pendientes(c, conf, log=log)
     total = c.execute("SELECT COUNT(*) FROM biblioteca").fetchone()[0]
-    log(f"biblioteca: {total} estrategias, {nuevas} nuevas hoy, {hechas} puntuadas")
-    return dict(total=total, nuevas=nuevas, puntuadas=hechas)
+    al_papel = []
+    if bc.get("llenar_papel", True):
+        try:
+            al_papel = candidatas_papel(c, conf, log)
+        except Exception as e:
+            log(f"biblioteca: no se pudo llenar el papel ({e})")
+    log(f"biblioteca: {total} estrategias, {nuevas} nuevas hoy, {hechas} puntuadas, {len(al_papel)} al papel")
+    return dict(total=total, nuevas=nuevas, puntuadas=hechas, al_papel=al_papel)
 
 
 if __name__ == "__main__":

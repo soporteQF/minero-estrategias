@@ -2,9 +2,15 @@ name: Trabajador nocturno
 
 on:
   schedule:
-    - cron: "30 1 * * *"      # 01:30 UTC = 20:30 en Nueva York en invierno (21:30 en verano), todos los días
+    - cron: "30 1 * * *"      # corrida completa: 01:30 UTC = 20:30 en Nueva York en invierno (21:30 en verano)
+    - cron: "0 17 * * *"      # corrida de mediodía: 17:00 UTC = 12:00 en Nueva York en invierno; solo busca y afina
   workflow_dispatch:
     inputs:
+      modo:
+        description: "nocturno (completa) o mediodia (solo busca y afina, no toca el papel)"
+        type: choice
+        options: [nocturno, mediodia]
+        default: nocturno
       semanal:
         description: "Forzar la búsqueda grande (semanal)"
         type: boolean
@@ -63,6 +69,7 @@ jobs:
       - name: Ciclo del trabajador
         run: |
           ARGS=""
+          if [ "${{ github.event.schedule }}" = "0 17 * * *" ] || [ "${{ inputs.modo }}" = "mediodia" ]; then ARGS="$ARGS --modo mediodia"; fi
           if [ "${{ inputs.semanal }}" = "true" ]; then ARGS="$ARGS --semanal"; fi
           if [ "${{ inputs.sin_busqueda }}" = "true" ]; then ARGS="$ARGS --sin-busqueda"; fi
           python -m minero.trabajador $ARGS
@@ -72,6 +79,7 @@ jobs:
           git config user.name "minero-bot"
           git config user.email "minero-bot@users.noreply.github.com"
           git add estado
-          git commit -m "Trabajador: ciclo del $(date -u +%Y-%m-%d)" || exit 0
+          if [ "${{ github.event.schedule }}" = "0 17 * * *" ] || [ "${{ inputs.modo }}" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
+          git commit -m "Trabajador: $M del $(date -u +%Y-%m-%d)" || exit 0
           git pull --rebase -X theirs origin main
           git push

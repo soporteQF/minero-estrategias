@@ -357,11 +357,11 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         R[p] = st_periodo(tr, sym, p)
     R["por_anio"] = por_anio(tr, sesiones(sym)).to_dict("records")
     chk = []
-    def c(nombre, valor, umbral, sentido=">="):
+    def c(nombre, valor, umbral, sentido=">=", informativa=False):
         ok = bool(valor >= umbral) if sentido == ">=" else bool(valor <= umbral)
         if valor is None or (isinstance(valor, float) and np.isnan(valor)):
             ok = False
-        chk.append(dict(prueba=nombre, valor=valor, umbral=umbral, pasa=ok))
+        chk.append(dict(prueba=nombre, valor=valor, umbral=umbral, pasa=ok, **({"informativa": True} if informativa else {})))
         return ok
     i, o = R["IS"], R["OOS"]
     c("IS operaciones", i["ops"], F["is"]["ops_min"])
@@ -396,7 +396,9 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
             t2 = backtest(s, simbolo=otro, perfil=perfil)
             mm[otro] = stats(recorte(t2, a, b), sesiones(otro, a, b))
         R["multimercado"] = mm
-        c("Multi-mercado: PF mediano", float(np.median([m["pf"] for m in mm.values()])) if mm else 0.0, rb["multimercado_pf_med_min"])
+        # evidencia extra, no obligatoria: una idea que solo funciona en un mercado puede ser válida
+        c("Mercados hermanos: PF mediano (evidencia extra)", float(np.median([m["pf"] for m in mm.values()])) if mm else 0.0,
+          rb["multimercado_pf_med_min"], informativa=True)
         wf, trs = walk_forward(s, perfil)
         R["walk_forward"] = wf
         c("Walk-forward 2020-2023: PF", wf["pf"], rb["wf_pf_min"])
@@ -420,7 +422,7 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
           round(rb.get("ventaja_base_min", 10) * escala_usd(sym), 2))
         sh_io = sti["sharpe"]
         R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas, periodos=sesiones_anio(dias_io)), 3)
-    robusto = all(x["pasa"] for x in chk)
+    robusto = all(x["pasa"] for x in chk if not x.get("informativa"))
     R["robusta"] = robusto and embudo_ok and not rapido
     cg = R["CIEGO"]
     R["ciego_ok"] = bool(cg.get("pf", 0) >= F["ciego"]["pf_min"] and cg.get("neto", 0) > F["ciego"]["neto_min"])

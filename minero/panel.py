@@ -272,6 +272,9 @@ def exportar(c=None, log=print):
                fechas=[int(x) for x in ses], periodos={k: list(v) for k, v in PERIODOS.items()},
                estrategias=[], busquedas=[], eventos=[], corridas=[], datos=[])
 
+    from .nombres import todos as _titulos
+    titulos = _titulos(c)
+    out["titulos"] = titulos
     diarios = {}
     for e in todas:
         spec = json.loads(e["spec"])
@@ -291,7 +294,7 @@ def exportar(c=None, log=print):
         banda = json.loads(e["banda"]) if e["banda"] else None
         if banda:
             n = min(len(banda["p50"]), max(len(pdias) + 40, 90))
-            banda = {k: v[:n] for k, v in banda.items()}
+            banda = {k: v[:n] for k, v in banda.items() if isinstance(v, list)}
         diag, diag_txt = None, ""
         if banda and pdias:
             from .papel import diagnostico
@@ -328,7 +331,8 @@ def exportar(c=None, log=print):
         ops = ops.sort_values("entrada")
         recientes = ops.tail(30)
         out["estrategias"].append(dict(
-            id=e["id"], nombre=e["nombre"], estado=e["estado"], origen=e["origen"], perfil=e["perfil"],
+            id=e["id"], nombre=e["nombre"], titulo=titulos.get(e["nombre"], e["nombre"]), estado=e["estado"],
+            evidencia=json.loads(e["evidencia"]) if e["evidencia"] else None, origen=e["origen"], perfil=e["perfil"],
             alta=int(e["alta_tday"]), creada=e["creada"], actualizada=e["actualizada"], nota=e["nota"],
             diagnostico=diag, diagnostico_texto=diag_txt, diagnostico_num=_diag_num(pdias, json.loads(e["banda"]) if e["banda"] else None),
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
@@ -390,8 +394,19 @@ def exportar(c=None, log=print):
     nombres_id = {e["id"]: e["nombre"] for e in todas}
     for r in c.execute("SELECT fecha, estrategia_id, tipo, detalle FROM eventos ORDER BY id DESC LIMIT 200").fetchall():
         out["eventos"].append(dict(fecha=r[0], estrategia=nombres_id.get(r[1]), tipo=r[2], detalle=r[3]))
-    for r in c.execute("SELECT inicio, fin, resumen FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
-        out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2]))
+    for r in c.execute("SELECT inicio, fin, resumen, modo FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
+        out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2], modo=r[3] or "nocturno"))
+    # lo que el generador está favoreciendo y las carteras por uso
+    try:
+        from .aprendizaje import cargar as _ap
+        out["aprendizaje"] = _ap()
+    except Exception:
+        out["aprendizaje"] = None
+    try:
+        from .cartera import cargar as _ca
+        out["carteras"] = _ca()
+    except Exception:
+        out["carteras"] = None
 
     from .config import SPECS as _SP
     try:
@@ -415,6 +430,7 @@ def exportar(c=None, log=print):
             except Exception:
                 x["reglas"] = None
             x["estadisticos"] = bloques_estadisticos(x["spec"])
+            x["titulo"] = titulos.get(x["nombre"], x["nombre"])
             x.pop("spec", None)
         out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
     except Exception as ex:
