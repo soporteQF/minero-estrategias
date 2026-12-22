@@ -105,8 +105,7 @@ export default function Resumen({ datos, colores, abrir }) {
     { i: Wallet, t: "En papel desde " + fecha(papelDesde, false), v: papelTot, tipo: "usd", signo: true, clase: signoClase(papelTot), spark: [0, ...papelCart], pie: `${activas.length} estrategias, 1 MNQ cada una` },
     { i: Activity, t: "Cartera en 10 años (simulada)", v: cart?.stats.neto, tipo: "usd", spark: muestreo(cart?.equity, 90), pie: `PF ${num(cart?.stats.pf, 2)} · Sharpe ${num(cart?.stats.sharpe, 2)}` },
     { i: TrendingDown, t: "Peor caída de la cartera", v: cart?.stats.dd, tipo: "usd", clase: "down", pie: "desde un máximo, en dinero" },
-    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <><span className="up">{listas} {listas === 1 ? "lista" : "listas"} para 1 micro</span>{enAlerta.length > 0 && <> · <span className="warn">{enAlerta.length} en alerta</span></>}</> },
-    { i: FlaskConical, t: "Estrategias probadas", v: evaluadas, tipo: "num", pie: `${num(aprobadas)} aprobadas en ${datos.busquedas.length} búsquedas` },
+    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <span className="up">{listas} {listas === 1 ? "lista" : "listas"} para 1 micro</span> },
   ];
 
   return (
@@ -114,7 +113,7 @@ export default function Resumen({ datos, colores, abrir }) {
       <Cabecera
         ojo={`Resumen · datos hasta ${fecha(fin)}`}
         titulo={<span className="grad">El minero, de un vistazo</span>}
-        texto={`${activas.length} estrategias en papel${mercadosAct ? ` sobre ${mercadosAct}` : ""}: ${listas} ${listas === 1 ? "lista" : "listas"} para 1 micro${enAlerta.length ? ` y ${enAlerta.length} en alerta` : ""}. Todo lo que ves sale de la última corrida del trabajador.`}
+        texto={`La cartera de las estrategias que sigue en papel${mercadosAct ? ` sobre ${mercadosAct}` : ""}. Todo lo que ves sale de la última corrida del trabajador.`}
       />
 
       {enAlerta.map((s) => (
@@ -169,25 +168,7 @@ export default function Resumen({ datos, colores, abrir }) {
         )}
       </Panel>
 
-      <div className="rejilla g-3" style={{ marginTop: 16 }}>
-        {activas.slice().sort((a, b) => etapaDe(b) - etapaDe(a) || b.papel.reduce((t, p) => t + p.pnl, 0) - a.papel.reduce((t, p) => t + p.pnl, 0)).map((s, i) => (
-          <TarjetaEstrategia key={s.nombre} s={s} color={colores[s.nombre]} abrir={abrir} retraso={i * 0.08} />
-        ))}
-      </div>
-
       <div className="rejilla g-2" style={{ marginTop: 16 }}>
-        {ultima && (
-          <Panel>
-            <div className="panel-cab">
-              <div>
-                <h3>Embudo de la última búsqueda</h3>
-                <div className="sub">{fechaHora(ultima.fecha)} · solo pasa lo que sobrevive a cada filtro</div>
-              </div>
-              <Insignia clase="neutra">PBO {num(ultima.pbo, 2)}</Insignia>
-            </div>
-            <Embudo etapas={etapasBusqueda(ultima, nuevasUlt)} />
-          </Panel>
-        )}
         {datos.correlacion && (
           <Panel>
             <div className="panel-cab">
@@ -199,25 +180,6 @@ export default function Resumen({ datos, colores, abrir }) {
             <Correlacion nombres={datos.correlacion.nombres} matriz={datos.correlacion.matriz} corto={(n) => partesNombre(n).titulo} />
           </Panel>
         )}
-      </div>
-
-      <div className="rejilla g-2b" style={{ marginTop: 16 }}>
-        <Panel>
-          <div className="panel-cab"><div><h3>Actividad reciente</h3><div className="sub">Lo último que decidió el trabajador</div></div></div>
-          <div className="linea-tiempo">
-            {datos.eventos.slice(0, 5).map((ev, i) => (
-              <motion.div key={i} className="evento" initial={{ opacity: 0, x: -8 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: i * 0.07, ease: EASE, duration: 0.5 }}>
-                <span className="bola" style={{ background: ev.tipo === "viva" ? "var(--up)" : ev.tipo === "retirada" ? "var(--down)" : "var(--accent)" }} />
-                <div className="cab">
-                  <b style={{ fontWeight: 550 }}>{nombreBonito(ev.estrategia || "minero")}</b>
-                  <Insignia clase={ev.tipo === "viva" ? "viva" : ev.tipo === "retirada" ? "retirada" : "incubando"}>{ev.tipo === "alta" ? "entra al papel" : ev.tipo}</Insignia>
-                  <span className="dim num" style={{ fontSize: 11.5 }}>{fechaHora(ev.fecha)}</span>
-                </div>
-                <div className="det">{ev.detalle}</div>
-              </motion.div>
-            ))}
-          </div>
-        </Panel>
         <Panel>
           <div className="panel-cab"><div><h3>Datos del mercado</h3><div className="sub">Velas de 1 minuto que usa el minero</div></div><Database size={16} className="dim" /></div>
           <table className="tabla">

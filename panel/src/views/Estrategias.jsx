@@ -10,7 +10,7 @@ import { acumular } from "./Resumen";
 import { NombreEst, Evidencia } from "../ui/etapas";
 import Temporalidades from "./Temporalidades";
 import Cuentas from "./Cuentas";
-import { BotonPine, PanelPine } from "../ui/Pine";
+import { PanelPine } from "../ui/Pine";
 
 function Prueba({ p, i }) {
   const enVista = useEnVista();
@@ -107,12 +107,6 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
 
   const horas = s.por_hora.map(([h, pnl, n]) => ({ k: h, v: pnl, n }));
   const tieneMM = v.multimercado && Object.keys(v.multimercado).length;
-  const estres = [
-    v.mc_dias && { t: "Probabilidad de un año perdedor", v: pct(v.mc_dias.prob_anio_perdedor, 1), c: v.mc_dias.prob_anio_perdedor < 10 ? "up" : "warn" },
-    v.sharpe_deflactado !== undefined && { t: "Sharpe deflactado", v: num(v.sharpe_deflactado, 2), c: v.sharpe_deflactado > 0.9 ? "up" : "warn", s: "probabilidad de que la ventaja sea real" },
-    v.base_siempre && { t: "Ventaja por operación", v: usd(v.base_siempre.media_op - Math.max(0, v.base_siempre.media_op_base), { signo: true }), c: "up", s: "frente a entrar siempre a la misma hora" },
-    tieneMM && { t: "En otros mercados (PF)", v: Object.entries(v.multimercado).map(([k, x]) => `${k} ${num(x.pf, 2)}`).join(" · "), c: "" },
-  ].filter(Boolean);
 
   const filtro = (
     <div className="filtro-clase">
@@ -185,10 +179,9 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           </span>
         }
         texto={s.descripcion}
-        derecha={s.pine?.codigo ? <BotonPine pine={s.pine} /> : null}
       />
 
-      {s.diagnostico_texto && (
+      {s.diagnostico === "alerta" && (
         <motion.div className={`nota ${s.diagnostico === "alerta" ? "warn" : "ok"}`} style={{ marginBottom: 16 }} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}>
           {s.diagnostico === "alerta" ? <AlertTriangle size={18} className="warn" style={{ flex: "none" }} /> : <ShieldCheck size={18} className="up" style={{ flex: "none" }} />}
           <span><b style={{ fontWeight: 550 }}>{s.diagnostico === "alerta" ? "Va peor de lo esperado en papel." : "Va dentro de lo esperado."}</b> <span className="muted">{textoDiag(s)}</span></span>
@@ -200,22 +193,21 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
           <div className="panel-cab">
             <div>
               <h3>Escalera de confianza</h3>
-              <div className="sub">El examen y el periodo ciego ya dijeron que gana. El papel solo responde si se sigue comportando como su historial de 2022 en adelante, o si se rompió. Con 30 operaciones consistentes queda lista para 1 micro o una evaluación barata; con 90, para subir el tamaño. Es una recomendación: el minero no opera dinero real.</div>
+              <div className="sub">Si en papel se sigue comportando como su historial de 2022 en adelante. Cómo funciona cada etapa está en la pestaña Papel.</div>
             </div>
-            <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
           </div>
           <Evidencia ev={s.evidencia} estado={s.estado} />
         </Panel>
       )}
 
-      <PanelPine pine={s.pine} nombre={s.nombre} />
+      <PanelPine pine={s.pine} />
 
       <div className="rejilla g-kpi">
         {[
           { t: "En papel", v: papelTot, tipo: "usd", signo: true, c: signoClase(papelTot), p: `${s.papel.length} sesiones · ${opsPapel} operaciones` },
           { t: "Neto histórico", v: s.stats.neto, tipo: "usd", p: `${num(s.ops_total)} operaciones desde 2016` },
           { t: "Factor de beneficio", v: s.stats.pf, tipo: "num", d: 2, p: "ganancias entre pérdidas" },
-          { t: "Sharpe anual", v: s.stats.sharpe, tipo: "num", d: 2, p: `${num(s.stats.dias_pos, 0)}% de días con operación en verde` },
+          { t: "Sharpe anual", v: s.stats.sharpe, tipo: "num", d: 2, p: v.sharpe_deflactado !== undefined ? `deflactado ${num(v.sharpe_deflactado, 2)}: probabilidad de que la ventaja sea real` : `${num(s.stats.dias_pos, 0)}% de días con operación en verde` },
           { t: "Peor caída", v: s.stats.dd, tipo: "usd", c: "down", p: "desde un máximo, en 10 años" },
         ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
@@ -255,6 +247,9 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
               <div className="sub">Abanico de 3.000 caminos simulados con su historia. La línea es lo que hizo de verdad desde el {fecha(s.alta)}.</div>
             </div>
           </div>
+          {s.diagnostico !== "alerta" && s.diagnostico_texto && (
+            <div className="nota ok" style={{ marginBottom: 12 }}><ShieldCheck size={16} className="up" style={{ flex: "none" }} /><span className="muted">{textoDiag(s)}</span></div>
+          )}
           <Abanico banda={s.banda} papel={s.papel} alto={300} />
           <div className="leyenda" style={{ marginTop: 10 }}>
             <button className="on"><i style={{ background: "rgba(139,155,255,0.6)" }} />Rango normal</button>
@@ -297,18 +292,6 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
             ))}
           </tbody>
         </table>
-        {estres.length > 0 && (
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${estres.length}, minmax(0,1fr))`, gap: 12, marginTop: 18 }}>
-            {estres.map((x, i) => (
-              <motion.div key={x.t} initial={{ opacity: 0, y: 8 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ delay: 0.1 + i * 0.07, ease: EASE }}
-                style={{ padding: "12px 14px", borderRadius: 12, background: "rgba(255,255,255,0.025)", border: "1px solid var(--line)" }}>
-                <div className="dim" style={{ fontSize: 11.5 }}>{x.t}</div>
-                <div className={`num ${x.c}`} style={{ fontSize: 17, fontWeight: 550, marginTop: 4 }}>{x.v}</div>
-                {x.s && <div className="dim" style={{ fontSize: 11 }}>{x.s}</div>}
-              </motion.div>
-            ))}
-          </div>
-        )}
       </Panel>
 
       <Panel style={{ marginTop: 16 }}>
@@ -353,8 +336,8 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
         </Panel>
       </div>
 
-      <Panel style={{ marginTop: 16 }}>
-        <div className="panel-cab"><div><h3>Últimas operaciones</h3><div className="sub">Las marcadas como papel ocurrieron después del alta</div></div></div>
+      <Panel style={{ marginTop: 16 }} id="ultimas-ops">
+        <div className="panel-cab"><div><h3>Últimas operaciones</h3><div className="sub">Hora de Nueva York. Las marcadas como papel ocurrieron después del alta.{s.pine?.codigo ? " Sirven para comprobar el script en TradingView: tienen que coincidir el día, la hora y la dirección; el precio puede variar unos ticks." : ""}</div></div></div>
         <table className="tabla">
           <thead><tr><th>Entrada</th><th>Salida</th><th>Lado</th><th className="der">Precio entrada</th><th className="der">Precio salida</th><th>Motivo</th><th className="der">Resultado</th></tr></thead>
           <tbody>

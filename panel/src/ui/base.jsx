@@ -5,11 +5,12 @@ import { usd, num, pct } from "../lib/fmt";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-export function Panel({ children, className = "", retraso = 0, style, onClick }) {
+export function Panel({ children, className = "", retraso = 0, style, onClick, id }) {
   const [ref, visto] = useVisto();
   return (
     <motion.div
       ref={ref}
+      id={id}
       className={`panel ${className}`}
       style={style}
       onClick={onClick}

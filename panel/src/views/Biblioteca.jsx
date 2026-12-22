@@ -173,7 +173,6 @@ export default function Biblioteca({ datos }) {
         {[
           { i: Library, t: "Guardadas", v: items.length, p: `${puntuadas} puntuadas por uso` },
           { i: Layers, t: "Familias", v: familias, p: "grupos de estrategias que se mueven parecido" },
-          { i: Sparkles, t: "En papel", v: enPapel, p: "las que el trabajador sigue cada día" },
           { i: Target, t: "Cuentas comparadas", v: firmas.length, p: "programas de 50K con sus reglas investigadas" },
         ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
@@ -215,7 +214,6 @@ export default function Biblioteca({ datos }) {
             </div>
           )}
 
-          {filas.length >= 3 && <Podio filas={filas} uso={uso} />}
 
           <Panel style={{ marginTop: 16 }}>
             <div className="panel-cab">

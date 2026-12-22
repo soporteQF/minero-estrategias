@@ -56,26 +56,11 @@ export default function Papel({ datos, colores, abrir }) {
 
       <Panel style={{ marginBottom: 16 }}>
         <div className="panel-cab">
-          <div><h3>Escalera</h3><div className="sub">Cuántas estrategias llegaron a cada etapa. Es una recomendación: el minero no opera dinero real.</div></div>
+          <div><h3>Escalera</h3><div className="sub">Cuántas estrategias hay en cada etapa. Es una recomendación: el minero no opera dinero real.</div></div>
         </div>
         <Escalera etapa={9} conteos={conteos} />
       </Panel>
 
-      <div className="rejilla g-kpi">
-        {[
-          { i: FlaskConical, t: "En papel", v: activas.length, p: `${activas.filter((s) => (s.evidencia?.ops || 0) < 30).length} con menos de 30 operaciones` },
-          { i: BadgeCheck, t: "Listas para 1 micro", v: conteos[3] || 0, p: "consistentes con su historial" },
-          { i: TrendingUp, t: "Para escalar", v: conteos[4] || 0, p: "90 operaciones y siguen igual" },
-          { i: Ban, t: "Retiradas", v: ests.filter((s) => s.estado === "retirada").length, p: "rotas en papel" },
-          { i: Sigma, t: "Papel acumulado", v: papelTot, tipo: "usd", signo: true, c: signoClase(papelTot), p: "las que siguen, 1 micro cada una" },
-        ].map((k, i) => (
-          <Panel key={k.t} className="kpi" retraso={i * 0.05}>
-            <div className="etq"><k.i size={14} strokeWidth={1.8} />{k.t}</div>
-            <div className="val"><Contador valor={k.v} tipo={k.tipo || "num"} signo={k.signo} className={k.c || ""} /></div>
-            <div className="pie">{k.p}</div>
-          </Panel>
-        ))}
-      </div>
 
       <div className="papel-controles">
         <Segmentado id="papel-filtro" valor={filtro} onChange={setFiltro} opciones={FILTROS} />
