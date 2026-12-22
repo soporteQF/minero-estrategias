@@ -5,8 +5,9 @@ import { Check, X, LogIn, LogOut, Clock, AlertTriangle, ShieldCheck, Sparkles } 
 import Equity from "../charts/Equity";
 import { Abanico, Barras, Histograma, MapaMeses, Dispersion, Anillo, Sparkline } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, pct, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
+import { usd, num, pct, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, signoClase, textoDiag } from "../lib/fmt";
 import { acumular } from "./Resumen";
+import { NombreEst, Evidencia } from "../ui/etapas";
 import Temporalidades from "./Temporalidades";
 import Cuentas from "./Cuentas";
 
@@ -35,41 +36,6 @@ function Prueba({ p, i }) {
   );
 }
 
-export function Evidencia({ ev, compacta = false }) {
-  const enVista = useEnVista();
-  if (!ev || ev.umbral_confirmar == null) return null;
-  const A = ev.umbral_confirmar, B = ev.umbral_retirar;
-  const pos = (x) => Math.max(0, Math.min(1, (x - B) / (A - B)));
-  const f = pos(ev.llr), cero = pos(0);
-  const opsF = Math.min(1, (ev.ops || 0) / (ev.min_ops || 30));
-  const anios = ev.sesiones_esperadas ? ev.sesiones_esperadas / 252 : null;
-  const col = ev.llr >= 0 ? "#2ee6a6" : "#ff5d73";
-  return (
-    <div className={`evidencia ${compacta ? "compacta" : ""}`}>
-      <div className="ev-riel">
-        <div className="ev-zona ret" style={{ width: `${cero * 100}%` }} />
-        <div className="ev-zona conf" style={{ left: `${cero * 100}%`, width: `${(1 - cero) * 100}%` }} />
-        <motion.div className="ev-marca" initial={{ left: `${cero * 100}%` }} animate={enVista ? { left: `${f * 100}%` } : undefined} transition={{ duration: 1.2, ease: EASE }}
-          style={{ background: col, boxShadow: `0 0 12px ${col}` }} />
-        <div className="ev-cero" style={{ left: `${cero * 100}%` }} />
-      </div>
-      <div className="ev-ejes num"><span>retirar</span><span>sin evidencia</span><span>confirmar</span></div>
-      {!compacta && (
-        <div className="ev-datos">
-          <div><div className="etq">Evidencia</div><div className="num v" style={{ color: col }}>{num(ev.llr, 2)} <span className="dim">de {num(A, 1)}</span></div></div>
-          <div>
-            <div className="etq">Operaciones en papel</div>
-            <div className="num v">{ev.ops} <span className="dim">de {ev.min_ops || 30} mínimas</span></div>
-            <div className="mini-riel"><motion.div initial={{ width: 0 }} animate={enVista ? { width: `${opsF * 100}%` } : undefined} transition={{ duration: 1, ease: EASE }} /></div>
-          </div>
-          <div><div className="etq">Por sesión en papel</div><div className={`num v ${signoClase(ev.mu_papel)}`}>{usd(ev.mu_papel, { signo: true, decimales: 1 })} <span className="dim">esperado {usd(ev.mu_esperado, { signo: true, decimales: 1 })}</span></div></div>
-          <div><div className="etq">Si rinde lo prometido</div><div className="num v">{anios ? (anios < 1 ? `${num(ev.sesiones_esperadas)} sesiones` : `${num(anios, 1)} años`) : "—"}</div><div className="dim" style={{ fontSize: 11 }}>para confirmarse con {num(100 * (1 - ev.alfa), ev.alfa < 0.01 ? 1 : 0)} % de confianza</div></div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Regla({ icono: I, color, children }) {
   return (
     <div className="regla">
@@ -86,6 +52,24 @@ const CLASES = [
   { v: "forex", t: "Forex" },
 ];
 const NOMBRE_CLASE = { indices: "índices", cripto: "cripto", forex: "forex" };
+
+const GRUPOS = [
+  { k: "consistente", t: "Consistentes", s: "se comportan como su historial", punto: "up" },
+  { k: "alerta", t: "En alerta", s: "peor de lo esperado en papel", punto: "warn" },
+  { k: "viva", t: "En papel", s: "30 operaciones o más", punto: "up" },
+  { k: "incubando", t: "Incubando", s: "menos de 30 operaciones", punto: "up" },
+  { k: "retirada", t: "Retiradas", s: "rotas en papel", punto: "down" },
+];
+
+function grupoDe(x) {
+  if (x.estado === "retirada") return "retirada";
+  if (x.diagnostico === "alerta") return "alerta";
+  if (x.estado === "confirmada") return "consistente";
+  if (x.estado === "viva") return "viva";
+  return "incubando";
+}
+
+const papelDe = (x) => x.papel.reduce((a, p) => a + p.pnl, 0);
 
 export default function Estrategias({ datos, colores, elegida, setElegida }) {
   const enVista = useEnVista();
@@ -156,33 +140,44 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
     <>
       {filtro}
       <LayoutGroup id="sel-estrategia">
-        <div className="selector" style={{ marginTop: 14 }}>
-          {ests.map((x) => {
-            const ex = estadoDe(x);
-            const on = x.nombre === s.nombre;
-            const ac = acumular(x.papel.map((p) => p.pnl));
+        <div className="grupos-est">
+          {GRUPOS.map((g) => {
+            const xs = ests.filter((x) => grupoDe(x) === g.k).sort((a, b) => papelDe(b) - papelDe(a) || nombreBonito(a.nombre).localeCompare(nombreBonito(b.nombre)));
+            if (!xs.length) return null;
             return (
-              <button key={x.nombre} className={on ? "on" : ""} onClick={() => setElegida(x.nombre)}>
-                {on && <motion.div layoutId="marco" className="marco" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
-                <span className={`punto ${ex.punto}`} style={{ position: "relative" }} />
-                <span className="txt">
-                  <b>{nombreBonito(x.nombre)}</b>
-                  <small className="num">{x.simbolo} · {x.tf} · papel <span className={signoClase(ac[ac.length - 1] || 0)}>{usd(ac[ac.length - 1] || 0, { signo: true })}</span></small>
-                </span>
-                <span style={{ width: 54, position: "relative" }}>
-                  <Sparkline valores={[0, ...ac]} color={colores[x.nombre]} alto={22} relleno={false} />
-                </span>
-              </button>
+              <div key={g.k} className="grupo-est">
+                <div className="grupo-cab"><span className={`punto ${g.punto}`} style={{ width: 6, height: 6 }} />{g.t}<span className="cnt num">{xs.length}</span><span className="grupo-sub">{g.s}</span></div>
+                <div className="tarjetas-est">
+                  {xs.map((x) => {
+                    const ex = estadoDe(x);
+                    const on = x.nombre === s.nombre;
+                    const ac = acumular(x.papel.map((p) => p.pnl));
+                    const tot = ac[ac.length - 1] || 0;
+                    return (
+                      <button key={x.nombre} className={`tarjeta-est ${on ? "on" : ""}`} onClick={() => setElegida(x.nombre)}>
+                        {on && <motion.div layoutId="marco" className="marco" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
+                        <span className={`punto ${ex.punto}`} />
+                        <NombreEst n={x.nombre} />
+                        <span className="tarjeta-pie num">
+                          <span>{x.simbolo} · {x.tf}</span>
+                          <span className={signoClase(tot)}>{usd(tot, { signo: true })}</span>
+                          <span className="tarjeta-spark"><Sparkline valores={[0, ...ac]} color={colores[x.nombre]} alto={18} relleno={false} /></span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>
       </LayoutGroup>
 
       <Cabecera
-        ojo={`Estrategia · ${s.reglas.mercado}`}
+        ojo={`Estrategia · ${partesNombre(s.nombre).detalle ? partesNombre(s.nombre).detalle + " · " : ""}${s.reglas.mercado}`}
         titulo={
           <span style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <span className="grad">{nombreBonito(s.nombre)}</span>
+            <span className="grad">{partesNombre(s.nombre).titulo}</span>
             <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
             {(s.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
           </span>
@@ -197,16 +192,16 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
         </motion.div>
       )}
 
-      {s.evidencia && (
+      {s.evidencia?.prueba === "consistencia" && (
         <Panel style={{ marginBottom: 16 }} retraso={0.1}>
           <div className="panel-cab">
             <div>
-              <h3>Camino a la confirmación</h3>
-              <div className="sub">Prueba secuencial: compara cada sesión en papel con lo que prometía su historia. Se confirma al cruzar la línea con al menos {s.evidencia.min_ops || 30} operaciones y se retira si cae del otro lado. La exigencia sube con el número de candidatas en papel ({s.evidencia.candidatas || 25}).</div>
+              <h3>Escalera de confianza</h3>
+              <div className="sub">El examen y el periodo ciego ya dijeron que gana. El papel solo responde si se sigue comportando como su historial de 2022 en adelante, o si se rompió. Con 30 operaciones consistentes queda lista para 1 micro o una evaluación barata; con 90, para subir el tamaño. Es una recomendación: el minero no opera dinero real.</div>
             </div>
             <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
           </div>
-          <Evidencia ev={s.evidencia} />
+          <Evidencia ev={s.evidencia} estado={s.estado} />
         </Panel>
       )}
 

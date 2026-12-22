@@ -306,6 +306,8 @@ def puntaje(s):
     rdd = st["ret_dd"] if np.isfinite(st["ret_dd"]) else 5.0
     sc = rdd * np.sqrt(max(st["r2"], 0)) * min(1.0, st["anios_pos"] / 80.0)
     sc *= 1 - 0.06 * max(0, complejidad(s) - 2)
+    # a igual calidad, mejor la que opera más seguido: se confirma antes en papel (hasta +15 % con 1 por día)
+    sc *= 1 + 0.15 * min(1.0, st["ops"] / (5 * 252.0))
     return float(sc), st
 
 

@@ -60,7 +60,7 @@ function Aprendizaje({ a }) {
               </div>
             );
           })}
-          <div className="dim" style={{ fontSize: 11.5, marginTop: 12 }}>La nota va de −1 (todas retiradas) a +1 (todas confirmadas). Mientras corren, cuenta el avance hacia la confirmación, pesado por cuántas operaciones llevan.</div>
+          <div className="dim" style={{ fontSize: 11.5, marginTop: 12 }}>La nota va de −1 (todas retiradas) a +1 (todas listas para escalar). Mientras corren, cuenta cuánto se apartan de su historial en papel, a favor o en contra, pesado por cuántas operaciones llevan.</div>
         </Panel>
         <Panel>
           <div className="panel-cab"><div><h3>De dónde sale la nota</h3><div className="sub">{conEv ? `${conEv} estrategias en papel con evidencia` : "Todavía ninguna estrategia en papel tiene evidencia suficiente"}</div></div></div>

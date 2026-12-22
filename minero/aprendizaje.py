@@ -1,7 +1,7 @@
 """Aprendizaje del generador: qué bloques y niveles aguantan el papel.
 
-Cada estrategia en papel aporta una nota entre -1 y +1: retirada = -1, confirmada = +1; mientras corre, el
-avance de su prueba secuencial (evidencia / umbral), pesado por cuántas operaciones lleva sobre 30. La nota de
+Cada estrategia en papel aporta una nota entre -1 y +1: retirada = -1, lista para escalar = +1, consistente = +0,6;
+mientras corre, cuánto se aparta de su historial, pesado por cuántas operaciones lleva sobre 30. La nota de
 un tipo de bloque (o de un nivel de precio) es el promedio de las estrategias que lo usan. El peso de fábrica
 se multiplica por (1 + 0,5 x nota) y se mezcla con un 25 % de exploración pareja, para no encerrarse en lo
 que ya se conoce. Con poco papel, los pesos casi no se mueven.
@@ -46,18 +46,21 @@ def _tipo(c):
 
 
 def nota(e):
+    """-1 retirada, +1 lista para escalar. Mientras corre, cuánto se aparta de su historial (z de la prueba de
+    consistencia, a favor o en contra), pesado por cuántas operaciones lleva sobre 30."""
     if e["estado"] == "retirada":
         return -1.0, 1.0
-    if e["estado"] == "confirmada":
-        return 1.0, 1.0
     try:
         ev = json.loads(e["evidencia"]) if e["evidencia"] else None
     except Exception:
         ev = None
-    if not ev or not ev.get("umbral_confirmar"):
+    if not ev:
         return 0.0, 0.0
-    n = float(np.clip(ev["llr"] / ev["umbral_confirmar"], -1, 1))
-    return n, min(1.0, ev.get("ops", 0) / 30.0)
+    if e["estado"] == "confirmada":
+        return (1.0 if ev.get("etapa", 3) >= 4 else 0.6), 1.0
+    if ev.get("z") is None or not ev.get("ops"):
+        return 0.0, 0.0
+    return float(np.clip(ev["z"] / 2.0, -1, 1)), min(1.0, ev.get("ops", 0) / 30.0)
 
 
 def calcular(c=None):

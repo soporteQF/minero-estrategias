@@ -75,13 +75,95 @@ def diagnostico(dias, b, min_ses=10, ses_viva=20):
 
 # ---------------------------------------------------------------- confirmación estadística (prueba secuencial)
 def expectativa(spec, perfil, alta_tday):
-    """Lo que prometía la historia antes del alta: P&L medio y desvío por sesión, y operaciones por sesión."""
+    """Lo que prometía la historia antes del alta: P&L medio y desvío por sesión, y operaciones por sesión.
+    También la parte que la estrategia no usó para crearse (2022 en adelante): es la que manda en la
+    prueba de consistencia, porque 2017-2021 está inflado por la propia búsqueda."""
     sym = spec.get("simbolo", "NQ")
     tr = recorte(backtest(spec, perfil=perfil), 20170101, alta_tday - 1)
     ses = sesiones(sym, 20170101, alta_tday - 1)
-    d = diario(tr, ses).values
-    return dict(mu=float(d.mean()), sd=float(d.std(ddof=1)) if len(d) > 1 else 0.0,
-                ops_ses=float(len(tr) / max(len(ses), 1)), sesiones=len(ses))
+    d = diario(tr, ses)
+    fuera = d[d.index >= 20220101].values
+    dv = d.values
+    return dict(mu=float(dv.mean()), sd=float(dv.std(ddof=1)) if len(dv) > 1 else 0.0,
+                ops_ses=float(len(tr) / max(len(ses), 1)), sesiones=len(ses),
+                mu_fuera=float(fuera.mean()) if len(fuera) else float(dv.mean()),
+                sd_fuera=float(fuera.std(ddof=1)) if len(fuera) > 1 else float(dv.std(ddof=1)),
+                n_fuera=int(len(fuera)))
+
+
+ETAPAS = {1: "Examen y periodo ciego", 2: "Papel", 3: "Lista para 1 micro o evaluación barata", 4: "Escalar tamaño"}
+
+
+def consistencia(dias, exp, n_candidatas, conf):
+    """¿El papel se comporta como su historial, o se rompió?
+
+    No intenta demostrar desde cero que la estrategia gana: eso ya lo dijeron el examen y el periodo ciego.
+    Pregunta si lo que hace en papel cabe en lo que prometía la parte de su historia que no usó para crearse
+    (2022 en adelante, a la mitad si hay que ser prudente: 'recorte').
+
+    - Prueba de consistencia (cola baja): z = (media en papel - esperado) / incertidumbre de ambas medias.
+      p < 'p_rota' (1 %) con al menos 'min_ops_retirar' operaciones => rota. p < 5 % => alerta.
+    - Bayes: el historial fuera de muestra es el previo; el papel lo actualiza. Da la probabilidad de que la
+      ventaja siga siendo positiva. El listón (1 - 5 % / candidatas) sube con las que corren a la vez.
+    - Etapas: 2 papel (menos de 30 operaciones), 3 lista para 1 micro o evaluación barata (30 o más y
+      consistente), 4 escalar tamaño (90 o más, consistente y rindiendo al menos la mitad de lo esperado).
+    Lo que no da: certeza. Una estrategia que perdió la ventaja sin romperse se nota recién con el tiempo;
+    'sesiones_para_detectar' dice cuánto."""
+    from statistics import NormalDist
+    nd = NormalDist()
+    ops = int(sum(o for _, _, o in dias))
+    n = len(dias)
+    min_ops = int(conf.get("min_ops_confirmar", 30))
+    out = dict(prueba="consistencia", ops=ops, sesiones=n, min_ops=min_ops, candidatas=int(n_candidatas),
+               decision=None, etapa=2, etapa_txt=ETAPAS[2])
+    mu0 = conf.get("recorte_consistencia", 1.0) * exp.get("mu_fuera", exp["mu"])
+    sd = exp.get("sd_fuera") or exp["sd"]
+    N0 = max(int(exp.get("n_fuera") or exp.get("sesiones") or 1), 1)
+    ops_ses = exp.get("ops_ses") or 0
+    if sd <= 0 or mu0 <= 0:
+        out.update(nota="sin historial fuera de muestra positivo para comparar")
+        return out
+    x = np.clip(np.array([p for _, p, _ in dias], float), mu0 - 6 * sd, mu0 + 6 * sd)
+    xm = float(x.mean()) if n else 0.0
+    se = sd * np.sqrt((1.0 / n if n else 1e9) + 1.0 / N0)
+    z = (xm - mu0) / se if n else 0.0
+    p = float(nd.cdf(z)) if n else 0.5
+    # previo N(mu0, sd²/N0) actualizado con el papel
+    post_mu = (N0 * mu0 + n * xm) / (N0 + n)
+    post_sd = sd / np.sqrt(N0 + n)
+    p_pos = float(nd.cdf(post_mu / post_sd))
+    alfa = conf.get("alfa", 0.05) / max(1, n_candidatas)
+    p_rota = conf.get("p_rota", 0.01); p_alerta = conf.get("p_alerta", 0.05)
+    # cuántas sesiones haría falta para notar, la mitad de las veces, que perdió toda la ventaja (media 0)
+    zc = nd.inv_cdf(1 - p_rota)
+    q = (mu0 / (sd * zc)) ** 2 - 1.0 / N0
+    detectar = int(np.ceil(1.0 / q)) if q > 0 else None
+    falta_ops = max(0, min_ops - ops)
+    out.update(mu_esperado=round(mu0, 1), mu_papel=round(xm, 1) if n else None, z=round(float(z), 2),
+               p_consistencia=round(p, 4), p_positiva=round(p_pos, 4), alfa=round(alfa, 5),
+               rinde_pct=round(100 * xm / mu0, 0) if n else None,
+               ops_por_sesion=round(ops_ses, 2),
+               sesiones_para_etapa3=int(np.ceil(falta_ops / ops_ses)) if ops_ses > 0 and falta_ops else 0,
+               sesiones_para_etapa4=int(np.ceil(max(0, 90 - ops) / ops_ses)) if ops_ses > 0 else None,
+               sesiones_para_detectar=detectar)
+    if ops >= conf.get("min_ops_retirar", 10) and p < p_rota:
+        out["decision"] = "retirar"; out["etapa"] = 0
+    elif ops >= min_ops and p >= p_alerta and p_pos >= 1 - alfa:
+        out["decision"] = "confirmar"
+        out["etapa"] = 4 if (ops >= 90 and xm >= 0.5 * mu0) else 3
+    out["alerta"] = bool(n and p < p_alerta and out["decision"] != "retirar")
+    out["etapa_txt"] = ETAPAS.get(out["etapa"], "Retirada")
+    return out
+
+
+def texto_consistencia(sq):
+    if sq.get("decision") == "retirar":
+        return (f"rota: rinde {sq.get('mu_papel')} USD por sesión contra {sq.get('mu_esperado')} esperado "
+                f"(probabilidad {100 * sq.get('p_consistencia', 0):.1f} % de verlo si siguiera igual)")
+    if sq.get("decision") == "confirmar":
+        return (f"se comporta como su historial con {sq['ops']} operaciones: etapa {sq['etapa']}, {sq['etapa_txt'].lower()}")
+    falta = f"; faltan unas {sq['sesiones_para_etapa3']} sesiones para 30 operaciones" if sq.get("sesiones_para_etapa3") else ""
+    return f"{sq['ops']} operaciones en {sq['sesiones']} sesiones, consistencia {100 * sq.get('p_consistencia', 0.5):.0f} %{falta}"
 
 
 def secuencial(dias, exp, n_candidatas, conf):
@@ -128,3 +210,46 @@ def texto_secuencial(sq):
         falta = f"; si rinde como prometía, confirmarla toma unas {sq['sesiones_esperadas']} sesiones"
     return (f"evidencia {sq['llr']:.2f} de {sq['umbral_confirmar']:.1f} para confirmar (retiro bajo {sq['umbral_retirar']:.1f}), "
             f"{sq['ops']} operaciones en {sq['sesiones']} sesiones{falta}")
+
+
+def consistencia_cartera(miembros, n_carteras, conf):
+    """La misma pregunta para una cartera: ¿el papel de sus estrategias juntas cabe en lo que prometían?
+
+    miembros: lista de (dias, esperado) con el papel de cada estrategia desde su propia alta. Cada día se compara
+    lo que hizo la suma con lo que prometían las que ya estaban en papel ese día. Suma las operaciones de todas,
+    así que llega antes a las 30 que cualquiera sola."""
+    from statistics import NormalDist
+    nd = NormalDist()
+    min_ops = int(conf.get("min_ops_confirmar", 30))
+    por_dia = {}
+    ops = 0; M = 0.0; S2 = 0.0; var_dia = 0.0; ops_ses = 0.0
+    for dias, ex in miembros:
+        mu = ex.get("mu_fuera", ex["mu"]); sd = ex.get("sd_fuera") or ex["sd"]; N0 = max(int(ex.get("n_fuera") or 1), 1)
+        M += mu; S2 += sd ** 2 / N0; var_dia += sd ** 2; ops_ses += ex.get("ops_ses") or 0
+        for t, p, o in dias:
+            d = por_dia.setdefault(t, [0.0, 0.0, 0.0])
+            d[0] += float(np.clip(p, mu - 6 * sd, mu + 6 * sd)); d[1] += mu; d[2] += sd ** 2
+            ops += int(o)
+    n = len(por_dia)
+    out = dict(prueba="consistencia", ops=ops, sesiones=n, min_ops=min_ops, decision=None, etapa=2, etapa_txt=ETAPAS[2],
+               mu_esperado=round(M, 1), ops_por_sesion=round(ops_ses, 2),
+               sesiones_para_etapa3=int(np.ceil(max(0, min_ops - ops) / ops_ses)) if ops_ses > 0 else None)
+    if M <= 0 or var_dia <= 0:
+        return out
+    D = sum(v[0] - v[1] for v in por_dia.values())
+    V = sum(v[2] for v in por_dia.values()) + S2 * n * n
+    z = D / np.sqrt(V) if n else 0.0
+    p = float(nd.cdf(z)) if n else 0.5
+    m_obs = M + (D / n if n else 0.0)
+    prec = 1 / S2 + (n / var_dia if n else 0)
+    post = (M / S2 + (n * m_obs / var_dia if n else 0)) / prec
+    p_pos = float(nd.cdf(post * np.sqrt(prec)))
+    alfa = conf.get("alfa", 0.05) / max(1, n_carteras)
+    out.update(z=round(float(z), 2), p_consistencia=round(p, 4), p_positiva=round(p_pos, 4), alfa=round(alfa, 5),
+               mu_papel=round(m_obs, 1) if n else None, rinde_pct=round(100 * m_obs / M, 0) if n else None)
+    if ops >= conf.get("min_ops_retirar", 10) and p < conf.get("p_rota", 0.01):
+        out["decision"] = "retirar"; out["etapa"] = 0
+    elif ops >= min_ops and p >= conf.get("p_alerta", 0.05) and p_pos >= 1 - alfa:
+        out["decision"] = "confirmar"; out["etapa"] = 4 if (ops >= 90 and m_obs >= 0.5 * M) else 3
+    out["etapa_txt"] = ETAPAS.get(out["etapa"], "Rota")
+    return out

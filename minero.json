@@ -1,23 +1,71 @@
 {
   "datos": {
-    "simbolos": ["NQ", "ES", "YM", "BTC", "ETH", "EURUSD", "GBPUSD", "USDJPY"],
-    "fuentes": ["github_nqdata", "yfinance"]
+    "simbolos": [
+      "NQ",
+      "ES",
+      "YM",
+      "BTC",
+      "ETH",
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY"
+    ],
+    "fuentes": [
+      "github_nqdata",
+      "yfinance"
+    ]
   },
   "perfil": "dinero_real",
   "busqueda": {
-    "cada_noche": {"islas": 2, "poblacion": 30, "generaciones": 6},
-    "semanal": {"dia": 6, "islas": 4, "poblacion": 50, "generaciones": 16},
-    "mediodia": {"islas": 4, "poblacion": 60, "generaciones": 20},
+    "cada_noche": {
+      "islas": 2,
+      "poblacion": 30,
+      "generaciones": 6
+    },
+    "semanal": {
+      "dia": 6,
+      "islas": 4,
+      "poblacion": 50,
+      "generaciones": 16
+    },
+    "mediodia": {
+      "islas": 4,
+      "poblacion": 60,
+      "generaciones": 20
+    },
     "procesos": 4,
     "max_examen": 15,
-    "tfs": ["M5", "M15", "M30"],
-    "simbolos": ["NQ", "BTC", "EURUSD", "ETH", "GBPUSD", "ES", "USDJPY"],
+    "tfs": [
+      "M5",
+      "M15",
+      "M30"
+    ],
+    "simbolos": [
+      "NQ",
+      "BTC",
+      "EURUSD",
+      "ETH",
+      "GBPUSD",
+      "ES",
+      "USDJPY"
+    ],
     "nota_simbolos": "Cada noche la búsqueda desde cero usa un mercado de esta lista, en rotación (el domingo, el de la semana)."
   },
-  "diversidad": {"correlacion_max": 0.6},
-  "papel": {"min_sesiones_retiro": 10, "sesiones_para_viva": 20, "max_candidatas": 25,
-            "min_ops_confirmar": 30, "min_ops_retirar": 10, "alfa": 0.05, "beta": 0.2, "recorte": 0.5,
-            "nota": "Prueba secuencial: confirma si rinde al menos el 50 % de lo prometido (alfa 5 % repartido entre las candidatas); retira si rinde como una estrategia sin ventaja o si cae bajo el 1 % de los caminos simulados."},
+  "diversidad": {
+    "correlacion_max": 0.6
+  },
+  "papel": {
+    "min_sesiones_retiro": 10,
+    "sesiones_para_viva": 20,
+    "max_candidatas": 25,
+    "min_ops_confirmar": 30,
+    "min_ops_retirar": 10,
+    "alfa": 0.05,
+    "nota": "Consistencia con el historial fuera de muestra (2022 en adelante): 30 operaciones mínimas, rota si p < 1 %, alerta si p < 5 %, confirmada (lista para 1 micro o evaluación barata) si además la probabilidad de ventaja positiva supera 1 - 5 %/candidatas; escalar tamaño con 90 operaciones rindiendo al menos la mitad de lo esperado.",
+    "p_rota": 0.01,
+    "p_alerta": 0.05,
+    "recorte_consistencia": 1.0
+  },
   "max_activas": 25,
   "prop": {
     "activo": true,
@@ -29,12 +77,17 @@
     "nota": "Cada noche cruza las estrategias activas con las reglas de reglas/ (50K) y con dinero real. Se recalcula si cambia la estrategia o una regla, o cada 'recalcular_dias'. Cada estrategia solo se cruza con las cuentas que sirven para su mercado (ver nota_mercados)."
   },
   "biblioteca": {
-    "activo": true, "caminos": 1000, "por_noche": 40,
+    "activo": true,
+    "caminos": 1000,
+    "por_noche": 40,
     "nota": "Toda estrategia que aprueba queda guardada y se puntúa para capital propio, evaluación y fondeada (por firma). Las muy parecidas forman familias."
   },
   "afinar": {
     "activo": true,
-    "cola": ["zona_de_ruido_A", "ruptura_gap_ruido_M15"],
+    "cola": [
+      "zona_de_ruido_A",
+      "ruptura_gap_ruido_M15"
+    ],
     "por_noche": 2000,
     "total": 30000,
     "estable_corridas": 3,

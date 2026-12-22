@@ -5,6 +5,8 @@ import { useEnVista } from "../lib/vista";
 import { Panel, Insignia, Cabecera, EASE } from "../ui/base";
 import { usd, num, nombreBonito, fechaHora, estadoDe } from "../lib/fmt";
 import Equity from "../charts/Equity";
+import { NombreEst, Escalera, Consistencia } from "../ui/etapas";
+import { duracion, ETAPAS } from "../lib/fmt";
 
 const USOS = [
   { v: "real", t: "Capital propio", i: Wallet, col: "#2ee6a6" },
@@ -81,6 +83,28 @@ export default function Carteras({ datos, colores, abrir }) {
         <motion.div key={k.uso} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: EASE }}>
           <div className="muted bib-explica">{EXPLICA[k.uso]}</div>
 
+          {k.consistencia && (
+            <Panel style={{ marginBottom: 16 }}>
+              <div className="panel-cab">
+                <div>
+                  <h3>Escalera de la cartera</h3>
+                  <div className="sub">Misma prueba que cada estrategia, con todas juntas: suman sus operaciones, así que llega antes a las 30. Para subir de etapa, cada pieza tiene que haber operado algo en papel y ninguna puede estar en alerta.</div>
+                </div>
+              </div>
+              <Escalera etapa={k.consistencia.etapa || 2} />
+              <div className="evid-grid">
+                <div><div className="etq">Operaciones en papel, todas juntas</div><div className="num v">{k.consistencia.ops} <span className="dim">· {num(k.consistencia.ops_por_sesion, 2)} por sesión</span></div></div>
+                <div><div className="etq">Consistencia con su historial</div><div className="num v">{k.consistencia.sesiones ? `${num(100 * k.consistencia.p_consistencia, 0)} %` : "—"}</div><Consistencia ev={k.consistencia} compacta /></div>
+                <div><div className="etq">Próxima etapa</div><div className="num v">{(k.consistencia.etapa || 2) >= 4 ? "la más alta" : k.consistencia.sesiones_para_etapa3 ? `en ${duracion(k.consistencia.sesiones_para_etapa3)}` : "al cumplirse"}</div>
+                  <div className="dim" style={{ fontSize: 11.5 }}>{(k.consistencia.etapa || 2) < 4 ? ETAPAS[Math.min(3, k.consistencia.etapa || 2)].t : ""}</div></div>
+                <div><div className="etq">Qué falta</div><div className="dim" style={{ fontSize: 12.5, lineHeight: 1.45 }}>
+                  {k.consistencia.frenada_por?.length ? `En alerta: ${k.consistencia.frenada_por.map(nombreBonito).join(", ")}. ` : ""}
+                  {k.consistencia.sin_papel?.length ? `Sin operaciones en papel todavía: ${k.consistencia.sin_papel.length} de ${k.estrategias.length}.` : (k.consistencia.etapa || 2) >= 3 ? "Nada: se comporta como prometía." : "Juntar las 30 operaciones."}
+                </div></div>
+              </div>
+            </Panel>
+          )}
+
           <div className="rejilla g-2 g-cart">
             <Panel>
               <div className="panel-cab">
@@ -98,10 +122,10 @@ export default function Carteras({ datos, colores, abrir }) {
                     <motion.button key={n} className="cart-item" onClick={() => s && abrir(n)}
                       initial={{ opacity: 0, x: -8 }} animate={enVista ? { opacity: 1, x: 0 } : undefined} transition={{ delay: i * 0.07, duration: 0.45, ease: EASE }}>
                       <span className="cart-num num" style={{ background: `${colores[n] || U.col}22`, color: colores[n] || U.col }}>{i + 1}</span>
-                      <span style={{ flex: 1, textAlign: "left" }}>
-                        <b>{nombreBonito(n)}</b>
-                        <small className="dim">{s ? `${s.simbolo} · ${s.tf}` : ""}</small>
+                      <span style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
+                        <NombreEst n={n} />
                       </span>
+                      <span className="dim num" style={{ fontSize: 11, flex: "none" }}>{s ? `${s.simbolo} · ${s.tf}` : ""}</span>
                       {e && <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>}
                       {i > 0 && <Link2 size={13} className="dim" />}
                     </motion.button>

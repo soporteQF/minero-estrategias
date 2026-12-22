@@ -225,6 +225,19 @@ def hermanos(spec):
     return out
 
 
+def ops_semana(x):
+    """Operaciones por semana de 2024 en adelante (lo que tarda en juntar evidencia en papel)."""
+    import datetime as dt
+    c = ((x.get("resumen") or {}).get("CIEGO") or {})
+    anios = max((dt.date.today() - dt.date(2024, 1, 1)).days / 365.25, 0.5)
+    return float(c.get("ops") or 0) / (anios * 52)
+
+
+def factor_frecuencia(x):
+    """A igual calidad, más arriba la que opera más seguido: hasta +10 % con 5 o más operaciones por semana."""
+    return 1.0 + 0.1 * min(ops_semana(x), 5.0) / 5.0
+
+
 def factor_hermanos(usos):
     """+10 % al puntaje por cada mercado hermano que aguanta. No resta: una idea de un solo mercado vale."""
     h = (usos or {}).get("hermanos") or {}
@@ -343,13 +356,15 @@ def rankings(items):
     out = {}
     for uso, f in (("real", p_real), ("evaluacion", p_eval), ("fondeada", p_fond)):
         # el orden premia a las que también ganan en mercados hermanos; el puntaje mostrado no cambia
-        con = sorted([x for x in items if f(x) is not None], key=lambda x: -f(x) * factor_hermanos(x["usos"]))
+        con = sorted([x for x in items if f(x) is not None],
+                     key=lambda x: -f(x) * factor_hermanos(x["usos"]) * factor_frecuencia(x))
         vistas = set(); filas = []
         for pos, x in enumerate(con, 1):
             rep = x["familia"] not in vistas
             vistas.add(x["familia"])
             filas.append(dict(huella=x["huella"], puesto=pos, puntaje=f(x), representante=rep,
-                              factor_hermanos=factor_hermanos(x["usos"])))
+                              factor_hermanos=factor_hermanos(x["usos"]), factor_frecuencia=round(factor_frecuencia(x), 3),
+                              ops_semana=round(ops_semana(x), 2)))
         out[uso] = filas
     return out
 

@@ -60,6 +60,36 @@ export function nombreBonito(n) {
   return (n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 }
 
+// "Zona de ruido M5 · compras de mediodía" -> { titulo: "Zona de ruido M5", detalle: "compras de mediodía" }
+export function partesNombre(n) {
+  const t = nombreBonito(n);
+  const i = t.indexOf(" · ");
+  if (i < 0) return { titulo: t, detalle: "" };
+  return { titulo: t.slice(0, i), detalle: t.slice(i + 3) };
+}
+
+export const ETAPAS = [
+  { n: 1, t: "Examen y ciego", s: "16 pruebas y 2024 en adelante" },
+  { n: 2, t: "Papel", s: "hasta 30 operaciones" },
+  { n: 3, t: "1 micro o evaluación barata", s: "se comporta como su historial" },
+  { n: 4, t: "Escalar tamaño", s: "90 operaciones y sigue igual" },
+];
+
+export function etapaDe(s) {
+  if (s.estado === "retirada") return 0;
+  return s.evidencia?.etapa || 2;
+}
+
+export function duracion(ses) {
+  if (ses === null || ses === undefined) return "—";
+  if (ses <= 0) return "ya";
+  const sem = ses / 5;
+  if (sem < 10) return `${Math.max(1, Math.round(sem))} ${Math.round(sem) === 1 ? "semana" : "semanas"}`;
+  const meses = ses / 21;
+  if (meses < 18) return `${Math.round(meses)} meses`;
+  return `${num(ses / 252, 1)} años`;
+}
+
 export function idDe(n) {
   return n && n.startsWith("gen_") ? n.slice(4) : null;
 }
@@ -67,7 +97,7 @@ export function idDe(n) {
 export function estadoDe(s) {
   if (s.estado === "retirada") return { clase: "retirada", texto: "Retirada", punto: "down" };
   if (s.diagnostico === "alerta") return { clase: "alerta", texto: "En alerta", punto: "warn" };
-  if (s.estado === "confirmada") return { clase: "confirmada", texto: "Confirmada", punto: "up" };
+  if (s.estado === "confirmada") return { clase: "confirmada", texto: (s.evidencia?.etapa || 3) >= 4 ? "Escalar" : "Consistente", punto: "up" };
   if (s.estado === "viva") return { clase: "viva", texto: "Viva", punto: "up" };
   return { clase: "incubando", texto: "Incubando", punto: "up" };
 }

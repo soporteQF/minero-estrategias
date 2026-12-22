@@ -134,17 +134,17 @@ export default function App() {
                 <span className="sym">NQ</span>
                 <span className="num" style={{ fontSize: 13, fontWeight: 550 }}>{new Intl.NumberFormat("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(mk.precio)}</span>
                 <span className={`num ${mk.cambio >= 0 ? "up" : "down"}`} style={{ fontSize: 12 }}>{pct(mk.cambio, 2, true)}</span>
-                <div style={{ width: 70 }}>
+                <div className="ticker-spark" style={{ width: 70 }}>
                   <Sparkline valores={mk.intradia} color={mk.cambio >= 0 ? "#2ee6a6" : "#ff5d73"} alto={22} relleno={false} />
                 </div>
               </div>
             )}
-            <div className="pastilla" title={`Datos exportados ${fechaHora(datos.generado.replace("T", " ").slice(0, 16))} UTC`}>
+            <div className="pastilla" title={`Próxima corrida ${prox.t}. Datos exportados ${fechaHora(datos.generado.replace("T", " ").slice(0, 16))} UTC (${hace(datos.generado)})`}>
               <span className="punto up" />
               <span>
-                Próxima corrida {prox.t} en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
+                Próxima corrida en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
               </span>
-              <span className="dim">· {hace(datos.generado)}</span>
+              <span className="dim pastilla-hace">· {hace(datos.generado)}</span>
             </div>
           </div>
         </header>

@@ -5,7 +5,8 @@ import { AlertTriangle, Activity, Layers, FlaskConical, TrendingDown, Wallet, Ar
 import Equity from "../charts/Equity";
 import { Sparkline, Embudo, Correlacion } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, Cifra, EASE } from "../ui/base";
-import { usd, num, fecha, fechaHora, nombreBonito, estadoDe, signoClase, textoDiag } from "../lib/fmt";
+import { usd, num, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, etapaDe, signoClase, textoDiag } from "../lib/fmt";
+import { NombreEst } from "../ui/etapas";
 import { CARTERA } from "../lib/colores";
 
 export function muestreo(v, n = 80) {
@@ -38,12 +39,12 @@ export function TarjetaEstrategia({ s, color, abrir, retraso = 0 }) {
     <Panel className="tarjeta" retraso={retraso} onClick={() => abrir(s.nombre)}>
       <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.3, ease: EASE }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
-          <div>
-            <div className="nombre" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <i style={{ width: 8, height: 8, borderRadius: 3, background: color, display: "inline-block", boxShadow: `0 0 10px ${color}` }} />
-              {nombreBonito(s.nombre)}
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="nombre" style={{ display: "flex", alignItems: "flex-start", gap: 8, minWidth: 0 }}>
+              <i style={{ width: 8, height: 8, borderRadius: 3, background: color, display: "inline-block", boxShadow: `0 0 10px ${color}`, flex: "none", marginTop: 5 }} />
+              <NombreEst n={s.nombre} grande />
             </div>
-            <div className="meta">{s.reglas.mercado}</div>
+            <div className="meta" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.reglas.mercado}</div>
           </div>
           <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
         </div>
@@ -153,7 +154,7 @@ export default function Resumen({ datos, colores, abrir }) {
           <Segmentado id="rango" valor={rango} onChange={setRango} opciones={[{ v: "todo", t: "Todo" }, { v: "3a", t: "3 años" }, { v: "1a", t: "1 año" }, { v: "papel", t: "Papel" }]} />
         </div>
         <div className="leyenda" style={{ marginBottom: 12 }}>
-          {[{ id: "__cartera", n: "Cartera", c: CARTERA }, ...activas.map((s) => ({ id: s.nombre, n: nombreBonito(s.nombre), c: colores[s.nombre] }))].map((l) => (
+          {[{ id: "__cartera", n: "Cartera", c: CARTERA }, ...activas.map((s) => ({ id: s.nombre, n: partesNombre(s.nombre).titulo, c: colores[s.nombre] }))].map((l) => (
             <button key={l.id} className={!ocultas[l.id] ? "on" : ""} onClick={() => setOcultas((o) => ({ ...o, [l.id]: !o[l.id] }))}>
               <i style={{ background: l.c, opacity: ocultas[l.id] ? 0.3 : 1 }} />
               {l.n}
@@ -168,7 +169,7 @@ export default function Resumen({ datos, colores, abrir }) {
       </Panel>
 
       <div className="rejilla g-3" style={{ marginTop: 16 }}>
-        {activas.map((s, i) => (
+        {activas.slice().sort((a, b) => etapaDe(b) - etapaDe(a) || b.papel.reduce((t, p) => t + p.pnl, 0) - a.papel.reduce((t, p) => t + p.pnl, 0)).map((s, i) => (
           <TarjetaEstrategia key={s.nombre} s={s} color={colores[s.nombre]} abrir={abrir} retraso={i * 0.08} />
         ))}
       </div>
@@ -194,7 +195,7 @@ export default function Resumen({ datos, colores, abrir }) {
                 <div className="sub">Correlación de resultados diarios. Sobre 0,6 el minero no deja entrar a una nueva.</div>
               </div>
             </div>
-            <Correlacion nombres={datos.correlacion.nombres} matriz={datos.correlacion.matriz} corto={(n) => nombreBonito(n).split(" ").slice(0, 3).join(" ")} />
+            <Correlacion nombres={datos.correlacion.nombres} matriz={datos.correlacion.matriz} corto={(n) => partesNombre(n).titulo} />
           </Panel>
         )}
       </div>

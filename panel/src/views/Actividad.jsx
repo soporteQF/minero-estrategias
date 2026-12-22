@@ -111,8 +111,9 @@ export default function Actividad({ datos }) {
                 <tr><td className="muted">Velas que prueba</td><td className="der num">{(conf.busqueda?.tfs || []).join(" · ")}</td></tr>
                 <tr><td className="muted">Correlación máxima</td><td className="der num">{num(conf.diversidad?.correlacion_max, 2)}</td></tr>
                 <tr><td className="muted">Candidatas en papel</td><td className="der num">hasta {conf.papel?.max_candidatas || conf.max_activas}</td></tr>
-                <tr><td className="muted">Operaciones mínimas para confirmar</td><td className="der num">{conf.papel?.min_ops_confirmar}</td></tr>
-                <tr><td className="muted">Error aceptado al confirmar</td><td className="der num">{num(100 * (conf.papel?.alfa || 0.05), 0)} % repartido entre las candidatas</td></tr>
+                <tr><td className="muted">Operaciones para 1 micro</td><td className="der num">{conf.papel?.min_ops_confirmar} consistentes</td></tr>
+                <tr><td className="muted">Operaciones para escalar</td><td className="der num">90 consistentes</td></tr>
+                <tr><td className="muted">Se retira si su consistencia cae bajo</td><td className="der num">{num(100 * (conf.papel?.p_rota || 0.01), 0)} %</td></tr>
                 <tr><td className="muted">Corridas al día</td><td className="der num">2 · 20:30 y 12:00 de Nueva York</td></tr>
               </tbody>
             </table>

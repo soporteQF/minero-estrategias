@@ -39,7 +39,14 @@ def _resumen_real(d, capital):
 def candidatas(c, conf):
     todas = reg.todas(c)
     conf_ = [e for e in todas if e["estado"] == "confirmada"]
-    papel = [e for e in todas if e["estado"] in ("incubando", "viva")]
+    def en_alerta(e):
+        try:
+            return json.loads(e["evidencia"] or "{}").get("banda") in ("alerta", "retirada")
+        except Exception:
+            return False
+    # las que están en alerta en papel no entran a ninguna cartera hasta que se aclare
+    papel = [e for e in todas if e["estado"] in ("incubando", "viva") and not en_alerta(e)]
+    conf_ = [e for e in conf_ if not en_alerta(e)]
     base = conf_ if len(conf_) >= 3 else conf_ + papel
     return base, len(conf_)
 
@@ -157,6 +164,43 @@ def paso_cartera(c, conf, log=print):
                                     combinada=r.get(uso), mejor_sola=dict(nombre=mejor_n, resultado=r1.get(uso)),
                                     correlacion_max=round(float(max([corr.loc[a, b] for a in sel for b in sel if a != b] or [0])), 2)))
         log(f"  cartera {uso}: {', '.join(sel)} en {rg['id']}")
+    # ¿cada cartera se comporta en papel como prometía? (misma prueba que cada estrategia, con todas juntas)
+    from .papel import consistencia_cartera
+    por_nombre = {e["nombre"]: e for e in reg.todas(c)}
+    for k in out["carteras"]:
+        miembros = []
+        for n in k["estrategias"]:
+            e = por_nombre.get(n)
+            if not e or not e["banda"]:
+                continue
+            ex = (json.loads(e["banda"]) or {}).get("esperado")
+            if not ex:
+                continue
+            dias = [(int(r["tday"]), float(r["pnl"]), int(r["ops"])) for r in reg.papel(c, e["id"])]
+            miembros.append((dias, ex))
+        if miembros:
+            k["consistencia"] = cc = consistencia_cartera(miembros, len(out["carteras"]), conf.get("papel", {}))
+            # una pieza en alerta o retirada frena a toda la cartera: no sube de etapa hasta que se aclare
+            malas = [n for n in k["estrategias"] if por_nombre.get(n) and (por_nombre[n]["estado"] == "retirada" or
+                     (json.loads(por_nombre[n]["evidencia"] or "{}").get("banda") in ("alerta", "retirada")))]
+            if malas and cc.get("etapa", 0) >= 3:
+                cc["etapa"] = 2; cc["etapa_txt"] = "Papel"; cc["decision"] = None
+                cc["frenada_por"] = malas
+            # y cada pieza tiene que haber operado algo en papel: si no, la cartera solo repetiría lo de otra
+            cortas = [n for n in k["estrategias"] if por_nombre.get(n) and
+                      sum(int(r["ops"]) for r in reg.papel(c, por_nombre[n]["id"])) < 5]
+            if cortas and cc.get("etapa", 0) >= 3:
+                cc["etapa"] = 2; cc["etapa_txt"] = "Papel"; cc["decision"] = None
+            cc["sin_papel"] = cortas
+            # cuánto falta: 30 operaciones entre todas y al menos 5 de cada una
+            faltas = [cc.get("sesiones_para_etapa3") or 0]
+            for n in cortas:
+                ex = (json.loads(por_nombre[n]["banda"] or "{}") or {}).get("esperado") or {}
+                hechas = sum(int(r["ops"]) for r in reg.papel(c, por_nombre[n]["id"]))
+                if ex.get("ops_ses"):
+                    faltas.append(int(np.ceil((5 - hechas) / ex["ops_ses"])))
+            cc["sesiones_para_etapa3"] = max(faltas) if cc.get("etapa", 0) < 3 else 0
+            log(f"  cartera {k['uso']}: {k['consistencia']['ops']} operaciones en papel, etapa {k['consistencia']['etapa']}")
     ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     return out

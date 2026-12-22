@@ -1,18 +1,16 @@
 import { useMemo, useState } from "react";
-import { motion, LayoutGroup } from "motion/react";
-import { FlaskConical, BadgeCheck, Hourglass, Ban, Sigma } from "lucide-react";
+import { motion } from "motion/react";
+import { FlaskConical, BadgeCheck, TrendingUp, Ban, Sigma } from "lucide-react";
 import { useEnVista } from "../lib/vista";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, fecha, nombreBonito, estadoDe, signoClase } from "../lib/fmt";
+import { usd, num, fecha, estadoDe, signoClase, etapaDe, duracion, ETAPAS } from "../lib/fmt";
 import { Sparkline } from "../charts/Graficos";
-import { Evidencia } from "./Estrategias";
+import { NombreEst, Escalera, Consistencia } from "../ui/etapas";
 import { Hermanos } from "./Biblioteca";
 import { acumular } from "./Resumen";
 
-const ORDEN = { confirmada: 0, viva: 1, incubando: 2, retirada: 3 };
 const FILTROS = [
   { v: "activas", t: "En curso" },
-  { v: "confirmada", t: "Confirmadas" },
   { v: "retirada", t: "Retiradas" },
   { v: "todas", t: "Todas" },
 ];
@@ -23,8 +21,10 @@ function origenCorto(o) {
   if (m) return `${m[1]} · ${m[2]}`;
   const b = o.match(/busqueda_(\d{4})(\d{2})(\d{2})/);
   if (b) return `búsqueda del ${fecha(Number(b[1] + b[2] + b[3]), false)}`;
-  return o.length > 40 ? o.slice(0, 40) + "…" : o;
+  return o.length > 34 ? o.slice(0, 34) + "…" : o;
 }
+
+const papelDe = (s) => s.papel.reduce((a, p) => a + p.pnl, 0);
 
 export default function Papel({ datos, colores, abrir }) {
   const enVista = useEnVista();
@@ -35,42 +35,51 @@ export default function Papel({ datos, colores, abrir }) {
     (datos.biblioteca?.items || []).forEach((x) => (m[x.nombre] = x));
     return m;
   }, [datos]);
-  const cuenta = (e) => ests.filter((s) => s.estado === e).length;
   const activas = ests.filter((s) => s.estado !== "retirada");
+  const conteos = { 1: (datos.biblioteca?.items || []).length };
+  activas.forEach((s) => { const e = etapaDe(s); for (let k = 2; k <= e; k++) conteos[k] = (conteos[k] || 0) + 1; });
+  const papelTot = activas.reduce((t, s) => t + papelDe(s), 0);
   const lista = ests
     .filter((s) => (filtro === "todas" ? true : filtro === "activas" ? s.estado !== "retirada" : s.estado === filtro))
     .slice()
-    .sort((a, b) => (ORDEN[a.estado] ?? 9) - (ORDEN[b.estado] ?? 9) || (b.evidencia?.llr ?? -99) - (a.evidencia?.llr ?? -99));
-  const papelTot = activas.reduce((t, s) => t + s.papel.reduce((a, p) => a + p.pnl, 0), 0);
-  const ev0 = activas.find((s) => s.evidencia)?.evidencia;
+    .sort((a, b) => etapaDe(b) - etapaDe(a) || (a.diagnostico === "alerta") - (b.diagnostico === "alerta") || papelDe(b) - papelDe(a));
+  const grupos = [4, 3, 2, 0].map((e) => ({ e, xs: lista.filter((s) => etapaDe(s) === e) })).filter((g) => g.xs.length);
+  const nombreGrupo = { 4: "Escalar tamaño", 3: "Listas para 1 micro o evaluación barata", 2: "En papel", 0: "Retiradas" };
 
   return (
     <>
       <Cabecera
-        ojo="Papel · confirmación estadística"
-        titulo={<span className="grad">Candidatas siguiéndose en vivo</span>}
-        texto="Cada candidata opera en papel desde su alta, con los datos de cada día. Una prueba secuencial compara lo que hace con lo que prometía su historia: con al menos 30 operaciones y evidencia suficiente pasa a confirmada; si rinde como una estrategia sin ventaja, se retira. Como corren muchas a la vez, el listón de cada una sube para no confirmar alguna por suerte."
+        ojo="Papel · escalera de confianza"
+        titulo={<span className="grad">Cada estrategia, en su etapa</span>}
+        texto="El examen y el periodo ciego ya dijeron que la estrategia gana. El papel responde otra pregunta, que sí se contesta en semanas: ¿se sigue comportando como su historial de 2022 en adelante, o se rompió? El riesgo sube solo cuando sube la evidencia."
       />
+
+      <Panel style={{ marginBottom: 16 }}>
+        <div className="panel-cab">
+          <div><h3>Escalera</h3><div className="sub">Cuántas estrategias llegaron a cada etapa. Es una recomendación: el minero no opera dinero real.</div></div>
+        </div>
+        <Escalera etapa={9} conteos={conteos} />
+      </Panel>
 
       <div className="rejilla g-kpi">
         {[
-          { i: FlaskConical, t: "En curso", v: activas.length - cuenta("confirmada"), p: `${cuenta("incubando")} incubando · ${cuenta("viva")} con 30 operaciones o más` },
-          { i: BadgeCheck, t: "Confirmadas", v: cuenta("confirmada"), p: "pasaron la prueba secuencial" },
-          { i: Ban, t: "Retiradas", v: cuenta("retirada"), p: "rotas en papel o sin ventaja" },
-          { i: Sigma, t: "Papel acumulado", v: papelTot, tipo: "usd", signo: true, c: signoClase(papelTot), p: "suma de las que siguen, 1 micro cada una" },
-          ev0 && { i: Hourglass, t: "Error aceptado por candidata", v: 100 * ev0.alfa, tipo: "num", d: 2, sufijo: " %", p: `5 % repartido entre ${ev0.candidatas} candidatas` },
-        ].filter(Boolean).map((k, i) => (
+          { i: FlaskConical, t: "En papel", v: activas.length, p: `${activas.filter((s) => (s.evidencia?.ops || 0) < 30).length} con menos de 30 operaciones` },
+          { i: BadgeCheck, t: "Listas para 1 micro", v: conteos[3] || 0, p: "consistentes con su historial" },
+          { i: TrendingUp, t: "Para escalar", v: conteos[4] || 0, p: "90 operaciones y siguen igual" },
+          { i: Ban, t: "Retiradas", v: ests.filter((s) => s.estado === "retirada").length, p: "rotas en papel" },
+          { i: Sigma, t: "Papel acumulado", v: papelTot, tipo: "usd", signo: true, c: signoClase(papelTot), p: "las que siguen, 1 micro cada una" },
+        ].map((k, i) => (
           <Panel key={k.t} className="kpi" retraso={i * 0.05}>
             <div className="etq"><k.i size={14} strokeWidth={1.8} />{k.t}</div>
-            <div className="val"><Contador valor={k.v} tipo={k.tipo || "num"} signo={k.signo} decimales={k.d || 0} className={k.c || ""} />{k.sufijo && <span className="dim" style={{ fontSize: 15 }}>{k.sufijo}</span>}</div>
+            <div className="val"><Contador valor={k.v} tipo={k.tipo || "num"} signo={k.signo} className={k.c || ""} /></div>
             <div className="pie">{k.p}</div>
           </Panel>
         ))}
       </div>
 
-      <div style={{ margin: "18px 0 12px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <Segmentado id="papel-filtro" valor={filtro} onChange={setFiltro} opciones={FILTROS.map((f) => ({ v: f.v, t: f.t }))} />
-        <div className="dim" style={{ fontSize: 12 }}>La barra va de "retirar" (izquierda) a "confirmar" (derecha); la raya del medio es "sin evidencia todavía".</div>
+      <div className="papel-controles">
+        <Segmentado id="papel-filtro" valor={filtro} onChange={setFiltro} opciones={FILTROS} />
+        <div className="dim leyenda-consist"><span className="lc rota" />rota <span className="lc alerta" />alerta <span className="lc ok" />como su historial</div>
       </div>
 
       <Panel>
@@ -79,58 +88,63 @@ export default function Papel({ datos, colores, abrir }) {
             <thead>
               <tr>
                 <th>Estrategia</th>
-                <th style={{ minWidth: 190 }}>Camino a la confirmación</th>
+                <th className="col-consist">Consistencia</th>
                 <th className="der">Operaciones</th>
                 <th className="der">Papel</th>
                 <th className="der">Por sesión</th>
-                <th className="der">Para confirmar</th>
-                <th style={{ width: 70 }} />
+                <th className="der">Próxima etapa</th>
+                <th className="col-spark" />
               </tr>
             </thead>
-            <tbody>
-              <LayoutGroup id="papel-lista">
-                {lista.map((s, i) => {
+            {grupos.map((g) => (
+              <tbody key={g.e}>
+                <tr className="fila-grupo"><td colSpan={7}><span className="num">{g.e || "—"}</span>{nombreGrupo[g.e]}<span className="cnt num">{g.xs.length}</span></td></tr>
+                {g.xs.map((s, i) => {
                   const e = estadoDe(s);
-                  const ev = s.evidencia;
+                  const ev = s.evidencia || {};
                   const ac = acumular(s.papel.map((p) => p.pnl));
                   const tot = ac[ac.length - 1] || 0;
-                  const ops = s.papel.reduce((a, p) => a + p.ops, 0);
                   const b = bib[s.nombre];
-                  const anios = ev?.sesiones_esperadas ? ev.sesiones_esperadas / 252 : null;
+                  const et = etapaDe(s);
+                  const prox = et <= 2 ? ev.sesiones_para_etapa3 : et === 3 ? ev.sesiones_para_etapa4 : null;
                   return (
-                    <motion.tr key={s.nombre} layout className="papel-fila" onClick={() => abrir(s.nombre)}
+                    <motion.tr key={s.nombre} className="papel-fila" onClick={() => abrir(s.nombre)}
                       initial={{ opacity: 0, y: 6 }} animate={enVista ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.45, ease: EASE, delay: Math.min(i, 14) * 0.03 }}>
-                      <td>
-                        <div className="bib-nombre">
-                          <b>{nombreBonito(s.nombre)}</b>
+                      <td className="col-nombre">
+                        <div className="papel-nom">
+                          <NombreEst n={s.nombre} />
                           <Insignia clase={e.clase} punto={e.punto}>{e.texto}</Insignia>
                         </div>
-                        <div className="dim" style={{ fontSize: 11, marginTop: 3, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                        <div className="papel-meta">
                           <span>{s.simbolo} · {s.tf} · desde {fecha(s.alta, false)}</span>
-                          {origenCorto(s.origen) && <span>· {origenCorto(s.origen)}</span>}
+                          {origenCorto(s.origen) && <span className="dim">{origenCorto(s.origen)}</span>}
                           <Hermanos h={b?.usos?.hermanos} />
                         </div>
                       </td>
-                      <td>{ev ? <Evidencia ev={ev} compacta /> : <span className="dim">sin datos</span>}</td>
-                      <td className="der num">
-                        {ops}<span className="dim"> / {ev?.min_ops || 30}</span>
+                      <td className="col-consist">
+                        <Consistencia ev={ev} compacta />
+                        <div className="num dim" style={{ fontSize: 10.5, marginTop: 5 }}>{ev.sesiones ? `${num(100 * ev.p_consistencia, 0)} %` : "sin operaciones todavía"}</div>
                       </td>
+                      <td className="der num">{ev.ops ?? 0}<span className="dim"> / {(ev.ops || 0) >= 30 ? 90 : 30}</span></td>
                       <td className={`der num ${signoClase(tot)}`}>{usd(tot, { signo: true })}</td>
                       <td className="der num">
-                        <span className={signoClase(ev?.mu_papel)}>{ev?.mu_papel != null ? usd(ev.mu_papel, { signo: true, decimales: 1 }) : "—"}</span>
-                        <div className="dim" style={{ fontSize: 10.5 }}>esperado {ev?.mu_esperado != null ? usd(ev.mu_esperado, { signo: true, decimales: 1 }) : "—"}</div>
+                        <span className={signoClase(ev.mu_papel)}>{ev.mu_papel != null ? usd(ev.mu_papel, { signo: true, decimales: 1 }) : "—"}</span>
+                        <div className="dim" style={{ fontSize: 10.5 }}>esperado {ev.mu_esperado != null ? usd(ev.mu_esperado, { signo: true, decimales: 1 }) : "—"}</div>
                       </td>
-                      <td className="der num dim">{s.estado === "confirmada" ? <span className="up">lista</span> : s.estado === "retirada" ? "—" : anios ? (anios < 1 ? `${num(ev.sesiones_esperadas)} ses.` : `${num(anios, 1)} años`) : "—"}</td>
-                      <td style={{ width: 70 }}><Sparkline valores={[0, ...ac]} color={colores[s.nombre]} alto={22} relleno={false} /></td>
+                      <td className="der num">
+                        {et === 0 ? <span className="dim">—</span> : et >= 4 ? <span className="up">la más alta</span> : prox ? <span>{duracion(prox)}</span> : <span className="dim">al cumplirse</span>}
+                        <div className="dim" style={{ fontSize: 10.5 }}>{et > 0 && et < 4 ? ETAPAS[et].t : ""}</div>
+                      </td>
+                      <td className="col-spark"><Sparkline valores={[0, ...ac]} color={colores[s.nombre]} alto={22} relleno={false} /></td>
                     </motion.tr>
                   );
                 })}
-              </LayoutGroup>
-            </tbody>
+              </tbody>
+            ))}
           </table>
         </div>
-        <div className="dim" style={{ fontSize: 11.5, marginTop: 12, lineHeight: 1.55 }}>
-          "Para confirmar" es lo que tardaría si sigue rindiendo exactamente lo que prometía su historia. Con ventajas pequeñas por sesión, el papel solo confirma despacio; por eso la biblioteca suma también la evidencia de los mercados hermanos, que no hay que esperar. Una candidata que se rompe de verdad se retira mucho antes, por la banda de caída esperada.
+        <div className="dim nota-pie">
+          "Próxima etapa" es el tiempo que tarda en juntar las operaciones que faltan al ritmo de su historial. La consistencia compara lo que hace en papel con lo que hizo de 2022 en adelante: si cae bajo el 1 %, se retira. Lo que esta prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se nota recién con el tiempo, por eso el tamaño sube por etapas.
         </div>
       </Panel>
     </>

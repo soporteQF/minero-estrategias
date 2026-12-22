@@ -61,20 +61,28 @@ El flujo `.github/workflows/trabajador.yml` corre con 2 núcleos:
 GitHub suele arrancar las corridas programadas con retraso (a veces horas). También se lanzan a mano en Actions ->
 Trabajador nocturno, eligiendo el modo.
 
-## Papel y confirmación
+## Papel y escalera de confianza
 
 - **Candidatas:** la biblioteca manda al papel la mejor de cada familia para cada uso (capital propio, evaluación,
   fondeada), por turnos, hasta 25, saltando las que se parecen (correlación > 0,6) a una que ya está en papel o
-  pierden de 2024 en adelante. Como cada familia agrupa estrategias que se mueven parecido, hoy entra una por familia.
-- **Prueba secuencial (SPRT de Wald)** sobre el resultado de cada sesión en papel: compara "rinde la mitad de lo que
-  prometía su historia antes del alta" contra "no tiene ventaja". Confirma con al menos 30 operaciones y evidencia
-  sobre el umbral; retira con al menos 10 operaciones si la evidencia cae bajo el umbral inferior. El error aceptado
-  (5 %) se reparte entre las candidatas que corren a la vez (Bonferroni).
-- **Estados:** incubando (menos de 30 operaciones), viva (30 o más, sin decisión), confirmada, retirada. La banda de
-  Monte Carlo sigue retirando rápido a la que se rompe de verdad (peor que el 99 % de lo esperado).
-- **Lo que tarda:** con las ventajas por sesión de estas estrategias (Sharpe diario de 0,07 a 0,11), confirmar solo
-  con papel lleva años, no semanas. El panel muestra para cada una cuánto tardaría si rinde lo prometido. Por eso
-  pesan también los mercados hermanos, que no hay que esperar.
+  pierden de 2024 en adelante. Hoy entra una por familia.
+- **La pregunta del papel** (`papel.consistencia`): no intenta demostrar desde cero que la estrategia gana (eso lo
+  dicen el examen y el periodo ciego, y desde cero tomaría años). Pregunta si lo que hace en papel cabe en lo que
+  prometía su historial de 2022 en adelante, la parte que no usó para crearse. Compara la media por sesión en papel
+  con la esperada, con la incertidumbre de ambas (rota si p < 1 %, alerta si p < 5 %), y actualiza la probabilidad
+  de que la ventaja siga siendo positiva (el listón sube con las candidatas que corren a la vez).
+- **Escalera** (recomendación; el minero no opera dinero real): 1 examen y ciego, 2 papel, 3 lista para 1 micro o
+  una evaluación barata (30 operaciones consistentes), 4 escalar tamaño (90 operaciones consistentes rindiendo al
+  menos la mitad de lo esperado). Una estrategia en alerta por caída no sube de etapa; si deja de ser consistente,
+  baja. La banda de Monte Carlo sigue retirando rápido a la que se rompe.
+- **Lo que tarda:** depende de cuántas opera. Con 1 por día, 30 operaciones son unas 6 semanas; con 1 cada 4 o 5
+  días, entre 5 y 9 meses. Lo que la prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se
+  nota recién con el tiempo, por eso el tamaño sube por etapas.
+- **Carteras:** la misma prueba con todas sus estrategias juntas, que suman operaciones. Para subir de etapa, cada
+  pieza tiene que tener al menos 5 operaciones en papel y ninguna puede estar en alerta (las que están en alerta no
+  entran a ninguna cartera).
+- **Frecuencia:** a igual calidad, el generador (hasta +15 % de puntaje con 1 operación por día) y la biblioteca
+  (hasta +10 % con 5 por semana) prefieren las que operan más seguido, porque se confirman antes. El examen no cambia.
 
 ## Mercados hermanos, aprendizaje y carteras
 

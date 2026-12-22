@@ -59,38 +59,46 @@ def dar_alta(c, spec, origen, perfil_nombre, desde, validacion=None):
 
 
 def paso_papel(c, conf, log):
-    """Papel de cada candidata y su estado: incubando, viva (30 operaciones o más y sin señales de rotura),
-    confirmada (prueba secuencial superada) o retirada (prueba secuencial fallida, o peor que el 1 % de los
-    caminos simulados en acumulado o caída)."""
-    from .papel import seguir, diagnostico, expectativa, secuencial, texto_secuencial
+    """Papel de cada candidata y su etapa. La pregunta no es si gana desde cero, sino si se sigue comportando
+    como la parte de su historial que no usó para crearse (ver papel.consistencia):
+    incubando (menos de 30 operaciones), viva (30 o más, todavía sin consistencia suficiente), confirmada
+    (consistente: lista para 1 micro o evaluación barata, o para escalar) o retirada (rota, o peor que el 1 %
+    de los caminos simulados en acumulado o caída)."""
+    from .papel import seguir, diagnostico, expectativa, consistencia, texto_consistencia
     pc = conf["papel"]
     act = reg.activas(c)
-    n_cand = max(len(act), 5)   # corrección por las que corren a la vez (mínimo 5)
+    n_cand = max(len(act), 5)   # el listón sube con las que corren a la vez (mínimo 5)
     filas = []
     for e in act:
         spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
         dias, _ = seguir(spec, perfil, e["alta_tday"])
         reg.guardar_papel(c, e["id"], dias)
         b = json.loads(e["banda"])
-        if "esperado" not in b:   # lo que prometía la historia antes del alta (se guarda una vez)
+        if "mu_fuera" not in (b.get("esperado") or {}):   # lo que prometía la historia antes del alta (una vez)
             b["esperado"] = expectativa(spec, perfil, e["alta_tday"])
             c.execute("UPDATE estrategias SET banda=? WHERE id=?", (json.dumps(b), e["id"])); c.commit()
-        sq = secuencial(dias, b["esperado"], n_cand, pc)
-        reg.guardar_evidencia(c, e["id"], sq)
+        sq = consistencia(dias, b["esperado"], n_cand, pc)
         nuevo, txt = diagnostico(dias, b, pc["min_sesiones_retiro"], pc["sesiones_para_viva"])
-        txt_sq = texto_secuencial(sq)
+        sq["banda"] = nuevo or "normal"
+        if nuevo == "alerta" and sq.get("decision") == "confirmar":   # la caída manda: no sube de etapa en alerta
+            sq["decision"] = None; sq["etapa"] = 2; sq["etapa_txt"] = "Papel"
+        reg.guardar_evidencia(c, e["id"], sq)
+        txt_sq = texto_consistencia(sq)
         estado = e["estado"]
         destino = None
+        minimo = pc.get("min_ops_confirmar", 30)
         if nuevo == "retirada":
             destino, motivo = "retirada", txt
         elif sq["decision"] == "retirar":
             destino, motivo = "retirada", txt_sq + ". " + txt
-        elif sq["decision"] == "confirmar" and estado != "confirmada":
+        elif sq["decision"] == "confirmar":
             destino, motivo = "confirmada", txt_sq + ". " + txt
-        elif estado == "incubando" and sq["ops"] >= pc.get("min_ops_confirmar", 30) and nuevo != "alerta":
-            destino, motivo = "viva", f"{sq['ops']} operaciones en papel sin señales de rotura. " + txt_sq
-        elif estado == "viva" and sq["ops"] < pc.get("min_ops_confirmar", 30):
-            destino, motivo = "incubando", f"vuelve a incubando: con la regla nueva hacen falta {pc.get('min_ops_confirmar', 30)} operaciones en papel. " + txt_sq
+        elif estado == "confirmada":
+            destino, motivo = "viva", "deja de ser consistente con su historial: " + txt_sq + ". " + txt
+        elif estado == "incubando" and sq["ops"] >= minimo:
+            destino, motivo = "viva", f"{sq['ops']} operaciones en papel, todavía sin consistencia suficiente. " + txt_sq
+        elif estado == "viva" and sq["ops"] < minimo:
+            destino, motivo = "incubando", f"vuelve a incubando: hacen falta {minimo} operaciones en papel. " + txt_sq
         if nuevo == "alerta":
             log(f"  {e['nombre']}: {txt}")
         if destino and destino != estado:

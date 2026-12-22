@@ -4,6 +4,7 @@ import { Library, Layers, Wallet, Target, Banknote, ChevronDown, Crown, Sparkles
 import { useEnVista } from "../lib/vista";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
 import { usd, num, nombreBonito, fechaHora } from "../lib/fmt";
+import { NombreEst } from "../ui/etapas";
 
 const USOS = [
   { v: "real", t: "Capital propio", i: Wallet },
@@ -113,7 +114,7 @@ function Podio({ filas, uso }) {
               <span className="bib-puesto num">{i === 0 ? <Crown size={13} /> : `#${i + 1}`}</span>
               <span className="chip-fam" style={{ "--fam": col }}>{x.familia}</span>
             </div>
-            <div className="bib-carta-nombre">{nombreBonito(x.nombre)}</div>
+            <div className="bib-carta-nombre"><NombreEst n={x.nombre} grande /></div>
             <div className="dim" style={{ fontSize: 11.5 }}>{x.simbolo} · {x.tf} · {x.estado === "en biblioteca" ? "guardada" : x.estado === "viva" ? "en papel" : x.estado}</div>
             <div className="bib-carta-cifra num">{grande}</div>
             <div className="muted" style={{ fontSize: 12 }}>{pie}</div>
@@ -141,7 +142,7 @@ export default function Biblioteca({ datos }) {
 
   const filas = useMemo(() => {
     const out = items.map((x) => ({ x, ...fila(x, uso, regla) })).filter((r) => r.puntaje !== null && r.puntaje !== undefined);
-    out.forEach((r) => (r.orden = r.puntaje * factorHermanos(r.x)));
+    out.forEach((r) => (r.orden = r.puntaje * factorHermanos(r.x) * (1 + 0.1 * Math.min(r.x.ops_semana || 0, 5) / 5)));
     out.sort((a, b) => b.orden - a.orden);
     const vistas = new Set();
     out.forEach((r) => { r.rep = !vistas.has(r.x.familia); vistas.add(r.x.familia); });
@@ -220,7 +221,7 @@ export default function Biblioteca({ datos }) {
             <div className="panel-cab">
               <div>
                 <h3>Ranking {USOS.find((u) => u.v === uso).t.toLowerCase()}</h3>
-                <div className="sub">{filas.length} estrategias{soloRep ? ", una por familia" : ""}. Cifras de 2024 en adelante, nunca usadas para elegir. El orden suma un 10 % por cada mercado hermano (en verde) donde la misma estrategia también aguanta.</div>
+                <div className="sub">{filas.length} estrategias{soloRep ? ", una por familia" : ""}. Cifras de 2024 en adelante, nunca usadas para elegir. El orden suma un 10 % por cada mercado hermano (en verde) donde la misma estrategia también aguanta y hasta un 10 % a las que operan más seguido, porque se confirman antes.</div>
               </div>
             </div>
             <div className="tabla-scroll">
@@ -248,12 +249,12 @@ export default function Biblioteca({ datos }) {
                           <td>
                             <div className="bib-nombre">
                               <span className="chip-fam" style={{ "--fam": col }}>{x.familia}</span>
-                              <b>{nombreBonito(x.nombre)}</b>
+                              <NombreEst n={x.nombre} />
                               {x.estado !== "en biblioteca" && <Insignia clase={x.estado}>{x.estado === "viva" ? "en papel" : x.estado}</Insignia>}
                               {(x.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
                             </div>
                             <div className="dim" style={{ fontSize: 11, marginTop: 2, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                              <span>{x.simbolo} · {x.tf} · {x.resumen?.pruebas || "—"} pruebas</span>
+                              <span>{x.simbolo} · {x.tf} · {x.resumen?.pruebas || "—"} pruebas · {num(x.ops_semana, 1)} operaciones por semana</span>
                               <Hermanos h={x.usos?.hermanos} />
                             </div>
                           </td>

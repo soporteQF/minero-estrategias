@@ -431,6 +431,7 @@ def exportar(c=None, log=print):
                 x["reglas"] = None
             x["estadisticos"] = bloques_estadisticos(x["spec"])
             x["titulo"] = titulos.get(x["nombre"], x["nombre"])
+            x["ops_semana"] = round(bib.ops_semana(x), 2)
             x.pop("spec", None)
         out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
     except Exception as ex:
