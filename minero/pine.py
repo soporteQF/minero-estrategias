@@ -430,17 +430,22 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
             f"const int VALIDEZ = {validez}",
             'string NY = "America/New_York"',
             "",
-            "if timeframe.in_seconds() != TF * 60",
-            f'    runtime.error("Esta estrategia es de velas de {tf} minutos: cambia la temporalidad del gráfico.")',
-            "if syminfo.session != session.extended",
-            '    runtime.error("Activa el horario extendido (ETH) del gráfico: el minero usa las 24 horas.")',
-            "",
             "// Hora de Nueva York de la vela: inicio y minuto en que se conoce (último minuto de la vela)",
             "int mIni = hour(time, NY) * 60 + minute(time, NY)",
             "int mFin = (mIni + TF - 1) % 1440",
             "int relFin = (mFin - 1080 + 1440) % 1440",
             "int diaSem = (dayofweek(time, NY) + 5) % 7      // lunes = 0 ... domingo = 6, como el minero",
             "bool nuevoDia = bar_index == 0 or time_tradingday != time_tradingday[1]",
+            "",
+            "// Avisos en el gráfico: no detienen el script, solo te dicen si algo no cuadra con el minero",
+            "var bool hayEth = false",
+            "if mIni < 570 or mIni >= 960",
+            "    hayEth := true",
+            "bool tfMal = timeframe.in_seconds() != TF * 60",
+            "var table aviso = table.new(position.top_right, 1, 1)",
+            "if barstate.islast and (tfMal or (not hayEth and bar_index > 50))",
+            f'    string txtAviso = tfMal ? "Esta estrategia es de velas de {tf} min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH), el minero usa las 24 horas."',
+            "    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)",
             "",
             "// Media exponencial sembrada con el primer valor, igual que el motor",
             "fEma(float x, int n) =>",
@@ -541,8 +546,13 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
         return codigo, avisos
 
 
+# Súbelo cuando cambie el traductor: obliga a regenerar todos los scripts
+VERSION_TRADUCTOR = 2
+
+
 def huella(spec):
-    return hashlib.sha1(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:12]
+    texto = json.dumps(spec, sort_keys=True) + f"|v{VERSION_TRADUCTOR}"
+    return hashlib.sha1(texto.encode()).hexdigest()[:12]
 
 
 def traducir(spec, perfil=None, ref=None, titulo=None, id_estrategia=None):
