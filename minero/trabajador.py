@@ -248,6 +248,14 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
         bib = paso_biblioteca(c, conf_b, log=log)
     except Exception as e:
         log(f"biblioteca: error {e}")
+    if modo == "nocturno" and bib and bib.get("al_papel"):
+        # las candidatas que acaban de entrar quedan con su expectativa, su evidencia y sus cuentas de fondeo hoy mismo
+        papel = paso_papel(c, conf, log)
+        try:
+            from .prop.nocturno import paso_prop
+            paso_prop(c, conf, log)
+        except Exception as e:
+            log(f"prop: error {e}")
     if modo == "nocturno":
         try:
             from .cartera import paso_cartera
