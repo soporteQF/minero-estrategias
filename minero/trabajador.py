@@ -248,7 +248,8 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
         bib = paso_biblioteca(c, conf_b, log=log)
     except Exception as e:
         log(f"biblioteca: error {e}")
-    if modo == "nocturno" and bib and bib.get("al_papel"):
+    nuevas_sin_evidencia = any(not e["evidencia"] for e in reg.activas(c))
+    if modo == "nocturno" and ((bib and bib.get("al_papel")) or nuevas_sin_evidencia):
         # las candidatas que acaban de entrar quedan con su expectativa, su evidencia y sus cuentas de fondeo hoy mismo
         papel = paso_papel(c, conf, log)
         try:
