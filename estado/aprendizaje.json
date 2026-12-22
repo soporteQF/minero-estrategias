@@ -1,32 +1,32 @@
 {
  "bloques": {
-  "_cond_precio": 0.40490989279142325,
-  "_cond_osc": 0.21161192895431635,
-  "_cond_estructura": 0.20914423153852307,
-  "_cond_estadistica": 0.17433394671573724
+  "_cond_precio": 0.42813436563436563,
+  "_cond_osc": 0.21235014985014988,
+  "_cond_estructura": 0.18462787212787213,
+  "_cond_estadistica": 0.17488761238761238
  },
  "niveles": [
   1.0,
   1.0,
   1.0,
   1.0,
-  0.987588028169014,
+  0.86125,
   1.0,
-  0.987588028169014,
-  1.0,
-  1.0,
+  0.86125,
   1.0,
   1.0,
-  1.014486921529175,
+  1.0,
+  1.0,
+  1.0632142857142857,
   1.0
  ],
  "info_bloques": [
   {
    "bloque": "precio contra un nivel",
    "clave": "_cond_precio",
-   "peso": 0.405,
+   "peso": 0.428,
    "base": 0.45,
-   "nota": 0.04,
+   "nota": 0.17,
    "evidencia": 1.8,
    "estrategias": 3
   },
@@ -42,16 +42,16 @@
   {
    "bloque": "estructura del día",
    "clave": "_cond_estructura",
-   "peso": 0.209,
+   "peso": 0.185,
    "base": 0.2,
-   "nota": -0.03,
+   "nota": -0.37,
    "evidencia": 0.8,
    "estrategias": 2
   },
   {
    "bloque": "rango del día y niveles previos",
    "clave": "_cond_estadistica",
-   "peso": 0.174,
+   "peso": 0.175,
    "base": 0.15,
    "nota": 0.0,
    "evidencia": 0,
@@ -89,8 +89,8 @@
   },
   {
    "nivel": "pdc",
-   "peso": 0.988,
-   "nota": -0.03,
+   "peso": 0.861,
+   "nota": -0.37,
    "evidencia": 0.8,
    "estrategias": 2
   },
@@ -103,8 +103,8 @@
   },
   {
    "nivel": "rth_open",
-   "peso": 0.988,
-   "nota": -0.03,
+   "peso": 0.861,
+   "nota": -0.37,
    "evidencia": 0.8,
    "estrategias": 2
   },
@@ -138,8 +138,8 @@
   },
   {
    "nivel": "noise_up",
-   "peso": 1.014,
-   "nota": 0.04,
+   "peso": 1.063,
+   "nota": 0.17,
    "evidencia": 1.4,
    "estrategias": 2
   },
@@ -155,7 +155,7 @@
   {
    "nombre": "ruptura_gap_ruido_M15",
    "estado": "incubando",
-   "nota": -0.12,
+   "nota": -0.91,
    "peso": 0.4,
    "bloques": [
     "estructura del día",
@@ -165,7 +165,7 @@
   {
    "nombre": "tendencia_tras_gap_M30",
    "estado": "incubando",
-   "nota": 0.05,
+   "nota": 0.17,
    "peso": 0.4,
    "bloques": [
     "estructura del día",
@@ -174,8 +174,8 @@
   },
   {
    "nombre": "zona_de_ruido_A",
-   "estado": "viva",
-   "nota": 0.1,
+   "estado": "confirmada",
+   "nota": 0.6,
    "peso": 1.0,
    "bloques": [
     "precio contra un nivel"
@@ -183,5 +183,5 @@
   }
  ],
  "exploracion": 0.25,
- "calculado": "2026-12-22 20:43:43"
+ "calculado": "2026-12-22 21:11:26"
 }

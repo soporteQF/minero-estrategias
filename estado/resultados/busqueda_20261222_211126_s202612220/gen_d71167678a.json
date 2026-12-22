@@ -1,0 +1,58 @@
+{
+ "simbolo": "ES",
+ "tf": "M15",
+ "sesion": {
+  "inicio": "10:00",
+  "ultima_entrada": "10:15",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "pdh"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "pdh"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "donch_hi",
+   "n": 3
+  },
+  "atr": 0.29,
+  "validez": 2
+ },
+ "stop": {
+  "atr": 1.7
+ },
+ "max_ops_dia": 1,
+ "salida_larga": {
+  "xb": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "vwap"
+   }
+  ]
+ },
+ "nombre": "gen_d71167678a"
+}

@@ -431,3 +431,73 @@
 [2026-12-22 20:49:16]   cartera fondeada: gen_b834892497, gen_e463d7b7b4, ruptura_gap_ruido_M15 en ftmo_2step_50k
 [2026-12-22 20:49:18] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1222 KB) en 2 s
 [2026-12-22 20:49:18] == fin del ciclo ==
+[2026-12-22 21:09:47] == ciclo del trabajador (nocturno) ==
+[2026-12-22 21:09:52] datos NQ: +22365 barras, hasta 2026-12-22 15:59:00
+[2026-12-22 21:09:54] datos ES: +9504 barras, hasta 2026-12-22 15:59:00
+[2026-12-22 21:09:57] datos YM: +9370 barras, hasta 2026-12-22 15:59:00
+[2026-12-22 21:09:57]   BTC: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 21:10:07]   BTC: 4.906.759 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 21:10:07] datos BTC: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 21:10:07]   ETH: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-22 21:10:17]   ETH: 4.906.758 velas de 1 minuto. 2017-08-17 a 2026-12-21 18:59
+[2026-12-22 21:10:17] datos ETH: +0 barras, hasta 2026-12-21 18:59:00
+[2026-12-22 21:10:19]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 21:10:32]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 21:10:32] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 21:10:35]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 21:10:48]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 21:10:48] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 21:10:51]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-22 21:11:03]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-22 21:11:03] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-22 21:11:09]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 51 sesiones en papel: acumulado -1018 USD (esperado 668, malo -641); caída -1557 (límite -1142)
+[2026-12-22 21:11:10]   zona_de_ruido_A: viva -> confirmada. se comporta como su historial con 48 operaciones: etapa 3, lista para 1 micro o evaluación barata. incubación superada: 51 sesiones en papel: acumulado 4054 USD (esperado 1211, malo -1376); caída -1148 (límite -2390)
+[2026-12-22 21:11:11] reglas de fondeo
+[2026-12-22 21:11:26]   prop gen_e463d7b7b4: 10 cuentas en 14 s
+[2026-12-22 21:11:26] prop: 1 estrategias recalculadas
+[2026-12-22 21:11:26] búsqueda nocturna
+[2026-12-22 21:11:26]   mercado de esta búsqueda: ES
+[2026-12-22 21:11:26]   aprendizaje: precio contra un nivel 43 %, osciladores 21 %, estructura del día 18 %, rango del día y niveles previos 18 % (exploración 25 %)
+[2026-12-22 21:13:17]   5 aprobadas nuevas en la biblioteca
+[2026-12-22 21:13:18]   NUEVA en incubación: gen_68e258765c (correlación máx. 0.42)
+[2026-12-22 21:13:18]   NUEVA en incubación: gen_44351388a3 (correlación máx. 0.46)
+[2026-12-22 21:13:18]   gen_d71167678a aprobada pero se parece a una activa (correlación 1.00); no entra
+[2026-12-22 21:13:18]   gen_e463d7b7b4 aprobada pero se parece a una activa (correlación 1.00); no entra
+[2026-12-22 21:13:18]   NUEVA en incubación: gen_ff8e8f18c4 (correlación máx. 0.50)
+[2026-12-22 21:13:18]   gen_71ada7a440 aprobada pero se parece a una activa (correlación 0.96); no entra
+[2026-12-22 21:13:18] afinar
+[2026-12-22 21:13:19] Afinando ruptura_gap_ruido_M15: 8065 ensayos previos; esta tanda: 2000
+[2026-12-22 21:13:19]   gen 5: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 0 s
+[2026-12-22 21:13:19]   gen 10: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 1 s
+[2026-12-22 21:13:19]   gen 15: 0 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 1 s
+[2026-12-22 21:13:59]   gen 20: 527 ensayos nuevos, mejor puntaje en 2017-2021 7.010 (PF 4.254), 40 s
+[2026-12-22 21:14:41]   gen 25: 1176 ensayos nuevos, mejor puntaje en 2017-2021 7.010 (PF 4.254), 83 s
+[2026-12-22 21:15:36]   gen 30: 2025 ensayos nuevos, mejor puntaje en 2017-2021 7.010 (PF 4.254), 137 s
+[2026-12-22 21:15:38]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-22 21:15:40]   la original: meseta 1.53 en 2022-2023, vecinas rentables 100 %
+[2026-12-22 21:16:12]   candidata d8bed932d6: meseta 3.12, vecinas rentables 100 %, examen 16/16
+[2026-12-22 21:16:15]   FINAL d8bed932d6: zona de ruido 1,15× con 37 días (antes 1,15× y 24); entra 0,2 ATR más allá del borde; entradas de 09:45 a 12:00; stop a 2,6 ATR; trailing desde 2,9 ATR a 2,3 ATR
+[2026-12-22 21:16:15]   Sharpe deflactado con 11890 ensayos: 0.628 | PBO del lote: 0.4714285714285714
+[2026-12-22 21:16:15] Tanda lista: 2025 ensayos nuevos (10090 en total) en 177 s
+[2026-12-22 21:16:15] biblioteca
+[2026-12-22 21:16:20]   biblioteca gen_68e258765c: puntuada en 4 s
+[2026-12-22 21:16:25]   biblioteca gen_44351388a3: puntuada en 5 s
+[2026-12-22 21:16:31]   biblioteca gen_d71167678a: puntuada en 5 s
+[2026-12-22 21:16:37]   biblioteca gen_ff8e8f18c4: puntuada en 6 s
+[2026-12-22 21:16:42]   biblioteca gen_71ada7a440: puntuada en 6 s
+[2026-12-22 21:16:46] biblioteca: 81 estrategias en 13 familias
+[2026-12-22 21:16:47] biblioteca: 81 estrategias, 0 nuevas hoy, 5 puntuadas, 0 al papel
+[2026-12-22 21:16:47]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 51 sesiones en papel: acumulado -1018 USD (esperado 668, malo -641); caída -1557 (límite -1142)
+[2026-12-22 21:17:00]   prop gen_68e258765c: 10 cuentas en 12 s
+[2026-12-22 21:17:14]   prop gen_44351388a3: 10 cuentas en 14 s
+[2026-12-22 21:17:31]   prop gen_ff8e8f18c4: 10 cuentas en 16 s
+[2026-12-22 21:17:31] prop: 3 estrategias recalculadas
+[2026-12-22 21:17:31] carteras
+[2026-12-22 21:17:31]   cartera capital propio: gen_7c9cb6aeed, zona_de_ruido_A, gen_b834892497, gen_68e258765c
+[2026-12-22 21:18:09]   cartera evaluacion: gen_b834892497, zona_de_ruido_A, gen_ff8e8f18c4 en ftmo_2step_50k
+[2026-12-22 21:18:47]   cartera fondeada: gen_b834892497, gen_ff8e8f18c4, gen_44351388a3 en ftmo_2step_50k
+[2026-12-22 21:18:47]   cartera real: 48 operaciones en papel, etapa 2
+[2026-12-22 21:18:47]   cartera evaluacion: 48 operaciones en papel, etapa 2
+[2026-12-22 21:18:47]   cartera fondeada: 0 operaciones en papel, etapa 2
+[2026-12-22 21:18:49] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1443 KB) en 2 s
+[2026-12-22 21:18:49] == fin del ciclo ==

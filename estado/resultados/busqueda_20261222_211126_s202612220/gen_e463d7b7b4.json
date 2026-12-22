@@ -1,0 +1,48 @@
+{
+ "simbolo": "ES",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "10:30",
+  "ultima_entrada": "11:30",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "pdh"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "donch_hi",
+   "n": 3
+  },
+  "atr": 0.25,
+  "validez": 2
+ },
+ "stop": {
+  "atr": 2.17
+ },
+ "max_ops_dia": 2,
+ "salida_larga": {
+  "xb": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "vwap"
+   }
+  ]
+ },
+ "nombre": "gen_e463d7b7b4"
+}

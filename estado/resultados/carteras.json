@@ -1,107 +1,130 @@
 {
- "calculado": "2026-12-22 20:48:19",
- "confirmadas": 0,
- "candidatas": 10,
+ "calculado": "2026-12-22 21:17:31",
+ "confirmadas": 1,
+ "candidatas": 12,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
    "uso": "real",
    "estrategias": [
-    "ruptura_gap_ruido_M15",
-    "tendencia_tras_gap_M30",
+    "gen_7c9cb6aeed",
     "zona_de_ruido_A",
-    "gen_e463d7b7b4"
+    "gen_b834892497",
+    "gen_68e258765c"
    ],
    "entreno": {
-    "sharpe": 2.22,
-    "anual": 13362.0,
-    "dd": -3890.0
+    "sharpe": 2.14,
+    "anual": 13414.0,
+    "dd": -3314.0
    },
    "ciego": {
-    "sharpe": 1.7,
-    "anual": 9582.0,
-    "dd": -3209.0
+    "sharpe": 1.6,
+    "anual": 8992.0,
+    "dd": -3691.0
    },
-   "capital_para_1_micro": 23469,
+   "capital_para_1_micro": 22942,
    "sola": [
     {
-     "nombre": "ruptura_gap_ruido_M15",
+     "nombre": "gen_7c9cb6aeed",
      "entreno": {
-      "sharpe": 1.89,
-      "anual": 3355.0,
-      "dd": -1784.0
+      "sharpe": 1.61,
+      "anual": 3781.0,
+      "dd": -1806.0
      },
      "ciego": {
-      "sharpe": 0.88,
-      "anual": 1356.0,
-      "dd": -1941.0
-     }
-    },
-    {
-     "nombre": "tendencia_tras_gap_M30",
-     "entreno": {
-      "sharpe": 1.6,
-      "anual": 2527.0,
-      "dd": -1538.0
-     },
-     "ciego": {
-      "sharpe": 1.62,
-      "anual": 2159.0,
-      "dd": -986.0
+      "sharpe": 1.22,
+      "anual": 2187.0,
+      "dd": -2054.0
      }
     },
     {
      "nombre": "zona_de_ruido_A",
      "entreno": {
-      "sharpe": 1.57,
-      "anual": 6276.0,
-      "dd": -2785.0
+      "sharpe": 1.58,
+      "anual": 6318.0,
+      "dd": -2784.0
      },
      "ciego": {
       "sharpe": 1.26,
-      "anual": 5546.0,
-      "dd": -2715.0
+      "anual": 5567.0,
+      "dd": -2716.0
      }
     },
     {
-     "nombre": "gen_e463d7b7b4",
+     "nombre": "gen_b834892497",
      "entreno": {
-      "sharpe": 1.07,
-      "anual": 1205.0,
-      "dd": -893.0
+      "sharpe": 1.58,
+      "anual": 2238.0,
+      "dd": -1241.0
      },
      "ciego": {
-      "sharpe": 0.92,
-      "anual": 522.0,
-      "dd": -462.0
+      "sharpe": 0.91,
+      "anual": 1027.0,
+      "dd": -970.0
+     }
+    },
+    {
+     "nombre": "gen_68e258765c",
+     "entreno": {
+      "sharpe": 0.84,
+      "anual": 1077.0,
+      "dd": -1143.0
+     },
+     "ciego": {
+      "sharpe": 0.34,
+      "anual": 211.0,
+      "dd": -1011.0
      }
     }
    ],
-   "correlacion_max": 0.45
+   "correlacion_max": 0.48,
+   "consistencia": {
+    "prueba": "consistencia",
+    "ops": 48,
+    "sesiones": 51,
+    "min_ops": 30,
+    "decision": null,
+    "etapa": 2,
+    "etapa_txt": "Papel",
+    "mu_esperado": 45.7,
+    "ops_por_sesion": 1.46,
+    "sesiones_para_etapa3": 30,
+    "z": 1.32,
+    "p_consistencia": 0.9065,
+    "p_positiva": 1.0,
+    "alfa": 0.01667,
+    "mu_papel": 101.0,
+    "rinde_pct": 221.0,
+    "sin_papel": [
+     "gen_7c9cb6aeed",
+     "gen_b834892497",
+     "gen_68e258765c"
+    ]
+   }
   },
   {
    "uso": "evaluacion",
    "estrategias": [
     "gen_b834892497",
     "zona_de_ruido_A",
-    "ruptura_gap_ruido_M15"
+    "gen_ff8e8f18c4"
    ],
    "regla": "ftmo_2step_50k",
-   "firma": "FTMO FTMO Challenge 2-Step 50K (CFD)",
+   "firma": "FTMO Challenge 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
      "micros": 6,
-     "stop_dia": 1000,
+     "stop_dia": 1750,
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 56.7,
-     "ses": 24.0
+     "pasa_pct": 46.3,
+     "ses": 21.0
     },
-    "pasa_pct": 36.5,
+    "pasa_pct": 32.3,
     "ses": 29.0,
-    "quema_pct": 63.5,
-    "puntaje": 25.2
+    "quema_pct": 67.7,
+    "puntaje": 22.3
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -121,29 +144,51 @@
      "puntaje": 7.7
     }
    },
-   "correlacion_max": 0.47
+   "correlacion_max": 0.26,
+   "consistencia": {
+    "prueba": "consistencia",
+    "ops": 48,
+    "sesiones": 51,
+    "min_ops": 30,
+    "decision": null,
+    "etapa": 2,
+    "etapa_txt": "Papel",
+    "mu_esperado": 36.4,
+    "ops_por_sesion": 1.33,
+    "sesiones_para_etapa3": 30,
+    "z": 1.33,
+    "p_consistencia": 0.9077,
+    "p_positiva": 1.0,
+    "alfa": 0.01667,
+    "mu_papel": 91.7,
+    "rinde_pct": 252.0,
+    "sin_papel": [
+     "gen_b834892497",
+     "gen_ff8e8f18c4"
+    ]
+   }
   },
   {
    "uso": "fondeada",
    "estrategias": [
     "gen_b834892497",
-    "gen_e463d7b7b4",
-    "ruptura_gap_ruido_M15"
+    "gen_ff8e8f18c4",
+    "gen_44351388a3"
    ],
    "regla": "ftmo_2step_50k",
-   "firma": "FTMO FTMO Challenge 2-Step 50K (CFD)",
+   "firma": "FTMO Challenge 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
-     "micros": 3,
+     "micros": 5,
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 15775.0,
-    "cobrado": 9069.0,
-    "cobra_pct": 95.7,
-    "retiros": 8.88,
-    "quema_pct": 48.0,
-    "puntaje": 9069.0
+    "entreno_cobrado": 16376.0,
+    "cobrado": 9311.0,
+    "cobra_pct": 93.8,
+    "retiros": 7.79,
+    "quema_pct": 52.0,
+    "puntaje": 9311.0
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -153,15 +198,38 @@
       "stop_dia": 0,
       "meta_dia": 0
      },
-     "entreno_cobrado": 10502.0,
-     "cobrado": 6082.0,
+     "entreno_cobrado": 10510.0,
+     "cobrado": 6094.0,
      "cobra_pct": 91.7,
      "retiros": 6.19,
-     "quema_pct": 57.8,
-     "puntaje": 6082.0
+     "quema_pct": 58.0,
+     "puntaje": 6094.0
     }
    },
-   "correlacion_max": 0.47
+   "correlacion_max": 0.34,
+   "consistencia": {
+    "prueba": "consistencia",
+    "ops": 0,
+    "sesiones": 0,
+    "min_ops": 30,
+    "decision": null,
+    "etapa": 2,
+    "etapa_txt": "Papel",
+    "mu_esperado": 15.8,
+    "ops_por_sesion": 0.64,
+    "sesiones_para_etapa3": 47,
+    "z": 0.0,
+    "p_consistencia": 0.5,
+    "p_positiva": 1.0,
+    "alfa": 0.01667,
+    "mu_papel": null,
+    "rinde_pct": null,
+    "sin_papel": [
+     "gen_b834892497",
+     "gen_ff8e8f18c4",
+     "gen_44351388a3"
+    ]
+   }
   }
  ]
 }
