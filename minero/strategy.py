@@ -35,6 +35,8 @@ ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "don
           "rev_up": "rev_dn", "rev_dn": "rev_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
 OSC_0 = {"roc", "body"}          # centrados en 0: el espejo de x es -x
+# probabilidades y porcentajes: el espejo cambia el indicador (máximo <-> mínimo) pero no la comparación
+SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr"}
 
 
 def hm(s):
@@ -59,6 +61,10 @@ def espejo(c):
         if isinstance(c.get("nivel"), str) and c["nivel"] in ESPEJO:   # rev_up sobre pdh -> rev_dn sobre pdl
             c["nivel"] = ESPEJO[c["nivel"]]
         return c
+    for op in ("gt", "lt", "xa", "xb"):
+        if op in c and isinstance(c[op][0], dict) and c[op][0].get("i") in SIN_SENTIDO and "v" in c[op][1]:
+            c[op] = [espejo(c[op][0]), c[op][1]]
+            return c
     for op_a, op_b in (("gt", "lt"), ("xa", "xb")):
         for a, b in ((op_a, op_b), (op_b, op_a)):
             if a in c:
