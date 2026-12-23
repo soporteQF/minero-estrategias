@@ -61,14 +61,14 @@
     "min_ops_confirmar": 30,
     "min_ops_retirar": 10,
     "alfa": 0.05,
-    "nota": "Consistencia con el historial fuera de muestra (2022 en adelante): 30 operaciones mínimas, rota si p < 1 %, alerta si p < 5 %, confirmada (lista para 1 micro o evaluación barata) si además la probabilidad de ventaja positiva supera 1 - 5 %/candidatas; escalar tamaño con 90 operaciones rindiendo al menos la mitad de lo esperado.",
+    "nota": "Consistencia con el historial fuera de muestra (2022 en adelante): 30 operaciones mínimas, rota si p < 1 %, alerta si p < 5 %, confirmada (lista para 1 micro o evaluación barata) si además la probabilidad de ventaja positiva supera liston_etapa3 y el papel solo acompaña (p_papel_min); escalar tamaño con 90 operaciones rindiendo al menos la mitad de lo esperado.",
     "p_rota": 0.01,
     "p_alerta": 0.05,
     "recorte_consistencia": 1.0,
     "previo_sesiones_max": 60,
     "p_papel_min": 0.9,
-    "liston_etapa3": null,
-    "nota_previo": "El historial 2022+ ya se usó para elegir: como previo pesa a lo sumo 'previo_sesiones_max' sesiones. Confirmar pide además que el papel solo tenga media positiva con probabilidad 'p_papel_min'. 'liston_etapa3' vacío = 1 - alfa/candidatas (el mismo de siempre); la etapa 4 siempre usa ese listón."
+    "liston_etapa3": 0.95,
+    "nota_previo": "El historial 2022+ ya se usó para elegir: como previo pesa a lo sumo 'previo_sesiones_max' sesiones. Confirmar pide además que el papel solo tenga media positiva con probabilidad 'p_papel_min'. 'liston_etapa3' es la seguridad pedida para la etapa 3 (1 micro): 95 % por decisión de Miguel el 2026-12-23; vacío = 1 - alfa/candidatas. La etapa 4 (escalar) siempre usa el listón estricto 1 - alfa/candidatas."
   },
   "max_activas": 25,
   "prop": {
