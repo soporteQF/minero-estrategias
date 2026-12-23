@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       simular:
-        description: "Prueba del vigilante: actuar como si arrancara por este horario (ej. 13 8 * * *)"
+        description: "Prueba en seco del vigilante: solo dice qué haría si arrancara por este horario (ej. 13 8 * * *); no corre el ciclo"
         type: string
         default: ""
 
@@ -52,7 +52,7 @@ jobs:
       GIT_COMMITTER_NAME: minero-bot
       GIT_COMMITTER_EMAIL: minero-bot@users.noreply.github.com
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main     # lo último de main: si esta ejecución esperó en la cola, ve lo que dejó la anterior
 
@@ -65,9 +65,11 @@ jobs:
         run: python3 scripts/vigilante.py
 
       # Candado de escritor único: tu PC o una sesión manual pueden estar escribiendo estado/ (ver scripts/candado.py)
+      # con 'simular' es una prueba en seco: el vigilante dice qué haría y no se corre nada (antes corría un
+      # ciclo real que quedaba marcado como respaldo)
       - name: Tomar el candado del estado
         id: candado
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig.outputs.correr == 'true' && inputs.simular == ''
         run: python3 scripts/candado.py tomar --dueno "$DUENO" --esperar 40
 
       - name: Vigilante otra vez (con main al día)
@@ -83,7 +85,7 @@ jobs:
         if: steps.vig2.outputs.correr == 'false'
         run: python3 scripts/candado.py soltar --dueno "$DUENO"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         if: steps.vig2.outputs.correr == 'true'
         with:
           python-version: "3.12"
@@ -96,19 +98,25 @@ jobs:
 
       - name: Recuperar datos crudos guardados
         if: steps.vig2.outputs.correr == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ github.workspace }}/.minero_datos/raw
           key: datos-crudos-v1
 
+      - name: Día para la caché
+        id: dia
+        if: steps.vig2.outputs.correr == 'true'
+        run: echo "dia=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
+      # una entrada de caché por día (antes una por corrida, que se acumulaban hasta el límite)
       - name: Recuperar velas de cripto y forex
         if: steps.vig2.outputs.correr == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ${{ github.workspace }}/.minero_datos/raw/binance
             ${{ github.workspace }}/.minero_datos/raw/histdata
-          key: cripto-forex-${{ github.run_id }}
+          key: cripto-forex-${{ steps.dia.outputs.dia }}
           restore-keys: cripto-forex-
 
       - name: Descargar datos crudos (solo la primera vez)
