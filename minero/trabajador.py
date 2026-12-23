@@ -150,7 +150,11 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     semilla = int(time.strftime("%Y%m%d")) * 10 + (1 if modo == "mediodia" else 0)
     p = b.get("mediodia", p) if modo == "mediodia" else p
     res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
-                                     b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]))
+                                     b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]),
+                                     pruebas_previas=reg.pruebas_acumuladas(c))
+    # se suman ya: si después algo falla, estas pruebas igual se hicieron (y el ciego ya se miró)
+    reg.sumar_pruebas(c, res["evaluadas"], res["examinadas"])
+    log(f"  pruebas acumuladas: {reg.pruebas_acumuladas(c)}; el periodo ciego se consultó {reg.consultas_ciego(c)} veces en total")
     hasta = ultimo_tday()
     perfil = profiles.cargar(conf["perfil"])
     dias = sesiones("NQ", 20170101, hasta)

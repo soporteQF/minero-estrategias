@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS eventos (
 CREATE TABLE IF NOT EXISTS corridas (
   id INTEGER PRIMARY KEY AUTOINCREMENT, inicio TEXT, fin TEXT, resumen TEXT
 );
+CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT);
 """
 
 
@@ -103,3 +104,46 @@ def guardar_papel(c, eid, dias):
 
 def papel(c, eid):
     return [dict(r) for r in c.execute("SELECT tday, pnl, ops FROM papel WHERE estrategia_id=? ORDER BY tday", (eid,))]
+
+
+# ---------------------------------------------------------------- pruebas acumuladas (para el Sharpe deflactado)
+def _meta(c, clave, defecto=None):
+    r = c.execute("SELECT valor FROM meta WHERE clave=?", (clave,)).fetchone()
+    return r[0] if r else defecto
+
+
+def _poner_meta(c, clave, valor):
+    c.execute("INSERT OR REPLACE INTO meta (clave, valor) VALUES (?, ?)", (clave, str(valor)))
+    c.commit()
+
+
+def pruebas_acumuladas(c):
+    """Estrategias evaluadas por todas las búsquedas desde el principio. El Sharpe deflactado tiene que
+    contar todas: dos búsquedas por día sobre los mismos datos son una sola búsqueda muy grande.
+    La primera vez se siembra con los resumen.json de las búsquedas que ya están en estado/resultados."""
+    v = _meta(c, "pruebas")
+    if v is None:
+        from .config import RESULTS_DIR
+        total = 0; consultas = 0
+        for p in RESULTS_DIR.glob("busqueda_*/resumen.json"):
+            try:
+                r = json.loads(p.read_text(encoding="utf-8"))
+                total += int(r.get("evaluadas") or 0); consultas += int(r.get("examinadas") or 0)
+            except Exception:
+                continue
+        _poner_meta(c, "pruebas", total)
+        if _meta(c, "consultas_ciego") is None:
+            _poner_meta(c, "consultas_ciego", consultas)
+        return total
+    return int(v)
+
+
+def consultas_ciego(c):
+    """Cuántas veces se miró el periodo ciego (2024+) para aprobar una candidata, en todas las búsquedas."""
+    pruebas_acumuladas(c)
+    return int(_meta(c, "consultas_ciego", 0))
+
+
+def sumar_pruebas(c, evaluadas, consultas=0):
+    _poner_meta(c, "pruebas", pruebas_acumuladas(c) + int(evaluadas))
+    _poner_meta(c, "consultas_ciego", consultas_ciego(c) + int(consultas))

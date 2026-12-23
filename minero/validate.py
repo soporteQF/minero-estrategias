@@ -453,6 +453,12 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
           round(rb.get("ventaja_base_min", 10) * escala_usd(sym), 2))
         sh_io = sti["sharpe"]
         R["sharpe_deflactado"] = round(sharpe_deflactado(sh_io, len(dias_io), n_pruebas, periodos=sesiones_anio(dias_io)), 3)
+        R["pruebas_contadas"] = int(n_pruebas)
+        # con 'dsr_min' en el perfil el Sharpe deflactado (con todas las pruebas acumuladas) es obligatorio;
+        # sin él solo se informa
+        dsr_min = rb.get("dsr_min")
+        c("Sharpe deflactado (todas las búsquedas)", R["sharpe_deflactado"], dsr_min if dsr_min is not None else 0.95,
+          informativa=dsr_min is None)
     robusto = all(x["pasa"] for x in chk if not x.get("informativa"))
     R["robusta"] = robusto and embudo_ok and not rapido
     cg = R["CIEGO"]

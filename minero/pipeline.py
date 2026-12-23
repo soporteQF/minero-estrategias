@@ -21,7 +21,9 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 
 def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla=1, procesos=4,
-           max_examen=25, sym="NQ", inicial=None, tfs=("M5", "M15", "M30"), carpeta=None):
+           max_examen=25, sym="NQ", inicial=None, tfs=("M5", "M15", "M30"), carpeta=None, pruebas_previas=0):
+    """pruebas_previas: estrategias evaluadas por las búsquedas anteriores (registro.pruebas_acumuladas).
+    El Sharpe deflactado de cada candidata cuenta las de esta búsqueda más todas las anteriores."""
     p = profiles.cargar(perfil)
     carpeta = Path(carpeta or RESULTS_DIR / f"busqueda_{time.strftime('%Y%m%d_%H%M%S')}_s{semilla}")
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -33,8 +35,9 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
                          sym=sym, perfil=p, objetivo=p["filtros"]["is"], procesos=procesos, inicial=inicial,
                          log=log, tfs=tfs)
     n_pruebas = len(vistos)
+    n_total = int(pruebas_previas) + n_pruebas
     cand = sorted([v for v in vistos.values() if v[0] > 0], key=lambda x: -x[0])
-    log(f"Evaluadas {n_pruebas}; con puntaje positivo en IS: {len(cand)}")
+    log(f"Evaluadas {n_pruebas} ({n_total} contando las búsquedas anteriores); con puntaje positivo en IS: {len(cand)}")
     # PBO del lote: ¿el mejor en una mitad de los datos sigue arriba en la otra?
     top = cand[:60]
     if len(top) >= 4:
@@ -52,13 +55,13 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
         if examinadas >= max_examen:
             break
         s = dict(s); s["nombre"] = f"gen_{huella(s)}"
-        R, _ = validar(s, perfil, n_pruebas=n_pruebas, rapido=True)
+        R, _ = validar(s, perfil, n_pruebas=n_total, rapido=True)
         if not R["embudo_basico"]:
             filas.append(dict(nombre=s["nombre"], puntaje=round(sc, 3), etapa="IS/OOS", **{f"is_{k}": R["IS"].get(k) for k in ("pf", "ops", "neto")},
                               **{f"oos_{k}": R["OOS"].get(k) for k in ("pf", "neto")}))
             continue
         examinadas += 1
-        R, _ = validar(s, perfil, n_pruebas=n_pruebas)
+        R, _ = validar(s, perfil, n_pruebas=n_total)
         log(resumen(R))
         fila = dict(nombre=s["nombre"], puntaje=round(sc, 3), etapa="examen", robusta=R["robusta"], aprobada=R["aprobada"],
                     complejidad=complejidad(s), **{f"is_{k}": R["IS"].get(k) for k in ("pf", "ops", "neto", "dd", "sharpe")},
@@ -71,7 +74,7 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
             (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False), encoding="utf-8")
             aprobadas.append((s, R))
     pd.DataFrame(filas).to_csv(carpeta / "embudo.csv", index=False)
-    resumen_run = dict(perfil=perfil, simbolo=sym, evaluadas=n_pruebas, positivas_is=len(cand), examinadas=examinadas,
+    resumen_run = dict(perfil=perfil, simbolo=sym, evaluadas=n_pruebas, pruebas_acumuladas=n_total, positivas_is=len(cand), examinadas=examinadas,
                        robustas=sum(1 for f in filas if f.get("robusta")), aprobadas=len(aprobadas), pbo=prob,
                        nombres_aprobadas=[s["nombre"] for s, _ in aprobadas])
     (carpeta / "resumen.json").write_text(json.dumps(resumen_run, indent=1, default=str), encoding="utf-8")

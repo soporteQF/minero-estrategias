@@ -217,7 +217,7 @@ def _validacion(c, e, spec):
         except Exception:
             pass
     from .validate import validar
-    R, _ = validar(spec, e["perfil"], n_pruebas=1)
+    R, _ = validar(spec, e["perfil"], n_pruebas=max(1, reg.pruebas_acumuladas(c)))
     c.execute("UPDATE estrategias SET validacion=? WHERE id=?", (json.dumps(R, default=float), e["id"]))
     c.commit()
     return R
