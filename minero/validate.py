@@ -121,7 +121,9 @@ def escala_usd(sym):
     try:
         nq = float(m1("NQ")["c"].values[-1]) * SPECS["NQ"]["pv"]
         return float(sp["nocional"]) / nq if nq > 0 else 1.0
-    except Exception:
+    except Exception as e:   # sin NQ no se puede escalar: se usa 1 y se avisa (antes en silencio)
+        from .avisos import aviso
+        aviso("escala_usd", e)
         return 1.0
 
 

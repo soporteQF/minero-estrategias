@@ -17,7 +17,10 @@ from .metrics import diario_en, pbo
 from .strategy import backtest
 from . import profiles
 
-warnings.filterwarnings("ignore", category=RuntimeWarning)
+# solo los avisos numéricos esperables (medias de listas vacías, divisiones por cero en métricas); antes se
+# silenciaba cualquier RuntimeWarning
+warnings.filterwarnings("ignore", category=RuntimeWarning,
+                        message=r".*(invalid value|divide by zero|Mean of empty slice|Degrees of freedom|overflow).*")
 
 
 def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla=1, procesos=4,

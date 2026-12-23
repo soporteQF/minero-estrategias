@@ -380,6 +380,9 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
                     sc = evaluar(pobl[i])
                     mejor = pobl[i][int(np.argmax(sc))]
                     pobl[(i + 1) % islas][r.randrange(poblacion)] = copy.deepcopy(mejor)
+            errores = [v[1]["error"] for v in vistos.values() if "error" in v[1]]
+            if errores:   # antes se tragaban: una estrategia rota solo recibía -1e9
+                log(f"  {len(errores)} estrategias no se pudieron simular (ejemplo: {errores[0]})")
             top = sorted(vistos.values(), key=lambda x: -x[0])[:3]
             log(f"gen {g + 1}/{generaciones}: evaluadas {len(vistos)}, mejor puntaje {top[0][0]:.2f} "
                 f"(PF {top[0][1].get('pf')}, ops {top[0][1].get('ops')}), {time.time() - t0:.0f} s")

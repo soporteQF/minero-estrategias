@@ -492,8 +492,8 @@ def exportar(c=None, log=print):
         out["config"] = cfg()
         # de la IA el panel solo muestra si está activa: no se exportan url, modelo ni el nombre de la variable de la clave
         out["config"]["ia"] = {"proveedor": (out["config"].get("ia") or {}).get("proveedor", "ninguno")}
-    except Exception:
-        pass
+    except Exception as ex:
+        log(f"panel: la configuración no se pudo exportar ({ex})")
     # precio actual de NQ para el encabezado
     try:
         df = m1("NQ")
@@ -502,8 +502,8 @@ def exportar(c=None, log=print):
         out["mercado"] = dict(sym="NQ", ts=str(ult["ts"]), precio=float(ult["raw_c"] if "raw_c" in df else ult["c"]),
                               cambio=float(dia["c"].iloc[-1] / dia["o"].iloc[0] - 1) * 100,
                               intradia=[round(float(x), 2) for x in dia["c"].values[::15]])
-    except Exception:
-        pass
+    except Exception as ex:
+        log(f"panel: el precio de NQ no se pudo exportar ({ex})")
 
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(_limpio(out), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -363,7 +363,10 @@ def actualizar(sym, log=print):
     marca = ESTADO_DIR / "datos" / "mercados.json"   # hasta dónde llegaba cada mercado (se guarda en el repo)
     try:
         hasta_antes = json.loads(marca.read_text(encoding="utf-8")).get(sym)
-    except Exception:
+    except FileNotFoundError:
+        hasta_antes = None
+    except Exception as e:
+        log(f"  {sym}: no se pudo leer {marca.name} ({e})")
         hasta_antes = None
     f = _fuente(sym)
     error = None
@@ -389,8 +392,8 @@ def actualizar(sym, log=print):
         todo[sym] = m["hasta"]
         marca.parent.mkdir(parents=True, exist_ok=True)
         archivos.texto(marca, json.dumps(todo, indent=1))
-    except Exception:
-        pass
+    except Exception as e:
+        log(f"  {sym}: no se pudo guardar {marca.name} ({e})")
     return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0, error=error)
 
 
