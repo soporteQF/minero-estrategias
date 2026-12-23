@@ -429,7 +429,7 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         sk = mc_saltar(tr_io, dias_io); R["mc_saltar"] = sk
         c("MC saltar 10% de operaciones: PF p5", sk["pf_p5"], rb["saltar_pf_p5_min"])
         R["mc_dias"] = mc_dias(diario(tr_io, dias_io))
-        p2 = dict(perfil); p2["slip_ticks"] = perfil.get("slip_ticks", 1) * 2; p2["comision"] = perfil.get("comision", 1.5) * 1.5
+        p2 = dict(perfil); p2["slip_ticks"] = perfil.get("slip_ticks", 1) * 2; p2["comision"] = perfil.get("comision", 1.5) * 2   # dobles de verdad (antes x1,5)
         st2 = stats(recorte(backtest(s, perfil=p2), a, b), dias_io); R["costos_x2"] = st2
         c("Costos dobles: PF", st2["pf"], rb["costos_x2_pf_min"])
         mm = {}
