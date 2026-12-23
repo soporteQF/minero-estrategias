@@ -136,7 +136,7 @@ def descargar_dukascopy(sym, log=print, desde=date(2017, 1, 1)):
 
     fallos = []
     # presupuesto de tiempo: lo que no alcance se baja en la próxima corrida (lo bajado queda guardado)
-    limite = time.time() + 60 * float(os.environ.get("MINERO_MIN_DUKAS", "0") or 1e9)
+    limite = time.time() + 60 * float(os.environ.get("MINERO_MIN_DUKAS") or 1e9)   # sin la variable: sin límite
     sin_tiempo = []
 
     def uno(t):
