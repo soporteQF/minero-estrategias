@@ -79,7 +79,9 @@ export default function Resumen({ datos, colores, abrir }) {
   const papelTot = papelCart[papelCart.length - 1] || 0;
   const evaluadas = datos.busquedas.reduce((s, b) => s + (b.evaluadas || 0), 0);
   const aprobadas = datos.busquedas.reduce((s, b) => s + (b.aprobadas || 0), 0);
-  const papelDesde = Math.min(...activas.map((s) => s.alta));
+  // sin activas Math.min() da Infinity y la fecha salía "NaN": se usa la última fecha (C15)
+  const altas = activas.map((s) => s.alta).filter((x) => x != null);
+  const papelDesde = altas.length ? Math.min(...altas) : datos.fechas[datos.fechas.length - 1];
   const fin = datos.fechas[datos.fechas.length - 1];
   const nf = datos.fechas.length;
 

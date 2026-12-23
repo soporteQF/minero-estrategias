@@ -36,6 +36,23 @@ function proximoCiclo(ahora) {
   return op.sort((a, b) => a.ms - b.ms)[0];
 }
 
+// El reloj vive solo aquí: antes useAhora(30000) en App volvía a dibujar toda la vista cada 30 s (C16)
+function ProximaCorrida({ generado }) {
+  const ahora = useAhora(30000);
+  const prox = proximoCiclo(ahora);
+  const falta = prox.ms;
+  const hh = Math.floor(falta / 3600000), mm = Math.floor((falta % 3600000) / 60000);
+  return (
+    <div className="pastilla" title={`Próxima corrida ${prox.t}. Datos exportados ${fechaHora(generado.replace("T", " ").slice(0, 16))} UTC (${hace(generado)})`}>
+      <span className="punto up" />
+      <span>
+        Próxima corrida en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
+      </span>
+      <span className="dim pastilla-hace">· {hace(generado)}</span>
+    </div>
+  );
+}
+
 function Logo() {
   return (
     <div className="logo">
@@ -66,7 +83,6 @@ function Logo() {
 export default function App({ datos }) {
   const [vista, setVista] = useState(() => (location.hash.slice(1).split("/")[0] || "resumen"));
   const [elegida, setElegida] = useState(() => location.hash.split("/")[1] || datos.estrategias[0]?.nombre);
-  const ahora = useAhora(30000);
 
   useEffect(() => {
     const h = vista === "estrategias" ? `#estrategias/${elegida}` : `#${vista}`;
@@ -85,9 +101,6 @@ export default function App({ datos }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const prox = proximoCiclo(ahora);
-  const falta = prox.ms;
-  const hh = Math.floor(falta / 3600000), mm = Math.floor((falta % 3600000) / 60000);
   const mk = datos.mercado;
   const alertas = datos.estrategias.filter((s) => s.diagnostico === "alerta").length;
 
@@ -137,13 +150,7 @@ export default function App({ datos }) {
                 </div>
               </div>
             )}
-            <div className="pastilla" title={`Próxima corrida ${prox.t}. Datos exportados ${fechaHora(datos.generado.replace("T", " ").slice(0, 16))} UTC (${hace(datos.generado)})`}>
-              <span className="punto up" />
-              <span>
-                Próxima corrida en <b className="num">{hh} h {String(mm).padStart(2, "0")} min</b>
-              </span>
-              <span className="dim pastilla-hace">· {hace(datos.generado)}</span>
-            </div>
+            <ProximaCorrida generado={datos.generado} />
           </div>
         </header>
 
