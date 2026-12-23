@@ -8,7 +8,7 @@
     "robustez": {"mc_precios_pf_med_min": 1.10, "mc_precios_pf1_pct_min": 80, "costos_x2_pf_min": 1.05,
                  "multimercado_pf_med_min": 1.00, "vecinos_pos_pct_min": 70, "wf_pf_min": 1.05,
                  "saltar_pf_p5_min": 1.00, "ventaja_base_min": 10,
-                 "tf_vecinas_pf_min": 1.05, "tf_vecinas_pct_min": 50},
+                 "tf_vecinas_pf_min": 1.05, "tf_vecinas_pct_min": 50, "dsr_min": 0.95},
     "ciego":    {"pf_min": 1.05, "neto_min": 0}
   }
 }
