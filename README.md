@@ -104,7 +104,11 @@ Trabajador nocturno, eligiendo el modo.
 3. Doble clic en `scripts\windows\instalar.bat` (descarga unos 800 MB de datos la primera vez).
 4. Para correr: `scripts\windows\correr_trabajador.bat --semanal`. Usa todos los núcleos que pongas en
    `minero.json` -> `busqueda` -> `procesos`.
-5. No lo corras justo a la hora del flujo de GitHub (20:30 a 21:30 NY) para que no choquen al guardar.
+5. Antes de correr toma el **candado del estado** (`scripts/candado.py`): si GitHub u otra corrida está
+   escribiendo `estado/`, no corre. Al terminar sube sin pisar a nadie; si aun así hubiera un conflicto en
+   `estado/`, no sube nada a main y deja lo de esa corrida en una rama `estado-sin-subir/...`.
+   Cualquier corrida a mano (también una sesión de Claude) debe usar el mismo candado:
+   `python scripts/candado.py tomar`, correr, y `python scripts/candado.py guardar --mensaje "..."`.
 6. Opcional, para programarlo: Programador de tareas de Windows -> Crear tarea básica -> Diaria -> Iniciar un
    programa -> `correr_trabajador.bat`.
 

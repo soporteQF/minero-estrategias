@@ -45,6 +45,12 @@ jobs:
     env:
       MINERO_DATA: ${{ github.workspace }}/.minero_datos
       MINERO_PROCESOS: "2"
+      PYTHONUTF8: "1"
+      DUENO: actions ${{ github.run_id }}
+      GIT_AUTHOR_NAME: minero-bot
+      GIT_AUTHOR_EMAIL: minero-bot@users.noreply.github.com
+      GIT_COMMITTER_NAME: minero-bot
+      GIT_COMMITTER_EMAIL: minero-bot@users.noreply.github.com
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,25 +64,44 @@ jobs:
           MODO_MANUAL: ${{ inputs.modo }}
         run: python3 scripts/vigilante.py
 
-      - uses: actions/setup-python@v5
+      # Candado de escritor único: tu PC o una sesión manual pueden estar escribiendo estado/ (ver scripts/candado.py)
+      - name: Tomar el candado del estado
+        id: candado
         if: steps.vig.outputs.correr == 'true'
+        run: python3 scripts/candado.py tomar --dueno "$DUENO" --esperar 40
+
+      - name: Vigilante otra vez (con main al día)
+        id: vig2
+        if: steps.candado.outcome == 'success'
+        env:
+          EVENTO: ${{ inputs.simular != '' && 'schedule' || github.event_name }}
+          HORARIO: ${{ inputs.simular || github.event.schedule }}
+          MODO_MANUAL: ${{ inputs.modo }}
+        run: python3 scripts/vigilante.py
+
+      - name: Soltar el candado (otra corrida ya hizo esta ventana)
+        if: steps.vig2.outputs.correr == 'false'
+        run: python3 scripts/candado.py soltar --dueno "$DUENO"
+
+      - uses: actions/setup-python@v5
+        if: steps.vig2.outputs.correr == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Instalar dependencias
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
         run: pip install -r requirements.txt yfinance
 
       - name: Recuperar datos crudos guardados
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.minero_datos/raw
           key: datos-crudos-v1
 
       - name: Recuperar velas de cripto y forex
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -86,29 +111,39 @@ jobs:
           restore-keys: cripto-forex-
 
       - name: Descargar datos crudos (solo la primera vez)
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
         run: python -m minero.data.descargar
 
       - name: Armar las series de 1 minuto
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
         run: python -m minero.data.build NQ ES YM
 
       - name: Ciclo del trabajador
-        if: steps.vig.outputs.correr == 'true'
+        if: steps.vig2.outputs.correr == 'true'
+        env:
+          MODO: ${{ steps.vig2.outputs.modo }}
+          ORIGEN: ${{ steps.vig2.outputs.origen }}
+          SEMANAL: ${{ inputs.semanal }}
+          SIN_BUSQUEDA: ${{ inputs.sin_busqueda }}
         run: |
-          ARGS="--modo ${{ steps.vig.outputs.modo }} --origen ${{ steps.vig.outputs.origen }}"
-          if [ "${{ inputs.semanal }}" = "true" ]; then ARGS="$ARGS --semanal"; fi
-          if [ "${{ inputs.sin_busqueda }}" = "true" ]; then ARGS="$ARGS --sin-busqueda"; fi
+          ARGS="--modo $MODO --origen $ORIGEN"
+          if [ "$SEMANAL" = "true" ]; then ARGS="$ARGS --semanal"; fi
+          if [ "$SIN_BUSQUEDA" = "true" ]; then ARGS="$ARGS --sin-busqueda"; fi
           python -m minero.trabajador $ARGS
 
+      # Sin "-X theirs": si main trae cambios en estado/ que chocan, no se sube nada a main
+      # (lo de esta corrida queda en una rama estado-sin-subir/...) y el paso falla.
       - name: Guardar el estado en el repo
-        if: steps.vig.outputs.correr == 'true'
+        id: guardar
+        if: steps.vig2.outputs.correr == 'true'
+        env:
+          MODO: ${{ steps.vig2.outputs.modo }}
+          ORIGEN: ${{ steps.vig2.outputs.origen }}
         run: |
-          git config user.name "minero-bot"
-          git config user.email "minero-bot@users.noreply.github.com"
-          git add estado
-          if [ "${{ steps.vig.outputs.modo }}" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
-          if [ "${{ steps.vig.outputs.origen }}" = "respaldo" ]; then M="$M (respaldo)"; fi
-          git commit -m "Trabajador: $M del $(date -u +%Y-%m-%d)" || exit 0
-          git pull --rebase -X theirs origin main
-          git push
+          if [ "$MODO" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
+          if [ "$ORIGEN" = "respaldo" ]; then M="$M (respaldo)"; fi
+          python3 scripts/candado.py guardar --dueno "$DUENO" --mensaje "Trabajador: $M del $(date -u +%Y-%m-%d)"
+
+      - name: Soltar el candado si algo falló
+        if: always() && steps.candado.outcome == 'success' && steps.vig2.outputs.correr == 'true' && steps.guardar.outcome != 'success'
+        run: python3 scripts/candado.py soltar --dueno "$DUENO"
