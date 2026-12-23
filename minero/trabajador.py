@@ -58,57 +58,70 @@ def dar_alta(c, spec, origen, perfil_nombre, desde, validacion=None):
     return reg.alta(c, spec, origen, perfil_nombre, desde, validacion=validacion, banda=b, huella=huella(spec))
 
 
-def paso_papel(c, conf, log):
+def paso_papel(c, conf, log, errores=None):
     """Papel de cada candidata y su etapa. La pregunta no es si gana desde cero, sino si se sigue comportando
     como la parte de su historial que no usó para crearse (ver papel.consistencia):
     incubando (menos de 30 operaciones), viva (30 o más, todavía sin consistencia suficiente), confirmada
     (consistente: lista para 1 micro o evaluación barata, o para escalar) o retirada (rota, o peor que el 1 %
     de los caminos simulados en acumulado o caída)."""
-    from .papel import seguir, diagnostico, expectativa, consistencia, texto_consistencia
     pc = conf["papel"]
     act = reg.activas(c)
     n_cand = max(len(act), 5)   # el listón sube con las que corren a la vez (mínimo 5)
     filas = []
     for e in act:
-        spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
-        dias, _ = seguir(spec, perfil, e["alta_tday"])
-        reg.guardar_papel(c, e["id"], dias)
-        b = json.loads(e["banda"])
-        if "mu_fuera" not in (b.get("esperado") or {}):   # lo que prometía la historia antes del alta (una vez)
-            b["esperado"] = expectativa(spec, perfil, e["alta_tday"])
-            c.execute("UPDATE estrategias SET banda=? WHERE id=?", (json.dumps(b), e["id"])); c.commit()
-        sq = consistencia(dias, b["esperado"], n_cand, pc)
-        nuevo, txt = diagnostico(dias, b, pc["min_sesiones_retiro"], pc["sesiones_para_viva"])
-        sq["banda"] = nuevo or "normal"
-        if nuevo == "alerta" and sq.get("decision") == "confirmar":   # la caída manda: no sube de etapa en alerta
-            sq["decision"] = None; sq["etapa"] = 2; sq["etapa_txt"] = "Papel"
-        reg.guardar_evidencia(c, e["id"], sq)
-        txt_sq = texto_consistencia(sq)
-        estado = e["estado"]
-        destino = None
-        minimo = pc.get("min_ops_confirmar", 30)
-        if nuevo == "retirada":
-            destino, motivo = "retirada", txt
-        elif sq["decision"] == "retirar":
-            destino, motivo = "retirada", txt_sq + ". " + txt
-        elif sq["decision"] == "confirmar":
-            destino, motivo = "confirmada", txt_sq + ". " + txt
-        elif estado == "confirmada":
-            destino, motivo = "viva", "deja de ser consistente con su historial: " + txt_sq + ". " + txt
-        elif estado == "incubando" and sq["ops"] >= minimo:
-            destino, motivo = "viva", f"{sq['ops']} operaciones en papel, todavía sin consistencia suficiente. " + txt_sq
-        elif estado == "viva" and sq["ops"] < minimo:
-            destino, motivo = "incubando", f"vuelve a incubando: hacen falta {minimo} operaciones en papel. " + txt_sq
-        if nuevo == "alerta":
-            log(f"  {e['nombre']}: {txt}")
-        if destino and destino != estado:
-            reg.cambiar_estado(c, e["id"], destino, motivo)
-            log(f"  {e['nombre']}: {estado} -> {destino}. {motivo}")
-            estado = destino
-        acum = sum(p for _, p, _ in dias)
-        filas.append(dict(nombre=e["nombre"], estado=estado, sesiones=len(dias), ops=sq["ops"],
-                          acumulado=round(acum), detalle=txt + " | " + txt_sq))
+        # una estrategia con un problema (datos de su mercado, spec rota) no tumba el papel de las demás
+        try:
+            fila = _papel_una(c, e, pc, n_cand, log)
+        except Exception as ex:
+            c.rollback()
+            log(f"  {e['nombre']}: error en el papel, se salta esta noche ({type(ex).__name__}: {ex})")
+            if errores is not None:
+                errores.append(f"papel {e['nombre']}: {ex}")
+            continue
+        filas.append(fila)
     return filas
+
+
+def _papel_una(c, e, pc, n_cand, log):
+    from .papel import seguir, diagnostico, expectativa, consistencia, texto_consistencia
+    spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
+    dias, _ = seguir(spec, perfil, e["alta_tday"])
+    reg.guardar_papel(c, e["id"], dias)
+    b = json.loads(e["banda"])
+    if "mu_fuera" not in (b.get("esperado") or {}):   # lo que prometía la historia antes del alta (una vez)
+        b["esperado"] = expectativa(spec, perfil, e["alta_tday"])
+        c.execute("UPDATE estrategias SET banda=? WHERE id=?", (json.dumps(b), e["id"])); c.commit()
+    sq = consistencia(dias, b["esperado"], n_cand, pc)
+    nuevo, txt = diagnostico(dias, b, pc["min_sesiones_retiro"], pc["sesiones_para_viva"])
+    sq["banda"] = nuevo or "normal"
+    if nuevo == "alerta" and sq.get("decision") == "confirmar":   # la caída manda: no sube de etapa en alerta
+        sq["decision"] = None; sq["etapa"] = 2; sq["etapa_txt"] = "Papel"
+    reg.guardar_evidencia(c, e["id"], sq)
+    txt_sq = texto_consistencia(sq)
+    estado = e["estado"]
+    destino = None
+    minimo = pc.get("min_ops_confirmar", 30)
+    if nuevo == "retirada":
+        destino, motivo = "retirada", txt
+    elif sq["decision"] == "retirar":
+        destino, motivo = "retirada", txt_sq + ". " + txt
+    elif sq["decision"] == "confirmar":
+        destino, motivo = "confirmada", txt_sq + ". " + txt
+    elif estado == "confirmada":
+        destino, motivo = "viva", "deja de ser consistente con su historial: " + txt_sq + ". " + txt
+    elif estado == "incubando" and sq["ops"] >= minimo:
+        destino, motivo = "viva", f"{sq['ops']} operaciones en papel, todavía sin consistencia suficiente. " + txt_sq
+    elif estado == "viva" and sq["ops"] < minimo:
+        destino, motivo = "incubando", f"vuelve a incubando: hacen falta {minimo} operaciones en papel. " + txt_sq
+    if nuevo == "alerta":
+        log(f"  {e['nombre']}: {txt}")
+    if destino and destino != estado:
+        reg.cambiar_estado(c, e["id"], destino, motivo)
+        log(f"  {e['nombre']}: {estado} -> {destino}. {motivo}")
+        estado = destino
+    acum = sum(p for _, p, _ in dias)
+    return dict(nombre=e["nombre"], estado=estado, sesiones=len(dias), ops=sq["ops"],
+                acumulado=round(acum), detalle=txt + " | " + txt_sq)
 
 
 def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
@@ -201,7 +214,8 @@ def marcar_ultima(modo, origen):
     """Guarda cuándo terminó la última corrida de cada modo. El vigilante del workflow lo lee para no
     lanzar una corrida de respaldo si esa ventana ya corrió (programada, de respaldo o a mano)."""
     import datetime as _dt
-    ruta = Path(__file__).resolve().parent.parent / "estado" / "ultimas.json"
+    from .config import ESTADO_DIR
+    ruta = ESTADO_DIR / "ultimas.json"
     try:
         u = json.loads(ruta.read_text(encoding="utf-8"))
     except Exception:
@@ -240,8 +254,9 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         except Exception as e:
             log(f"datos {sym}: error {e}")
     papel = []
+    errores = []   # lo que falló en esta corrida (sin tumbarla); queda en el resumen y en el registro
     if modo == "nocturno":
-        papel = paso_papel(c, conf, log)
+        papel = paso_papel(c, conf, log, errores)
         try:
             from .prop.nocturno import paso_prop
             log("reglas de fondeo")
@@ -252,7 +267,13 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
     if not sin_busqueda:
         semanal = modo == "nocturno" and (forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"])
         log(f"búsqueda {'semanal' if semanal else ('de mediodía' if modo == 'mediodia' else 'nocturna')}")
-        busq = paso_busqueda(c, conf, log, semanal, modo)
+        try:
+            busq = paso_busqueda(c, conf, log, semanal, modo)
+        except Exception as e:
+            # sin esto, un fallo en la búsqueda se llevaba también el resumen, la marca de la corrida y el panel
+            c.rollback()
+            log(f"búsqueda: error, se sigue con el resto del ciclo ({type(e).__name__}: {e})")
+            errores.append(f"búsqueda: {e}")
     afin = None
     if not sin_busqueda and conf.get("afinar", {}).get("activo"):
         try:
@@ -272,7 +293,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
     nuevas_sin_evidencia = any(not e["evidencia"] for e in reg.activas(c))
     if modo == "nocturno" and ((bib and bib.get("al_papel")) or nuevas_sin_evidencia):
         # las candidatas que acaban de entrar quedan con su expectativa, su evidencia y sus cuentas de fondeo hoy mismo
-        papel = paso_papel(c, conf, log)
+        papel = paso_papel(c, conf, log, errores)
         try:
             from .prop.nocturno import paso_prop
             paso_prop(c, conf, log)

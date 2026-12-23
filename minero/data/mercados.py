@@ -325,12 +325,18 @@ def actualizar(sym, log=print):
     except Exception:
         hasta_antes = None
     f = _fuente(sym)
-    if f == "binance":
-        descargar_binance(sym, log)
-    elif f == "histdata":
-        descargar_histdata(sym, log)
-    else:
-        descargar_dukascopy(sym, log)
+    error = None
+    try:
+        if f == "binance":
+            descargar_binance(sym, log)
+        elif f == "histdata":
+            descargar_histdata(sym, log)
+        else:
+            descargar_dukascopy(sym, log)
+    except Exception as e:
+        # si la fuente se cae, el almacén se arma igual con lo ya bajado (la caché guarda raw/, no store/)
+        error = f"{type(e).__name__}: {e}"
+        log(f"  {sym}: la descarga falló ({error}); se arma con lo ya bajado")
     m = construir(sym, log)
     if hasta_antes:
         d = pd.read_parquet(STORE_DIR / f"{sym}_M1.parquet", columns=["ts"])
@@ -344,7 +350,7 @@ def actualizar(sym, log=print):
         marca.write_text(json.dumps(todo, indent=1), encoding="utf-8")
     except Exception:
         pass
-    return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0)
+    return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0, error=error)
 
 
 if __name__ == "__main__":
@@ -354,6 +360,8 @@ if __name__ == "__main__":
         try:
             r = actualizar(sym)
             print(sym, r, f"{time.time() - t0:.0f} s", flush=True)
+            if r.get("error"):
+                malos.append(sym)
         except Exception as e:
             malos.append(sym)
             print(f"{sym}: falló ({e})", flush=True)
