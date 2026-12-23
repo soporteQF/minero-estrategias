@@ -296,7 +296,13 @@ def ruta(nombre):
 
 def cargar_estado(nombre):
     p = ruta(nombre) / "estado.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except ValueError as e:
+        # un estado.json roto ya no tumba el afinado en cada corrida: se avisa y se sigue con la copia de git
+        raise RuntimeError(f"afinar: {p} está roto ({e}); restaurarlo con git checkout") from e
 
 
 def cargar_ensayos(nombre):
@@ -309,11 +315,12 @@ def cargar_ensayos(nombre):
 
 def guardar(nombre, estado, ensayos, guardar_max=6000):
     d = ruta(nombre); d.mkdir(parents=True, exist_ok=True)
-    (d / "estado.json").write_text(json.dumps(estado, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
+    from . import archivos
     filas = sorted(ensayos.items(), key=lambda kv: -kv[1][0])[:guardar_max]
     df = pd.DataFrame([dict(huella=h, puntaje=round(v[0], 4), genes=json.dumps(v[1]), st=json.dumps(v[2], default=float)) for h, v in filas])
-    with gzip.open(d / "ensayos.csv.gz", "wt") as f:
-        df.to_csv(f, index=False)
+    # los ensayos primero y el estado al final, cada uno de una vez (UTF-8): un corte a mitad no deja archivos rotos
+    archivos.binario(d / "ensayos.csv.gz", gzip.compress(df.to_csv(index=False).encode("utf-8"), mtime=0))
+    archivos.texto(d / "estado.json", json.dumps(estado, indent=1, ensure_ascii=False, default=float))
 
 
 def describir_genes(g, g0):

@@ -138,12 +138,13 @@ def actualizar(sym, fuentes, log=print):
             if r.get("error"):
                 fallos.append(f"{f}: {r['error']}")
     if cambios:
-        almacen.to_parquet(ruta, index=False)
+        from .. import archivos
+        archivos.parquet(almacen, ruta)
         meta_p = STORE_DIR / f"{sym}_meta.json"
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
         meta.setdefault("actualizaciones", []).extend(cambios)
         meta["hasta"] = str(almacen["ts"].max()); meta["filas"] = len(almacen)
-        meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+        archivos.texto(meta_p, json.dumps(meta, indent=1))
     error = "; ".join(fallos) if probadas and len(fallos) == probadas else None
     return dict(sym=sym, nuevas_barras=total, hasta=hasta, fuente=", ".join(usadas) or None, rolls=rolls,
                 error=error, fallos_fuentes=fallos)

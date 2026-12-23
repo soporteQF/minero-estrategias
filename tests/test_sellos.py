@@ -59,7 +59,7 @@ def test_actualizar_escribe_una_vez_con_varias_fuentes(monkeypatch, tmp_path):
     monkeypatch.setattr(pd.DataFrame, "to_parquet", lambda self, p, **k: (escrituras.append(str(p)), original(self, p, **k))[1])
     r = act.actualizar("NQ", ["github_nqdata", "yfinance"], log=lambda m: None)
     assert r["nuevas_barras"] == 6
-    assert sum(1 for p in escrituras if p.endswith("NQ_M1.parquet")) == 1
+    assert sum(1 for p in escrituras if "NQ_M1.parquet" in p) == 1
     assert len(pd.read_parquet(tmp_path / "NQ_M1.parquet")) == 11
 
 

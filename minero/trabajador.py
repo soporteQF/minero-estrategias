@@ -233,7 +233,8 @@ def marcar_ultima(modo, origen):
     except Exception:
         u = {}
     u[modo] = {"fin": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "origen": origen}
-    ruta.write_text(json.dumps(u, indent=1), encoding="utf-8")
+    from . import archivos
+    archivos.texto(ruta, json.dumps(u, indent=1))
 
 
 def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="programada"):

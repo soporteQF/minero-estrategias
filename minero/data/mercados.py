@@ -29,6 +29,7 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 from ..config import RAW_DIR, STORE_DIR, SPECS
+from .. import archivos
 from .build import _tday
 
 NY = "America/New_York"
@@ -85,7 +86,7 @@ def descargar_binance(sym, log=print):
         url, p = t
         b = _bajar(url)
         if b:
-            p.write_bytes(b)
+            archivos.binario(p, b)
             return 1
         return 0
     with ThreadPoolExecutor(8) as ex:
@@ -160,8 +161,7 @@ def descargar_dukascopy(sym, log=print, desde=date(2017, 1, 1)):
             # no se escribe nada: el día se vuelve a pedir en la próxima corrida
             fallos.append(str(e))
             return 0
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(b or b"")
+        archivos.binario(p, b or b"")
         return 1 if b else 0
     # Dukascopy corta si se le pide mucho a la vez: pocos hilos
     with ThreadPoolExecutor(int(os.environ.get("MINERO_HILOS_DUKAS", "4"))) as ex:
@@ -264,12 +264,12 @@ def descargar_histdata(sym, log=print, desde=2017):
                     continue
                 bm = _histdata_zip(SPECS[sym].get("par_histdata", sym), a, mm)
                 if bm:
-                    pm.write_bytes(bm); n += 1
+                    archivos.binario(pm, bm); n += 1
             continue
         if b is None:
             vacios.append(f"{a}-{m:02d}" if m else str(a))
             continue
-        p.write_bytes(b); n += 1
+        archivos.binario(p, b); n += 1
         time.sleep(1.0)
     log(f"  {sym}: {n} archivos nuevos de HistData" + (f" (sin archivo todavía: {', '.join(vacios)})" if vacios else ""))
     return n
@@ -388,7 +388,7 @@ def actualizar(sym, log=print):
         todo = json.loads(marca.read_text(encoding="utf-8")) if marca.exists() else {}
         todo[sym] = m["hasta"]
         marca.parent.mkdir(parents=True, exist_ok=True)
-        marca.write_text(json.dumps(todo, indent=1), encoding="utf-8")
+        archivos.texto(marca, json.dumps(todo, indent=1))
     except Exception:
         pass
     return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0, error=error)
