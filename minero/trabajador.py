@@ -178,7 +178,7 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
 
 
-def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno"):
+def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno", errores=None):
     hoy = time.strftime("%Y-%m-%d")
     L = [f"# Resumen del minero, {hoy}" + (" (corrida de mediodía)" if modo == "mediodia" else ""), ""]
     L.append("## Datos")
@@ -200,6 +200,8 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="no
             L.append(f"- Cambios: {'; '.join(f['cambios'])}")
     if bib:
         L += ["", "## Biblioteca", f"- {bib['total']} estrategias guardadas, {bib['nuevas']} nuevas hoy, {bib['puntuadas']} puntuadas por uso"]
+    if errores:
+        L += ["", "## Errores de esta corrida (no la detuvieron)"] + [f"- {x}" for x in errores]
     texto = "\n".join(L)
     ia = comentar(texto, conf.get("ia"))
     if ia:
@@ -241,20 +243,26 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
     log(f"== ciclo del trabajador ({modo}) ==")
     from .data.actualizar import actualizar
     datos = []
+    errores = []   # lo que falló en esta corrida (sin tumbarla); queda en el resumen y en el registro
+    datos_nq_ok = True
     from .config import clase_de
     from .data import mercados
     for sym in conf["datos"]["simbolos"]:
         try:
             if clase_de(sym) == "indices":
-                r = actualizar(sym, conf["datos"]["fuentes"])
+                r = actualizar(sym, conf["datos"]["fuentes"], log)
             else:
                 r = mercados.actualizar(sym, log)
             datos.append(r)
             log(f"datos {sym}: +{r['nuevas_barras']} barras, hasta {r['hasta']}")
+            if r.get("error"):
+                errores.append(f"datos {sym}: {r['error']}")
+                datos_nq_ok = datos_nq_ok and sym != "NQ"
         except Exception as e:
             log(f"datos {sym}: error {e}")
+            errores.append(f"datos {sym}: {e}")
+            datos_nq_ok = datos_nq_ok and sym != "NQ"
     papel = []
-    errores = []   # lo que falló en esta corrida (sin tumbarla); queda en el resumen y en el registro
     if modo == "nocturno":
         papel = paso_papel(c, conf, log, errores)
         try:
@@ -262,7 +270,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             log("reglas de fondeo")
             paso_prop(c, conf, log)
         except Exception as e:
-            log(f"prop: error {e}")
+            log(f"prop: error {e}"); errores.append(f"prop: {e}")
     busq = None
     if not sin_busqueda:
         semanal = modo == "nocturno" and (forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"])
@@ -281,7 +289,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             log("afinar")
             afin = paso_afinar(conf, log)
         except Exception as e:
-            log(f"afinar: error {e}")
+            log(f"afinar: error {e}"); errores.append(f"afinar: {e}")
     bib = None
     try:
         from .biblioteca import paso_biblioteca
@@ -289,7 +297,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         conf_b = conf if modo == "nocturno" else {**conf, "biblioteca": {**conf.get("biblioteca", {}), "llenar_papel": False}}
         bib = paso_biblioteca(c, conf_b, log=log)
     except Exception as e:
-        log(f"biblioteca: error {e}")
+        log(f"biblioteca: error {e}"); errores.append(f"biblioteca: {e}")
     nuevas_sin_evidencia = any(not e["evidencia"] for e in reg.activas(c))
     if modo == "nocturno" and ((bib and bib.get("al_papel")) or nuevas_sin_evidencia):
         # las candidatas que acaban de entrar quedan con su expectativa, su evidencia y sus cuentas de fondeo hoy mismo
@@ -298,26 +306,32 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             from .prop.nocturno import paso_prop
             paso_prop(c, conf, log)
         except Exception as e:
-            log(f"prop: error {e}")
+            log(f"prop: error {e}"); errores.append(f"prop: {e}")
     if modo == "nocturno":
         try:
             from .cartera import paso_cartera
             log("carteras")
             paso_cartera(c, conf, log)
         except Exception as e:
-            log(f"carteras: error {e}")
+            log(f"carteras: error {e}"); errores.append(f"carteras: {e}")
     if modo == "nocturno":
         try:
             from .pine import paso_pine
             log("pine script")
             paso_pine(c, conf, log)
         except Exception as e:
-            log(f"pine: error {e}")
-    texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo)
+            log(f"pine: error {e}"); errores.append(f"pine: {e}")
+    errores = list(dict.fromkeys(errores))   # el papel puede correr dos veces: sin repetidos
+    texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo, errores)
     c.execute("INSERT INTO corridas (inicio, fin, resumen, modo, origen) VALUES (?,?,?,?,?)",
               (inicio, reg.ahora(), texto, modo, origen))
     c.commit()
-    marcar_ultima(modo, origen)
+    if datos_nq_ok:
+        marcar_ultima(modo, origen)
+    else:
+        # sin datos nuevos de NQ (fallaron todas sus fuentes) la corrida no cuenta como hecha:
+        # el vigilante deja que la corrida de respaldo lo vuelva a intentar
+        log("NQ no trajo datos (fallaron sus fuentes): la corrida no se marca como hecha; el respaldo reintentará")
     try:
         from .panel import exportar
         exportar(c, log)

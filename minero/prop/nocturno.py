@@ -7,7 +7,7 @@ alguna regla (versión) o pasaron más de `recalcular_dias` días desde el últi
 import hashlib
 import json
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from ..config import RESULTS_DIR
 from . import reglas as R
 from .adaptar import historial_de, adaptar, dinero_real, informe_md
@@ -20,6 +20,8 @@ def _firma(spec, ids):
     t = json.dumps(dict(s={k: v for k, v in spec.items() if k not in ("nombre", "descripcion")}, r=vers), sort_keys=True)
     return hashlib.md5(t.encode()).hexdigest()[:12]
 
+
+MAX_FALLOS = 3   # intentos con errores antes de dejar sellado un cálculo incompleto
 
 # qué tipo de cuenta de fondeo sirve para cada clase de activo
 MERCADOS_POR_CLASE = {"indices": ("futuros", "cfd"), "forex": ("cfd",), "cripto": ("perpetuos",)}
@@ -36,25 +38,38 @@ def calcular(spec, nombre, conf, log=print, forzar=False):
     ids = reglas_aplicables(conf, spec.get("simbolo", "NQ"))
     firma = _firma(spec, ids)
     p = CARPETA / f"{nombre}_valor.json"
+    fallos_previos = 0
     if p.exists() and not forzar:
         try:
             v = json.loads(p.read_text(encoding="utf-8"))
             dias = (date.today() - date.fromisoformat(v.get("fecha", "2000-01-01"))).days
             if v.get("firma") == firma and dias < conf.get("recalcular_dias", 6):
                 return v, False
+            if v.get("firma_pendiente") == firma:
+                fallos_previos = int(v.get("fallos", 0))
         except Exception:
             pass
     t0 = time.time()
     h = historial_de(spec)
     res = []
+    errores = []
     for i in ids:
         try:
             res.append(adaptar(h, R.cargar(i), K=conf.get("caminos", 1500)))
         except Exception as e:
+            errores.append(i)
             log(f"  prop {nombre} / {i}: error {e}")
     real = dinero_real(h, conf.get("capital_real", 10000))
     v = dict(estrategia=f"{nombre}_valor", fecha=str(date.today()), firma=firma, cuentas=res, dinero_real=real,
-             calculado=datetime.utcnow().isoformat(timespec="seconds"))
+             calculado=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"))
+    if errores:
+        # con cuentas que fallaron no se sella la firma: se vuelve a calcular la próxima noche, hasta 3 veces
+        v["fallos"] = fallos_previos + 1
+        v["cuentas_con_error"] = errores
+        if v["fallos"] < MAX_FALLOS:
+            v["firma_pendiente"] = firma; v["firma"] = None
+        else:
+            log(f"  prop {nombre}: {len(errores)} cuentas siguen fallando tras {v['fallos']} intentos; se deja así hasta que cambie algo")
     CARPETA.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(v, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     (CARPETA / f"{nombre}_valor.md").write_text(informe_md(f"{nombre}_valor", res, real), encoding="utf-8")

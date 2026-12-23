@@ -37,9 +37,15 @@ SES_RAPIDO = 20     # una evaluación que tarda más de 20 sesiones (mediana) se
 QUEMA_MAX = 50      # en fondeada no se elige un manejo que queme más de la mitad de las cuentas
 
 
+MAX_FALLOS = 3      # intentos con errores antes de dejar de reintentar (hasta que cambie la estrategia o una regla)
+
+
 def conectar(c=None):
     c = c or reg.conectar()
     c.executescript(ESQUEMA)
+    if "fallos" not in {r[1] for r in c.execute("PRAGMA table_info(biblioteca)")}:
+        c.execute("ALTER TABLE biblioteca ADD COLUMN fallos INTEGER DEFAULT 0")
+        c.commit()
     return c
 
 
@@ -183,10 +189,12 @@ def puntuar(spec, conf, K=1000, log=print):
         firmas=[])
     usos["hermanos"] = hermanos(spec)
     ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"))
+    usos["firmas_con_error"] = []
     for i in ids:
         try:
             usos["firmas"].append(_por_firma(h, R.cargar(i), K))
         except Exception as ex:
+            usos["firmas_con_error"].append(i)
             log(f"  biblioteca {spec.get('nombre')} / {i}: error {ex}")
     fe = [f for f in usos["firmas"] if (f.get("evaluacion") or {}).get("puntaje") is not None]
     ff = [f for f in usos["firmas"] if (f.get("fondeada") or {}).get("puntaje") is not None]
@@ -259,27 +267,38 @@ def puntuar_pendientes(c, conf, limite=None, log=print):
     bc = conf.get("biblioteca", {})
     K = bc.get("caminos", 1000)
     limite = limite if limite is not None else bc.get("por_noche", 25)
-    filas = c.execute("SELECT huella, nombre, spec, firma_usos FROM biblioteca ORDER BY fecha").fetchall()
+    filas = c.execute("SELECT huella, nombre, spec, firma_usos, COALESCE(fallos, 0) FROM biblioteca ORDER BY fecha").fetchall()
     hechas = 0
-    for h, nombre, sp, firma in filas:
+    for h, nombre, sp, firma, fallos in filas:
         if hechas >= limite:
             break
         spec = json.loads(sp)
         ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"))
         f = _firma_usos(spec, ids, conf)
-        if firma == f:
+        if firma == f or firma == "fallo:" + f:
             continue
+        # contador de intentos fallidos para esta misma firma (si la firma cambió, empieza de cero)
+        previos = fallos if (firma or "").endswith(f) else 0
         t0 = time.time()
+        hechas += 1   # un intento fallido también gasta tiempo de la noche
         try:
             usos, _ = puntuar(spec, conf, K, log)
         except Exception as ex:
-            log(f"  biblioteca {nombre}: no se pudo puntuar ({ex})")
+            n = previos + 1
+            sello = ("fallo:" + f) if n >= MAX_FALLOS else ("pendiente:" + f)
+            c.execute("UPDATE biblioteca SET fallos=?, firma_usos=? WHERE huella=?", (n, sello, h)); c.commit()
+            log(f"  biblioteca {nombre}: no se pudo puntuar ({ex}); intento {n} de {MAX_FALLOS}")
             continue
-        c.execute("UPDATE biblioteca SET usos=?, firma_usos=?, calculado=? WHERE huella=?",
-                  (json.dumps(usos, default=float, ensure_ascii=False), f, reg.ahora(), h))
+        if usos.get("firmas_con_error") and previos + 1 < MAX_FALLOS:
+            # puntaje incompleto: se guarda, pero no se sella; se vuelve a intentar la próxima corrida
+            sello, n = "pendiente:" + f, previos + 1
+        else:
+            sello, n = f, 0
+        c.execute("UPDATE biblioteca SET usos=?, firma_usos=?, calculado=?, fallos=? WHERE huella=?",
+                  (json.dumps(usos, default=float, ensure_ascii=False), sello, reg.ahora(), n, h))
         c.commit()
-        hechas += 1
-        log(f"  biblioteca {nombre}: puntuada en {time.time() - t0:.0f} s")
+        log(f"  biblioteca {nombre}: puntuada en {time.time() - t0:.0f} s"
+            + (f" ({len(usos['firmas_con_error'])} firmas con error, se reintenta)" if sello != f else ""))
     agrupar(c, conf, log)
     return hechas
 

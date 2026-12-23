@@ -104,24 +104,32 @@ def _guardar_extra(sym, crudo):
     todo.to_parquet(p, index=False)
 
 
-def actualizar(sym, fuentes):
+def actualizar(sym, fuentes, log=print):
     """Agrega al almacén lo que haya de nuevo: primero lo ya guardado en estado/datos (para que un equipo
-    recién preparado se ponga al día), después cada fuente en orden."""
-    total = 0; usadas = []; rolls = 0; hasta = None
+    recién preparado se ponga al día), después cada fuente en orden. 'error' dice si fallaron TODAS las
+    fuentes externas que aplican a este símbolo (no es lo mismo que un día sin barras nuevas)."""
+    total = 0; usadas = []; rolls = 0; hasta = None; fallos = []; probadas = 0
     for f in ["extra"] + list(fuentes):
-        r = _agregar(sym, f)
+        r = _agregar(sym, f, log)
         total += r["nuevas_barras"]; rolls += r.get("rolls", 0); hasta = r["hasta"]
         if r["nuevas_barras"]:
             usadas.append(f)
-    return dict(sym=sym, nuevas_barras=total, hasta=hasta, fuente=", ".join(usadas) or None, rolls=rolls)
+        if r.get("aplica") and f != "extra":
+            probadas += 1
+            if r.get("error"):
+                fallos.append(f"{f}: {r['error']}")
+    error = "; ".join(fallos) if probadas and len(fallos) == probadas else None
+    return dict(sym=sym, nuevas_barras=total, hasta=hasta, fuente=", ".join(usadas) or None, rolls=rolls,
+                error=error, fallos_fuentes=fallos)
 
 
-def _agregar(sym, f):
+def _agregar(sym, f, log=print):
     ruta = STORE_DIR / f"{sym}_M1.parquet"
     s = pd.read_parquet(ruta)
     ultimo = s["ts"].max()
     nuevo = None
     usada = f
+    aplica = f == "extra" or (f == "github_nqdata" and sym == "NQ") or (f == "yfinance" and sym in YF) or f.startswith("csv:")
     try:
         if f == "extra":
             nuevo = _extra(sym)
@@ -132,14 +140,14 @@ def _agregar(sym, f):
         elif f.startswith("csv:"):
             nuevo = _desde_csv(sym, f[4:])
     except Exception as e:
-        print(f"  fuente {f} falló para {sym}: {e}")
-        nuevo = None
+        log(f"  fuente {f} falló para {sym}: {type(e).__name__}: {e}")
+        return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=None, aplica=aplica, error=f"{type(e).__name__}: {e}")
     if nuevo is None:
-        return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=None)
+        return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=None, aplica=aplica)
     nuevo = nuevo[nuevo["ts"] > ultimo].dropna(subset=["o", "h", "l", "c"])
     nuevo = nuevo.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
     if nuevo.empty:
-        return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=usada)
+        return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=usada, aplica=aplica)
     if f != "extra":
         _guardar_extra(sym, nuevo)
     nuevo = limpiar(nuevo, float(s["raw_c"].iloc[-1]))
@@ -187,4 +195,4 @@ def _agregar(sym, f):
                                                        barras=len(nuevo), hasta=str(nuevo["ts"].max()), rolls=rolls))
     meta["hasta"] = str(out["ts"].max()); meta["filas"] = len(out)
     meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    return dict(sym=sym, nuevas_barras=len(nuevo), hasta=str(nuevo["ts"].max()), fuente=usada, rolls=len(rolls))
+    return dict(sym=sym, nuevas_barras=len(nuevo), hasta=str(nuevo["ts"].max()), fuente=usada, rolls=len(rolls), aplica=aplica)
