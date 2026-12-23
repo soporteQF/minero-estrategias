@@ -460,6 +460,6 @@ if __name__ == "__main__":
     import sys
     import warnings
     warnings.filterwarnings("ignore")
-    s = json.loads(open(sys.argv[1]).read())
+    s = json.loads(open(sys.argv[1], encoding="utf-8").read())
     R, _ = validar(s, sys.argv[2] if len(sys.argv) > 2 else "dinero_real")
     print(resumen(R))

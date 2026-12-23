@@ -25,7 +25,7 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
     p = profiles.cargar(perfil)
     carpeta = Path(carpeta or RESULTS_DIR / f"busqueda_{time.strftime('%Y%m%d_%H%M%S')}_s{semilla}")
     carpeta.mkdir(parents=True, exist_ok=True)
-    log_f = open(carpeta / "log.txt", "a")
+    log_f = open(carpeta / "log.txt", "a", encoding="utf-8")
     def log(m):
         print(m, flush=True); log_f.write(m + "\n"); log_f.flush()
     log(f"Perfil {perfil}; islas {islas} x {poblacion}, {generaciones} generaciones, semilla {semilla}")
@@ -67,14 +67,14 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
                     sharpe_defl=R.get("sharpe_deflactado"))
         filas.append(fila)
         if R["aprobada"]:
-            (carpeta / f"{s['nombre']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
-            (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False))
+            (carpeta / f"{s['nombre']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False), encoding="utf-8")
+            (carpeta / f"{s['nombre']}_informe.json").write_text(json.dumps(R, indent=1, default=str, ensure_ascii=False), encoding="utf-8")
             aprobadas.append((s, R))
     pd.DataFrame(filas).to_csv(carpeta / "embudo.csv", index=False)
     resumen_run = dict(perfil=perfil, simbolo=sym, evaluadas=n_pruebas, positivas_is=len(cand), examinadas=examinadas,
                        robustas=sum(1 for f in filas if f.get("robusta")), aprobadas=len(aprobadas), pbo=prob,
                        nombres_aprobadas=[s["nombre"] for s, _ in aprobadas])
-    (carpeta / "resumen.json").write_text(json.dumps(resumen_run, indent=1, default=str))
+    (carpeta / "resumen.json").write_text(json.dumps(resumen_run, indent=1, default=str), encoding="utf-8")
     log(json.dumps(resumen_run, default=str))
     return resumen_run, aprobadas, carpeta
 

@@ -156,7 +156,7 @@ def main():
                     help="valor: más dinero por cuenta comprada; rapido: más dinero por sesión de evaluación (rotar cuentas)")
     ap.add_argument("--precio", nargs="*", default=[], help="precios que pagas, ej. lucid_flex_50k=95 (se usan si la regla no tiene uno verificado)")
     a = ap.parse_args()
-    est = json.loads(Path(a.estrategia).read_text())
+    est = json.loads(Path(a.estrategia).read_text(encoding="utf-8"))
     h = historial_de(est)
     precios = {k: float(v) for k, v in (x.split("=") for x in a.precio)}
     ids = a.reglas or [i for i in R.lista() if R.cargar(i)["mercado"] != "perpetuos"]
@@ -174,8 +174,8 @@ def main():
     nombre = est.get("nombre", Path(a.estrategia).stem)
     nombre = f"{nombre}_{a.objetivo}"
     (out / f"{nombre}.json").write_text(json.dumps(dict(estrategia=nombre, fecha=str(date.today()), cuentas=res, dinero_real=real),
-                                                   ensure_ascii=False, indent=1, default=float))
-    (out / f"{nombre}.md").write_text(informe_md(nombre, res, real))
+                                                   ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    (out / f"{nombre}.md").write_text(informe_md(nombre, res, real), encoding="utf-8")
     print(informe_md(nombre, res, real))
 
 

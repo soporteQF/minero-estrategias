@@ -91,10 +91,10 @@ def importar_todo(c, log=print):
             if not sp.exists():
                 continue
             try:
-                R = json.loads(p.read_text())
+                R = json.loads(p.read_text(encoding="utf-8"))
                 if not R.get("aprobada", True):
                     continue
-                n += agregar(c, json.loads(sp.read_text()), R, origen=f"búsqueda {d.name}")
+                n += agregar(c, json.loads(sp.read_text(encoding="utf-8")), R, origen=f"búsqueda {d.name}")
             except Exception as ex:
                 log(f"  biblioteca: no se pudo leer {p.name} ({ex})")
     log(f"biblioteca: {n} estrategias nuevas importadas")
@@ -376,7 +376,7 @@ def _informe(x):
         p = RESULTS_DIR / o.split(" ", 1)[1] / f"{x['nombre']}_informe.json"
         if p.exists():
             try:
-                R = json.loads(p.read_text())
+                R = json.loads(p.read_text(encoding="utf-8"))
                 return {k: R[k] for k in ("IS", "OOS", "CIEGO", "pruebas", "temporalidades", "embudo_basico", "robusta",
                                           "multimercado", "sharpe_deflactado", "mc_dias", "base_siempre", "walk_forward",
                                           "vecinos", "costos_x2", "mc_precios", "mc_saltar", "por_anio") if k in R}

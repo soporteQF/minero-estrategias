@@ -260,4 +260,4 @@ def backtest(s, simbolo=None, perfil=None, m1df=None):
 
 
 def cargar(path):
-    return json.loads(open(path).read())
+    return json.loads(open(path, encoding="utf-8").read())

@@ -311,7 +311,7 @@ def construir(sym, log=print):
     meta = dict(sym=sym, clase=clase, fuente=fuente,
                 filas=len(s), desde=str(s.ts.min()), hasta=str(s.ts.max()), sesiones=int(s.tday.nunique()),
                 actualizaciones=[dict(fecha=str(pd.Timestamp.now())[:19], hasta=str(s.ts.max()))])
-    (STORE_DIR / f"{sym}_meta.json").write_text(json.dumps(meta, indent=1))
+    (STORE_DIR / f"{sym}_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     log(f"  {sym}: {len(s):,} velas de 1 minuto, {meta['desde'][:10]} a {meta['hasta'][:16]}".replace(",", "."))
     return meta
 
@@ -321,7 +321,7 @@ def actualizar(sym, log=print):
     from ..config import ESTADO_DIR
     marca = ESTADO_DIR / "datos" / "mercados.json"   # hasta dónde llegaba cada mercado (se guarda en el repo)
     try:
-        hasta_antes = json.loads(marca.read_text()).get(sym)
+        hasta_antes = json.loads(marca.read_text(encoding="utf-8")).get(sym)
     except Exception:
         hasta_antes = None
     f = _fuente(sym)
@@ -338,10 +338,10 @@ def actualizar(sym, log=print):
     else:
         nuevas = m["filas"]
     try:
-        todo = json.loads(marca.read_text()) if marca.exists() else {}
+        todo = json.loads(marca.read_text(encoding="utf-8")) if marca.exists() else {}
         todo[sym] = m["hasta"]
         marca.parent.mkdir(parents=True, exist_ok=True)
-        marca.write_text(json.dumps(todo, indent=1))
+        marca.write_text(json.dumps(todo, indent=1), encoding="utf-8")
     except Exception:
         pass
     return dict(sym=sym, nuevas_barras=max(0, nuevas), hasta=m["hasta"], fuente=m["fuente"], rolls=0)

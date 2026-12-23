@@ -202,12 +202,12 @@ def paso_cartera(c, conf, log=print):
             cc["sesiones_para_etapa3"] = max(faltas) if cc.get("etapa", 0) < 3 else 0
             log(f"  cartera {k['uso']}: {k['consistencia']['ops']} operaciones en papel, etapa {k['consistencia']['etapa']}")
     ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
+    ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     return out
 
 
 def cargar():
     try:
-        return json.loads(ARCHIVO.read_text())
+        return json.loads(ARCHIVO.read_text(encoding="utf-8"))
     except Exception:
         return None

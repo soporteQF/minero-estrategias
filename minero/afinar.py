@@ -296,7 +296,7 @@ def ruta(nombre):
 
 def cargar_estado(nombre):
     p = ruta(nombre) / "estado.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def cargar_ensayos(nombre):
@@ -309,7 +309,7 @@ def cargar_ensayos(nombre):
 
 def guardar(nombre, estado, ensayos, guardar_max=6000):
     d = ruta(nombre); d.mkdir(parents=True, exist_ok=True)
-    (d / "estado.json").write_text(json.dumps(estado, indent=1, ensure_ascii=False, default=float))
+    (d / "estado.json").write_text(json.dumps(estado, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     filas = sorted(ensayos.items(), key=lambda kv: -kv[1][0])[:guardar_max]
     df = pd.DataFrame([dict(huella=h, puntaje=round(v[0], 4), genes=json.dumps(v[1]), st=json.dumps(v[2], default=float)) for h, v in filas])
     with gzip.open(d / "ensayos.csv.gz", "wt") as f:
@@ -361,7 +361,7 @@ def describir_genes(g, g0):
 def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_real", semilla=None, log=print,
           total_objetivo=30000, estable_corridas=3):
     t0 = time.time()
-    base = json.loads((RAIZ / "strategies" / f"{nombre_base}.json").read_text())
+    base = json.loads((RAIZ / "strategies" / f"{nombre_base}.json").read_text(encoding="utf-8"))
     perfil = profiles.cargar(perfil_nombre)
     g0 = genes_base(base)
     estado = cargar_estado(nombre_base) or dict(base=nombre_base, perfil=perfil_nombre, inicio=time.strftime("%Y-%m-%d %H:%M"),
@@ -597,14 +597,14 @@ if __name__ == "__main__":
     ap.add_argument("--estado", action="store_true")
     ap.add_argument("--solo-elegir", action="store_true", help="vuelve a elegir la final con los ensayos guardados, sin probar nuevos")
     x = ap.parse_args()
-    conf = json.loads((RAIZ / "minero.json").read_text())
+    conf = json.loads((RAIZ / "minero.json").read_text(encoding="utf-8"))
     if x.estado:
         for n in conf.get("afinar", {}).get("cola", []):
             e = cargar_estado(n)
             print(n, "->", "sin empezar" if not e else f"{e['estado']}, {e['ensayos_total']} ensayos, final {(e.get('final') or {}).get('huella')}")
     elif x.solo_elegir:
         n = x.estrategia or que_toca(conf)
-        base = json.loads((RAIZ / "strategies" / f"{n}.json").read_text())
+        base = json.loads((RAIZ / "strategies" / f"{n}.json").read_text(encoding="utf-8"))
         e = cargar_estado(n); ens = cargar_ensayos(n)
         p = profiles.cargar(conf["perfil"])
         e["final"] = elegir_final(n, base, genes_base(base), ens, e, p, conf["perfil"], x.procesos or 4, print, random.Random(1))

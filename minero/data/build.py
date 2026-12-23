@@ -166,7 +166,7 @@ def construir(sym: str):
     STORE_DIR.mkdir(parents=True, exist_ok=True)
     s.to_parquet(STORE_DIR / f"{sym}_M1.parquet", index=False)
     meta.update(filas=len(s), desde=str(s.ts.min()), hasta=str(s.ts.max()), sesiones=int(s.tday.nunique()))
-    (STORE_DIR / f"{sym}_meta.json").write_text(json.dumps(meta, indent=1))
+    (STORE_DIR / f"{sym}_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return meta
 
 

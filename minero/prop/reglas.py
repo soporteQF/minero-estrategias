@@ -17,7 +17,7 @@ def lista():
 
 
 def cargar(rid: str) -> dict:
-    r = json.loads((CARPETA / f"{rid}.json").read_text())
+    r = json.loads((CARPETA / f"{rid}.json").read_text(encoding="utf-8"))
     revisar(r)
     return r
 

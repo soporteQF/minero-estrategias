@@ -37,7 +37,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 def cfg():
     import os
-    c = json.loads((RAIZ / "minero.json").read_text())
+    c = json.loads((RAIZ / "minero.json").read_text(encoding="utf-8"))
     if os.environ.get("MINERO_PROCESOS"):
         c["busqueda"]["procesos"] = int(os.environ["MINERO_PROCESOS"])
     return c
@@ -192,8 +192,8 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="no
     if ia:
         texto += "\n\n## Comentario de la IA (opcional)\n\n" + ia
     carpeta = RESULTS_DIR / "diario"; carpeta.mkdir(parents=True, exist_ok=True)
-    (carpeta / f"{hoy}.md").write_text(texto)
-    (carpeta / "ULTIMO.md").write_text(texto)
+    (carpeta / f"{hoy}.md").write_text(texto, encoding="utf-8")
+    (carpeta / "ULTIMO.md").write_text(texto, encoding="utf-8")
     return texto
 
 
@@ -203,11 +203,11 @@ def marcar_ultima(modo, origen):
     import datetime as _dt
     ruta = Path(__file__).resolve().parent.parent / "estado" / "ultimas.json"
     try:
-        u = json.loads(ruta.read_text())
+        u = json.loads(ruta.read_text(encoding="utf-8"))
     except Exception:
         u = {}
     u[modo] = {"fin": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "origen": origen}
-    ruta.write_text(json.dumps(u, indent=1))
+    ruta.write_text(json.dumps(u, indent=1), encoding="utf-8")
 
 
 def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="programada"):
@@ -218,11 +218,11 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
     inicio = reg.ahora()
     log_p = RESULTS_DIR / "trabajador.log"; log_p.parent.mkdir(parents=True, exist_ok=True)
     if log_p.exists() and log_p.stat().st_size > 2_000_000:   # que el registro no crezca sin fin
-        log_p.write_text(log_p.read_text()[-500_000:])
+        log_p.write_text(log_p.read_text(encoding="utf-8", errors="replace")[-500_000:], encoding="utf-8")
     def log(m):
         linea = f"[{reg.ahora()}] {m}"
         print(linea, flush=True)
-        with open(log_p, "a") as f:
+        with open(log_p, "a", encoding="utf-8") as f:
             f.write(linea + "\n")
     log(f"== ciclo del trabajador ({modo}) ==")
     from .data.actualizar import actualizar
@@ -319,7 +319,7 @@ def main():
     a = ap.parse_args()
     if a.accion == "alta":
         c = reg.conectar()
-        spec = json.loads(Path(a.archivo).read_text())
+        spec = json.loads(Path(a.archivo).read_text(encoding="utf-8"))
         eid = dar_alta(c, spec, "manual", a.perfil or cfg()["perfil"], a.desde or ultimo_tday() + 1)
         print("alta" if eid else "ya existía", spec["nombre"])
     elif a.accion == "estado":

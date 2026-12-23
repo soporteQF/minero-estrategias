@@ -38,7 +38,7 @@ def calcular(spec, nombre, conf, log=print, forzar=False):
     p = CARPETA / f"{nombre}_valor.json"
     if p.exists() and not forzar:
         try:
-            v = json.loads(p.read_text())
+            v = json.loads(p.read_text(encoding="utf-8"))
             dias = (date.today() - date.fromisoformat(v.get("fecha", "2000-01-01"))).days
             if v.get("firma") == firma and dias < conf.get("recalcular_dias", 6):
                 return v, False
@@ -56,8 +56,8 @@ def calcular(spec, nombre, conf, log=print, forzar=False):
     v = dict(estrategia=f"{nombre}_valor", fecha=str(date.today()), firma=firma, cuentas=res, dinero_real=real,
              calculado=datetime.utcnow().isoformat(timespec="seconds"))
     CARPETA.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(v, ensure_ascii=False, indent=1, default=float))
-    (CARPETA / f"{nombre}_valor.md").write_text(informe_md(f"{nombre}_valor", res, real))
+    p.write_text(json.dumps(v, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    (CARPETA / f"{nombre}_valor.md").write_text(informe_md(f"{nombre}_valor", res, real), encoding="utf-8")
     log(f"  prop {nombre}: {len(res)} cuentas en {time.time() - t0:.0f} s")
     return v, True
 
@@ -84,7 +84,7 @@ def resumen_panel(nombre):
     p = CARPETA / f"{nombre}_valor.json"
     if not p.exists():
         return None
-    v = json.loads(p.read_text())
+    v = json.loads(p.read_text(encoding="utf-8"))
     filas = []
     for r in v.get("cuentas", []):
         regla = R.cargar(r["regla"]) if r["regla"] in R.lista() else {}

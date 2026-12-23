@@ -41,11 +41,11 @@ def decidir(evento, horario, modo_manual, ultimas, ahora):
 if __name__ == "__main__":
     ruta = Path(__file__).resolve().parent.parent / "estado" / "ultimas.json"
     try:
-        ultimas = json.loads(ruta.read_text())
+        ultimas = json.loads(ruta.read_text(encoding="utf-8"))
     except Exception:
         ultimas = {}
     correr, modo, origen, motivo = decidir(os.environ.get("EVENTO", ""), os.environ.get("HORARIO", ""),
                                            os.environ.get("MODO_MANUAL", ""), ultimas, dt.datetime.now(dt.timezone.utc))
     print(f"vigilante: {'corre' if correr else 'no hace nada'} · modo {modo} · origen {origen} · {motivo}")
-    with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a") as f:
+    with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as f:
         f.write(f"correr={'true' if correr else 'false'}\nmodo={modo}\norigen={origen}\n")

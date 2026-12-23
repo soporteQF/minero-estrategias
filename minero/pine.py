@@ -1120,7 +1120,7 @@ def paso_pine(c, conf=None, log=print):
         sym = spec.get("simbolo", "NQ")
         ref = float(m1(sym)["c"].values[-1])
         meta_p = carpeta / f"{nombre}.json"
-        meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+        meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
         h = huella(spec)
         titulo = titulos.get(nombre, nombre)
         nuevo = (meta.get("huella") != h or not meta.get("ref") or abs(ref / meta["ref"] - 1) > 0.02
@@ -1133,10 +1133,10 @@ def paso_pine(c, conf=None, log=print):
                     "simbolo_tv": f"{sym}1!", "micro_tv": SIMBOLO_TV.get(sym, sym), "tf": spec.get("tf")}
             if r["codigo"]:
                 meta["sintaxis"] = revisar_sintaxis(r["codigo"]) or "ok"
-                (carpeta / f"{nombre}.pine").write_text(r["codigo"])
+                (carpeta / f"{nombre}.pine").write_text(r["codigo"], encoding="utf-8")
                 if r.get("codigo_indicador"):
                     meta["sintaxis_indicador"] = revisar_sintaxis(r["codigo_indicador"]) or "ok"
-                    (carpeta / f"{nombre}_indicador.pine").write_text(r["codigo_indicador"])
+                    (carpeta / f"{nombre}_indicador.pine").write_text(r["codigo_indicador"], encoding="utf-8")
                 else:
                     (carpeta / f"{nombre}_indicador.pine").unlink(missing_ok=True)
                 reg.evento(c, e["id"], "pine", f"Pine Script generado para TradingView ({spec.get('tf')}); "
@@ -1153,7 +1153,7 @@ def paso_pine(c, conf=None, log=print):
         except Exception as ex:  # noqa: BLE001
             log(f"pine {nombre}: lista de control con error {ex}")
         meta["control_al"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+        meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         hechos.append(nombre)
     # las que bajaron de etapa o se retiraron dejan de tener script
     activas = set(hechos)
@@ -1172,9 +1172,9 @@ def para_panel(nombre):
     meta_p = ESTADO_DIR / "pine" / f"{nombre}.json"
     if not meta_p.exists():
         return None
-    meta = json.loads(meta_p.read_text())
+    meta = json.loads(meta_p.read_text(encoding="utf-8"))
     pine_p = ESTADO_DIR / "pine" / f"{nombre}.pine"
-    meta["codigo"] = pine_p.read_text() if pine_p.exists() else None
+    meta["codigo"] = pine_p.read_text(encoding="utf-8") if pine_p.exists() else None
     ind_p = ESTADO_DIR / "pine" / f"{nombre}_indicador.pine"
-    meta["codigo_indicador"] = ind_p.read_text() if ind_p.exists() else None
+    meta["codigo_indicador"] = ind_p.read_text(encoding="utf-8") if ind_p.exists() else None
     return meta

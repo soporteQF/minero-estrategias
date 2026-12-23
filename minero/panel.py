@@ -401,7 +401,7 @@ def exportar(c=None, log=print):
         if not r.exists():
             continue
         try:
-            res = json.loads(r.read_text())
+            res = json.loads(r.read_text(encoding="utf-8"))
         except Exception:
             continue
         cand = []
@@ -411,7 +411,7 @@ def exportar(c=None, log=print):
             cand = _limpio(df.to_dict("records"))
         partes = carpeta.name.split("_")
         fecha = f"{partes[1][:4]}-{partes[1][4:6]}-{partes[1][6:]} {partes[2][:2]}:{partes[2][2:4]}" if len(partes) > 2 else carpeta.name
-        log_txt = (carpeta / "log.txt").read_text()[-4000:] if (carpeta / "log.txt").exists() else ""
+        log_txt = (carpeta / "log.txt").read_text(encoding="utf-8", errors="replace")[-4000:] if (carpeta / "log.txt").exists() else ""
         out["busquedas"].append(dict(carpeta=carpeta.name, fecha=fecha, **_limpio(res), candidatas=cand, log=log_txt))
 
     nombres_id = {e["id"]: e["nombre"] for e in todas}
@@ -440,7 +440,7 @@ def exportar(c=None, log=print):
     for sym in _syms:
         p = STORE_DIR / f"{sym}_meta.json"
         if p.exists():
-            mt = json.loads(p.read_text())
+            mt = json.loads(p.read_text(encoding="utf-8"))
             out["datos"].append(dict(sym=sym, clase=_SP.get(sym, {}).get("clase", "indices"), desde=mt.get("desde"), hasta=mt.get("hasta"), filas=mt.get("filas"),
                                      sesiones=mt.get("sesiones"), actualizaciones=len(mt["actualizaciones"]) if isinstance(mt.get("actualizaciones"), list) else mt.get("actualizaciones")))
     # biblioteca: todo lo aprobado, puntuado por uso, con rankings y representantes por familia
@@ -504,7 +504,7 @@ def exportar(c=None, log=print):
         pass
 
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(json.dumps(_limpio(out), ensure_ascii=False, separators=(",", ":")))
+    SALIDA.write_text(json.dumps(_limpio(out), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"panel: {SALIDA} ({SALIDA.stat().st_size // 1024} KB) en {time.time() - t0:.0f} s")
     return SALIDA
 

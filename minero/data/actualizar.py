@@ -182,9 +182,9 @@ def _agregar(sym, f):
     out["v"] = out["v"].fillna(0)
     out.to_parquet(ruta, index=False)
     meta_p = STORE_DIR / f"{sym}_meta.json"
-    meta = json.loads(meta_p.read_text())
+    meta = json.loads(meta_p.read_text(encoding="utf-8"))
     meta.setdefault("actualizaciones", []).append(dict(fecha=str(pd.Timestamp.now())[:19], fuente=usada,
                                                        barras=len(nuevo), hasta=str(nuevo["ts"].max()), rolls=rolls))
     meta["hasta"] = str(out["ts"].max()); meta["filas"] = len(out)
-    meta_p.write_text(json.dumps(meta, indent=1))
+    meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return dict(sym=sym, nuevas_barras=len(nuevo), hasta=str(nuevo["ts"].max()), fuente=usada, rolls=len(rolls))

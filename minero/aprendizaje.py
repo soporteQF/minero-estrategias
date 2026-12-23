@@ -113,7 +113,7 @@ def calcular(c=None):
     out = dict(bloques=pb, niveles=pn, info_bloques=info_b, info_niveles=info_n, estrategias=detalle,
                exploracion=EXPLORACION, calculado=reg.ahora())
     ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     return out
 
 
@@ -129,6 +129,6 @@ def aplicar(log=print, c=None):
 
 def cargar():
     try:
-        return json.loads(ARCHIVO.read_text())
+        return json.loads(ARCHIVO.read_text(encoding="utf-8"))
     except Exception:
         return None
