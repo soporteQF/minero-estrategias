@@ -305,8 +305,11 @@ def puntaje(s):
         st = stats(tr, sesiones(sym, a, b))
     except Exception as e:  # una estrategia rota no debe tumbar la búsqueda
         return -1e9, {"error": str(e)[:200]}
-    if st["ops"] < _OBJ.get("ops_min", 150) or not np.isfinite(st.get("pf", np.nan)) or st["pf"] < 1.0:
-        return -1.0 + min(st.get("pf", 0) or 0, 1.0) * 0.5, st
+    pf = st.get("pf", np.nan)
+    pf = float(pf) if pf is not None and np.isfinite(pf) else None
+    if st["ops"] < _OBJ.get("ops_min", 150) or pf is None or pf < 1.0:
+        # sin operaciones el PF es NaN: castigo máximo (nunca NaN, que el orden pondría primero)
+        return -1.0 + min(pf or 0.0, 1.0) * 0.5, st
     rdd = st["ret_dd"] if np.isfinite(st["ret_dd"]) else 5.0
     sc = rdd * np.sqrt(max(st["r2"], 0)) * min(1.0, st["anios_pos"] / 80.0)
     sc *= 1 - 0.06 * max(0, complejidad(s) - 2)
@@ -333,7 +336,8 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
             res = pool.map(_eval, nuevos, chunksize=2)
             for s, (sc, st) in zip(nuevos, res):
                 vistos[huella(s)] = (sc, st, s)
-        return [vistos[huella(s)][0] for s in lista]
+        # un NaN se ordenaría primero en argsort: se trata como el peor puntaje
+        return np.nan_to_num(np.array([vistos[huella(s)][0] for s in lista], float), nan=-1e9, posinf=-1e9, neginf=-1e9)
 
     with Pool(procesos, initializer=_init, initargs=(perfil, objetivo)) as pool:
         pobl = []

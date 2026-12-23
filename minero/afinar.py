@@ -386,7 +386,8 @@ def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_re
                     sc = sc * (1 - 0.05 * complejidad(g, g0)) if sc > 0 else sc
                     ensayos[h] = (sc, g, st)
                 nuevos += len(pend)
-            return [ensayos[huella(a_estrategia(g, base))][0] for g in lista]
+            return np.nan_to_num(np.array([ensayos[huella(a_estrategia(g, base))][0] for g in lista], float),
+                                 nan=-1e9, posinf=-1e9, neginf=-1e9)
 
         # población inicial: la base, sus vecinas y lo mejor de tandas anteriores
         previas = [v[1] for v in sorted(ensayos.values(), key=lambda v: -v[0])[: poblacion * islas // 2]]
