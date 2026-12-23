@@ -745,3 +745,47 @@
 [2026-12-23 18:48:48] pine script
 [2026-12-23 18:48:51] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1828 KB) en 2 s
 [2026-12-23 18:48:51] == fin del ciclo ==
+[2026-12-23 21:51:25] == ciclo del trabajador (mediodia) ==
+[2026-12-23 21:51:29] datos NQ: +22999 barras, hasta 2026-12-23 16:41:00
+[2026-12-23 21:51:31] datos ES: +10935 barras, hasta 2026-12-23 16:41:00
+[2026-12-23 21:51:33] datos YM: +10788 barras, hasta 2026-12-23 16:41:00
+[2026-12-23 21:51:33]   BTC: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-23 21:51:43]   BTC: 4.908.799 velas de 1 minuto. 2017-08-17 a 2026-12-22 18:59
+[2026-12-23 21:51:44] datos BTC: +0 barras, hasta 2026-12-22 18:59:00
+[2026-12-23 21:51:44]   ETH: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-23 21:51:54]   ETH: 4.908.798 velas de 1 minuto. 2017-08-17 a 2026-12-22 18:59
+[2026-12-23 21:51:55] datos ETH: +0 barras, hasta 2026-12-22 18:59:00
+[2026-12-23 21:51:57]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 21:52:11]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 21:52:11] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 21:52:13]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 21:52:27]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 21:52:27] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 21:52:30]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 21:52:43]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 21:52:43] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 21:52:43]   DIX importado: 0 días nuevos, historia 2011-05-02 a 2026-12-22 (3935 días)
+[2026-12-23 21:52:44]   Cboe: VIX hasta 2026-12-22, VIX9D hasta 2026-12-22, VIX3M hasta 2026-12-22, VIX6M hasta 2026-12-22, VVIX hasta 2026-12-22, SKEW hasta 2026-12-22, VIX1D hasta 2026-12-22, VXN hasta 2026-12-22
+[2026-12-23 21:52:44] opciones: el DIX llega hasta 20261222 y la última sesión es 20261223; las estrategias con DIX no entran mañana
+[2026-12-23 21:52:44] búsqueda de mediodía
+[2026-12-23 21:52:44]   mercado de esta búsqueda: EURUSD
+[2026-12-23 21:52:44]   aprendizaje: precio contra un nivel 43 %, osciladores 21 %, estructura del día 18 %, rango del día y niveles previos 18 % (exploración 25 %)
+[2026-12-23 21:58:52]   pruebas acumuladas: 34128; el periodo ciego se consultó 174 veces en total
+[2026-12-23 21:58:54]   0 aprobadas nuevas en la biblioteca
+[2026-12-23 21:58:54] afinar
+[2026-12-23 21:58:54] Afinando ruptura_gap_ruido_M15: 16296 ensayos previos; esta tanda: 2000
+[2026-12-23 21:59:29]   gen 5: 720 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 36 s
+[2026-12-23 21:59:56]   gen 10: 1291 ensayos nuevos, mejor puntaje en 2017-2021 6.910 (PF 4.025), 63 s
+[2026-12-23 22:00:25]   gen 15: 1908 ensayos nuevos, mejor puntaje en 2017-2021 7.331 (PF 4.176), 92 s
+[2026-12-23 22:00:40]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-23 22:00:41]   la original: meseta 1.52 en 2022-2023, vecinas rentables 100 %
+[2026-12-23 22:01:08]   candidata c31eea65a6: meseta 3.24, vecinas rentables 100 %, examen 17/17
+[2026-12-23 22:01:12]   FINAL c31eea65a6: zona de ruido 1,15× con 37 días (antes 1,15× y 24); entra 0,2 ATR más allá del borde; entradas de 09:45 a 12:00; stop a 2,5 ATR; trailing desde 2,5 ATR a 2,3 ATR
+[2026-12-23 22:01:12]   Sharpe deflactado con 21713 ensayos: 0.538 | PBO del lote: 0.5142857142857142
+[2026-12-23 22:01:12] Tanda lista: 2177 ensayos nuevos (18473 en total) en 138 s
+[2026-12-23 22:01:12] biblioteca
+[2026-12-23 22:01:18]   biblioteca Maximo_nocturno_DIX_M30: puntuada en 6 s
+[2026-12-23 22:01:23] biblioteca: 93 estrategias en 18 familias
+[2026-12-23 22:01:23] biblioteca: 93 estrategias, 0 nuevas hoy, 1 puntuadas, 0 al papel
+[2026-12-23 22:01:26] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1848 KB) en 2 s
+[2026-12-23 22:01:26] == fin del ciclo ==
