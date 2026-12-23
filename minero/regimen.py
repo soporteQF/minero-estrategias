@@ -1,12 +1,14 @@
 """Régimen diario de opciones: ¿los dealers están largos o cortos de gamma, y qué tan cara está la volatilidad?
 
 De dónde sale (ver data/opciones.py):
-  * GEX y DIX de SqueezeMetrics (S&P 500), diario desde mayo de 2011. Archivo oficial DIX.csv; si no
-    está, una copia publicada en GitHub (espejo_lctl_DIX_VIX.csv, mismo DIX.csv hasta el 6 nov 2026).
+  * GEX y DIX de SqueezeMetrics (S&P 500), diario desde mayo de 2011. Historia en raw/opciones/DIX.csv, armada
+    con una copia publicada en GitHub (espejo_lctl_DIX_VIX.csv, hasta el 6 nov 2026) más los archivos que Miguel
+    baja en su navegador y sube (data/opciones.py importar). El minero no baja este archivo solo.
   * VIX y, si están bajados, los demás índices de volatilidad de Cboe (VIX9D, VIX3M, VVIX, SKEW, VXN...).
 
 Regla anti-futuro: el valor del día d se publica después del cierre de d. La sesión de futuros T (que
-empieza a las 18:00 del día anterior) usa SOLO valores con fecha < T. Los percentiles se calculan con
+empieza a las 18:00 del día anterior) usa SOLO el valor de la sesión anterior a T (fecha < T); si ese día
+falta, no hay régimen y las condiciones "reg" dan falso. Los percentiles se calculan con
 una ventana móvil que termina en ese día (nunca con la historia completa).
 
 Variables por sesión (todas conocidas antes de que abra):
@@ -54,7 +56,13 @@ def _leer_squeeze():
         d = d.rename(columns={"price": "spx"})
         d["date"] = pd.to_datetime(d["date"])
         d["fuente_gex"] = "squeezemetrics"
-        return d[["date", "spx", "dix", "gex", "fuente_gex"]]
+        d = d[["date", "spx", "dix", "gex", "fuente_gex"]]
+        esp = CARPETA / "espejo_lctl_DIX_VIX.csv"
+        if esp.exists():   # el VIX solo viene en la copia de GitHub
+            v = pd.read_csv(esp, usecols=["date", "VIX"]).rename(columns={"VIX": "vix_media"})
+            v["date"] = pd.to_datetime(v["date"])
+            d = d.merge(v, on="date", how="left")
+        return d
     esp = CARPETA / "espejo_lctl_DIX_VIX.csv"
     if esp.exists():
         d = pd.read_csv(esp)
@@ -117,8 +125,12 @@ def por_sesion(tdays):
     t["clave"] = t["tday"] - 1           # fecha_dato <= T-1  <=>  fecha_dato < T
     der = der.assign(clave=der["fecha_dato"].astype(np.int64))
     m = pd.merge_asof(t, der, on="clave", direction="backward")
-    # un dato de más de 5 días hábiles atrás no describe hoy (huecos de la fuente)
-    vieja = (pd.to_datetime(m["tday"].astype(str)) - pd.to_datetime(m["fecha_dato"].astype("Int64").astype(str), errors="coerce")).dt.days > 7
+    # Solo vale el dato de la sesión inmediatamente anterior: el efecto del DIX dura un día (con el dato de
+    # antes de ayer la estrategia del DIX pierde su ventaja). Si falta ese día (archivo sin actualizar), no
+    # hay régimen y las condiciones "reg" dan falso: la estrategia no opera con un dato viejo.
+    previa = m["tday"].shift(1)
+    vieja = m["fecha_dato"].isna() | (m["fecha_dato"] < previa) | \
+        ((pd.to_datetime(m["tday"].astype(str)) - pd.to_datetime(m["fecha_dato"].astype("Int64").astype(str), errors="coerce")).dt.days > 5)
     m.loc[vieja, [c for c in cols if c not in ("fecha", "fuente_gex")]] = np.nan
     return m.drop(columns="clave").set_index("tday")
 

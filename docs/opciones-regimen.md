@@ -32,6 +32,15 @@ Idea de Miguel: operar futuros a favor de la cobertura que hacen los dealers de 
 Con el bloque de régimen (peso 0,35): 30 aprobadas, 2 usan régimen. Sin él: 28. PF ciego mediano 1,15-1,20 con régimen
 contra 1,25-1,32 sin él. El generador casi no elige el bloque; la mejora está en el DIX, no en la gamma.
 
+## Sin mirar el futuro (comprobado)
+- La fecha del DIX es el día de mercado: su cambio de precio se mueve con el cierre del NQ del mismo día
+  (correlación 0,93; con el día siguiente -0,16).
+- Cada sesión usa solo el dato de la sesión anterior; en 2.382 sesiones ninguna usa un dato de su mismo día.
+- Si falta el dato de la sesión anterior (archivo sin actualizar), la condición da falso y la estrategia no opera.
+- Con el DIX de antes de ayer la ventaja desaparece (PF 1,87 / 1,45 / 1,01): el efecto dura un día. Para operarla
+  hace falta el dato de ayer antes de las 10:00 de Nueva York.
+
 ## Para que funcione en papel
-El DIX tiene que bajarse cada noche. Sin eso, las estrategias con condición de régimen no operan después del último
-dato (hoy, 13 nov 2026). Por eso nada de esto entró a main ni a la biblioteca.
+El minero no baja el DIX solo (squeezemetrics.com y cdn.cboe.com no se usan desde la nube). Miguel puede bajar el
+DIX.csv en su navegador, si sigue gratis, y subirlo; se importa con `python -m minero.data.opciones importar RUTA`.
+Hasta que haya una fuente que él suba a diario, la estrategia queda fuera del papel y de la biblioteca.

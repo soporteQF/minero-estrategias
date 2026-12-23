@@ -1,119 +1,120 @@
-"""Opciones: datos diarios gratis sobre el posicionamiento de los dealers y la volatilidad implícita.
+"""Opciones: importa el archivo DIX.csv de SqueezeMetrics que Miguel baja en su navegador y sube al proyecto.
 
-Idea (de Miguel): los dealers que venden opciones cubren su riesgo con futuros. Con gamma positiva venden
-en las subidas y compran en las caídas (el mercado tiende a ir de lado); con gamma negativa hacen lo
-contrario (los movimientos se alargan). Aquí se bajan las series públicas que permiten medirlo:
+El minero no baja este archivo solo. Miguel lo descarga de la página del DIX de SqueezeMetrics (si sigue
+siendo gratis) y lo sube al chat; aquí se revisa y se une a la historia que ya hay.
 
-  * SqueezeMetrics DIX.csv: GEX (exposición gamma estimada de los dealers en el S&P 500, en dólares por
-    1 % de movimiento) y DIX (compras en dark pools), diario desde 2011. Se conoce después del cierre.
-  * Cboe, índices de volatilidad (diario OHLC): VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VIX1D, VXN.
-  * Cboe, archivo histórico de put/call (total, índices, acciones), hasta donde lo publique.
-  * Cboe, cadena de opciones con retraso de 15 min (_SPX, _NDX, SPY, QQQ): solo el día de hoy, con interés
-    abierto y griegas. No hay historia gratis por strike, así que se guarda una foto por día desde ahora y
-    con ella se calcula el perfil de gamma por strike (gamma flip, muro de calls, muro de puts).
+Formato esperado (el del DIX.csv público): columnas date, price, dix, gex. Una fila por día de mercado;
+date es el día de la sesión de contado (el dato se conoce después del cierre de ese día).
 
-Regla anti-futuro: todo valor diario se fecha con la sesión en que se publicó y el minero solo lo usa en
-la sesión SIGUIENTE (ver regimen.py).
+La historia guardada vive en raw/opciones/DIX.csv. La primera vez se arma con la copia pública de GitHub
+(raw/opciones/espejo_lctl_DIX_VIX.csv, mismo DIX.csv hasta el 6 nov 2026) y luego se le suma lo importado.
+Si un día está en los dos, gana el archivo importado (lo más nuevo).
 
 Uso:
-  python -m minero.data.opciones bajar     # baja todo lo que haya (lo que falle no frena lo demás)
-  python -m minero.data.opciones armar     # arma estado/datos/opciones_diario.parquet
+  python -m minero.data.opciones importar RUTA_DEL_ARCHIVO
+  python -m minero.data.opciones estado
 """
-import gzip
 import io
 import json
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from ..config import RAW_DIR, EXTRA_DIR
+from ..config import RAW_DIR
 from .. import archivos
 
-UA = {"User-Agent": "Mozilla/5.0 (minero)", "Accept": "*/*"}
 CARPETA = RAW_DIR / "opciones"
-DIARIO = EXTRA_DIR / "opciones_diario.parquet"
-NIVELES = EXTRA_DIR / "opciones_niveles.parquet"
-
-SQUEEZE = "https://squeezemetrics.com/monitor/static/DIX.csv"
-CBOE_IDX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{}_History.csv"
-INDICES = ["VIX", "VIX9D", "VIX3M", "VIX6M", "VVIX", "SKEW", "VIX1D", "VXN"]
-CBOE_PC = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/{}.csv"
-PUTCALL = ["totalpc", "indexpc", "equitypc", "spxpc", "vixpc"]
-CBOE_CADENA = "https://cdn.cboe.com/api/global/delayed_quotes/options/{}.json"
-CADENAS = ["_SPX", "_NDX", "SPY", "QQQ"]
+HISTORIA = CARPETA / "DIX.csv"
+ESPEJO = CARPETA / "espejo_lctl_DIX_VIX.csv"
+COLUMNAS = ["date", "price", "dix", "gex"]
 
 
-def _bajar(url, intentos=3, espera=2.0):
-    ult = None
-    for k in range(intentos):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=90) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 404):
-                raise RuntimeError(f"HTTP {e.code}")
-            ult = f"HTTP {e.code}"
-        except Exception as e:
-            ult = f"{type(e).__name__}: {e}"
-        time.sleep(espera * (k + 1))
-    raise RuntimeError(ult)
+class ArchivoMalo(ValueError):
+    pass
 
 
-def bajar(log=print, cadenas=True):
-    """Baja cada fuente a raw/opciones. Devuelve {nombre: 'ok N bytes' | 'error ...'}."""
-    CARPETA.mkdir(parents=True, exist_ok=True)
-    res = {}
-    tareas = [("squeeze_DIX", SQUEEZE, CARPETA / "DIX.csv")]
-    tareas += [(f"cboe_{i}", CBOE_IDX.format(i), CARPETA / f"{i}_History.csv") for i in INDICES]
-    tareas += [(f"cboe_{p}", CBOE_PC.format(p), CARPETA / f"{p}.csv") for p in PUTCALL]
-    for nombre, url, destino in tareas:
-        try:
-            b = _bajar(url)
-            # no pisar un archivo bueno con una respuesta vacía o una página de error
-            if len(b) < 200 or b.lstrip()[:1] == b"<":
-                raise RuntimeError(f"respuesta rara ({len(b)} bytes)")
-            archivos.binario(destino, b)
-            res[nombre] = f"ok {len(b)} bytes"
-        except Exception as e:
-            res[nombre] = f"error {e}"
-        log(f"  opciones {nombre}: {res[nombre]}")
-    if cadenas:
-        hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        for c in CADENAS:
-            nombre = f"cadena{c}"
-            try:
-                b = _bajar(CBOE_CADENA.format(c))
-                d = json.loads(b)
-                ts = str(d.get("timestamp") or hoy)
-                fecha = ts[:10]
-                destino = CARPETA / "cadenas" / f"{c.strip('_')}_{fecha}.json.gz"
-                archivos.binario(destino, gzip.compress(b))
-                n = len((d.get("data") or {}).get("options") or [])
-                res[nombre] = f"ok {n} opciones, foto {ts}"
-            except Exception as e:
-                res[nombre] = f"error {e}"
-            log(f"  opciones {nombre}: {res[nombre]}")
-    archivos.texto(CARPETA / "ultima_bajada.json", json.dumps(
-        {"cuando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fuentes": res}, indent=1))
-    return res
+def leer(ruta_o_bytes):
+    """Lee y revisa un DIX.csv. Devuelve un DataFrame con date (AAAA-MM-DD), price, dix, gex."""
+    if isinstance(ruta_o_bytes, (bytes, bytearray)):
+        d = pd.read_csv(io.BytesIO(ruta_o_bytes))
+    else:
+        d = pd.read_csv(ruta_o_bytes)
+    d.columns = [str(c).strip().lower() for c in d.columns]
+    faltan = [c for c in COLUMNAS if c not in d.columns]
+    if faltan:
+        raise ArchivoMalo(f"faltan columnas {faltan}; el archivo trae {list(d.columns)[:8]}")
+    d = d[COLUMNAS].copy()
+    d["date"] = pd.to_datetime(d["date"], errors="coerce")
+    for c in ("price", "dix", "gex"):
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    d = d.dropna(subset=["date", "dix", "gex"])
+    if d.empty:
+        raise ArchivoMalo("no tiene filas con fecha, dix y gex")
+    # rangos razonables: DIX es una fracción (0,3 a 0,6 en la historia); GEX en dólares, miles de millones
+    if not d["dix"].between(0.05, 0.95).all():
+        raise ArchivoMalo("hay valores de dix fuera de 0,05-0,95 (¿viene en %? el DIX.csv público usa fracción)")
+    if d["gex"].abs().median() < 1e6:
+        raise ArchivoMalo("los valores de gex son demasiado chicos (el DIX.csv público los trae en dólares)")
+    if (d["date"] > pd.Timestamp.now() + pd.Timedelta(days=1)).any():
+        raise ArchivoMalo("hay fechas en el futuro")
+    d = d.sort_values("date").drop_duplicates("date", keep="last")
+    d["date"] = d["date"].dt.strftime("%Y-%m-%d")
+    return d.reset_index(drop=True)
+
+
+def _historia():
+    if HISTORIA.exists():
+        return leer(HISTORIA)
+    if ESPEJO.exists():
+        e = pd.read_csv(ESPEJO).rename(columns={"PRICE": "price", "DIX": "dix", "GEX": "gex"})
+        return leer(e[["date", "price", "dix", "gex"]].to_csv(index=False).encode())
+    return pd.DataFrame(columns=COLUMNAS)
+
+
+def importar(ruta, log=print):
+    """Une el archivo a la historia y la guarda. Devuelve un resumen (días nuevos, cambiados, rango)."""
+    nuevo = leer(ruta)
+    vieja = _historia()
+    junta = pd.concat([vieja, nuevo]).drop_duplicates("date", keep="last").sort_values("date")
+    comunes = vieja.merge(nuevo, on="date", suffixes=("_v", "_n"))
+    cambiados = int(((comunes["dix_v"] - comunes["dix_n"]).abs() > 1e-9).sum() +
+                    ((comunes["gex_v"] - comunes["gex_n"]).abs() > 1).sum()) if len(comunes) else 0
+    dias_nuevos = int((~nuevo["date"].isin(vieja["date"])).sum())
+    # un archivo que vuelve a escribir mucha historia con otros valores merece una mirada antes de usarlo
+    if len(comunes) and cambiados > max(20, 0.05 * len(comunes)):
+        log(f"  aviso: el archivo cambia {cambiados} valores de días que ya estaban; se guarda igual (gana lo nuevo)")
+    archivos.texto(HISTORIA, junta.to_csv(index=False))
+    r = dict(dias_nuevos=dias_nuevos, valores_cambiados=cambiados, desde=junta["date"].iloc[0],
+             hasta=junta["date"].iloc[-1], filas=len(junta),
+             importado=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    archivos.texto(CARPETA / "ultima_importacion.json", json.dumps(r, indent=1))
+    try:
+        from .. import regimen
+        regimen.diario.cache_clear(); regimen._MEMO.clear()
+    except Exception:
+        pass
+    log(f"  DIX importado: {dias_nuevos} días nuevos, historia {r['desde']} a {r['hasta']} ({r['filas']} días)")
+    return r
+
+
+def estado():
+    h = _historia()
+    if h.empty:
+        return dict(filas=0)
+    ult = pd.Timestamp(h["date"].iloc[-1])
+    return dict(filas=len(h), desde=h["date"].iloc[0], hasta=h["date"].iloc[-1],
+                dias_atras=int((pd.Timestamp.now().normalize() - ult).days),
+                fuente="importado" if HISTORIA.exists() else "copia de GitHub")
 
 
 def main(argv):
-    orden = argv[1] if len(argv) > 1 else "bajar"
-    if orden == "bajar":
-        r = bajar()
-        print(json.dumps(r, indent=1))
-    elif orden == "armar":
-        from .opciones_armar import armar
-        df = armar()
-        print(df.tail())
+    orden = argv[1] if len(argv) > 1 else "estado"
+    if orden == "importar" and len(argv) > 2:
+        print(json.dumps(importar(argv[2]), indent=1))
+    elif orden == "estado":
+        print(json.dumps(estado(), indent=1))
     else:
         print(__doc__)
 
