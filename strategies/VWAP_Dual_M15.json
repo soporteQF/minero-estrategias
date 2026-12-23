@@ -1,0 +1,59 @@
+{
+ "nombre": "VWAP_Dual_M15",
+ "simbolo": "NQ",
+ "tf": "M15",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "15:55",
+  "cierre": "15:59"
+ },
+ "entrada_larga": {
+  "gt": [
+   {
+    "i": "dual",
+    "tipo": 2,
+    "filt": 1,
+    "maxc": 3,
+    "fin": 960,
+    "cfin": 960,
+    "thr": 0.02
+   },
+   {
+    "v": 0.5
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "pts": 50
+ },
+ "max_ops_dia": 20,
+ "salida_larga": {
+  "o": [
+   {
+    "lt": [
+     {
+      "i": "vwap"
+     },
+     {
+      "i": "vwap_eth"
+     }
+    ]
+   },
+   {
+    "lt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "vwap"
+     }
+    ]
+   }
+  ]
+ },
+ "descripcion": "VWAP Dual de Miguel (VWAP desde las 18:00 y desde las 9:30 NY): entra en la continuación, cuando los dos VWAP siguen alineados y la vela vuelve a cerrar más allá de los dos, con el VWAP de las 18:00 inclinado a favor. Salidas, stop y horario buscados por el minero con 2017-2023."
+}

@@ -336,6 +336,77 @@ def _semana_previa(h, l, semana):
     return pwh, pwl
 
 
+@nb.njit(cache=True)
+def _dual(c, h, l, vn, vd, tday, mod, tf, tipo, fin, cfin, maxc, filt, thr, pend_min):
+    """VWAP Dual (indicador de Miguel): VWAP desde las 9:30 contra VWAP desde las 18:00.
+    Cruce: el VWAP NY cruza al diario y la vela cierra más allá de los dos (o la primera que cierre así
+    antes del cruce contrario). Continuación: alineados sin cruce nuevo y el precio vuelve a cerrar más allá
+    de los dos a favor. Filtro: el VWAP diario se movió a favor al menos thr veces el rango medio de 14
+    sesiones en los últimos pend_min minutos. Devuelve +1 / -1 en la vela de la señal, 0 si no hay."""
+    n = len(c)
+    out = np.zeros(n, np.int8)
+    dia = -1; bars_d = 0; s_hi = np.nan; s_lo = np.nan
+    rngs = np.full(14, np.nan); nr = 0
+    dir_prev = 0; pend = 0; n_cont = 0; fuera_prev = 0; start_prev = False
+    nbs = max(1, int(round(pend_min / tf)))
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1 and not np.isnan(s_hi):
+                rngs[nr % 14] = s_hi - s_lo; nr += 1
+            dia = tday[i]; s_hi = h[i]; s_lo = l[i]; bars_d = 0
+        else:
+            s_hi = max(s_hi, h[i]); s_lo = min(s_lo, l[i]); bars_d += 1
+        m = mod[i]
+        start_n = m == 570
+        in_win = (m + tf) > 570 and m < fin and m >= 570 - tf + 1
+        lado = 0
+        if not np.isnan(vn[i]) and not np.isnan(vd[i]):
+            lado = 1 if vn[i] > vd[i] else (-1 if vn[i] < vd[i] else 0)
+        # inclinación del VWAP diario
+        sl = 0
+        if filt and bars_d >= nbs and i >= nbs and nr >= 5:
+            cnt = min(nr, 14); tot = 0.0
+            for j in range(cnt):
+                tot += rngs[j]
+            th = thr * tot / cnt
+            ds = vd[i] - vd[i - nbs]
+            sl = 1 if ds >= th else (-1 if ds <= -th else 0)
+        hi = max(vn[i], vd[i]) if lado != 0 else np.nan
+        lo = min(vn[i], vd[i]) if lado != 0 else np.nan
+        fuera = 0
+        if lado > 0 and c[i] > hi:
+            fuera = 1
+        elif lado < 0 and c[i] < lo:
+            fuera = -1
+        sig_x = 0
+        if start_n:
+            dir_prev = lado; pend = 0; n_cont = 0
+        elif in_win:
+            if lado != 0 and dir_prev != 0 and lado != dir_prev:
+                pend = lado
+            if lado != 0:
+                dir_prev = lado
+            if pend != 0:
+                conf = (pend > 0 and lado != 0 and c[i] > hi) or (pend < 0 and lado != 0 and c[i] < lo)
+                if conf:
+                    if not (filt and sl != pend):
+                        sig_x = pend
+                    pend = 0
+        else:
+            pend = 0
+        sig_c = 0
+        if in_win and m < cfin and not start_n and fuera != 0 and (start_prev or fuera_prev != fuera) \
+                and sig_x == 0 and n_cont < maxc:
+            if not (filt and sl != fuera):
+                sig_c = fuera; n_cont += 1
+        if (tipo == 1 or tipo == 3) and sig_x != 0:
+            out[i] = sig_x
+        elif (tipo == 2 or tipo == 3) and sig_c != 0:
+            out[i] = sig_c
+        fuera_prev = fuera; start_prev = start_n
+    return out
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras."""
     def __init__(self, b):
@@ -388,6 +459,12 @@ class Indicadores:
             r = _sesion(b.o, b.h, b.l, b.c, b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, p.get("min", 15))
             nombres = ("rth_open", "pdh", "pdl", "pdc", "or_high", "or_low", "onh", "onl")
             return r[nombres.index(nombre)]
+        if nombre == "dual":
+            vn = self.get("vwap"); vd = self.get("vwap_eth")
+            return _dual(b.c.astype(float), b.h.astype(float), b.l.astype(float), vn, vd, b.tday.astype(np.int64),
+                         b.mod.astype(np.int64), self.tfmin, int(p.get("tipo", 3)), int(p.get("fin", 960)),
+                         int(p.get("cfin", 960)), int(p.get("maxc", 3)), int(p.get("filt", 1)),
+                         float(p.get("thr", 0.026)), int(p.get("pend", 60))).astype(float)
         if nombre in ("noise_up", "noise_dn"):
             ap = self.get("rth_open"); pdc = self.get("pdc")
             up, dn = _ruido(b.c.astype(float), b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, ap, pdc,

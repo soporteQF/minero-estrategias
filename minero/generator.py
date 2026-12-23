@@ -66,7 +66,11 @@ def _cond_osc(r):
 
 
 def _cond_estructura(r):
-    t = r.choice(["ema", "vwaps", "gap", "sobre_apertura", "rango_previo"])
+    t = r.choice(["ema", "vwaps", "gap", "sobre_apertura", "rango_previo", "vwap_dual"])
+    if t == "vwap_dual":   # señal del indicador VWAP Dual de Miguel (cruce y/o continuación)
+        return {"gt": [{"i": "dual", "tipo": r.choice([2, 2, 3]), "maxc": r.choice([1, 2, 3]),
+                        "cfin": r.choice([660, 720, 960]), "fin": 960, "filt": r.choice([0, 1]),
+                        "thr": r.choice([0.02, 0.026, 0.035])}, {"v": 0.5}]}
     if t == "ema":
         a, b = sorted(r.sample([9, 20, 50, 100, 200], 2))
         return {"gt": [{"i": "ema", "n": a}, {"i": "ema", "n": b}]}

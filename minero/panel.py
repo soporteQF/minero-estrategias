@@ -104,6 +104,21 @@ def describir_cond(c):
     if "lt" in c and c["lt"][0].get("i") == "range_atr" and "v" in c["lt"][1]:
         return [f"La vela mide menos de {_num(c['lt'][1]['v'])} ATR"]
     for k in ("gt", "lt"):
+        if k in c and isinstance(c[k][0], dict) and c[k][0].get("i") == "dual":
+            A = c[k][0]
+            hh = lambda m: f"{int(m) // 60}:{int(m) % 60:02d}"
+            tipo = int(A.get("tipo", 3))
+            out = []
+            if tipo in (1, 3):
+                out.append("Cruce del VWAP Dual: el VWAP desde las 9:30 cruza hacia arriba el de las 18:00 y la vela cierra encima de los dos")
+            if tipo in (2, 3):
+                out.append(f"Continuación del VWAP Dual: el VWAP desde las 9:30 sigue sobre el de las 18:00 y la vela vuelve a cerrar "
+                           f"encima de los dos (máximo {A.get('maxc', 3)} por día, hasta las {hh(A.get('cfin', 960))})")
+            if A.get("filt", 1):
+                out.append(f"El VWAP de las 18:00 subió en los últimos {A.get('pend', 60)} min al menos "
+                           f"{_num(round(100 * A.get('thr', 0.026), 1))} % del rango medio de 14 días")
+            return out
+    for k in ("gt", "lt"):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
             mas = "más" if k == "gt" else "menos"
