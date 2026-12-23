@@ -120,6 +120,10 @@ def consistencia(dias, exp, n_candidatas, conf):
     mu0 = conf.get("recorte_consistencia", 1.0) * exp.get("mu_fuera", exp["mu"])
     sd = exp.get("sd_fuera") or exp["sd"]
     N0 = max(int(exp.get("n_fuera") or exp.get("sesiones") or 1), 1)
+    # El historial 2022+ ya se usó para elegir la estrategia (OOS y ciego): su media viene inflada por la
+    # selección. Como previo cuenta a lo sumo como 'previo_sesiones_max' sesiones de papel; así la
+    # confirmación depende sobre todo de lo que hace el papel y no de ~1.100 sesiones ya usadas.
+    N0_previo = max(1, min(N0, int(conf.get("previo_sesiones_max", 60))))
     ops_ses = exp.get("ops_ses") or 0
     if sd <= 0 or mu0 <= 0:
         out.update(nota="sin historial fuera de muestra positivo para comparar")
@@ -129,11 +133,16 @@ def consistencia(dias, exp, n_candidatas, conf):
     se = sd * np.sqrt((1.0 / n if n else 1e9) + 1.0 / N0)
     z = (xm - mu0) / se if n else 0.0
     p = float(nd.cdf(z)) if n else 0.5
-    # previo N(mu0, sd²/N0) actualizado con el papel
-    post_mu = (N0 * mu0 + n * xm) / (N0 + n)
-    post_sd = sd / np.sqrt(N0 + n)
+    # previo N(mu0, sd²/N0_previo) actualizado con el papel
+    post_mu = (N0_previo * mu0 + n * xm) / (N0_previo + n)
+    post_sd = sd / np.sqrt(N0_previo + n)
     p_pos = float(nd.cdf(post_mu / post_sd))
+    # evidencia del papel solo (sin previo): ¿la media en papel es positiva?
+    p_papel = float(nd.cdf(xm / (sd / np.sqrt(n)))) if n else 0.5
     alfa = conf.get("alfa", 0.05) / max(1, n_candidatas)
+    # listón para la etapa 3 (1 micro o evaluación barata); la etapa 4 (escalar) siempre pide 1 - alfa
+    liston3 = float(conf.get("liston_etapa3") or (1 - alfa))
+    p_papel_min = float(conf.get("p_papel_min", 0.90))
     p_rota = conf.get("p_rota", 0.01); p_alerta = conf.get("p_alerta", 0.05)
     # cuántas sesiones haría falta para notar, la mitad de las veces, que perdió toda la ventaja (media 0)
     zc = nd.inv_cdf(1 - p_rota)
@@ -142,6 +151,7 @@ def consistencia(dias, exp, n_candidatas, conf):
     falta_ops = max(0, min_ops - ops)
     out.update(mu_esperado=round(mu0, 1), mu_papel=round(xm, 1) if n else None, z=round(float(z), 2),
                p_consistencia=round(p, 4), p_positiva=round(p_pos, 4), alfa=round(alfa, 5),
+               p_papel=round(p_papel, 4), previo_sesiones=int(N0_previo), liston_etapa3=round(liston3, 5),
                rinde_pct=round(100 * xm / mu0, 0) if n else None,
                ops_por_sesion=round(ops_ses, 2),
                sesiones_para_etapa3=int(np.ceil(falta_ops / ops_ses)) if ops_ses > 0 and falta_ops else 0,
@@ -149,9 +159,9 @@ def consistencia(dias, exp, n_candidatas, conf):
                sesiones_para_detectar=detectar)
     if ops >= conf.get("min_ops_retirar", 10) and p < p_rota:
         out["decision"] = "retirar"; out["etapa"] = 0
-    elif ops >= min_ops and p >= p_alerta and p_pos >= 1 - alfa:
+    elif ops >= min_ops and p >= p_alerta and p_pos >= liston3 and p_papel >= p_papel_min:
         out["decision"] = "confirmar"
-        out["etapa"] = 4 if (ops >= 90 and xm >= 0.5 * mu0) else 3
+        out["etapa"] = 4 if (ops >= 90 and xm >= 0.5 * mu0 and p_pos >= 1 - alfa) else 3
     out["alerta"] = bool(n and p < p_alerta and out["decision"] != "retirar")
     out["etapa_txt"] = ETAPAS.get(out["etapa"], "Retirada")
     return out
@@ -225,7 +235,8 @@ def consistencia_cartera(miembros, n_carteras, conf):
     por_dia = {}
     ops = 0; M = 0.0; S2 = 0.0; var_dia = 0.0; ops_ses = 0.0
     for dias, ex in miembros:
-        mu = ex.get("mu_fuera", ex["mu"]); sd = ex.get("sd_fuera") or ex["sd"]; N0 = max(int(ex.get("n_fuera") or 1), 1)
+        mu = ex.get("mu_fuera", ex["mu"]); sd = ex.get("sd_fuera") or ex["sd"]
+        N0 = max(1, min(int(ex.get("n_fuera") or 1), int(conf.get("previo_sesiones_max", 60))))   # ver consistencia()
         M += mu; S2 += sd ** 2 / N0; var_dia += sd ** 2; ops_ses += ex.get("ops_ses") or 0
         for t, p, o in dias:
             d = por_dia.setdefault(t, [0.0, 0.0, 0.0])
@@ -248,9 +259,12 @@ def consistencia_cartera(miembros, n_carteras, conf):
     alfa = conf.get("alfa", 0.05) / max(1, n_carteras)
     out.update(z=round(float(z), 2), p_consistencia=round(p, 4), p_positiva=round(p_pos, 4), alfa=round(alfa, 5),
                mu_papel=round(m_obs, 1) if n else None, rinde_pct=round(100 * m_obs / M, 0) if n else None)
+    p_papel = float(nd.cdf(m_obs / np.sqrt(var_dia / n))) if n else 0.5   # evidencia del papel solo
+    out["p_papel"] = round(p_papel, 4)
+    liston3 = float(conf.get("liston_etapa3") or (1 - alfa))
     if ops >= conf.get("min_ops_retirar", 10) and p < conf.get("p_rota", 0.01):
         out["decision"] = "retirar"; out["etapa"] = 0
-    elif ops >= min_ops and p >= conf.get("p_alerta", 0.05) and p_pos >= 1 - alfa:
-        out["decision"] = "confirmar"; out["etapa"] = 4 if (ops >= 90 and m_obs >= 0.5 * M) else 3
+    elif ops >= min_ops and p >= conf.get("p_alerta", 0.05) and p_pos >= liston3 and p_papel >= float(conf.get("p_papel_min", 0.90)):
+        out["decision"] = "confirmar"; out["etapa"] = 4 if (ops >= 90 and m_obs >= 0.5 * M and p_pos >= 1 - alfa) else 3
     out["etapa_txt"] = ETAPAS.get(out["etapa"], "Rota")
     return out
