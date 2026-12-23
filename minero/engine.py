@@ -15,7 +15,7 @@ import numpy as np
 import numba as nb
 
 # versión del motor: queda guardada con cada sesión de papel, para saber con qué reglas de llenado se calculó
-MOTOR = "2026-12-23"
+MOTOR = "2026-12-23b"
 
 RAZONES = {1: "stop", 2: "objetivo", 3: "salida_regla", 4: "tiempo", 5: "cierre_sesion", 6: "stop_dia", 7: "objetivo_dia", 8: "trailing", 9: "giro"}
 
@@ -98,8 +98,14 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
                 abierto = pos * (adv - ent) / ent * pv_ref - comm
                 if real_hoy + abierto <= -day_stop:
                     nivel = ent * (1 + pos * (-day_stop - real_hoy + comm) / pv_ref)
-                    salida = nivel - pos * slip; razon = 6
-            if np.isnan(salida) and not np.isnan(tgt) and pos * (fav - tgt) >= 0:
+                    if not nuevo and pos * (O[i] - nivel) <= 0:
+                        salida = O[i] - pos * slip          # abrió más allá del stop del día: al precio de apertura
+                    else:
+                        salida = nivel - pos * slip
+                    razon = 6
+            # una entrada límite se llena con el precio en contra; si en ese mismo minuto también se toca el
+            # objetivo no se sabe qué fue primero: no se cuenta el objetivo en el minuto del llenado (lo peor)
+            if np.isnan(salida) and not np.isnan(tgt) and pos * (fav - tgt) >= 0 and not (nuevo and etype == 2):
                 if not (nuevo and pos * (O[i] - tgt) >= 0):
                     salida = tgt; razon = 2
             if np.isnan(salida) and day_tgt > 0:
