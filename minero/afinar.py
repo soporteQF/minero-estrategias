@@ -434,16 +434,34 @@ def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_re
     final = elegir_final(nombre_base, base, g0, ensayos, estado, perfil, perfil_nombre, procesos, log, r)
     anterior = (estado.get("final") or {}).get("huella")
     estado["final"] = final
-    estable = (estado["corridas"][-1].get("estable", 0) + 1) if estado["corridas"] and final and final.get("huella") == anterior else 0
+    estable = contar_estable(estado["corridas"], final, anterior)
     estado["corridas"].append(dict(fecha=time.strftime("%Y-%m-%d %H:%M"), nuevos=nuevos, segundos=round(time.time() - t0),
                                    mejor_is=round(max(v[0] for v in ensayos.values()), 4),
                                    final=final.get("huella") if final else None, estable=estable))
     if estado["ensayos_total"] >= total_objetivo or (estable >= estable_corridas and estado["ensayos_total"] >= total_objetivo // 3):
         estado["estado"] = "terminado"
-        log(f"Afinado TERMINADO: {estado['ensayos_total']} ensayos; la versión final no cambió en {estable} tandas")
+        if not (final and final.get("huella")):
+            estado["sin_final"] = True
+            log(f"Afinado TERMINADO sin versión final: {estado['ensayos_total']} ensayos y ninguna variante pasó las 16 pruebas; queda la original")
+        else:
+            log(f"Afinado TERMINADO: {estado['ensayos_total']} ensayos; la versión final no cambió en {estable} tandas")
     guardar(nombre_base, estado, ensayos)
     log(f"Tanda lista: {nuevos} ensayos nuevos ({estado['ensayos_total']} en total) en {time.time() - t0:.0f} s")
     return estado
+
+
+def contar_estable(corridas, final, anterior):
+    """Tandas seguidas con la misma versión final. Solo cuenta si hay una final de verdad: antes 'ninguna
+    pasa' (None == None) también contaba como estable y el afinado podía terminar sin final."""
+    if corridas and final and final.get("huella") and final.get("huella") == anterior:
+        return corridas[-1].get("estable", 0) + 1
+    return 0
+
+
+def semilla_vecinas(g, base):
+    """Semilla fija por candidata para elegir sus vecinas: la misma candidata se mide siempre contra las
+    mismas vecinas, y la final ya no cambia de una tanda a otra por azar."""
+    return int(huella(a_estrategia(g, base)), 16)
 
 
 def _st_rango(s, perfil, a, b, sym="NQ"):
@@ -477,7 +495,8 @@ def elegir_final(nombre_base, base, g0, ensayos, estado, perfil, perfil_nombre, 
     #    evolución para subir el puntaje, así que medir ahí premiaría el sobreajuste.
     filas = []
     for sc, g, st, so in pasan:
-        vs = vecinas(g, 12, r)
+        # vecinas fijas por candidata: con vecinas al azar en cada tanda la meseta (y la final) cambiaba sola
+        vs = vecinas(g, 12, random.Random(semilla_vecinas(g, base)))
         res = []
         for v in vs:
             sv, _ = _st_rango(a_estrategia(v, base), perfil, oa, ob, sym)
