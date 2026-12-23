@@ -490,7 +490,8 @@ def exportar(c=None, log=print):
     try:
         from .trabajador import cfg
         out["config"] = cfg()
-        out["config"].get("ia", {}).pop("nota", None)
+        # de la IA el panel solo muestra si está activa: no se exportan url, modelo ni el nombre de la variable de la clave
+        out["config"]["ia"] = {"proveedor": (out["config"].get("ia") or {}).get("proveedor", "ninguno")}
     except Exception:
         pass
     # precio actual de NQ para el encabezado

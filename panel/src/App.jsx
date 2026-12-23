@@ -1,8 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
-import datos from "./datos.json";
 import { useAhora } from "./lib/hooks";
-import { usd, pct, hace, fechaHora, ponerTitulos } from "./lib/fmt";
+import { usd, pct, hace, fechaHora } from "./lib/fmt";
 import { Sparkline } from "./charts/Graficos";
 import { EASE } from "./ui/base";
 import Resumen from "./views/Resumen";
@@ -15,7 +14,6 @@ import Actividad from "./views/Actividad";
 
 import { COLORES } from "./lib/colores";
 
-ponerTitulos(datos.titulos);
 
 const PESTANAS = [
   { k: "resumen", t: "Resumen" },
@@ -65,7 +63,7 @@ function Logo() {
   );
 }
 
-export default function App() {
+export default function App({ datos }) {
   const [vista, setVista] = useState(() => (location.hash.slice(1).split("/")[0] || "resumen"));
   const [elegida, setElegida] = useState(() => location.hash.split("/")[1] || datos.estrategias[0]?.nombre);
   const ahora = useAhora(30000);
