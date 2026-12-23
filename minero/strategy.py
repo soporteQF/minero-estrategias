@@ -141,6 +141,12 @@ class Evaluador:
             return (b.mod >= a) & (b.mod < z)
         if "dia" in c:
             return np.isin(b.dow, c["dia"])
+        if "reg" in c:      # régimen de opciones del día (regimen.py): {"reg": {"var": "gex_pct", "min": 0, "max": 0.33}}
+            from .regimen import valores_por_barra
+            q = c["reg"]
+            v = valores_por_barra(b.tday, q["var"])
+            with np.errstate(invalid="ignore"):
+                return np.isfinite(v) & (v >= q.get("min", -np.inf)) & (v <= q.get("max", np.inf))
         off = c.get("atr", 0.0) * self.atr
         off = np.nan_to_num(off, nan=0.0)
         for op in ("gt", "lt", "xa", "xb"):

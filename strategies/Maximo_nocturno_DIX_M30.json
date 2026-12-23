@@ -1,0 +1,15 @@
+{
+ "nombre": "Maximo_nocturno_DIX_M30",
+ "descripcion": "Compra si el cierre de 30 min supera el máximo nocturno por 0,84 ATR, solo los días en que el DIX de ayer (compras en dark pools, SqueezeMetrics) está en la mitad alta de su último año. Salió de la búsqueda con el bloque de régimen de opciones (gen_02be7d5243). Necesita el DIX al día: sin él no opera.",
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {"inicio": "10:00", "ultima_entrada": "15:00", "cierre": "15:58"},
+ "lados": "largo",
+ "entrada_larga": {"y": [
+   {"gt": [{"i": "close"}, {"i": "onh"}], "atr": 0.84},
+   {"reg": {"var": "dix_pct", "min": 0.5}}
+ ]},
+ "orden": {"tipo": "mercado"},
+ "stop": {"atr": 0.94},
+ "max_ops_dia": 3
+}

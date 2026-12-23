@@ -102,6 +102,19 @@ def _cond_estadistica(r):
                    {"v": r.choice([0.4, 0.5, 0.6, 0.7])}]}
 
 
+VARS_REGIMEN = ["gex_pct", "gex_pct", "gex_pct", "vix_pct", "dix_pct", "gex_cambio"]
+
+
+def _cond_regimen(r):
+    """Régimen de opciones del día (regimen.py): gamma de los dealers baja/alta, VIX, DIX. Se conoce antes de abrir."""
+    var = r.choice(VARS_REGIMEN)
+    if var == "gex_cambio":
+        return r.choice([{"reg": {"var": var, "max": round(r.choice([-1.0, -0.5, 0.0]), 2)}},
+                         {"reg": {"var": var, "min": round(r.choice([0.0, 0.5, 1.0]), 2)}}])
+    corte = r.choice([0.25, 1 / 3, 0.5, 2 / 3, 0.75])
+    return r.choice([{"reg": {"var": var, "max": round(corte, 3)}}, {"reg": {"var": var, "min": round(corte, 3)}}])
+
+
 SALIDAS_ESTADISTICAS = [
     lambda r: {"gt": [{"i": "close"}, {"i": "ext_up", "look": r.choice([10, 20, 40])}]},   # llegó al extremo proyectado
     lambda r: {"xa": [{"i": "high"}, {"i": r.choice(["pdh", "pwh", "onh"])}]},               # tocó el nivel previo
@@ -109,6 +122,9 @@ SALIDAS_ESTADISTICAS = [
 ]
 
 BLOQUES = [(_cond_precio, 0.45), (_cond_osc, 0.2), (_cond_estructura, 0.2), (_cond_estadistica, 0.15)]
+# el régimen de opciones entra solo si el almacén tiene sus datos al día (ver usar_regimen); sin ellos, una
+# estrategia con esa condición dejaría de operar en papel
+BLOQUE_REGIMEN = (_cond_regimen, 0.12)
 BLOQUES_BASE = {f.__name__: w for f, w in BLOQUES}
 
 
@@ -120,6 +136,15 @@ def usar_pesos(pesos_bloques=None, pesos_niveles=None):
     tot = sum(w for _, w in BLOQUES)
     BLOQUES = [(f, w / tot) for f, w in BLOQUES]
     NIVELES_PESOS = list(pesos_niveles) if pesos_niveles and len(pesos_niveles) == len(NIVELES) else [1.0] * len(NIVELES)
+
+
+def usar_regimen(activo=True, peso=None):
+    """Suma (o quita) el bloque del régimen de opciones a los bloques del generador."""
+    global BLOQUES
+    BLOQUES = [(f, w) for f, w in BLOQUES if f is not _cond_regimen]
+    if activo:
+        w = BLOQUE_REGIMEN[1] if peso is None else peso
+        BLOQUES = [(f, x * (1 - w)) for f, x in BLOQUES] + [(_cond_regimen, w)]
 
 
 def bloque(r):
