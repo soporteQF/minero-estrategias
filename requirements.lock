@@ -1,0 +1,43 @@
+# Versiones exactas con las que corre el minero (GitHub Actions, tu PC y las pruebas).
+# Se instalan con: pip install -r requirements.lock
+# requirements.txt queda como la lista de lo que el minero necesita; para actualizar, instalar
+# requirements.txt + yfinance en un entorno nuevo, correr las pruebas y volver a escribir este archivo.
+alembic==1.20.1
+antlr4-python3-runtime==4.13.2
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset_normalizer==3.5.3
+click==8.5.1
+colorlog==6.12.0
+curl_cffi==0.17.1
+deap==1.4.4
+idna==3.22
+llvmlite==0.50.0
+lxml==6.2.1
+Mako==1.4.3
+MarkupSafe==3.0.4
+moocore==0.3.2
+numba==0.68.1
+numpy==2.5.5
+optuna==5.1.0
+packaging==26.4
+pandas==3.1.2
+peewee==4.5.4
+platformdirs==4.16.0
+protobuf==7.37.1
+pyarrow==27.0.0
+pycparser==3.12
+pynescript==0.3.0
+python-dateutil==4.0.0
+pytz==2026.6
+PyYAML==6.0.5
+requests==2.34.2
+soupsieve==4.1.6
+sqlalchemy==2.1.10
+tqdm==4.70.2
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+websockets==17.4
+yfinance==1.9.0

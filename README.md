@@ -30,7 +30,7 @@ trading intradía en futuros de índices (NQ/MNQ, ES/MES, YM/MYM). Todo corre en
 ## Uso
 
 ```
-pip install -r requirements.txt
+pip install -r requirements.lock   # versiones exactas probadas
 python -m minero.data.build NQ ES YM          # una vez (necesita los datos crudos en MINERO_DATA/raw)
 python -m minero.pipeline --perfil dinero_real --islas 4 --poblacion 50 --generaciones 20
 ```

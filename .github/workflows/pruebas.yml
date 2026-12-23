@@ -1,0 +1,30 @@
+name: Pruebas
+
+# Corre las pruebas (datos sintéticos, sin tocar estado/) cuando cambia el código.
+# Las corridas del trabajador solo cambian estado/ y no la disparan.
+on:
+  push:
+    branches: [main]
+    paths: ["minero/**", "scripts/**", "tests/**", "requirements.lock", ".github/workflows/pruebas.yml"]
+  pull_request:
+    paths: ["minero/**", "scripts/**", "tests/**", "requirements.lock", ".github/workflows/pruebas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock pytest==8.4.2
+      - run: python -m pytest -q tests

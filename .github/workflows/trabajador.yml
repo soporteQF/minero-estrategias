@@ -88,10 +88,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements.lock
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias (versiones fijas)
         if: steps.vig2.outputs.correr == 'true'
-        run: pip install -r requirements.txt yfinance
+        run: pip install -r requirements.lock
 
       - name: Recuperar datos crudos guardados
         if: steps.vig2.outputs.correr == 'true'

@@ -26,8 +26,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Instalar dependencias
-        run: pip install -r requirements.txt
+          cache-dependency-path: requirements.lock
+      - name: Instalar dependencias (versiones fijas)
+        run: pip install -r requirements.lock
       - name: Recuperar velas de cripto y forex
         uses: actions/cache/restore@v4
         with:

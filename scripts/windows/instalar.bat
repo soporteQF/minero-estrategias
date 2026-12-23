@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 python -m venv .venv
 if errorlevel 1 goto fallo
 call .venv\Scripts\activate.bat
-pip install -r requirements.txt yfinance
+pip install -r requirements.lock
 if errorlevel 1 goto fallo
 if "%MINERO_DATA%"=="" set "MINERO_DATA=%USERPROFILE%\minero_datos"
 setx MINERO_DATA "%MINERO_DATA%"

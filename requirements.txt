@@ -1,3 +1,4 @@
+# Lo que el minero necesita. Para instalar usa requirements.lock (versiones exactas probadas).
 numpy>=2.0
 pandas>=2.2
 numba>=0.60
