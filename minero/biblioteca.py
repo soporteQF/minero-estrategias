@@ -415,6 +415,17 @@ def _informe(x):
     return None
 
 
+def corr_max(d, series):
+    """Correlación máxima con las series dadas. Una serie sin varianza da NaN, y max() con NaN puede
+    devolver NaN y dejar pasar una muy correlacionada: se ignoran los NaN (np.nanmax)."""
+    if not series:
+        return 0.0
+    with np.errstate(invalid="ignore", divide="ignore"):
+        cs = [float(np.corrcoef(np.asarray(d), np.asarray(p))[0, 1]) for p in series]
+    cs = [x for x in cs if np.isfinite(x)]
+    return float(np.max(cs)) if cs else 0.0
+
+
 USOS = ("real", "evaluacion", "fondeada")
 NOMBRE_USO = {"real": "capital propio", "evaluacion": "evaluación", "fondeada": "cuenta fondeada"}
 
@@ -454,11 +465,11 @@ def candidatas_papel(c, conf, log=print):
                 if x["huella"] in en_registro or x["nombre"] in en_registro:
                     continue
                 spec = dict(x["spec"]); spec["nombre"] = x["nombre"]
-                d = serie(spec)
-                corr = max([float(np.corrcoef(d, p)[0, 1]) for p in pnl] or [0.0])
-                if corr > umbral:
+                if (x["resumen"] or {}).get("CIEGO", {}).get("neto", 0) <= 0:   # el filtro barato, antes del backtest
                     continue
-                if (x["resumen"] or {}).get("CIEGO", {}).get("neto", 0) <= 0:
+                d = serie(spec)
+                corr = corr_max(d, pnl)
+                if corr > umbral:
                     continue
                 eid = dar_alta(c, spec, f"biblioteca: la mejor de la familia {x['familia']} para {NOMBRE_USO[u]}",
                                conf["perfil"], ultimo_tday(spec.get("simbolo", "NQ")) + 1, validacion=_informe(x))

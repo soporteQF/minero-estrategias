@@ -176,7 +176,8 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
         if len(reg.activas(c)) >= conf["max_activas"]:
             break
         d = diario_en(recorte(backtest(spec, perfil=perfil), 20170101, hasta), dias)
-        corr = max([float(np.corrcoef(d.values, a.values)[0, 1]) for a in activos_pnl] or [0.0])
+        from .biblioteca import corr_max
+        corr = corr_max(d.values, [a.values for a in activos_pnl])
         if corr > conf["diversidad"]["correlacion_max"]:
             log(f"  {spec['nombre']} aprobada pero se parece a una activa (correlación {corr:.2f}); no entra")
             continue
