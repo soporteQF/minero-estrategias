@@ -682,3 +682,27 @@
 [2026-12-23 04:56:27] biblioteca: 92 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
 [2026-12-23 04:56:30] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1752 KB) en 3 s
 [2026-12-23 04:56:30] == fin del ciclo ==
+[2026-12-23 13:45:34] == ciclo del trabajador (mediodia) ==
+[2026-12-23 13:45:39] datos NQ: +23291 barras, hasta 2026-12-23 08:35:00
+[2026-12-23 13:45:41] datos ES: +10430 barras, hasta 2026-12-23 08:35:00
+[2026-12-23 13:45:44] datos YM: +10282 barras, hasta 2026-12-23 08:35:00
+[2026-12-23 13:45:44]   BTC: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-23 13:45:54]   BTC: 4.908.199 velas de 1 minuto. 2017-08-17 a 2026-12-22 18:59
+[2026-12-23 13:45:54] datos BTC: +0 barras, hasta 2026-12-22 18:59:00
+[2026-12-23 13:45:54]   ETH: 0 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-23 13:46:04]   ETH: 4.908.198 velas de 1 minuto. 2017-08-17 a 2026-12-22 18:59
+[2026-12-23 13:46:04] datos ETH: +0 barras, hasta 2026-12-22 18:59:00
+[2026-12-23 13:46:06]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 13:46:19]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 13:46:19] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 13:46:22]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 13:46:34]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 13:46:35] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 13:46:37]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-23 13:46:50]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-23 13:46:50] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-23 13:46:50] biblioteca
+[2026-12-23 13:47:04] biblioteca: 92 estrategias en 17 familias
+[2026-12-23 13:47:04] biblioteca: 92 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2026-12-23 13:47:07] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1753 KB) en 3 s
+[2026-12-23 13:47:07] == fin del ciclo ==
