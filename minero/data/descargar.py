@@ -1,14 +1,48 @@
 """Descarga los datos crudos gratis (una vez). Necesita git instalado.
 
   python -m minero.data.descargar
+
+Las fuentes son repositorios de terceros: se fijan en un commit y cada archivo se verifica con su sha256,
+así un cambio aguas arriba (o una descarga cortada) no cambia los datos en silencio. Cada archivo se baja
+a un .part y solo se renombra cuando llegó completo y su sha256 coincide; un archivo a medias o distinto se
+vuelve a bajar.
 """
+import hashlib
+import os
 import subprocess
 import urllib.request
 from ..config import RAW_DIR
 
 USIDX = "https://github.com/yakki-minati/US.Index.Futures.Data.git"
-BARS = "https://raw.githubusercontent.com/kfccolonel1/BARS/main/"
-ARCHIVOS_BARS = ["NQ/1min/NQ_1min_continuous.csv.gz", "ES/1min/ES_1min_2025-06-20_2026-10-09_stitched.csv"]
+USIDX_COMMIT = "180fb127d0249827d415a3f5d298006a08ff7a31"
+BARS_COMMIT = "b8f2d8ab36e44c289036ce093bf7c9f04073a7d9"
+BARS = f"https://raw.githubusercontent.com/kfccolonel1/BARS/{BARS_COMMIT}/"
+ARCHIVOS_BARS = {
+    "NQ/1min/NQ_1min_continuous.csv.gz": "77641a522d8aed138505b947e9d7d1d5020bd99ee08688e963a0894812514e66",
+    "ES/1min/ES_1min_2025-06-20_2026-10-09_stitched.csv": "36baf1581b5a7ea2533812c101b7057cc6166162e14e089cb699650fd5c7635d",
+}
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def bajar_verificado(url, destino, esperado):
+    """Baja url a destino pasando por destino.part; solo queda si el sha256 coincide. Devuelve si bajó."""
+    if destino.exists() and sha256(destino) == esperado:
+        return False
+    parte = destino.with_name(destino.name + ".part")
+    urllib.request.urlretrieve(url, parte)
+    real = sha256(parte)
+    if real != esperado:
+        parte.unlink(missing_ok=True)
+        raise RuntimeError(f"{destino.name}: sha256 {real} no coincide con el esperado {esperado}")
+    os.replace(parte, destino)
+    return True
 
 
 def main():
@@ -17,12 +51,15 @@ def main():
     if not (destino / "NQ").exists():
         print("Clonando contratos 2017-2024 (unos 700 MB)...")
         subprocess.run(["git", "clone", "--depth", "1", USIDX, str(destino)], check=True)
+    # el clon tiene que estar en el commit fijado (si el repositorio de origen cambia, se avisa)
+    r = subprocess.run(["git", "-C", str(destino), "rev-parse", "HEAD"], capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip() != USIDX_COMMIT:
+        print(f"Aviso: raw/usidx está en {r.stdout.strip()[:10]} y no en el commit fijado {USIDX_COMMIT[:10]}")
     (RAW_DIR / "bars").mkdir(exist_ok=True)
-    for a in ARCHIVOS_BARS:
+    for a, esperado in ARCHIVOS_BARS.items():
         p = RAW_DIR / "bars" / a.split("/")[-1]
-        if not p.exists():
-            print("Descargando", a)
-            urllib.request.urlretrieve(BARS + a, p)
+        if bajar_verificado(BARS + a, p, esperado):
+            print("Descargado y verificado", a)
     print("Datos crudos listos en", RAW_DIR)
 
 
