@@ -29,3 +29,21 @@ def test_limite_y_objetivo_en_el_mismo_minuto_no_cuenta_ganancia():
     e_i, x_i, dr, e_px, x_px, pnl, why, *_ = _correr(O, H, L, C, [1], etype=2, lvl=lvl, sd=5.0, td=3.0)
     assert e_i[0] == 1 and why[0] == 2
     assert x_i[0] == 2                              # antes salía en el mismo minuto del llenado (1)
+
+
+def test_razones_tiempo_y_giro():
+    n = 12
+    O = [100.0] * n; H = [100.5] * n; L = [99.5] * n; C = [100.0] * n
+    mod = np.array([570 + i for i in range(n)], np.int64); tday = np.full(n, 20250102, np.int64)
+    base = dict(lvl=np.full(n, np.nan), xsig=np.zeros(n, np.int8), sd=np.full(n, 50.0), td=np.full(n, np.nan),
+                ta=np.full(n, np.nan), tdist=np.full(n, np.nan))
+    def correr_con(sig, maxbars):
+        return correr(np.array(O), np.array(H), np.array(L), np.array(C), mod, tday, sig, base["lvl"], 0, 5, base["xsig"],
+                      base["sd"], base["td"], base["ta"], base["tdist"], maxbars, (570 - 1080) % 1440, (700 - 1080) % 1440,
+                      (958 - 1080) % 1440, 3, 0.0, 0.25, 100.0, 0.0, 0.0, 0.0)
+    sig = np.zeros(n, np.int8); sig[0] = 1
+    why = correr_con(sig, 3)[6]
+    assert why[0] == 4                                   # tiempo (antes 3)
+    sig = np.zeros(n, np.int8); sig[0] = 1; sig[3] = -1
+    why = correr_con(sig, 0)[6]
+    assert why[0] == 9                                   # giro (antes 3)

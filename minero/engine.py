@@ -15,7 +15,7 @@ import numpy as np
 import numba as nb
 
 # versión del motor: queda guardada con cada sesión de papel, para saber con qué reglas de llenado se calculó
-MOTOR = "2026-12-23b"
+MOTOR = "2026-12-23c"
 
 RAZONES = {1: "stop", 2: "objetivo", 3: "salida_regla", 4: "tiempo", 5: "cierre_sesion", 6: "stop_dia", 7: "objetivo_dia", 8: "trailing", 9: "giro"}
 
@@ -35,7 +35,7 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
     pos = 0; ent = 0.0; ent_i = 0; stp = np.nan; tgt = np.nan; ta = np.nan; tdist = np.nan
     best = 0.0; worst = 0.0
     p_dir = 0; p_lvl = np.nan; p_exp = 0; p_sd = np.nan; p_td = np.nan; p_ta = np.nan; p_tdist = np.nan
-    p_exit = False
+    p_exit = False; p_razon = 3     # razón de la salida pendiente a mercado: 3 regla, 4 tiempo, 9 giro
     dia = -1; tr_hoy = 0; real_hoy = 0.0; dia_bloq = False
 
     for i in range(n):
@@ -55,10 +55,10 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
         if pos != 0 and p_exit:
             px = O[i] - pos * slip
             g = pos * (px - ent) / ent * pv_ref - comm
-            e_i[k] = ent_i; x_i[k] = i; dr[k] = pos; e_px[k] = ent; x_px[k] = px; pnl[k] = g; why[k] = 3
+            e_i[k] = ent_i; x_i[k] = i; dr[k] = pos; e_px[k] = ent; x_px[k] = px; pnl[k] = g; why[k] = p_razon
             mae[k] = worst; mfe[k] = best; k += 1
             real_hoy += g; pos = 0
-        p_exit = False
+        p_exit = False; p_razon = 3
 
         # ---------- 2. entrada pendiente
         if pos == 0 and p_dir != 0 and not dia_bloq:
@@ -137,9 +137,9 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
                     mae[k] = worst; mfe[k] = best; k += 1
                     real_hoy += g; pos = 0
                 elif maxbars > 0 and i - ent_i + 1 >= maxbars:
-                    p_exit = True
+                    p_exit = True; p_razon = 4
                 elif xsig[i] == 2 or xsig[i] == pos:
-                    p_exit = True
+                    p_exit = True; p_razon = 3
 
         if (day_stop > 0 and real_hoy <= -day_stop + 1e-6) or (day_tgt > 0 and real_hoy >= day_tgt - 1e-6):
             dia_bloq = True
@@ -148,7 +148,7 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
         if sig[i] != 0 and not dia_bloq and rel >= rel_start and rel <= rel_last and tr_hoy < max_tr_dia:
             if pos == 0 or (pos != 0 and sig[i] == -pos):
                 if pos != 0:
-                    p_exit = True
+                    p_exit = True; p_razon = 9
                 p_dir = sig[i]; p_lvl = lvl[i]; p_exp = i + valid
                 p_sd = sd[i]; p_td = td[i]; p_ta = tr_act[i]; p_tdist = tr_dist[i]
     return e_i[:k], x_i[:k], dr[:k], e_px[:k], x_px[:k], pnl[:k], why[:k], mae[:k], mfe[:k]
