@@ -134,10 +134,15 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     # el mercado de cada noche rota según minero.json -> busqueda -> simbolos
     from .config import STORE_DIR
     rot = [x for x in (b.get("simbolos") or ["NQ"]) if (STORE_DIR / f"{x}_M1.parquet").exists()] or ["NQ"]
-    hoy = time.localtime()
+    hoy = time.gmtime()   # todo en UTC: tu PC (Lima) y GitHub Actions eligen igual
+    # cuántas búsquedas ya hubo hoy: una corrida a mano del mismo día busca en el mercado siguiente y con
+    # otra semilla, en vez de repetir la misma búsqueda (C6)
+    m = 1 if modo == "mediodia" else 0     # la semilla termina en el modo: se cuentan solo las del mismo modo
+    n_hoy = sum(1 for d in RESULTS_DIR.glob(f"busqueda_{time.strftime('%Y%m%d', hoy)}_*_s*")
+                if d.name.rsplit("_s", 1)[1].isdigit() and int(d.name.rsplit("_s", 1)[1]) % 10 == m)
     # la corrida de mediodía busca en el mercado siguiente de la rotación, con otra semilla
     k = (hoy.tm_yday // 7) if semanal else (2 * hoy.tm_yday + (1 if modo == "mediodia" else 0))
-    sym = rot[k % len(rot)]
+    sym = rot[(k + n_hoy) % len(rot)]
     log(f"  mercado de esta búsqueda: {sym}")
     try:   # el generador favorece los bloques que aguantan el papel (con exploración mínima)
         from .aprendizaje import aplicar
@@ -147,7 +152,7 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     act = reg.activas(c)
     # las activas siembran la evolución, llevadas al mercado de hoy
     inicial = [dict(json.loads(e["spec"]), simbolo=sym) for e in act]
-    semilla = int(time.strftime("%Y%m%d")) * 10 + (1 if modo == "mediodia" else 0)
+    semilla = int(time.strftime("%Y%m%d", hoy)) * 1000 + n_hoy * 10 + (1 if modo == "mediodia" else 0)
     p = b.get("mediodia", p) if modo == "mediodia" else p
     res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
                                      b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]),
@@ -184,7 +189,7 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
 
 
 def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno", errores=None):
-    hoy = time.strftime("%Y-%m-%d")
+    hoy = time.strftime("%Y-%m-%d", time.gmtime())
     L = [f"# Resumen del minero, {hoy}" + (" (corrida de mediodía)" if modo == "mediodia" else ""), ""]
     L.append("## Datos")
     for d in datos:
@@ -280,7 +285,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             log(f"prop: error {e}"); errores.append(f"prop: {e}")
     busq = None
     if not sin_busqueda:
-        semanal = modo == "nocturno" and (forzar_semanal or time.localtime().tm_wday == conf["busqueda"]["semanal"]["dia"])
+        semanal = modo == "nocturno" and (forzar_semanal or time.gmtime().tm_wday == conf["busqueda"]["semanal"]["dia"])
         log(f"búsqueda {'semanal' if semanal else ('de mediodía' if modo == 'mediodia' else 'nocturna')}")
         try:
             busq = paso_busqueda(c, conf, log, semanal, modo)

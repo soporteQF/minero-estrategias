@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT);
 
 
 def ahora():
-    return time.strftime("%Y-%m-%d %H:%M:%S")
+    """Hora UTC (antes hora local: tu PC en Lima y GitHub Actions mezclaban horas en Actividad)."""
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
 
 
 def conectar(ruta=None):

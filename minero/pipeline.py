@@ -25,7 +25,7 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
     """pruebas_previas: estrategias evaluadas por las búsquedas anteriores (registro.pruebas_acumuladas).
     El Sharpe deflactado de cada candidata cuenta las de esta búsqueda más todas las anteriores."""
     p = profiles.cargar(perfil)
-    carpeta = Path(carpeta or RESULTS_DIR / f"busqueda_{time.strftime('%Y%m%d_%H%M%S')}_s{semilla}")
+    carpeta = Path(carpeta or RESULTS_DIR / f"busqueda_{time.strftime('%Y%m%d_%H%M%S', time.gmtime())}_s{semilla}")
     carpeta.mkdir(parents=True, exist_ok=True)
     log_f = open(carpeta / "log.txt", "a", encoding="utf-8")
     def log(m):

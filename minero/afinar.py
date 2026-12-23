@@ -364,7 +364,7 @@ def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_re
     base = json.loads((RAIZ / "strategies" / f"{nombre_base}.json").read_text(encoding="utf-8"))
     perfil = profiles.cargar(perfil_nombre)
     g0 = genes_base(base)
-    estado = cargar_estado(nombre_base) or dict(base=nombre_base, perfil=perfil_nombre, inicio=time.strftime("%Y-%m-%d %H:%M"),
+    estado = cargar_estado(nombre_base) or dict(base=nombre_base, perfil=perfil_nombre, inicio=time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
                                                ensayos_total=0, corridas=[], curva=[], estado="afinando", final=None)
     ensayos = cargar_ensayos(nombre_base)
     r = random.Random(semilla if semilla is not None else int(time.time()))
@@ -435,7 +435,7 @@ def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_re
     anterior = (estado.get("final") or {}).get("huella")
     estado["final"] = final
     estable = contar_estable(estado["corridas"], final, anterior)
-    estado["corridas"].append(dict(fecha=time.strftime("%Y-%m-%d %H:%M"), nuevos=nuevos, segundos=round(time.time() - t0),
+    estado["corridas"].append(dict(fecha=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), nuevos=nuevos, segundos=round(time.time() - t0),
                                    mejor_is=round(max(v[0] for v in ensayos.values()), 4),
                                    final=final.get("huella") if final else None, estable=estable))
     if estado["ensayos_total"] >= total_objetivo or (estable >= estable_corridas and estado["ensayos_total"] >= total_objetivo // 3):
@@ -605,8 +605,10 @@ def paso_afinar(conf, log, procesos=None, ensayos=None):
         log("  afinar: nada en la cola")
         return None
     a = conf["afinar"]
+    # semilla por fecha y número de tanda: dos tandas del mismo día no repiten la misma exploración (C6)
+    previas = len((cargar_estado(n) or {}).get("corridas", []))
     return tanda(n, ensayos or a.get("por_noche", 3000), procesos or conf["busqueda"]["procesos"], conf["perfil"],
-                 int(time.strftime("%Y%m%d")), log, a.get("total", 30000), a.get("estable_corridas", 3))
+                 int(time.strftime("%Y%m%d", time.gmtime())) * 1000 + previas, log, a.get("total", 30000), a.get("estable_corridas", 3))
 
 
 if __name__ == "__main__":

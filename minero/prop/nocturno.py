@@ -42,7 +42,7 @@ def calcular(spec, nombre, conf, log=print, forzar=False):
     if p.exists() and not forzar:
         try:
             v = json.loads(p.read_text(encoding="utf-8"))
-            dias = (date.today() - date.fromisoformat(v.get("fecha", "2000-01-01"))).days
+            dias = (datetime.now(timezone.utc).date() - date.fromisoformat(v.get("fecha", "2000-01-01"))).days
             if v.get("firma") == firma and dias < conf.get("recalcular_dias", 6):
                 return v, False
             if v.get("firma_pendiente") == firma:
@@ -60,7 +60,7 @@ def calcular(spec, nombre, conf, log=print, forzar=False):
             errores.append(i)
             log(f"  prop {nombre} / {i}: error {e}")
     real = dinero_real(h, conf.get("capital_real", 10000))
-    v = dict(estrategia=f"{nombre}_valor", fecha=str(date.today()), firma=firma, cuentas=res, dinero_real=real,
+    v = dict(estrategia=f"{nombre}_valor", fecha=str(datetime.now(timezone.utc).date()), firma=firma, cuentas=res, dinero_real=real,
              calculado=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"))
     if errores:
         # con cuentas que fallaron no se sella la firma: se vuelve a calcular la próxima noche, hasta 3 veces
