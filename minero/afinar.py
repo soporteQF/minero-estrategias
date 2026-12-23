@@ -372,7 +372,7 @@ def tanda(nombre_base, ensayos_nuevos=3000, procesos=4, perfil_nombre="dinero_re
     log(f"Afinando {nombre_base}: {estado['ensayos_total']} ensayos previos; esta tanda: {ensayos_nuevos}")
 
     nuevos = 0
-    with Pool(procesos, initializer=_ini, initargs=(perfil, perfil["filtros"]["is"], base)) as pool:
+    with Pool(procesos, initializer=_ini, initargs=(perfil, perfil["filtros"]["is"], base), maxtasksperchild=200) as pool:
         def evaluar(lista):
             nonlocal nuevos
             pend = {}
@@ -465,7 +465,7 @@ def semilla_vecinas(g, base):
 
 
 def _st_rango(s, perfil, a, b, sym="NQ"):
-    tr = recorte(backtest(s, perfil=perfil), a, b)
+    tr = recorte(backtest(s, perfil=perfil, hasta=b), a, b)
     return stats(tr, sesiones(sym, a, b)), tr
 
 

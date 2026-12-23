@@ -39,3 +39,25 @@ def test_biblioteca_no_sella_con_errores_y_deja_de_reintentar(monkeypatch, tmp_p
     firma, fallos = c.execute("SELECT firma_usos, fallos FROM biblioteca").fetchone()
     assert len(llamadas) == 3            # 2 intentos sin sellar y el tercero deja sellado
     assert firma == "F1" and fallos == 0
+
+
+def test_actualizar_escribe_una_vez_con_varias_fuentes(monkeypatch, tmp_path):
+    monkeypatch.setattr(act, "STORE_DIR", tmp_path)
+    monkeypatch.setattr(act, "EXTRA_DIR", tmp_path / "extra")
+    ts = pd.date_range("2025-06-30 09:30", periods=5, freq="min")
+    base = pd.DataFrame({"ts": ts, "o": 100.0, "h": 101.0, "l": 99.0, "c": 100.0, "v": 1.0, "raw_c": 100.0,
+                         "tday": 20250630, "mod": (ts.hour * 60 + ts.minute).astype("int16"), "seg": 0})
+    base.to_parquet(tmp_path / "NQ_M1.parquet", index=False)
+    (tmp_path / "NQ_meta.json").write_text("{}", encoding="utf-8")
+    def fuente(minutos):
+        t = pd.date_range("2025-06-30 09:35", periods=minutos, freq="min")
+        return pd.DataFrame({"ts": t, "o": 100.0, "h": 101.0, "l": 99.0, "c": 100.0, "v": 1.0, "seg": 3})
+    monkeypatch.setattr(act, "_desde_nqdata", lambda desde: fuente(3))
+    monkeypatch.setattr(act, "_desde_yfinance", lambda sym, desde: fuente(6))
+    escrituras = []
+    original = pd.DataFrame.to_parquet
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", lambda self, p, **k: (escrituras.append(str(p)), original(self, p, **k))[1])
+    r = act.actualizar("NQ", ["github_nqdata", "yfinance"], log=lambda m: None)
+    assert r["nuevas_barras"] == 6
+    assert sum(1 for p in escrituras if p.endswith("NQ_M1.parquet")) == 1
+    assert len(pd.read_parquet(tmp_path / "NQ_M1.parquet")) == 11

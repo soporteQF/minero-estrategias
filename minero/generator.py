@@ -301,7 +301,7 @@ def puntaje(s):
     try:
         sym = s.get("simbolo", "NQ")
         a, b = PERIODOS["IS"]
-        tr = recorte(backtest(s, perfil=_PERFIL or None), a, b)
+        tr = recorte(backtest(s, perfil=_PERFIL or None, hasta=b), a, b)   # solo hasta el fin del IS
         st = stats(tr, sesiones(sym, a, b))
     except Exception as e:  # una estrategia rota no debe tumbar la búsqueda
         return -1e9, {"error": str(e)[:200]}
@@ -339,7 +339,7 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
         # un NaN se ordenaría primero en argsort: se trata como el peor puntaje
         return np.nan_to_num(np.array([vistos[huella(s)][0] for s in lista], float), nan=-1e9, posinf=-1e9, neginf=-1e9)
 
-    with Pool(procesos, initializer=_init, initargs=(perfil, objetivo)) as pool:
+    with Pool(procesos, initializer=_init, initargs=(perfil, objetivo), maxtasksperchild=200) as pool:
         pobl = []
         for i in range(islas):
             base = [normalizar(x) for x in (inicial or [])]

@@ -22,10 +22,11 @@ Expresiones: {"i": nombre, parámetros...} o {"v": número} (constante).
 """
 import copy
 import json
+from collections import OrderedDict
 import numpy as np
 from .config import SPECS
 from .indicators import Indicadores
-from .data.store import barras, barras_df, m1_arrays, m1
+from .data.store import barras, barras_df, m1_arrays, m1, al_limpiar
 from .engine import correr
 
 ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "donch_lo": "donch_hi",
@@ -90,19 +91,29 @@ def _espejo_osc(e, osc):
     return e
 
 
+# Caché de indicadores: una entrada por (mercado, temporalidad), con las barras de las que salió. Antes la
+# clave llevaba id(b): al expulsar barras de la caché los indicadores viejos seguían vivos y un id reciclado
+# podía devolver indicadores de otras barras.
 _CACHE_IND = {}
+
+
+@al_limpiar
+def _limpiar_indicadores():
+    _CACHE_IND.clear()
+    _MEMO_BT.clear()
 
 
 class Evaluador:
     def __init__(self, b, cache=True):
         self.b = b
-        clave = (b.sym, b.tf, id(b))
-        if cache and clave in _CACHE_IND:
-            self.ind = _CACHE_IND[clave]
+        clave = (b.sym, b.tf)
+        guardado = _CACHE_IND.get(clave) if cache else None
+        if guardado is not None and guardado[0] is b:
+            self.ind = guardado[1]
         else:
             self.ind = Indicadores(b)
             if cache:
-                _CACHE_IND[clave] = self.ind
+                _CACHE_IND[clave] = (b, self.ind)
         self.atr = self.ind.get("atr", n=14)
 
     def expr(self, e):
@@ -230,7 +241,10 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
     else:
         comm_u = spec["comm"] * perfil.get("comision", 1.5) / 1.5
         slip_t = spec.get("slip_ticks", 1) * perfil.get("slip_ticks", 1)
-    pv_ref = float(spec["nocional"]) * qty if "nocional" in spec else float(C[-1]) * spec["pv"] * qty
+    # USD "a precio de hoy": siempre con el último precio real del mercado (también con datos alterados o
+    # recortados, como en el Monte Carlo de precios)
+    c_hoy = float(C[-1]) if m1df is None else float(m1(sym)["c"].values[-1])
+    pv_ref = float(spec["nocional"]) * qty if "nocional" in spec else c_hoy * spec["pv"] * qty
     args = dict(
         sig=a_m1(sig_tf, 0, np.int8), lvl=a_m1(lvl_tf, np.nan, float), etype=etype,
         valid=int(orden.get("validez", 1) * tfmin), xsig=a_m1(xs_tf, 0, np.int8),
@@ -246,17 +260,42 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
     return (O, H, L, C, mod, tday), args
 
 
-def backtest(s, simbolo=None, perfil=None, m1df=None):
-    """Corre la estrategia y devuelve un DataFrame de operaciones."""
+# Resultados ya calculados en este proceso: en una corrida las mismas estrategias se simulan varias veces
+# (papel, búsqueda, biblioteca, carteras, panel). Se vacía junto con las cachés de datos.
+_MEMO_BT = OrderedDict()
+MAX_MEMO_BT = 512
+POR_MINUTO = ("sig", "lvl", "xsig", "sd", "td", "tr_act", "tr_dist")
+
+
+def backtest(s, simbolo=None, perfil=None, m1df=None, hasta=None):
+    """Corre la estrategia y devuelve un DataFrame de operaciones.
+    hasta: AAAAMMDD; si se da, solo se simula hasta esa sesión (las estrategias cierran cada día, así que
+    las operaciones hasta esa fecha son las mismas que con toda la historia, pero cuesta menos)."""
     import pandas as pd
+    clave = None
+    if m1df is None:
+        clave = (json.dumps(s, sort_keys=True, default=str), simbolo,
+                 json.dumps(perfil or {}, sort_keys=True, default=str), hasta)
+        if clave in _MEMO_BT:
+            _MEMO_BT.move_to_end(clave)
+            return _MEMO_BT[clave].copy()
     (O, H, L, C, mod, tday), a = preparar(s, simbolo, perfil, m1df)
+    if hasta is not None:
+        k = int(np.searchsorted(tday, int(hasta), "right"))
+        O, H, L, C, mod, tday = O[:k], H[:k], L[:k], C[:k], mod[:k], tday[:k]
+        a = dict(a, **{x: a[x][:k] for x in POR_MINUTO})
     r = correr(O, H, L, C, mod, tday, a["sig"], a["lvl"], a["etype"], a["valid"], a["xsig"], a["sd"], a["td"],
                a["tr_act"], a["tr_dist"], a["maxbars"], a["rel_start"], a["rel_last"], a["rel_flat"],
                a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"])
     e_i, x_i, dr, e_px, x_px, pnl, why, mae, mfe = r
     ts = (m1df if m1df is not None else m1(simbolo or s.get("simbolo", "NQ")))["ts"].values
-    return pd.DataFrame({"entrada": ts[e_i], "salida": ts[x_i], "tday": tday[e_i], "dir": dr, "px_ent": e_px,
-                         "px_sal": x_px, "pnl": pnl, "razon": why, "mae": mae, "mfe": mfe})
+    out = pd.DataFrame({"entrada": ts[e_i], "salida": ts[x_i], "tday": tday[e_i], "dir": dr, "px_ent": e_px,
+                        "px_sal": x_px, "pnl": pnl, "razon": why, "mae": mae, "mfe": mfe})
+    if clave is not None:
+        _MEMO_BT[clave] = out.copy()
+        if len(_MEMO_BT) > MAX_MEMO_BT:
+            _MEMO_BT.popitem(last=False)
+    return out
 
 
 def cargar(path):

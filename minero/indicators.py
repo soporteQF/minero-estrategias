@@ -408,17 +408,26 @@ def _dual(c, h, l, vn, vd, tday, mod, tf, tipo, fin, cfin, maxc, filt, thr, pend
 
 
 class Indicadores:
-    """Calcula y guarda en caché los indicadores de un conjunto de barras."""
+    """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
+    la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
+    MAX_CACHE = 256
+
     def __init__(self, b):
+        from collections import OrderedDict
         self.b = b
-        self._c = {}
+        self._c = OrderedDict()
         self.tfmin = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60}[b.tf]
 
     def get(self, nombre, **p):
         clave = (nombre, tuple(sorted(p.items())))
-        if clave not in self._c:
-            self._c[clave] = self._calc(nombre, **p)
-        return self._c[clave]
+        if clave in self._c:
+            self._c.move_to_end(clave)
+            return self._c[clave]
+        v = self._calc(nombre, **p)
+        self._c[clave] = v
+        if len(self._c) > self.MAX_CACHE:
+            self._c.popitem(last=False)
+        return v
 
     def _src(self, s):
         return {"close": self.b.c, "open": self.b.o, "high": self.b.h, "low": self.b.l}[s]

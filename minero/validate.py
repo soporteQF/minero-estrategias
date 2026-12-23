@@ -15,7 +15,8 @@ import json
 import numpy as np
 import pandas as pd
 from .strategy import backtest
-from .data.store import m1
+from .data.store import m1, al_limpiar
+from functools import lru_cache
 from .metrics import stats, por_anio, diario, sharpe_deflactado, sesiones_anio
 from . import profiles
 
@@ -23,17 +24,26 @@ PERIODOS = {"IS": (20170101, 20211231), "OOS": (20220101, 20231231), "CIEGO": (2
 CLAVES_NUM = {"thr", "n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
 
 
-def sesiones(sym, a=None, b=None):
+@lru_cache(maxsize=16)
+def _sesiones_todas(sym):
     d = m1(sym)
     rth = d[(d["mod"] >= 570) & (d["mod"] < 960)]
     g = rth.groupby("tday")
     cnt = g.size()
     # sesiones completas: 300+ barras de 1 minuto, o 60+ barras en los tramos que solo tienen 5 minutos (seg 2)
     seg5 = g["seg"].max() == 2 if "seg" in rth else cnt * False
-    dias = cnt.index[(cnt >= 300) | (seg5 & (cnt >= 60))].values
+    return cnt.index[(cnt >= 300) | (seg5 & (cnt >= 60))].values
+
+
+al_limpiar(_sesiones_todas.cache_clear)
+
+
+def sesiones(sym, a=None, b=None):
+    """Sesiones completas del mercado (calculadas una vez por proceso; antes costaban más que el backtest)."""
+    dias = _sesiones_todas(sym)
     if a is not None:
-        dias = dias[(dias >= a) & (dias <= b)]
-    return dias
+        return dias[(dias >= a) & (dias <= b)]
+    return dias.copy()
 
 
 def recorte(tr, a, b):
@@ -215,10 +225,12 @@ def mc_precios(s, perfil, runs=8, prob=0.3, amp=0.25, seed=7):
     """Altera OHLC de 1 minuto (prob. de alterar cada barra y amplitud en fracción del rango medio)
     y vuelve a calcular TODO: barras, indicadores, señales y ejecución."""
     sym = s.get("simbolo", "NQ")
+    a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
+    # solo hace falta hasta el fin del OOS (y solo las columnas que usa el motor): antes se copiaba todo el M1
     base = m1(sym)
+    base = base.loc[base["tday"] <= b, ["ts", "o", "h", "l", "c", "v", "tday", "mod", "dow"]].reset_index(drop=True)
     rango = pd.Series(base["h"].values - base["l"].values).rolling(60, min_periods=1).mean().values
     rng = np.random.default_rng(seed)
-    a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
     dias = sesiones(sym, a, b)
     pfs, netos = [], []
     for _ in range(runs):

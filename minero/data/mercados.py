@@ -108,11 +108,20 @@ def _leer_zip_binance(p):
                          "c": df[4].astype(float), "v": df[5].astype(float)})
 
 
-def serie_binance(sym):
+def serie_binance(sym, desde=None):
+    """desde: date; si se da, solo se leen los archivos que cubren desde esa fecha (armado incremental)."""
     par = SPECS[sym]["par"]
     carpeta = RAW_DIR / "binance" / par
-    partes = [_leer_zip_binance(p) for p in sorted(carpeta.glob(f"{par}-1m-*.zip"))]
-    partes += [_leer_zip_binance(p) for p in sorted((carpeta / "dias").glob(f"{par}-1m-*.zip"))]
+    def sirve(p):
+        if desde is None:
+            return True
+        f = p.stem.split("-1m-")[1]                      # AAAA-MM o AAAA-MM-DD
+        fin = (pd.Period(f, "M").end_time if len(f) == 7 else pd.Timestamp(f)).date()
+        return fin >= desde
+    partes = [_leer_zip_binance(p) for p in sorted(carpeta.glob(f"{par}-1m-*.zip")) if sirve(p)]
+    partes += [_leer_zip_binance(p) for p in sorted((carpeta / "dias").glob(f"{par}-1m-*.zip")) if sirve(p)]
+    if not partes:
+        raise RuntimeError(f"{sym}: no hay archivos de Binance")
     return pd.concat(partes, ignore_index=True)
 
 
@@ -184,12 +193,14 @@ def _leer_bi5(p, d, div):
     return out[(out["v"] > 0) | (out["h"] > out["l"])]
 
 
-def serie_dukascopy(sym):
+def serie_dukascopy(sym, desde=None):
     carpeta = RAW_DIR / "dukascopy" / sym
     div = 10 ** SPECS[sym]["decimales"]
     partes = []
     for p in sorted(carpeta.glob("*/*.bi5")):
         y = int(p.parent.name); m = int(p.stem[:2]); dd = int(p.stem[2:])
+        if desde is not None and date(y, m, dd) < desde:
+            continue
         x = _leer_bi5(p, date(y, m, dd), div)
         if x is not None and len(x):
             partes.append(x)
@@ -264,10 +275,15 @@ def descargar_histdata(sym, log=print, desde=2017):
     return n
 
 
-def serie_histdata(sym):
+def serie_histdata(sym, desde=None):
     carpeta = RAW_DIR / "histdata" / sym
     partes = []
     for p in sorted(carpeta.glob("*.zip")):
+        if desde is not None:
+            f = p.stem                                   # AAAA o AAAAMM
+            fin = date(int(f), 12, 31) if len(f) == 4 else pd.Period(f"{f[:4]}-{f[4:]}", "M").end_time.date()
+            if fin < desde:
+                continue
         with zipfile.ZipFile(p) as z:
             for nombre in z.namelist():
                 if not nombre.lower().endswith(".csv"):
@@ -292,12 +308,32 @@ def _fuente(sym):
     return os.environ.get("MINERO_FOREX", SPECS[sym].get("fuente", "histdata"))
 
 
-def construir(sym, log=print):
+def construir(sym, log=print, completo=False):
+    """Arma store/{SYM}_M1.parquet. Si el almacén ya existe, solo vuelve a leer los archivos crudos de los
+    últimos días y los une a lo que ya estaba (antes leía todos los zips en cada corrida).
+    completo=True lo arma desde cero."""
     clase = SPECS[sym]["clase"]
     fuente = _fuente(sym)
-    s = serie_binance(sym) if fuente == "binance" else serie_histdata(sym) if fuente == "histdata" else serie_dukascopy(sym)
-    s["ts"] = s["ts"].dt.tz_convert(NY).dt.tz_localize(None)
+    ruta = STORE_DIR / f"{sym}_M1.parquet"
+    previo, corte = None, None
+    if ruta.exists() and not completo:
+        try:
+            meta_prev = json.loads((STORE_DIR / f"{sym}_meta.json").read_text(encoding="utf-8"))
+            previo = pd.read_parquet(ruta)
+            if previo.empty or meta_prev.get("fuente") != fuente:   # otra fuente: se arma desde cero
+                previo = None
+            else:
+                # medianoche de Nueva York 3 días antes del último dato: lo posterior se vuelve a leer
+                corte = (previo["ts"].max() - pd.Timedelta(days=3)).normalize()
+        except Exception as e:
+            log(f"  {sym}: no se pudo leer el almacén ({e}); se arma desde cero")
+            previo = None
+    desde = corte.date() - timedelta(days=1) if corte is not None else None
+    s = serie_binance(sym, desde) if fuente == "binance" else serie_histdata(sym, desde) if fuente == "histdata" else serie_dukascopy(sym, desde)
+    # duplicados en UTC, antes de pasar a Nueva York: en noviembre la hora 1:00-2:00 ocurre dos veces en NY
+    # y quitar duplicados en hora local borraba 60 velas reales por año (C9)
     s = s.dropna().drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    s["ts"] = s["ts"].dt.tz_convert(NY).dt.tz_localize(None)
     s = s[(s[["o", "h", "l", "c"]] > 0).all(axis=1)]
     s["h"] = s[["o", "h", "l", "c"]].max(axis=1)
     s["l"] = s[["o", "h", "l", "c"]].min(axis=1)
@@ -306,8 +342,13 @@ def construir(sym, log=print):
     s["mod"] = (s["ts"].dt.hour * 60 + s["ts"].dt.minute).astype(np.int16)
     s["seg"] = 0
     s = s.reset_index(drop=True)
+    if previo is not None:
+        s = s[s["ts"] >= corte]
+        s = pd.concat([previo[previo["ts"] < corte][s.columns], s], ignore_index=True)
     STORE_DIR.mkdir(parents=True, exist_ok=True)
-    s.to_parquet(STORE_DIR / f"{sym}_M1.parquet", index=False)
+    tmp = ruta.with_suffix(".parquet.tmp")
+    s.to_parquet(tmp, index=False)
+    os.replace(tmp, ruta)
     meta = dict(sym=sym, clase=clase, fuente=fuente,
                 filas=len(s), desde=str(s.ts.min()), hasta=str(s.ts.max()), sesiones=int(s.tday.nunique()),
                 actualizaciones=[dict(fecha=str(pd.Timestamp.now())[:19], hasta=str(s.ts.max()))])

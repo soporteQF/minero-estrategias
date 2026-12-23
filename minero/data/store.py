@@ -26,15 +26,32 @@ class Barras:
 @lru_cache(maxsize=8)
 def m1(sym: str) -> pd.DataFrame:
     df = pd.read_parquet(STORE_DIR / f"{sym}_M1.parquet")
-    df["dow"] = df["ts"].dt.dayofweek.astype(np.int8)
+    df["dow"] = df["ts"].dt.day_of_week.astype(np.int8)
     if "seg" not in df:
         df["seg"] = 0
     return df
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=48)      # 8 mercados x 5 temporalidades caben sin expulsar ninguna
 def barras(sym: str, tf: str) -> Barras:
     return barras_df(m1(sym), tf, sym)
+
+
+_LIMPIEZAS = []
+
+
+def al_limpiar(f):
+    """Registra una función que se llama cuando cambian los datos (para cachés de otros módulos)."""
+    _LIMPIEZAS.append(f)
+    return f
+
+
+def limpiar_caches():
+    """Vacía todas las cachés que dependen de los datos de 1 minuto (llamar tras actualizar el almacén)."""
+    m1.cache_clear()
+    barras.cache_clear()
+    for f in _LIMPIEZAS:
+        f()
 
 
 def barras_df(d: pd.DataFrame, tf: str, sym: str) -> Barras:

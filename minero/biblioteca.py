@@ -314,6 +314,16 @@ def agrupar(c, conf, log=print):
     filas = c.execute("SELECT huella, spec FROM biblioteca").fetchall()
     if not filas:
         return {}
+    # las familias solo cambian si cambia la biblioteca, las activas o los puntajes: si nada cambió desde la
+    # última vez no se vuelve a simular toda la biblioteca (antes pasaba en cada corrida, también a mediodía)
+    import hashlib
+    from .engine import MOTOR
+    firma = hashlib.md5(json.dumps(dict(
+        h=sorted(r[0] for r in filas), act=sorted(e["nombre"] for e in reg.activas(c)), u=umbral, m=MOTOR,
+        p=sorted((r[0], r[1]) for r in c.execute("SELECT huella, usos FROM biblioteca"))), sort_keys=True, default=str).encode()).hexdigest()
+    if reg._meta(c, "agrupar_firma") == firma and not c.execute("SELECT 1 FROM biblioteca WHERE familia IS NULL").fetchone():
+        log(f"biblioteca: {len(filas)} estrategias, familias sin cambios")
+        return {h: f for h, f in c.execute("SELECT huella, familia FROM biblioteca")}
     perfil = profiles.cargar("dinero_real")
     dias = sesiones("NQ", *ENTRENO)
     hs, M = [], []
@@ -350,6 +360,7 @@ def agrupar(c, conf, log=print):
             fam[h] = f"F{k + 1:02d}"
             c.execute("UPDATE biblioteca SET familia=? WHERE huella=?", (f"F{k + 1:02d}", h))
     c.commit()
+    reg._poner_meta(c, "agrupar_firma", firma)
     log(f"biblioteca: {len(hs)} estrategias en {len(grupos)} familias")
     return fam
 

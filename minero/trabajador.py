@@ -267,6 +267,8 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             log(f"datos {sym}: error {e}")
             errores.append(f"datos {sym}: {e}")
             datos_nq_ok = datos_nq_ok and sym != "NQ"
+    from .data.store import limpiar_caches
+    limpiar_caches()   # todo lo que siga ve los datos recién actualizados
     papel = []
     if modo == "nocturno":
         papel = paso_papel(c, conf, log, errores)

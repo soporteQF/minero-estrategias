@@ -109,23 +109,35 @@ def actualizar(sym, fuentes, log=print):
     recién preparado se ponga al día), después cada fuente en orden. 'error' dice si fallaron TODAS las
     fuentes externas que aplican a este símbolo (no es lo mismo que un día sin barras nuevas)."""
     total = 0; usadas = []; rolls = 0; hasta = None; fallos = []; probadas = 0
+    ruta = STORE_DIR / f"{sym}_M1.parquet"
+    almacen = pd.read_parquet(ruta)          # se lee y se escribe una sola vez (antes, una vez por fuente)
+    cambios = []
     for f in ["extra"] + list(fuentes):
-        r = _agregar(sym, f, log)
+        r = _agregar(sym, f, log, almacen)
         total += r["nuevas_barras"]; rolls += r.get("rolls", 0); hasta = r["hasta"]
         if r["nuevas_barras"]:
             usadas.append(f)
+            almacen = r.pop("almacen")
+            cambios.append(r.pop("cambio"))
         if r.get("aplica") and f != "extra":
             probadas += 1
             if r.get("error"):
                 fallos.append(f"{f}: {r['error']}")
+    if cambios:
+        almacen.to_parquet(ruta, index=False)
+        meta_p = STORE_DIR / f"{sym}_meta.json"
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        meta.setdefault("actualizaciones", []).extend(cambios)
+        meta["hasta"] = str(almacen["ts"].max()); meta["filas"] = len(almacen)
+        meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
     error = "; ".join(fallos) if probadas and len(fallos) == probadas else None
     return dict(sym=sym, nuevas_barras=total, hasta=hasta, fuente=", ".join(usadas) or None, rolls=rolls,
                 error=error, fallos_fuentes=fallos)
 
 
-def _agregar(sym, f, log=print):
-    ruta = STORE_DIR / f"{sym}_M1.parquet"
-    s = pd.read_parquet(ruta)
+def _agregar(sym, f, log, s):
+    """Lo nuevo de una fuente sobre el almacén s (en memoria). Si hay barras nuevas devuelve el almacén
+    actualizado en 'almacen' y la línea para el meta en 'cambio'; no escribe nada."""
     ultimo = s["ts"].max()
     nuevo = None
     usada = f
@@ -182,17 +194,13 @@ def _agregar(sym, f, log=print):
         for col in ("o", "h", "l", "c"):
             nuevo.loc[: rl["i"] - 1, col] = nuevo.loc[: rl["i"] - 1, col] * rl["ratio"]
     if factor_hist != 1.0:
+        s = s.copy()
         for col in ("o", "h", "l", "c"):
             s[col] = s[col] * factor_hist
     nuevo["h"] = nuevo[["o", "h", "l", "c"]].max(axis=1)
     nuevo["l"] = nuevo[["o", "h", "l", "c"]].min(axis=1)
     out = pd.concat([s, nuevo[s.columns.intersection(nuevo.columns)]], ignore_index=True)
     out["v"] = out["v"].fillna(0)
-    out.to_parquet(ruta, index=False)
-    meta_p = STORE_DIR / f"{sym}_meta.json"
-    meta = json.loads(meta_p.read_text(encoding="utf-8"))
-    meta.setdefault("actualizaciones", []).append(dict(fecha=str(pd.Timestamp.now())[:19], fuente=usada,
-                                                       barras=len(nuevo), hasta=str(nuevo["ts"].max()), rolls=rolls))
-    meta["hasta"] = str(out["ts"].max()); meta["filas"] = len(out)
-    meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    return dict(sym=sym, nuevas_barras=len(nuevo), hasta=str(nuevo["ts"].max()), fuente=usada, rolls=len(rolls), aplica=aplica)
+    cambio = dict(fecha=str(pd.Timestamp.now())[:19], fuente=usada, barras=len(nuevo), hasta=str(nuevo["ts"].max()), rolls=rolls)
+    return dict(sym=sym, nuevas_barras=len(nuevo), hasta=str(nuevo["ts"].max()), fuente=usada, rolls=len(rolls), aplica=aplica,
+                almacen=out, cambio=cambio)
