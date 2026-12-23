@@ -407,6 +407,85 @@ def _dual(c, h, l, vn, vd, tday, mod, tf, tipo, fin, cfin, maxc, filt, thr, pend
     return out
 
 
+
+@nb.njit(cache=True)
+def _dia_completo_previo(h, l, tday):
+    """Máximo y mínimo del día ANTERIOR completo (18:00 a 17:00 de Nueva York, la vela diaria de CME)."""
+    n = len(h)
+    ph = np.full(n, np.nan); pl = np.full(n, np.nan)
+    dia = -1; hh = np.nan; ll = np.nan; ant_h = np.nan; ant_l = np.nan
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1:
+                ant_h = hh; ant_l = ll
+            dia = tday[i]; hh = h[i]; ll = l[i]
+        else:
+            hh = max(hh, h[i]); ll = min(ll, l[i])
+        ph[i] = ant_h; pl[i] = ant_l
+    return ph, pl
+
+
+@nb.njit(cache=True)
+def _fx4(o, h, l, c, tday, at, eq, look, disp, expira, zona):
+    """Modelo del reel de nq_james (FX4 + "failure swing"), leído en vela cerrada.
+    Corto: el precio barre la liquidez de arriba (máximo mayor que los de las 'look' velas anteriores), con el
+    precio sobre el 50 % del día anterior si zona=1 (premium); luego una vela bajista de desplazamiento
+    (cuerpo >= disp x ATR); luego un retroceso (vela alcista) que NO supera el máximo barrido; la primera vela
+    bajista después confirma el failure swing y da la señal. Si el precio supera el máximo, el máximo nuevo
+    pasa a ser el barrido. Todo dentro del mismo día de CME y con 'expira' velas como máximo desde el barrido.
+    Largo: el espejo. Devuelve señal (+1/-1/0), el mínimo barrido (stop del largo) y el máximo barrido
+    (stop del corto), vigentes en cada vela."""
+    n = len(c)
+    sig = np.zeros(n); sw_lo = np.full(n, np.nan); sw_hi = np.full(n, np.nan)
+    dia = -1; ini = 0
+    st_s = 0; hi_s = np.nan; k_s = 0
+    st_l = 0; lo_l = np.nan; k_l = 0
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; ini = i; st_s = 0; st_l = 0
+        a = at[i]
+        if i - ini < look or np.isnan(a):
+            continue
+        mx = h[i - look]; mn = l[i - look]
+        for j in range(i - look + 1, i):
+            if h[j] > mx:
+                mx = h[j]
+            if l[j] < mn:
+                mn = l[j]
+        cuerpo = c[i] - o[i]
+        # ---- corto
+        if st_s > 0 and h[i] > hi_s:
+            st_s = 1; hi_s = h[i]; k_s = i
+        elif st_s == 0 and h[i] > mx and (zona == 0 or (not np.isnan(eq[i]) and c[i] > eq[i])):
+            st_s = 1; hi_s = h[i]; k_s = i
+        elif st_s > 0 and i - k_s > expira:
+            st_s = 0
+        if st_s == 1 and -cuerpo >= disp * a:
+            st_s = 2
+        elif st_s == 2 and h[i] < hi_s and cuerpo > 0:
+            st_s = 3
+        elif st_s == 3 and h[i] < hi_s and cuerpo < 0:
+            sig[i] -= 1; sw_hi[i] = hi_s; st_s = 0
+        if st_s > 0:
+            sw_hi[i] = hi_s
+        # ---- largo
+        if st_l > 0 and l[i] < lo_l:
+            st_l = 1; lo_l = l[i]; k_l = i
+        elif st_l == 0 and l[i] < mn and (zona == 0 or (not np.isnan(eq[i]) and c[i] < eq[i])):
+            st_l = 1; lo_l = l[i]; k_l = i
+        elif st_l > 0 and i - k_l > expira:
+            st_l = 0
+        if st_l == 1 and cuerpo >= disp * a:
+            st_l = 2
+        elif st_l == 2 and l[i] > lo_l and cuerpo < 0:
+            st_l = 3
+        elif st_l == 3 and l[i] > lo_l and cuerpo > 0:
+            sig[i] += 1; sw_lo[i] = lo_l; st_l = 0
+        if st_l > 0:
+            sw_lo[i] = lo_l
+    return sig, sw_lo, sw_hi
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -513,6 +592,14 @@ class Indicadores:
             rel = ((b.mod.astype(np.int64) - 1080) % 1440)
             return _revisita(b.h.astype(float), b.l.astype(float), b.c.astype(float), b.tday.astype(np.int64), rel,
                              lvl, rt, int(p.get("look", 250)), nombre == "rev_up")
+        if nombre in ("pd_hi", "pd_lo", "pd_eq"):   # día anterior completo (18:00-17:00), como el FX4
+            ph, pl = _dia_completo_previo(b.h.astype(float), b.l.astype(float), b.tday.astype(np.int64))
+            return {"pd_hi": ph, "pd_lo": pl, "pd_eq": (ph + pl) / 2}[nombre]
+        if nombre in ("fx4", "fx4_lo", "fx4_hi"):   # modelo del reel de nq_james (ver _fx4)
+            r = _fx4(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                     b.tday.astype(np.int64), self.get("atr", n=14), self.get("pd_eq"), int(p.get("n", 12)),
+                     float(p.get("disp", 1.0)), int(p.get("exp", 24)), int(p.get("zona", 1)))
+            return r[("fx4", "fx4_lo", "fx4_hi").index(nombre)]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":

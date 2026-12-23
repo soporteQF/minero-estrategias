@@ -1,0 +1,70 @@
+{
+ "nombre": "FX4_reel_tal_cual_M5",
+ "simbolo": "NQ",
+ "tf": "M5",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "18:00",
+  "ultima_entrada": "04:59",
+  "cierre": "09:25"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "fx4",
+      "n": 12,
+      "disp": 1.0,
+      "exp": 24,
+      "zona": 1
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "o": [
+     {
+      "hora": [
+       "18:00",
+       "21:00"
+      ]
+     },
+     {
+      "hora": [
+       "00:00",
+       "01:00"
+      ]
+     },
+     {
+      "hora": [
+       "02:00",
+       "05:00"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "nivel": {
+   "i": "fx4_lo",
+   "n": 12,
+   "disp": 1.0,
+   "exp": 24,
+   "zona": 1
+  },
+  "atr": 0.0
+ },
+ "max_ops_dia": 2,
+ "objetivo": {
+  "nivel": {
+   "i": "pd_hi"
+  }
+ }
+}

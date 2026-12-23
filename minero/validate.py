@@ -21,7 +21,7 @@ from .metrics import stats, por_anio, diario, sharpe_deflactado, sesiones_anio
 from . import profiles
 
 PERIODOS = {"IS": (20170101, 20211231), "OOS": (20220101, 20231231), "CIEGO": (20240101, 20991231)}
-CLAVES_NUM = {"thr", "n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
+CLAVES_NUM = {"disp", "exp", "r_min", "thr", "n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
 
 
 @lru_cache(maxsize=16)
@@ -113,7 +113,7 @@ def vecinos(s, n=24, salto=0.2, seed=1):
 # ---------------------------------------------------------------- temporalidades vecinas
 ORDEN_TF = ["M5", "M15", "M30", "H1"]          # M1 queda fuera: el mínimo para señales es M5
 MIN_TF = {"M5": 5, "M15": 15, "M30": 30, "H1": 60}
-BARRAS = {"n", "max_barras", "validez"}          # parámetros que cuentan velas
+BARRAS = {"n", "max_barras", "validez", "exp"}          # parámetros que cuentan velas
 ATR_MULT = {"atr", "act_atr", "dist_atr"}         # múltiplos del ATR(14) de la vela
 
 
