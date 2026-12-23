@@ -12,6 +12,7 @@ En el cambio de contrato (roll) se ajusta toda la historia por proporción, igua
 """
 import io
 import json
+import os
 import urllib.request
 import numpy as np
 import pandas as pd
@@ -89,19 +90,32 @@ def limpiar(d, cierre_previo):
     return d
 
 
+COLS_EXTRA = ["ts", "o", "h", "l", "c", "v", "seg"]
+
+
 def _extra(sym):
-    p = EXTRA_DIR / f"{sym}_extra.parquet"
-    return pd.read_parquet(p) if p.exists() else None
+    """Las barras nuevas guardadas en el repo: el archivo viejo {SYM}_extra.parquet (ya no se reescribe) más
+    un archivo por mes, {SYM}_extra_AAAAMM.parquet."""
+    partes = [pd.read_parquet(p) for p in [EXTRA_DIR / f"{sym}_extra.parquet"] + sorted(EXTRA_DIR.glob(f"{sym}_extra_*.parquet"))
+              if p.exists()]
+    if not partes:
+        return None
+    todo = pd.concat([x[COLS_EXTRA] for x in partes], ignore_index=True)
+    return todo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
 
 
 def _guardar_extra(sym, crudo):
+    """Guarda lo nuevo en el archivo de su mes. Antes se reescribía un solo archivo con todo lo acumulado
+    en cada corrida (el que más hacía crecer el historial de git); ahora solo cambia el mes en curso."""
     EXTRA_DIR.mkdir(parents=True, exist_ok=True)
-    p = EXTRA_DIR / f"{sym}_extra.parquet"
-    viejo = _extra(sym)
-    cols = ["ts", "o", "h", "l", "c", "v", "seg"]
-    todo = crudo[cols] if viejo is None else pd.concat([viejo[cols], crudo[cols]], ignore_index=True)
-    todo = todo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
-    todo.to_parquet(p, index=False)
+    crudo = crudo[COLS_EXTRA]
+    for mes, parte in crudo.groupby(crudo["ts"].dt.strftime("%Y%m")):
+        p = EXTRA_DIR / f"{sym}_extra_{mes}.parquet"
+        todo = parte if not p.exists() else pd.concat([pd.read_parquet(p)[COLS_EXTRA], parte], ignore_index=True)
+        todo = todo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
+        tmp = p.with_suffix(".parquet.tmp")
+        todo.to_parquet(tmp, index=False)
+        os.replace(tmp, p)
 
 
 def actualizar(sym, fuentes, log=print):

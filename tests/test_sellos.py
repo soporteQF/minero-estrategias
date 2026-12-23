@@ -61,3 +61,16 @@ def test_actualizar_escribe_una_vez_con_varias_fuentes(monkeypatch, tmp_path):
     assert r["nuevas_barras"] == 6
     assert sum(1 for p in escrituras if p.endswith("NQ_M1.parquet")) == 1
     assert len(pd.read_parquet(tmp_path / "NQ_M1.parquet")) == 11
+
+
+def test_extra_por_mes_y_lee_el_archivo_viejo(monkeypatch, tmp_path):
+    monkeypatch.setattr(act, "EXTRA_DIR", tmp_path)
+    viejo = pd.DataFrame({"ts": pd.to_datetime(["2026-11-30 10:00"]), "o": 1.0, "h": 1.0, "l": 1.0, "c": 1.0, "v": 0.0, "seg": 3})
+    viejo.to_parquet(tmp_path / "NQ_extra.parquet", index=False)
+    antes = (tmp_path / "NQ_extra.parquet").read_bytes()
+    nuevo = pd.DataFrame({"ts": pd.to_datetime(["2026-11-30 10:01", "2026-12-01 10:00"]), "o": 2.0, "h": 2.0, "l": 2.0,
+                          "c": 2.0, "v": 0.0, "seg": 3})
+    act._guardar_extra("NQ", nuevo)
+    assert (tmp_path / "NQ_extra.parquet").read_bytes() == antes          # el viejo no se reescribe
+    assert {p.name for p in tmp_path.glob("NQ_extra_*.parquet")} == {"NQ_extra_202611.parquet", "NQ_extra_202612.parquet"}
+    assert len(act._extra("NQ")) == 3
