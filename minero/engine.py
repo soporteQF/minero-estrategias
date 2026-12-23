@@ -10,19 +10,22 @@ Reglas de llenado (conservadoras):
   * Stops y salidas a mercado pagan deslizamiento; los objetivos (límite) no.
   * Todo resultado se expresa en USD "a precio de hoy": % de movimiento x precio de referencia x
     USD por punto x contratos, menos comisión. Así 2017 y 2026 son comparables.
+  * El deslizamiento y el tick son ticks REALES del contrato de ese día: los precios están ajustados por
+    los rolls (en 2017 valen ~1,3 veces el precio de entonces), así que el tick se lleva al nivel ajustado
+    con esc = precio ajustado / precio real. Antes el deslizamiento de los años viejos salía ~25 % menor.
 """
 import numpy as np
 import numba as nb
 
 # versión del motor: queda guardada con cada sesión de papel, para saber con qué reglas de llenado se calculó
-MOTOR = "2026-12-23c"
+MOTOR = "2026-12-23d"
 
 RAZONES = {1: "stop", 2: "objetivo", 3: "salida_regla", 4: "tiempo", 5: "cierre_sesion", 6: "stop_dia", 7: "objetivo_dia", 8: "trailing", 9: "giro"}
 
 
 @nb.njit(cache=True)
 def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, tr_dist, maxbars,
-           rel_start, rel_last, rel_flat, max_tr_dia, slip, tick, pv_ref, comm, day_stop, day_tgt):
+           rel_start, rel_last, rel_flat, max_tr_dia, slip0, tick0, pv_ref, comm, day_stop, day_tgt, esc):
     n = len(C)
     cap = 16
     for i in range(n):
@@ -40,10 +43,11 @@ def correr(O, H, L, C, mod, tday, sig, lvl, etype, valid, xsig, sd, td, tr_act, 
 
     for i in range(n):
         rel = (mod[i] - 1080) % 1440
+        slip = slip0 * esc[i]; tick = tick0 * esc[i]
         # ---------- cambio de sesión: cerrar lo abierto al último precio de la sesión anterior
         if tday[i] != dia:
             if pos != 0 and i > 0:
-                px = C[i - 1] - pos * slip
+                px = C[i - 1] - pos * slip0 * esc[i - 1]
                 g = pos * (px - ent) / ent * pv_ref - comm
                 e_i[k] = ent_i; x_i[k] = i - 1; dr[k] = pos; e_px[k] = ent; x_px[k] = px; pnl[k] = g; why[k] = 5
                 mae[k] = worst; mfe[k] = best; k += 1

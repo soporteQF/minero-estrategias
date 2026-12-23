@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 from ..config import STORE_DIR, RAW_DIR, EXTRA_DIR
 from .build import _tday, _tercer_viernes
+from ..config import clase_de
 
 NQDATA = "https://raw.githubusercontent.com/mihaixc/nq-data/main/data"
 YF = {"NQ": "NQ=F", "ES": "ES=F", "YM": "YM=F"}
@@ -53,14 +54,33 @@ def _desde_nqdata(desde_ts):
                          "v": d["volume"].fillna(0), "seg": d["seg"]})
 
 
-def _desde_yfinance(sym, desde_ts):
-    import yfinance as yf   # solo en tu PC
-    df = yf.download(YF[sym], interval="1m", period="7d", prepost=True, progress=False, auto_adjust=False)
+def _yf(sym, intervalo, periodo, seg):
+    import yfinance as yf
+    df = yf.download(YF[sym], interval=intervalo, period=periodo, prepost=True, progress=False, auto_adjust=False)
+    if df is None or len(df) == 0:
+        return None
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
     ts = df.index.tz_convert("America/New_York").tz_localize(None)
     return pd.DataFrame({"ts": ts, "o": df["Open"].values, "h": df["High"].values, "l": df["Low"].values,
-                         "c": df["Close"].values, "v": df["Volume"].values, "seg": 3})
+                         "c": df["Close"].values, "v": df["Volume"].values, "seg": seg})
+
+
+def _desde_yfinance(sym, desde_ts):
+    """1 minuto de los últimos 7 días. Si al almacén le faltan más días (por ejemplo ES y YM, que solo
+    tenían datos hasta octubre), también las velas de 5 minutos de los últimos 60 días para las sesiones
+    que el minuto no cubre (seg = 2)."""
+    d1 = _yf(sym, "1m", "7d", 3)
+    if desde_ts is None or pd.Timestamp(desde_ts) >= pd.Timestamp.now() - pd.Timedelta(days=6):
+        return d1
+    d5 = _yf(sym, "5m", "60d", 2)
+    if d5 is None:
+        return d1
+    if d1 is not None and len(d1):
+        con_minuto = set(_tday(d1["ts"]).unique())
+        d5 = d5[~_tday(d5["ts"]).isin(con_minuto).values]
+        return pd.concat([d5, d1], ignore_index=True).sort_values("ts").reset_index(drop=True)
+    return d5
 
 
 def _desde_csv(sym, carpeta):
@@ -101,7 +121,11 @@ def _extra(sym):
     if not partes:
         return None
     todo = pd.concat([x[COLS_EXTRA] for x in partes], ignore_index=True)
-    return todo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
+    todo = todo.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
+    # una sesión con velas de 1 minuto no se mezcla con velas de 5 minutos de la misma sesión
+    td = _tday(todo["ts"])
+    con_minuto = set(td[todo["seg"] != 2].unique())
+    return todo[~((todo["seg"] == 2) & td.isin(con_minuto))].reset_index(drop=True)
 
 
 def _guardar_extra(sym, crudo):
@@ -171,15 +195,25 @@ def _agregar(sym, f, log, s):
         return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=None, aplica=aplica, error=f"{type(e).__name__}: {e}")
     if nuevo is None:
         return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=None, aplica=aplica)
-    nuevo = nuevo[nuevo["ts"] > ultimo].dropna(subset=["o", "h", "l", "c"])
+    nuevo = nuevo.dropna(subset=["o", "h", "l", "c"])
     nuevo = nuevo.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    if f != "extra" and len(nuevo):
+        # se guarda todo lo bajado, también lo anterior al final del almacén: así una corrida que arma los
+        # datos desde cero (GitHub Actions) rellena con esas velas el hueco entre los datos crudos y hoy
+        _guardar_extra(sym, nuevo)
+    nuevo = nuevo[nuevo["ts"] > ultimo].reset_index(drop=True)
     if nuevo.empty:
         return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=usada, aplica=aplica)
-    if f != "extra":
-        _guardar_extra(sym, nuevo)
     nuevo = limpiar(nuevo, float(s["raw_c"].iloc[-1]))
     nuevo["raw_c"] = nuevo["c"]
     nuevo["tday"] = _tday(nuevo["ts"])
+    if clase_de(sym) == "indices":
+        # sin sesiones de sábado o domingo (impresiones sueltas con el mercado cerrado); las sesiones
+        # cortas de feriado las quita m1() al cargar, mirando la sesión entera y no solo lo nuevo
+        dow = pd.to_datetime(nuevo["tday"].astype(str), format="%Y%m%d").dt.day_of_week
+        nuevo = nuevo[dow.values < 5].reset_index(drop=True)
+        if nuevo.empty:
+            return dict(sym=sym, nuevas_barras=0, hasta=str(ultimo), fuente=usada, aplica=aplica)
     nuevo["mod"] = (nuevo["ts"].dt.hour * 60 + nuevo["ts"].dt.minute).astype(np.int16)
     # roll: salto en el borde de sesión (cierre 17:00 -> apertura 18:00) cerca del vencimiento trimestral.
     # El almacén está en el nivel del contrato vigente (sin ajustar en su último tramo), así que un roll

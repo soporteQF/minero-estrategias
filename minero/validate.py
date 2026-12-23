@@ -30,9 +30,14 @@ def _sesiones_todas(sym):
     rth = d[(d["mod"] >= 570) & (d["mod"] < 960)]
     g = rth.groupby("tday")
     cnt = g.size()
-    # sesiones completas: 300+ barras de 1 minuto, o 60+ barras en los tramos que solo tienen 5 minutos (seg 2)
-    seg5 = g["seg"].max() == 2 if "seg" in rth else cnt * False
-    return cnt.index[(cnt >= 300) | (seg5 & (cnt >= 60))].values
+    # sesiones completas: 300+ minutos cubiertos (300 velas de 1 minuto, 100 de 3 minutos en el relleno de
+    # TradingView o 60 de 5 minutos en los tramos de Yahoo); antes las de 3 minutos no contaban
+    if "seg" in rth:
+        from .data.build import MIN_VELA
+        paso = g["seg"].max().map(MIN_VELA).fillna(1)
+    else:
+        paso = 1
+    return cnt.index[cnt * paso >= 300].values
 
 
 al_limpiar(_sesiones_todas.cache_clear)

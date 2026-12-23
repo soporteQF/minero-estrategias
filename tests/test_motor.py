@@ -12,7 +12,7 @@ def _correr(O, H, L, C, sig, etype=0, lvl=None, sd=np.nan, td=np.nan, day_stop=0
     return correr(np.asarray(O, float), np.asarray(H, float), np.asarray(L, float), np.asarray(C, float), mod, tday,
                   s, lv, etype, 5, np.zeros(n, np.int8), np.full(n, sd), np.full(n, td), np.full(n, np.nan),
                   np.full(n, np.nan), 0, (570 - 1080) % 1440, (700 - 1080) % 1440, (958 - 1080) % 1440, 1,
-                  0.0, 0.25, 100.0, 0.0, day_stop, 0.0)
+                  0.0, 0.25, 100.0, 0.0, day_stop, 0.0, np.ones(n))
 
 
 def test_stop_del_dia_con_hueco_se_llena_a_la_apertura():
@@ -40,7 +40,7 @@ def test_razones_tiempo_y_giro():
     def correr_con(sig, maxbars):
         return correr(np.array(O), np.array(H), np.array(L), np.array(C), mod, tday, sig, base["lvl"], 0, 5, base["xsig"],
                       base["sd"], base["td"], base["ta"], base["tdist"], maxbars, (570 - 1080) % 1440, (700 - 1080) % 1440,
-                      (958 - 1080) % 1440, 3, 0.0, 0.25, 100.0, 0.0, 0.0, 0.0)
+                      (958 - 1080) % 1440, 3, 0.0, 0.25, 100.0, 0.0, 0.0, 0.0, np.ones(n))
     sig = np.zeros(n, np.int8); sig[0] = 1
     why = correr_con(sig, 3)[6]
     assert why[0] == 4                                   # tiempo (antes 3)

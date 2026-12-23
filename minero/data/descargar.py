@@ -20,6 +20,9 @@ BARS = f"https://raw.githubusercontent.com/kfccolonel1/BARS/{BARS_COMMIT}/"
 ARCHIVOS_BARS = {
     "NQ/1min/NQ_1min_continuous.csv.gz": "77641a522d8aed138505b947e9d7d1d5020bd99ee08688e963a0894812514e66",
     "ES/1min/ES_1min_2025-06-20_2026-10-09_stitched.csv": "36baf1581b5a7ea2533812c101b7057cc6166162e14e089cb699650fd5c7635d",
+    # ES de 3 minutos de TradingView (2024-01 a 2025-12): rellena el hueco de ES de mar 2024 a jun 2025.
+    # Coincide con nuestras velas de 1 minuto en el 99 % de los cierres a 3 minutos donde se solapan.
+    "ES/3min/ES_3min_2024-01-01_2025-12-19_tradingview.csv": "4f1ebcb0c7e6e2cf9eb89e13b6ab2ea81994d5465cffbbc126c257c23a3c8418",
 }
 
 

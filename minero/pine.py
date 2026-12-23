@@ -988,7 +988,7 @@ def lista_control(spec, perfil=None, semanas=4, minimo=10):
             "px_ent": round(round(float(r.px_ent) / tick) * tick, 2), "px_sal": round(float(r.px_sal), 2),
             "razon": RAZON_TXT.get(razon, razon), "pnl": round(float(r.pnl), 2),
             # algunos días recientes solo existen en velas de 5 minutos: la hora de salida puede variar hasta 5 min
-            "velas_5m": bool(int(seg.get(e, 0)) == 2),
+            "velas_5m": bool(int(seg.get(e, 0)) in (2, 4)),     # velas de 5 (Yahoo) o de 3 minutos (TradingView)
         })
     return out
 

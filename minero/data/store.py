@@ -26,9 +26,15 @@ class Barras:
 @lru_cache(maxsize=8)
 def m1(sym: str) -> pd.DataFrame:
     df = pd.read_parquet(STORE_DIR / f"{sym}_M1.parquet")
-    df["dow"] = df["ts"].dt.day_of_week.astype(np.int8)
     if "seg" not in df:
         df["seg"] = 0
+    from ..config import clase_de
+    if clase_de(sym) == "indices":
+        # velas sueltas con el mercado cerrado (las que build.py ya quita; también las que llegan después con
+        # los datos diarios). La última sesión se deja aunque tenga pocas velas: puede estar empezando.
+        from .build import limpiar_sesiones
+        df = limpiar_sesiones(df, conservar_ultima=True)
+    df["dow"] = df["ts"].dt.day_of_week.astype(np.int8)
     return df
 
 

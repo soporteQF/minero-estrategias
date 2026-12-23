@@ -180,10 +180,18 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
     if m1df is None:
         b = barras(sym, s.get("tf", "M5"))
         O, H, L, C, mod, tday = m1_arrays(sym)
+        base = m1(sym)
     else:
         b = barras_df(m1df, s.get("tf", "M5"), sym)
         O, H, L, C = (m1df[c].values for c in ("o", "h", "l", "c"))
         mod = m1df["mod"].values.astype(np.int64); tday = m1df["tday"].values.astype(np.int64)
+        base = m1df
+    # escala del tick: precio ajustado por los rolls / precio real del contrato (1 donde no hay ajuste)
+    if "raw_c" in base:
+        esc = np.asarray(base["c"].values / base["raw_c"].values, dtype=float)
+        esc = np.where(np.isfinite(esc) & (esc > 0), esc, 1.0)
+    else:
+        esc = np.ones(len(C))
     ev = Evaluador(b, cache=m1df is None)
     # "pts" son puntos del símbolo base al precio de hoy; en otro mercado valen el mismo %
     ev.precio_ref = float(m1(s.get("simbolo", "NQ"))["c"].values[-1])
@@ -256,6 +264,7 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
         slip=slip_t * spec["tick"], tick=spec["tick"],
         pv_ref=pv_ref, comm=comm_u * qty,
         day_stop=float(perfil.get("stop_dia", 0.0)), day_tgt=float(perfil.get("objetivo_dia", 0.0)),
+        esc=esc,
     )
     return (O, H, L, C, mod, tday), args
 
@@ -264,7 +273,7 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
 # (papel, búsqueda, biblioteca, carteras, panel). Se vacía junto con las cachés de datos.
 _MEMO_BT = OrderedDict()
 MAX_MEMO_BT = 512
-POR_MINUTO = ("sig", "lvl", "xsig", "sd", "td", "tr_act", "tr_dist")
+POR_MINUTO = ("sig", "lvl", "xsig", "sd", "td", "tr_act", "tr_dist", "esc")
 
 
 def backtest(s, simbolo=None, perfil=None, m1df=None, hasta=None):
@@ -286,7 +295,7 @@ def backtest(s, simbolo=None, perfil=None, m1df=None, hasta=None):
         a = dict(a, **{x: a[x][:k] for x in POR_MINUTO})
     r = correr(O, H, L, C, mod, tday, a["sig"], a["lvl"], a["etype"], a["valid"], a["xsig"], a["sd"], a["td"],
                a["tr_act"], a["tr_dist"], a["maxbars"], a["rel_start"], a["rel_last"], a["rel_flat"],
-               a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"])
+               a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"], a["esc"])
     e_i, x_i, dr, e_px, x_px, pnl, why, mae, mfe = r
     ts = (m1df if m1df is not None else m1(simbolo or s.get("simbolo", "NQ")))["ts"].values
     out = pd.DataFrame({"entrada": ts[e_i], "salida": ts[x_i], "tday": tday[e_i], "dir": dr, "px_ent": e_px,

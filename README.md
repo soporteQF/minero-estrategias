@@ -7,7 +7,10 @@ trading intradía en futuros de índices (NQ/MNQ, ES/MES, YM/MYM). Todo corre en
 
 1. **Datos** (`minero/data/build.py`): barras de 1 minuto 2017-2026 armadas con datos públicos, con
    cambio de contrato según el calendario de CME y ajuste por proporción. De ahí salen M5, M15, M30 y H1
-   (anclados a las 9:30 NY).
+   (anclados a las 9:30 NY). Cada sesión sale de la mejor fuente que la tenga (columna `seg`: 0 contratos
+   2017-2024, 1 serie 2024-2026, 2 Yahoo 5 min, 3 Yahoo 1 min, 4 TradingView 3 min, 5 importado por ti) y
+   se quitan las velas sueltas con el mercado cerrado. Los huecos se rellenan con lo que exportes de
+   NinjaTrader o TradingView: ver `docs/importar-datos.md` (`python -m minero.data.importar`).
 2. **Estrategia en JSON** (`minero/strategy.py`): condiciones de entrada con bloques (VWAP, rango de
    apertura, zona de ruido, máximos/mínimos previos, EMA, RSI, Bollinger, Donchian…), tipo de orden,
    stop, objetivo, trailing y horario. El lado corto es el espejo del largo.
