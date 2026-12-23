@@ -157,6 +157,24 @@ def describir_cond(c):
         return [f"Entre las {c['hora'][0]} y las {c['hora'][1]}"]
     if "dia" in c:
         return ["Solo " + ", ".join(DIAS[d] for d in c["dia"])]
+    if "reg" in c:
+        q = c["reg"]; v = q.get("var")
+        nom = {"dix_pct": "el DIX de ayer (compras en dark pools)", "gex_pct": "la gamma de los dealers de ayer",
+               "vix_pct": "el VIX de ayer"}.get(v)
+        if nom and ("min" in q or "max" in q):
+            if "min" in q and "max" in q:
+                rango = f"entre el percentil {q['min'] * 100:.0f} y el {q['max'] * 100:.0f}"
+            elif "min" in q:
+                rango = f"por encima del percentil {q['min'] * 100:.0f}"
+            else:
+                rango = f"por debajo del percentil {q['max'] * 100:.0f}"
+            return [f"{nom[0].upper()}{nom[1:]} {rango} de su último año"]
+        if v == "vix_ts":
+            return [f"VIX / VIX3M de ayer {'≥' if 'min' in q else '≤'} {_num(q.get('min', q.get('max')))}"]
+        if v == "gex_cambio":
+            return [f"Cambio de la gamma de ayer {'≥' if 'min' in q else '≤'} {_num(q.get('min', q.get('max')))} desviaciones"]
+        if v == "gex_neg":
+            return ["Gamma de los dealers negativa ayer" if "min" in q else "Gamma de los dealers positiva ayer"]
     return [json.dumps(c)]
 
 
