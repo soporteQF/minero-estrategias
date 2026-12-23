@@ -13,7 +13,7 @@ from pathlib import Path
 from .config import RESULTS_DIR
 from .generator import evolucionar, huella, complejidad
 from .validate import validar, resumen, sesiones, recorte, PERIODOS
-from .metrics import diario, pbo
+from .metrics import diario_en, pbo
 from .strategy import backtest
 from . import profiles
 
@@ -40,7 +40,7 @@ def correr(perfil="dinero_real", islas=4, poblacion=50, generaciones=20, semilla
     if len(top) >= 4:
         a, b = PERIODOS["IS"][0], PERIODOS["OOS"][1]
         dias = sesiones(sym, a, b)
-        M = np.column_stack([diario(recorte(backtest(s, perfil=p), a, b), dias).values for _, _, s in top])
+        M = np.column_stack([diario_en(recorte(backtest(s, perfil=p), a, b), dias).values for _, _, s in top])
         prob = pbo(M, 8)
         log(f"PBO del lote (top {len(top)}, 2017-2023): {prob:.2f}  (menos de 0,5 es aceptable; cerca de 0 es ideal)")
     else:

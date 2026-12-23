@@ -46,6 +46,7 @@ def seguir(spec, perfil, alta_tday):
     tr = tr[tr.tday >= alta_tday]
     ses = sesiones(sym, alta_tday, 20991231)
     d = diario(tr, ses)
+    ses = d.index.to_numpy()          # incluye las medias sesiones en las que operó (ver metrics.diario)
     ops = tr.groupby("tday").size().reindex(ses, fill_value=0)
     return [(int(t), float(d[t]), int(ops[t])) for t in ses], tr
 

@@ -3,10 +3,22 @@ import numpy as np
 import pandas as pd
 
 
+def con_dias_operados(tr: pd.DataFrame, dias) -> np.ndarray:
+    """Las sesiones válidas más las sesiones con operaciones dentro del mismo rango. Así una operación de
+    una media sesión (o de un día con huecos en los datos) también cuenta en la caída, el Sharpe y los
+    remuestreos por días, no solo en el neto y el PF."""
+    dias = np.asarray(dias)
+    if len(tr) == 0 or len(dias) == 0:
+        return dias
+    t = np.unique(tr["tday"].to_numpy())
+    t = t[(t >= dias[0]) & (t <= dias[-1])]
+    return np.union1d(dias, t).astype(dias.dtype)
+
+
 def diario(tr: pd.DataFrame, dias: np.ndarray) -> pd.Series:
     """PnL por sesión, con 0 en las sesiones sin operación."""
     d = tr.groupby("tday")["pnl"].sum()
-    return d.reindex(dias, fill_value=0.0)
+    return d.reindex(con_dias_operados(tr, dias), fill_value=0.0)
 
 
 def diario_en(tr: pd.DataFrame, dias: np.ndarray) -> pd.Series:

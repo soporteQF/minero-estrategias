@@ -308,8 +308,9 @@ def exportar(c=None, log=print):
             log(f"panel: {e['nombre']} no se pudo simular ({ex})")
             continue
         sym = spec.get("simbolo", "NQ")
-        # otros mercados tienen otro calendario: cada día se lleva a la sesión de NQ que lo contiene
-        d = diario(tr, ses) if sym == sym_base else diario_en(tr, ses)
+        # todas las series van sobre el mismo calendario (fechas): un día que no es sesión completa de NQ
+        # (otro mercado o una media sesión) se suma a la sesión siguiente, así no se pierde ninguna operación
+        d = diario_en(tr, ses)
         diarios[e["nombre"]] = d
         eq = np.round(np.cumsum(d.values)).astype(int).tolist()
         papel = reg.papel(c, e["id"])

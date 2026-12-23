@@ -35,7 +35,7 @@ from pathlib import Path
 from .config import ESTADO_DIR
 from .generator import huella, puntaje, _init
 from .strategy import backtest, espejo
-from .metrics import stats, diario, pbo, sharpe_deflactado, sesiones_anio
+from .metrics import stats, diario, diario_en, pbo, sharpe_deflactado, sesiones_anio
 from .validate import validar, sesiones, recorte, PERIODOS
 from . import profiles
 
@@ -534,7 +534,7 @@ def elegir_final(nombre_base, base, g0, ensayos, estado, perfil, perfil_nombre, 
     M = []
     dias = sesiones(sym, a, b)
     for sc, g, st in top[:60]:
-        M.append(diario(recorte(backtest(a_estrategia(g, base), perfil=perfil), a, b), dias).values)
+        M.append(diario_en(recorte(backtest(a_estrategia(g, base), perfil=perfil), a, b), dias).values)   # mismo calendario para todas
     prob = pbo(np.column_stack(M), 8) if len(M) >= 4 else None
     # veredicto: recién aquí se miran el ciego y el papel, y no cambian la elección; solo dicen si mejoró
     cg = {r["k"]: r for r in comp}
