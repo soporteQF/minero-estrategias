@@ -47,7 +47,9 @@ def stats(tr: pd.DataFrame, dias: np.ndarray) -> dict:
     d = diario(tr, dias)
     n = len(tr)
     if n == 0:
-        return dict(ops=0, neto=0.0, pf=np.nan, sharpe=np.nan, dd=0.0, ret_dd=np.nan)
+        # todas las claves, también sin operaciones (quien pida media_op no debe caer por KeyError)
+        return dict(ops=0, ops_semana=0.0, neto=0.0, neto_anual=0.0, pf=np.nan, acierto=np.nan, media_op=0.0,
+                    dd=0.0, ret_dd=np.nan, sharpe=np.nan, anios_pos=0.0, r2=0.0, racha_dias=0, mejor_dia_pct=np.nan)
     g = tr["pnl"].values
     w = g[g > 0].sum(); l = -g[g < 0].sum()
     eq = d.cumsum().values

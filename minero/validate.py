@@ -346,6 +346,38 @@ def sim_fondeo(d: pd.Series, f: dict, caminos=3000, bloque=5, seed=5):
                 ganancia_esperada=round(float(np.mean(total_ret)) - f["costo"]))
 
 
+# ---------------------------------------------------------------- base "entrar siempre"
+SIEMPRE = {"gt": [{"i": "close"}, {"v": 0}]}
+
+
+def base_siempre(s, perfil, tr_io, a, b, dias_io):
+    """Lo que daría entrar siempre, con las mismas salidas, horario y lados que la estrategia.
+    Cada lado se mide por separado (una base de 'ambos' que entra siempre en los dos lados se anularía):
+    la media por operación de la base se pondera con cuántas compras y ventas hizo la estrategia."""
+    lados = s.get("lados", "ambos")
+    n_l = int((tr_io["dir"] > 0).sum()) if len(tr_io) else 0
+    n_c = int((tr_io["dir"] < 0).sum()) if len(tr_io) else 0
+    partes = []
+    for lado, n in (("largo", n_l), ("corto", n_c)):
+        if lados not in ("ambos", lado):
+            continue
+        base = copy.deepcopy(s)
+        base["lados"] = lado
+        base["entrada_larga"] = copy.deepcopy(SIEMPRE)
+        base["entrada_corta"] = copy.deepcopy(SIEMPRE)
+        st = stats(recorte(backtest(base, perfil=perfil), a, b), dias_io)
+        partes.append((lado, n, st))
+    peso = sum(n for _, n, _ in partes)
+    if peso > 0:
+        media = sum(n * st.get("media_op", 0.0) for _, n, st in partes) / peso
+    else:
+        media = float(np.mean([st.get("media_op", 0.0) for _, _, st in partes])) if partes else 0.0
+    ganan = [st for _, _, st in partes if st.get("ops")]
+    pf = round(float(np.average([st["pf"] for st in ganan], weights=[st["ops"] for st in ganan])), 3) \
+        if ganan and all(np.isfinite(st["pf"]) for st in ganan) else np.nan
+    return dict(media_op=round(float(media), 1), pf=pf, largos=n_l, cortos=n_c)
+
+
 # ---------------------------------------------------------------- examen completo
 def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
     perfil = profiles.cargar(perfil_nombre)
@@ -411,12 +443,11 @@ def validar(s, perfil_nombre="dinero_real", n_pruebas=1, rapido=False):
         R["temporalidades"] = tfj
         c("Temporalidades vecinas: % que aguantan", tfj["vecinas_pct"], rb.get("tf_vecinas_pct_min", 50))
         # ventaja sobre la base: mismas salidas y horario, pero entrando siempre (¿la señal elige bien?)
-        base = copy.deepcopy(s); base["entrada_larga"] = {"gt": [{"i": "close"}, {"v": 0}]}
-        base.pop("entrada_corta", None)
-        stb = stats(recorte(backtest(base, perfil=perfil), a, b), dias_io)
+        stb = base_siempre(s, perfil, tr_io, a, b, dias_io)
         sti = stats(tr_io, dias_io)
-        R["base_siempre"] = dict(media_op_base=stb["media_op"], media_op=sti["media_op"], pf_base=stb["pf"])
-        ventaja = sti["media_op"] - max(stb["media_op"], 0)
+        R["base_siempre"] = dict(media_op_base=stb["media_op"], media_op=sti.get("media_op", 0.0), pf_base=stb["pf"],
+                                 largos=stb["largos"], cortos=stb["cortos"])
+        ventaja = sti.get("media_op", 0.0) - max(stb["media_op"], 0)
         # el umbral en USD está pensado para 1 micro de NQ; en mercados con otra posición se escala por su tamaño
         c("Ventaja por operación sobre entrar siempre (USD)", round(ventaja, 1),
           round(rb.get("ventaja_base_min", 10) * escala_usd(sym), 2))
