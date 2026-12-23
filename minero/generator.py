@@ -258,7 +258,7 @@ def _mut_num(x, r):
             _mut_num(v, r)
 
 
-def mutar(s, r):
+def mutar(s, r, tfs=("M5", "M15", "M30")):
     s = copy.deepcopy(s)
     t = r.random()
     conds = s["entrada_larga"]["y"]
@@ -283,7 +283,7 @@ def mutar(s, r):
         else:
             s["salida_larga"] = _salida(r)
     else:
-        s["tf"] = r.choice(["M5", "M15", "M30"])
+        s["tf"] = r.choice(list(tfs))   # las temporalidades de minero.json (antes fijas M5/M15/M30)
     return s
 
 
@@ -363,7 +363,7 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
                     else:
                         h = torneo()
                     if r.random() < 0.5:
-                        h = mutar(h, r)
+                        h = mutar(h, r, tfs)
                     hijos.append(h)
                 # sangre nueva: duplicados y el 10 % más débil se reemplazan por aleatorias
                 hs = set(); limpio = []

@@ -19,3 +19,11 @@ def test_puntaje_sin_operaciones_no_es_nan():
 def test_orden_con_nan_no_lo_pone_primero():
     sc = np.nan_to_num(np.array([0.5, 1.2, np.nan, 0.1]), nan=-1e9)
     assert int(np.argsort(sc)[::-1][0]) == 1
+
+
+def test_mutar_respeta_las_temporalidades():
+    import random
+    r = random.Random(3)
+    s = generator.aleatoria(r, "NQ", ("M15",))
+    tfs = {generator.mutar(s, r, ("M15", "H1"))["tf"] for _ in range(400)}
+    assert tfs <= {"M15", "H1"} and "H1" in tfs
