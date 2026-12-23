@@ -31,12 +31,16 @@ def _leer_contrato(path: Path) -> pd.DataFrame:
     df.columns = [c.strip("<>").lower() for c in df.columns]
     ts = pd.to_datetime(df["date"] + " " + df["time"], format="%Y.%m.%d %H:%M:%S").dt.tz_localize("UTC")
     out = pd.DataFrame({
-        "ts": ts.dt.tz_convert(NY).dt.tz_localize(None),
+        "ts": ts,
         "o": df["open"].astype(float), "h": df["high"].astype(float),
         "l": df["low"].astype(float), "c": df["close"].astype(float),
         "v": df["vol"].astype(float),
     })
-    return out.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    # duplicados y orden en UTC, y recién después a hora de NY: en noviembre la hora 1:00-2:00 de NY ocurre
+    # dos veces y quitar duplicados en hora local borraba esas 60 velas reales cada año (C9)
+    out = out.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    out["ts"] = out["ts"].dt.tz_convert(NY).dt.tz_localize(None)
+    return out
 
 
 def _contratos(sym: str):
@@ -104,11 +108,12 @@ def _tercer_viernes(anio, mes):
 def serie_bars(path: Path):
     """Serie continua sin ajustar (2024-2026). Detecta los saltos de roll cerca del vencimiento trimestral."""
     df = pd.read_csv(path)
-    ts = pd.to_datetime(df["datetime"], utc=True).dt.tz_convert(NY).dt.tz_localize(None)
+    ts = pd.to_datetime(df["datetime"], utc=True)
     s = pd.DataFrame({"ts": ts, "o": df["open"].astype(float), "h": df["high"].astype(float),
                       "l": df["low"].astype(float), "c": df["close"].astype(float),
                       "v": pd.to_numeric(df["volume"], errors="coerce")})
-    s = s.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    s = s.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)   # en UTC (ver _leer_contrato)
+    s["ts"] = s["ts"].dt.tz_convert(NY).dt.tz_localize(None)
     s["tday"] = _tday(s["ts"])
     ret = np.log(s["o"].values[1:] / s["c"].values[:-1])
     rolls = []
@@ -162,7 +167,9 @@ def construir(sym: str):
     # limpieza: barras imposibles
     s["h"] = s[["o", "h", "l", "c"]].max(axis=1)
     s["l"] = s[["o", "h", "l", "c"]].min(axis=1)
-    s = s.drop_duplicates("ts").sort_values("ts").reset_index(drop=True)
+    # cada parte ya viene sin duplicados y en orden de UTC; ordenar o quitar duplicados por la hora de NY
+    # mezclaría o borraría la hora repetida de noviembre
+    s = s.reset_index(drop=True)
     STORE_DIR.mkdir(parents=True, exist_ok=True)
     s.to_parquet(STORE_DIR / f"{sym}_M1.parquet", index=False)
     meta.update(filas=len(s), desde=str(s.ts.min()), hasta=str(s.ts.max()), sesiones=int(s.tday.nunique()))
