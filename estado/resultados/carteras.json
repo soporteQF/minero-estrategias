@@ -1,149 +1,82 @@
 {
- "calculado": "2026-12-23 04:27:56",
+ "calculado": "2026-12-23 18:47:07",
  "confirmadas": 1,
- "candidatas": 15,
+ "candidatas": 16,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
    "uso": "real",
    "estrategias": [
-    "gen_7c9cb6aeed",
-    "zona_de_ruido_A",
+    "Maximo_nocturno_DIX_M30",
     "gen_b834892497",
-    "VWAP_Dual_M5"
+    "zona_de_ruido_A",
+    "gen_4dfa6856be"
    ],
    "entreno": {
-    "sharpe": 2.14,
-    "anual": 17810.0,
-    "dd": -4252.0
+    "sharpe": 2.36,
+    "anual": 15015.0,
+    "dd": -4251.0
    },
    "ciego": {
-    "sharpe": 1.88,
-    "anual": 14151.0,
-    "dd": -3334.0
+    "sharpe": 1.53,
+    "anual": 10510.0,
+    "dd": -3106.0
    },
-   "capital_para_1_micro": 29773,
+   "capital_para_1_micro": 21610,
    "sola": [
     {
-     "nombre": "gen_7c9cb6aeed",
+     "nombre": "Maximo_nocturno_DIX_M30",
      "entreno": {
-      "sharpe": 1.61,
-      "anual": 3763.0,
-      "dd": -1798.0
+      "sharpe": 2.03,
+      "anual": 4674.0,
+      "dd": -781.0
      },
      "ciego": {
-      "sharpe": 1.22,
-      "anual": 2177.0,
-      "dd": -2045.0
-     }
-    },
-    {
-     "nombre": "zona_de_ruido_A",
-     "entreno": {
-      "sharpe": 1.57,
-      "anual": 6233.0,
-      "dd": -2786.0
-     },
-     "ciego": {
-      "sharpe": 1.27,
-      "anual": 5574.0,
-      "dd": -2715.0
+      "sharpe": 1.16,
+      "anual": 2500.0,
+      "dd": -1242.0
      }
     },
     {
      "nombre": "gen_b834892497",
      "entreno": {
       "sharpe": 1.58,
-      "anual": 2228.0,
-      "dd": -1235.0
+      "anual": 2260.0,
+      "dd": -1254.0
      },
      "ciego": {
-      "sharpe": 0.91,
-      "anual": 1022.0,
-      "dd": -966.0
+      "sharpe": 0.81,
+      "anual": 1004.0,
+      "dd": -978.0
      }
     },
     {
-     "nombre": "VWAP_Dual_M5",
+     "nombre": "zona_de_ruido_A",
      "entreno": {
-      "sharpe": 1.39,
-      "anual": 5585.0,
-      "dd": -3492.0
+      "sharpe": 1.6,
+      "anual": 6330.0,
+      "dd": -3948.0
      },
      "ciego": {
-      "sharpe": 1.56,
-      "anual": 5379.0,
-      "dd": -2089.0
+      "sharpe": 1.34,
+      "anual": 6379.0,
+      "dd": -2746.0
+     }
+    },
+    {
+     "nombre": "gen_4dfa6856be",
+     "entreno": {
+      "sharpe": 1.19,
+      "anual": 1750.0,
+      "dd": -1624.0
+     },
+     "ciego": {
+      "sharpe": 0.56,
+      "anual": 627.0,
+      "dd": -1038.0
      }
     }
    ],
-   "correlacion_max": 0.48,
-   "consistencia": {
-    "prueba": "consistencia",
-    "ops": 47,
-    "sesiones": 51,
-    "min_ops": 30,
-    "decision": null,
-    "etapa": 2,
-    "etapa_txt": "Papel",
-    "mu_esperado": 70.2,
-    "ops_por_sesion": 2.05,
-    "sesiones_para_etapa3": 30,
-    "z": 1.37,
-    "p_consistencia": 0.915,
-    "p_positiva": 1.0,
-    "alfa": 0.01667,
-    "mu_papel": 128.6,
-    "rinde_pct": 183.0,
-    "sin_papel": [
-     "gen_7c9cb6aeed",
-     "gen_b834892497",
-     "VWAP_Dual_M5"
-    ]
-   }
-  },
-  {
-   "uso": "evaluacion",
-   "estrategias": [
-    "gen_b834892497",
-    "VWAP_Dual_M5",
-    "zona_de_ruido_A"
-   ],
-   "regla": "the5ers_high_stakes_50k",
-   "firma": "The5ers High Stakes 2-Step 50K (CFD)",
-   "combinada": {
-    "manejo": {
-     "micros": 4,
-     "stop_dia": 1000,
-     "meta_dia": 0
-    },
-    "entreno": {
-     "pasa_pct": 53.5,
-     "ses": 27.0
-    },
-    "pasa_pct": 46.7,
-    "ses": 33.0,
-    "quema_pct": 53.3,
-    "puntaje": 28.3
-   },
-   "mejor_sola": {
-    "nombre": "gen_b834892497",
-    "resultado": {
-     "manejo": {
-      "micros": 8,
-      "stop_dia": 0,
-      "meta_dia": 2500
-     },
-     "entreno": {
-      "pasa_pct": 59.8,
-      "ses": 87.0
-     },
-     "pasa_pct": 34.8,
-     "ses": 92.0,
-     "quema_pct": 43.2,
-     "puntaje": 7.6
-    }
-   },
    "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
@@ -153,60 +86,129 @@
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 57.1,
-    "ops_por_sesion": 1.83,
+    "mu_esperado": 55.7,
+    "ops_por_sesion": 1.49,
     "sesiones_para_etapa3": 30,
-    "z": 1.38,
-    "p_consistencia": 0.9161,
-    "p_positiva": 1.0,
+    "z": 0.95,
+    "p_consistencia": 0.8298,
+    "p_positiva": 0.9928,
     "alfa": 0.01667,
-    "mu_papel": 115.6,
-    "rinde_pct": 202.0,
+    "mu_papel": 114.1,
+    "rinde_pct": 205.0,
+    "p_papel": 0.9891,
     "sin_papel": [
+     "Maximo_nocturno_DIX_M30",
      "gen_b834892497",
-     "VWAP_Dual_M5"
+     "gen_4dfa6856be"
+    ]
+   }
+  },
+  {
+   "uso": "evaluacion",
+   "estrategias": [
+    "Maximo_nocturno_DIX_M30",
+    "VWAP_Dual_M15",
+    "zona_de_ruido_A"
+   ],
+   "regla": "ftmo_2step_50k",
+   "firma": "FTMO Challenge 2-Step 50K (CFD)",
+   "combinada": {
+    "manejo": {
+     "micros": 4,
+     "stop_dia": 1000,
+     "meta_dia": 0
+    },
+    "entreno": {
+     "pasa_pct": 54.7,
+     "ses": 21.0
+    },
+    "pasa_pct": 43.3,
+    "ses": 28.0,
+    "quema_pct": 56.3,
+    "puntaje": 31.5
+   },
+   "mejor_sola": {
+    "nombre": "Maximo_nocturno_DIX_M30",
+    "resultado": {
+     "manejo": {
+      "micros": 5,
+      "stop_dia": 1750,
+      "meta_dia": 0
+     },
+     "entreno": {
+      "pasa_pct": 69.3,
+      "ses": 77.0
+     },
+     "pasa_pct": 45.0,
+     "ses": 108.0,
+     "quema_pct": 18.0,
+     "puntaje": 8.3
+    }
+   },
+   "correlacion_max": 0.47,
+   "consistencia": {
+    "prueba": "consistencia",
+    "ops": 47,
+    "sesiones": 51,
+    "min_ops": 30,
+    "decision": null,
+    "etapa": 2,
+    "etapa_txt": "Papel",
+    "mu_esperado": 58.6,
+    "ops_por_sesion": 2.08,
+    "sesiones_para_etapa3": 21,
+    "z": 0.88,
+    "p_consistencia": 0.8109,
+    "p_positiva": 0.9867,
+    "alfa": 0.01667,
+    "mu_papel": 117.0,
+    "rinde_pct": 200.0,
+    "p_papel": 0.9802,
+    "sin_papel": [
+     "Maximo_nocturno_DIX_M30",
+     "VWAP_Dual_M15"
     ]
    }
   },
   {
    "uso": "fondeada",
    "estrategias": [
+    "Maximo_nocturno_DIX_M30",
     "gen_b834892497",
-    "gen_ff8e8f18c4",
-    "gen_44351388a3"
+    "gen_e463d7b7b4"
    ],
    "regla": "ftmo_2step_50k",
    "firma": "FTMO Challenge 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
-     "micros": 5,
+     "micros": 4,
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 16283.0,
-    "cobrado": 9269.0,
-    "cobra_pct": 93.8,
-    "retiros": 7.79,
-    "quema_pct": 52.0,
-    "puntaje": 9269.0
+    "entreno_cobrado": 23340.0,
+    "cobrado": 11841.0,
+    "cobra_pct": 91.3,
+    "retiros": 7.86,
+    "quema_pct": 66.5,
+    "puntaje": 11841.0
    },
    "mejor_sola": {
-    "nombre": "gen_b834892497",
+    "nombre": "Maximo_nocturno_DIX_M30",
     "resultado": {
      "manejo": {
-      "micros": 6,
-      "stop_dia": 0,
+      "micros": 4,
+      "stop_dia": 1750,
       "meta_dia": 0
      },
-     "entreno_cobrado": 10478.0,
-     "cobrado": 6068.0,
-     "cobra_pct": 91.7,
-     "retiros": 6.19,
-     "quema_pct": 57.8,
-     "puntaje": 6068.0
+     "entreno_cobrado": 15036.0,
+     "cobrado": 8600.0,
+     "cobra_pct": 95.3,
+     "retiros": 7.18,
+     "quema_pct": 31.0,
+     "puntaje": 8600.0
     }
    },
-   "correlacion_max": 0.34,
+   "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
     "ops": 0,
@@ -215,19 +217,20 @@
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 15.8,
-    "ops_por_sesion": 0.64,
-    "sesiones_para_etapa3": 47,
+    "mu_esperado": 31.4,
+    "ops_por_sesion": 0.62,
+    "sesiones_para_etapa3": 49,
     "z": 0.0,
     "p_consistencia": 0.5,
-    "p_positiva": 1.0,
+    "p_positiva": 0.892,
     "alfa": 0.01667,
     "mu_papel": null,
     "rinde_pct": null,
+    "p_papel": 0.5,
     "sin_papel": [
+     "Maximo_nocturno_DIX_M30",
      "gen_b834892497",
-     "gen_ff8e8f18c4",
-     "gen_44351388a3"
+     "gen_e463d7b7b4"
     ]
    }
   }
