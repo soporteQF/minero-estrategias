@@ -95,6 +95,24 @@ def paso_cartera(c, conf, log=print):
         return sel, mejor
 
     suma = lambda sel: sum(info[n]["d"] for n in sel)
+
+    def hist(sel):
+        """Historial de la cartera con la comisión y el valor del punto de cada mercado (antes los de NQ para
+        todas), y cada operación en la sesión de NQ que la contiene (cripto opera los fines de semana)."""
+        from .prop.adaptar import comision_de
+        partes = []
+        for n in sel:
+            tr = info[n]["tr"].copy()
+            sym = info[n]["spec"].get("simbolo", "NQ")
+            com = comision_de(sym, perfil)
+            den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
+            ok = den.abs() > 1e-9
+            tr["comm"] = com
+            tr["pv_ref"] = float(np.median(((tr["pnl"] + com) / den)[ok])) if ok.any() else 0.0
+            i = np.searchsorted(dias, tr["tday"].to_numpy(), "left")
+            tr = tr[i < len(dias)].assign(tday=dias[i[i < len(dias)]])
+            partes.append(tr)
+        return Historial(pd.concat(partes, ignore_index=True), dias)
     out = dict(calculado=reg.ahora(), confirmadas=n_conf, candidatas=len(nombres),
                nota=("solo con confirmadas" if n_conf >= 3 else "con las que están en papel, mientras se confirman"),
                carteras=[])
@@ -102,8 +120,7 @@ def paso_cartera(c, conf, log=print):
     sel, _ = greedy(lambda s: _sharpe(E(suma(s))))
     tot = suma(sel)
     capital = conf.get("prop", {}).get("capital_real", 10000)
-    trc = pd.concat([info[n]["tr"] for n in sel]).sort_values("entrada")
-    h = Historial(trc, dias, comm=perfil.get("comision", 1.5))
+    h = hist(sel)
     real = dinero_real(h, capital)
     out["carteras"].append(dict(uso="real", estrategias=sel,
                                 entreno=_resumen_real(E(tot), capital), ciego=_resumen_real(Cc(tot), capital),
@@ -114,12 +131,8 @@ def paso_cartera(c, conf, log=print):
     log(f"  cartera capital propio: {', '.join(sel)}")
     # evaluación y fondeada: en la firma donde mejor le va a la mejor estrategia sola
     from .prop.nocturno import reglas_aplicables
-    ids = reglas_aplicables(conf.get("prop", {}), "NQ")
-    reglas = {i: R.cargar(i) for i in ids}
-
-    def hist(sel):
-        trc = pd.concat([info[n]["tr"] for n in sel]).sort_values("entrada")
-        return Historial(trc, dias, comm=perfil.get("comision", 1.5))
+    sirve = {n: set(reglas_aplicables(conf.get("prop", {}), info[n]["spec"].get("simbolo", "NQ"))) for n in nombres}
+    reglas = {i: R.cargar(i) for i in sorted(set().union(*sirve.values()))}
     cache = {}
 
     def firma_eval(sel, regla, uso):
@@ -133,7 +146,7 @@ def paso_cartera(c, conf, log=print):
         mejor_r, mejor_v, mejor_n = None, -1, None
         for n in nombres:
             for i, rg in reglas.items():
-                if uso == "fondeada" and not rg.get("fondeada"):
+                if i not in sirve[n] or (uso == "fondeada" and not rg.get("fondeada")):
                     continue
                 r = firma_eval([n], rg, uso)
                 v = ((r.get(uso) or {}).get("entreno_cobrado") if uso == "fondeada" else (r.get(uso) or {}).get("entreno", {}).get("pasa_pct")) or -1
@@ -152,7 +165,8 @@ def paso_cartera(c, conf, log=print):
             return (ev.get("pasa_pct") or 0) * min(1.0, 20 / max(s, 1))
         sel = [mejor_n]; v0 = score(sel)
         while len(sel) < min(3, maximo):
-            ops = [(score(sel + [n]), n) for n in nombres if puede(sel, n)]
+            # solo mercados que esa cuenta permite (una cuenta de futuros no opera cripto)
+            ops = [(score(sel + [n]), n) for n in nombres if puede(sel, n) and rg["id"] in sirve[n]]
             if not ops:
                 break
             v, n = max(ops)

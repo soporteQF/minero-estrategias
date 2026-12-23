@@ -196,11 +196,18 @@ class Historial:
     """Operaciones de 1 micro agrupadas por sesión (incluye sesiones sin operar)."""
 
     def __init__(self, tr, dias, comm=1.5):
-        tr = tr.sort_values("entrada")
-        den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
-        ok = den.abs() > 1e-9
-        pv_ref = float(np.median(((tr["pnl"] + comm) / den)[ok])) if ok.any() else 0.0
-        self.pv_ref = pv_ref
+        """comm: comisión de ida y vuelta por micro. Si tr trae las columnas 'comm' y 'pv_ref' (una cartera
+        con mercados distintos), se usan las de cada operación en vez de un solo valor para todas."""
+        tr = tr.sort_values(["tday", "entrada"], kind="stable")
+        if "comm" in tr and "pv_ref" in tr:
+            comm = tr["comm"].to_numpy(float)
+            pv_ref = tr["pv_ref"].to_numpy(float)
+            self.pv_ref = float(np.median(pv_ref)) if len(pv_ref) else 0.0
+        else:
+            den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
+            ok = den.abs() > 1e-9
+            pv_ref = float(np.median(((tr["pnl"] + comm) / den)[ok])) if ok.any() else 0.0
+            self.pv_ref = pv_ref
         self.pnl = tr["pnl"].to_numpy(float)
         self.mae = np.minimum(tr["mae"].to_numpy(float) * pv_ref - comm, self.pnl)
         self.mfe = np.maximum(tr["mfe"].to_numpy(float) * pv_ref - comm, self.pnl)
