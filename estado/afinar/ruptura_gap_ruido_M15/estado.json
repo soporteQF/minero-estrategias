@@ -2,7 +2,7 @@
  "base": "ruptura_gap_ruido_M15",
  "perfil": "dinero_real",
  "inicio": "2026-12-22 07:55",
- "ensayos_total": 12112,
+ "ensayos_total": 14211,
  "corridas": [
   {
    "fecha": "2026-12-22 07:58",
@@ -50,6 +50,14 @@
    "segundos": 144,
    "mejor_is": 7.0099,
    "final": "c31eea65a6",
+   "estable": 0
+  },
+  {
+   "fecha": "2026-12-23 04:26",
+   "nuevos": 2099,
+   "segundos": 156,
+   "mejor_is": 6.9761,
+   "final": "88f5440416",
    "estable": 0
   }
  ],
@@ -597,16 +605,72 @@
   [
    12112,
    7.0099
+  ],
+  [
+   12275,
+   6.9102
+  ],
+  [
+   12415,
+   6.9102
+  ],
+  [
+   12551,
+   6.9102
+  ],
+  [
+   12819,
+   6.9102
+  ],
+  [
+   12819,
+   6.9102
+  ],
+  [
+   12954,
+   6.9102
+  ],
+  [
+   13107,
+   6.9594
+  ],
+  [
+   13414,
+   6.9761
+  ],
+  [
+   13414,
+   6.9761
+  ],
+  [
+   13583,
+   6.9761
+  ],
+  [
+   13737,
+   6.9761
+  ],
+  [
+   14055,
+   6.9761
+  ],
+  [
+   14055,
+   6.9761
+  ],
+  [
+   14211,
+   6.9761
   ]
  ],
  "estado": "afinando",
  "final": {
-  "huella": "c31eea65a6",
+  "huella": "88f5440416",
   "genes": {
    "tf": "M15",
    "k": 1.15,
-   "look": 37,
-   "off": 0.2,
+   "look": 38,
+   "off": 0.26,
    "lados": "largo",
    "inicio": "09:45",
    "ultima": "12:00",
@@ -619,10 +683,10 @@
    "salida": "vwap",
    "salida_ema": 20,
    "stop_tipo": "atr",
-   "stop_pts": 90,
+   "stop_pts": 80,
    "stop_atr": 2.5,
    "obj": 2.01,
-   "tr_act": 2.5,
+   "tr_act": 2.51,
    "tr_dist": 2.3,
    "max_ops": 1,
    "max_barras": 0
@@ -646,10 +710,10 @@
        {
         "i": "noise_up",
         "k": 1.15,
-        "look": 37
+        "look": 38
        }
       ],
-      "atr": 0.2
+      "atr": 0.26
      },
      {
       "gt": [
@@ -666,7 +730,7 @@
    "entrada_corta": {
     "y": [
      {
-      "atr": 0.2,
+      "atr": 0.26,
       "lt": [
        {
         "i": "close"
@@ -674,7 +738,7 @@
        {
         "i": "noise_dn",
         "k": 1.15,
-        "look": 37
+        "look": 38
        }
       ]
      },
@@ -711,36 +775,35 @@
     "r": 2.01
    },
    "trailing": {
-    "act_atr": 2.5,
+    "act_atr": 2.51,
     "dist_atr": 2.3
    },
    "nombre": "ruptura_gap_ruido_M15_afinada"
   },
   "cambios": [
-   "zona de ruido 1,15× con 37 días (antes 1,15× y 24)",
-   "entra 0,2 ATR más allá del borde",
+   "zona de ruido 1,15× con 38 días (antes 1,15× y 24)",
    "entradas de 09:45 a 12:00",
    "stop a 2,5 ATR",
-   "trailing desde 2,5 ATR a 2,3 ATR"
+   "trailing desde 2,51 ATR a 2,3 ATR"
   ],
   "es_original": false,
   "veredicto": {
    "clase": "mixto",
    "texto": "La versión final mejora en una parte de los datos que no vio y empeora en otra: no hay prueba clara de que sea mejor."
   },
-  "meseta": 3.13,
-  "meseta_p10": 2.61,
+  "meseta": 3.28,
+  "meseta_p10": 1.31,
   "vecinas_pos": 100,
   "pruebas": [
    {
     "prueba": "IS operaciones",
-    "valor": 201,
+    "valor": 196,
     "umbral": 150,
     "pasa": true
    },
    {
     "prueba": "IS factor de beneficio",
-    "valor": 3.911,
+    "valor": 4.122,
     "umbral": 1.2,
     "pasa": true
    },
@@ -752,31 +815,31 @@
    },
    {
     "prueba": "IS ganancia anual / caída máx.",
-    "valor": 7.65,
+    "valor": 7.69,
     "umbral": 1.0,
     "pasa": true
    },
    {
     "prueba": "OOS factor de beneficio",
-    "valor": 2.046,
+    "valor": 1.731,
     "umbral": 1.1,
     "pasa": true
    },
    {
     "prueba": "OOS neto",
-    "valor": 7638.0,
+    "valor": 5534.0,
     "umbral": 0,
     "pasa": true
    },
    {
     "prueba": "OOS Sharpe / IS Sharpe",
-    "valor": 0.66,
+    "valor": 0.5,
     "umbral": 0.4,
     "pasa": true
    },
    {
     "prueba": "MC precios: PF mediano",
-    "valor": 3.059,
+    "valor": 2.95,
     "umbral": 1.1,
     "pasa": true
    },
@@ -788,25 +851,25 @@
    },
    {
     "prueba": "MC saltar 10% de operaciones: PF p5",
-    "valor": 2.829,
+    "valor": 2.725,
     "umbral": 1.0,
     "pasa": true
    },
    {
     "prueba": "Costos dobles: PF",
-    "valor": 2.975,
+    "valor": 2.885,
     "umbral": 1.05,
     "pasa": true
    },
    {
     "prueba": "Mercados hermanos: PF mediano (evidencia extra)",
-    "valor": 1.6640000000000001,
+    "valor": 1.653,
     "umbral": 1.0,
     "pasa": true
    },
    {
     "prueba": "Walk-forward 2020-2023: PF",
-    "valor": 2.597,
+    "valor": 2.869,
     "umbral": 1.05,
     "pasa": true
    },
@@ -824,7 +887,7 @@
    },
    {
     "prueba": "Ventaja por operación sobre entrar siempre (USD)",
-    "valor": 113.9,
+    "valor": 109.6,
     "umbral": 10.0,
     "pasa": true
    }
@@ -834,45 +897,45 @@
     {
      "tf": "M5",
      "original": false,
-     "ops": 326,
-     "pf": 2.052,
-     "neto": 23666.0,
-     "dd": -1839.0,
-     "sharpe": 1.76,
-     "ret_dd": 12.87,
-     "ciego_pf": 1.124,
-     "ciego_neto": 1637.0,
-     "ciego_ops": 138,
+     "ops": 315,
+     "pf": 2.148,
+     "neto": 24104.0,
+     "dd": -1929.0,
+     "sharpe": 1.83,
+     "ret_dd": 12.5,
+     "ciego_pf": 1.208,
+     "ciego_neto": 2598.0,
+     "ciego_ops": 135,
      "aplica": true,
      "aguanta": true
     },
     {
      "tf": "M15",
      "original": true,
-     "ops": 280,
-     "pf": 3.061,
-     "neto": 33032.0,
-     "dd": -1116.0,
-     "sharpe": 2.36,
-     "ret_dd": 29.6,
-     "ciego_pf": 1.356,
-     "ciego_neto": 3828.0,
-     "ciego_ops": 123,
+     "ops": 272,
+     "pf": 2.969,
+     "neto": 30908.0,
+     "dd": -1666.0,
+     "sharpe": 2.28,
+     "ret_dd": 18.55,
+     "ciego_pf": 1.378,
+     "ciego_neto": 3896.0,
+     "ciego_ops": 121,
      "aplica": true,
      "aguanta": true
     },
     {
      "tf": "M30",
      "original": false,
-     "ops": 268,
-     "pf": 2.638,
-     "neto": 29523.0,
-     "dd": -1161.0,
-     "sharpe": 2.07,
-     "ret_dd": 25.43,
-     "ciego_pf": 1.075,
-     "ciego_neto": 942.0,
-     "ciego_ops": 118,
+     "ops": 261,
+     "pf": 2.709,
+     "neto": 29304.0,
+     "dd": -1232.0,
+     "sharpe": 2.08,
+     "ret_dd": 23.79,
+     "ciego_pf": 1.095,
+     "ciego_neto": 1159.0,
+     "ciego_ops": 117,
      "aplica": true,
      "aguanta": true
     }
@@ -880,14 +943,14 @@
    "vecinas_pct": 100,
    "aguantan": 3,
    "total": 3,
-   "mejor_tf": "M15",
+   "mejor_tf": "M30",
    "original": "M15"
   },
   "ciego_ok": true,
   "aprobada": true,
-  "sharpe_deflactado": 0.624,
+  "sharpe_deflactado": 0.537,
   "pbo": 0.471,
-  "ensayos_contados": 14272,
+  "ensayos_contados": 16731,
   "comparacion": [
    {
     "k": "IS",
@@ -896,19 +959,19 @@
     "hasta": 20211231,
     "original": {
      "ops": 222,
-     "neto": 17875.0,
+     "neto": 17759.0,
      "pf": 2.383,
-     "dd": -990.0,
+     "dd": -984.0,
      "sharpe": 2.11,
      "ret_dd": 3.62
     },
     "final": {
-     "ops": 201,
-     "neto": 25394.0,
-     "pf": 3.911,
-     "dd": -664.0,
-     "sharpe": 2.64,
-     "ret_dd": 7.65
+     "ops": 196,
+     "neto": 25374.0,
+     "pf": 4.122,
+     "dd": -660.0,
+     "sharpe": 2.68,
+     "ret_dd": 7.69
     }
    },
    {
@@ -918,19 +981,19 @@
     "hasta": 20231231,
     "original": {
      "ops": 79,
-     "neto": 5663.0,
+     "neto": 5626.0,
      "pf": 1.739,
-     "dd": -1791.0,
+     "dd": -1780.0,
      "sharpe": 1.47,
      "ret_dd": 1.59
     },
     "final": {
-     "ops": 79,
-     "neto": 7638.0,
-     "pf": 2.046,
-     "dd": -1116.0,
-     "sharpe": 1.75,
-     "ret_dd": 3.44
+     "ops": 76,
+     "neto": 5534.0,
+     "pf": 1.731,
+     "dd": -1666.0,
+     "sharpe": 1.35,
+     "ret_dd": 1.67
     }
    },
    {
@@ -940,19 +1003,19 @@
     "hasta": 20261008,
     "original": {
      "ops": 116,
-     "neto": 5068.0,
+     "neto": 5034.0,
      "pf": 1.546,
-     "dd": -1697.0,
+     "dd": -1686.0,
      "sharpe": 1.09,
      "ret_dd": 1.08
     },
     "final": {
      "ops": 109,
-     "neto": 4335.0,
+     "neto": 4209.0,
      "pf": 1.494,
-     "dd": -1512.0,
-     "sharpe": 0.94,
-     "ret_dd": 1.04
+     "dd": -1503.0,
+     "sharpe": 0.96,
+     "ret_dd": 1.01
     }
    },
    {
@@ -962,30 +1025,30 @@
     "hasta": 20261222,
     "original": {
      "ops": 12,
-     "neto": -1020.0,
+     "neto": -1013.0,
      "pf": 0.538,
-     "dd": -1560.0,
+     "dd": -1550.0,
      "sharpe": -2.02,
      "ret_dd": -3.18
     },
     "final": {
-     "ops": 14,
-     "neto": -508.0,
-     "pf": 0.745,
-     "dd": -1295.0,
-     "sharpe": -0.96,
-     "ret_dd": -1.91
+     "ops": 12,
+     "neto": -313.0,
+     "pf": 0.824,
+     "dd": -1095.0,
+     "sharpe": -0.6,
+     "ret_dd": -1.39
     }
    }
   ],
   "examinadas": [
    {
-    "huella": "c31eea65a6",
-    "meseta": 3.13,
+    "huella": "88f5440416",
+    "meseta": 3.28,
     "pruebas": "16/16",
     "robusta": true
    }
   ]
  },
- "ensayos_total_meseta": 2160
+ "ensayos_total_meseta": 2520
 }

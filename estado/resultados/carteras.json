@@ -1,7 +1,7 @@
 {
- "calculado": "2026-12-22 22:04:52",
+ "calculado": "2026-12-23 04:27:56",
  "confirmadas": 1,
- "candidatas": 13,
+ "candidatas": 15,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
@@ -10,95 +10,95 @@
     "gen_7c9cb6aeed",
     "zona_de_ruido_A",
     "gen_b834892497",
-    "gen_68e258765c"
+    "VWAP_Dual_M5"
    ],
    "entreno": {
     "sharpe": 2.14,
-    "anual": 13402.0,
-    "dd": -3313.0
+    "anual": 17810.0,
+    "dd": -4252.0
    },
    "ciego": {
-    "sharpe": 1.6,
-    "anual": 9032.0,
-    "dd": -3693.0
+    "sharpe": 1.88,
+    "anual": 14151.0,
+    "dd": -3334.0
    },
-   "capital_para_1_micro": 23066,
+   "capital_para_1_micro": 29773,
    "sola": [
     {
      "nombre": "gen_7c9cb6aeed",
      "entreno": {
       "sharpe": 1.61,
-      "anual": 3788.0,
-      "dd": -1810.0
+      "anual": 3763.0,
+      "dd": -1798.0
      },
      "ciego": {
       "sharpe": 1.22,
-      "anual": 2191.0,
-      "dd": -2058.0
+      "anual": 2177.0,
+      "dd": -2045.0
      }
     },
     {
      "nombre": "zona_de_ruido_A",
      "entreno": {
       "sharpe": 1.57,
-      "anual": 6293.0,
-      "dd": -2782.0
+      "anual": 6233.0,
+      "dd": -2786.0
      },
      "ciego": {
       "sharpe": 1.27,
-      "anual": 5601.0,
-      "dd": -2717.0
+      "anual": 5574.0,
+      "dd": -2715.0
      }
     },
     {
      "nombre": "gen_b834892497",
      "entreno": {
       "sharpe": 1.58,
-      "anual": 2243.0,
-      "dd": -1243.0
+      "anual": 2228.0,
+      "dd": -1235.0
      },
      "ciego": {
       "sharpe": 0.91,
-      "anual": 1029.0,
-      "dd": -972.0
+      "anual": 1022.0,
+      "dd": -966.0
      }
     },
     {
-     "nombre": "gen_68e258765c",
+     "nombre": "VWAP_Dual_M5",
      "entreno": {
-      "sharpe": 0.84,
-      "anual": 1078.0,
-      "dd": -1144.0
+      "sharpe": 1.39,
+      "anual": 5585.0,
+      "dd": -3492.0
      },
      "ciego": {
-      "sharpe": 0.34,
-      "anual": 211.0,
-      "dd": -1012.0
+      "sharpe": 1.56,
+      "anual": 5379.0,
+      "dd": -2089.0
      }
     }
    ],
    "correlacion_max": 0.48,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 48,
+    "ops": 47,
     "sesiones": 51,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 45.7,
-    "ops_por_sesion": 1.46,
+    "mu_esperado": 70.2,
+    "ops_por_sesion": 2.05,
     "sesiones_para_etapa3": 30,
-    "z": 1.33,
-    "p_consistencia": 0.9077,
+    "z": 1.37,
+    "p_consistencia": 0.915,
     "p_positiva": 1.0,
     "alfa": 0.01667,
-    "mu_papel": 101.3,
-    "rinde_pct": 222.0,
+    "mu_papel": 128.6,
+    "rinde_pct": 183.0,
     "sin_papel": [
      "gen_7c9cb6aeed",
      "gen_b834892497",
-     "gen_68e258765c"
+     "VWAP_Dual_M5"
     ]
    }
   },
@@ -106,25 +106,25 @@
    "uso": "evaluacion",
    "estrategias": [
     "gen_b834892497",
-    "zona_de_ruido_A",
-    "gen_7c9cb6aeed"
+    "VWAP_Dual_M5",
+    "zona_de_ruido_A"
    ],
-   "regla": "ftmo_2step_50k",
-   "firma": "FTMO Challenge 2-Step 50K (CFD)",
+   "regla": "the5ers_high_stakes_50k",
+   "firma": "The5ers High Stakes 2-Step 50K (CFD)",
    "combinada": {
     "manejo": {
-     "micros": 6,
+     "micros": 4,
      "stop_dia": 1000,
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 46.7,
-     "ses": 22.0
+     "pasa_pct": 53.5,
+     "ses": 27.0
     },
-    "pasa_pct": 29.3,
-    "ses": 24.0,
-    "quema_pct": 70.7,
-    "puntaje": 23.9
+    "pasa_pct": 46.7,
+    "ses": 33.0,
+    "quema_pct": 53.3,
+    "puntaje": 28.3
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -132,39 +132,39 @@
      "manejo": {
       "micros": 8,
       "stop_dia": 0,
-      "meta_dia": 0
+      "meta_dia": 2500
      },
      "entreno": {
-      "pasa_pct": 58.0,
-      "ses": 82.0
+      "pasa_pct": 59.8,
+      "ses": 87.0
      },
-     "pasa_pct": 34.3,
-     "ses": 90.0,
-     "quema_pct": 44.7,
-     "puntaje": 7.7
+     "pasa_pct": 34.8,
+     "ses": 92.0,
+     "quema_pct": 43.2,
+     "puntaje": 7.6
     }
    },
-   "correlacion_max": 0.48,
+   "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 48,
+    "ops": 47,
     "sesiones": 51,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 43.4,
-    "ops_por_sesion": 1.24,
+    "mu_esperado": 57.1,
+    "ops_por_sesion": 1.83,
     "sesiones_para_etapa3": 30,
-    "z": 1.33,
-    "p_consistencia": 0.9081,
+    "z": 1.38,
+    "p_consistencia": 0.9161,
     "p_positiva": 1.0,
     "alfa": 0.01667,
-    "mu_papel": 99.0,
-    "rinde_pct": 228.0,
+    "mu_papel": 115.6,
+    "rinde_pct": 202.0,
     "sin_papel": [
      "gen_b834892497",
-     "gen_7c9cb6aeed"
+     "VWAP_Dual_M5"
     ]
    }
   },
@@ -183,12 +183,12 @@
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 16381.0,
-    "cobrado": 9330.0,
+    "entreno_cobrado": 16283.0,
+    "cobrado": 9269.0,
     "cobra_pct": 93.8,
     "retiros": 7.79,
     "quema_pct": 52.0,
-    "puntaje": 9330.0
+    "puntaje": 9269.0
    },
    "mejor_sola": {
     "nombre": "gen_b834892497",
@@ -198,12 +198,12 @@
       "stop_dia": 0,
       "meta_dia": 0
      },
-     "entreno_cobrado": 10521.0,
-     "cobrado": 6091.0,
+     "entreno_cobrado": 10478.0,
+     "cobrado": 6068.0,
      "cobra_pct": 91.7,
-     "retiros": 6.17,
-     "quema_pct": 58.7,
-     "puntaje": 6091.0
+     "retiros": 6.19,
+     "quema_pct": 57.8,
+     "puntaje": 6068.0
     }
    },
    "correlacion_max": 0.34,

@@ -1,0 +1,43 @@
+{
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "10:30",
+  "ultima_entrada": "11:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "vwap"
+     },
+     {
+      "i": "vwap_eth"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "salida_larga": {
+  "xb": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "ema",
+    "n": 7
+   }
+  ]
+ },
+ "stop": {
+  "atr": 0.87
+ },
+ "max_ops_dia": 2,
+ "nombre": "gen_63f125819f"
+}
