@@ -189,12 +189,52 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
 
 
-def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno", errores=None):
+def paso_opciones(log, errores):
+    """Baja el DIX/GEX de SqueezeMetrics y avisa si falta el dato de la última sesión cerrada: sin él, las
+    estrategias con condición de régimen no entran en la sesión siguiente (regimen.por_sesion)."""
+    try:
+        from .data.opciones import bajar_dix, bajar_cboe
+        from . import regimen
+        r = bajar_dix(log=log)
+        cb = bajar_cboe(log=log)
+        malos = [k for k, v in cb.items() if v.startswith("error")]
+        if malos:
+            errores.append(f"opciones: Cboe sin bajar {', '.join(malos)}")
+        if r.get("error"):
+            log(f"opciones: no se pudo bajar el DIX ({r['error']})")
+            errores.append(f"opciones: DIX sin bajar ({r['error']})")
+        regimen.diario.cache_clear(); regimen._MEMO.clear()
+        d = regimen.diario()
+        if d is None or d.empty:
+            return r
+        from .validate import sesiones
+        ult_nq = int(sesiones("NQ")[-1])
+        fila = d.iloc[-1]
+        r["ultimo_dato"] = int(fila["fecha"]); r["dix_pct"] = None if pd.isna(fila["dix_pct"]) else float(fila["dix_pct"])
+        r["gex_pct"] = None if pd.isna(fila["gex_pct"]) else float(fila["gex_pct"])
+        r["al_dia"] = r["ultimo_dato"] >= ult_nq
+        if not r["al_dia"]:
+            msg = f"opciones: el DIX llega hasta {r['ultimo_dato']} y la última sesión es {ult_nq}; las estrategias con DIX no entran mañana"
+            log(msg); errores.append(msg)
+        else:
+            log(f"opciones: DIX del {r['ultimo_dato']} en el percentil {r['dix_pct']:.0%} del año (gamma {r['gex_pct']:.0%})")
+        return r
+    except Exception as e:
+        log(f"opciones: error {e}"); errores.append(f"opciones: {e}")
+        return None
+
+
+def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="nocturno", errores=None, opciones=None):
     hoy = time.strftime("%Y-%m-%d", time.gmtime())
     L = [f"# Resumen del minero, {hoy}" + (" (corrida de mediodía)" if modo == "mediodia" else ""), ""]
     L.append("## Datos")
     for d in datos:
         L.append(f"- {d['sym']}: {d['nuevas_barras']} barras nuevas, hasta {d['hasta']} ({d.get('fuente') or 'sin fuente'})")
+    if opciones and opciones.get("ultimo_dato"):
+        p = opciones.get("dix_pct")
+        txt = ("sin dato al día: las estrategias con DIX no entran en la próxima sesión" if not opciones.get("al_dia")
+               else f"percentil {p:.0%} del año: las compras que piden DIX alto {'sí' if p >= 0.5 else 'no'} entran en la próxima sesión")
+        L.append(f"- DIX (SqueezeMetrics) del {opciones['ultimo_dato']}: {txt}")
     L += ["", "## Estrategias activas y retiradas hoy", "", "| Estrategia | Estado | Sesiones en papel | Operaciones | Acumulado USD |",
           "| --- | --- | --- | --- | --- |"]
     for f in papel:
@@ -276,6 +316,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             datos_nq_ok = datos_nq_ok and sym != "NQ"
     from .data.store import limpiar_caches
     limpiar_caches()   # todo lo que siga ve los datos recién actualizados
+    opciones = paso_opciones(log, errores)
     papel = []
     if modo == "nocturno":
         papel = paso_papel(c, conf, log, errores)
@@ -336,7 +377,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         except Exception as e:
             log(f"pine: error {e}"); errores.append(f"pine: {e}")
     errores = list(dict.fromkeys(errores))   # el papel puede correr dos veces: sin repetidos
-    texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo, errores)
+    texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo, errores, opciones)
     c.execute("INSERT INTO corridas (inicio, fin, resumen, modo, origen) VALUES (?,?,?,?,?)",
               (inicio, reg.ahora(), texto, modo, origen))
     c.commit()

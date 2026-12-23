@@ -10,6 +10,7 @@ def test_sin_mirar_el_futuro(tmp_path, monkeypatch):
                       "dix": np.linspace(0.3, 0.5, 400), "gex": np.arange(400.0) * 1e6})
     d.to_csv(tmp_path / "DIX.csv", index=False)
     monkeypatch.setattr(regimen, "CARPETA", tmp_path)
+    monkeypatch.setattr(regimen, "HISTORIA", tmp_path / "DIX.csv")
     regimen.diario.cache_clear()
     t = [int(x.strftime("%Y%m%d")) for x in fechas[300:310]]
     r = regimen.por_sesion(t)

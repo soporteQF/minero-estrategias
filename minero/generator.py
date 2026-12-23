@@ -102,12 +102,14 @@ def _cond_estadistica(r):
                    {"v": r.choice([0.4, 0.5, 0.6, 0.7])}]}
 
 
-VARS_REGIMEN = ["gex_pct", "gex_pct", "gex_pct", "vix_pct", "dix_pct", "gex_cambio"]
+VARS_REGIMEN = ["gex_pct", "gex_pct", "dix_pct", "dix_pct", "vix_pct", "vix_ts", "gex_cambio"]
 
 
 def _cond_regimen(r):
     """Régimen de opciones del día (regimen.py): gamma de los dealers baja/alta, VIX, DIX. Se conoce antes de abrir."""
     var = r.choice(VARS_REGIMEN)
+    if var == "vix_ts":     # VIX / VIX3M: más de 1 = estructura invertida (miedo)
+        return r.choice([{"reg": {"var": var, "max": r.choice([0.9, 0.95, 1.0])}}, {"reg": {"var": var, "min": r.choice([0.95, 1.0])}}])
     if var == "gex_cambio":
         return r.choice([{"reg": {"var": var, "max": round(r.choice([-1.0, -0.5, 0.0]), 2)}},
                          {"reg": {"var": var, "min": round(r.choice([0.0, 0.5, 1.0]), 2)}}])

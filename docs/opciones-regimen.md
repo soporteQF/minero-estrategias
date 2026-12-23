@@ -40,7 +40,16 @@ contra 1,25-1,32 sin él. El generador casi no elige el bloque; la mejora está 
 - Con el DIX de antes de ayer la ventaja desaparece (PF 1,87 / 1,45 / 1,01): el efecto dura un día. Para operarla
   hace falta el dato de ayer antes de las 10:00 de Nueva York.
 
-## Para que funcione en papel
-El minero no baja el DIX solo (squeezemetrics.com y cdn.cboe.com no se usan desde la nube). Miguel puede bajar el
-DIX.csv en su navegador, si sigue gratis, y subirlo; se importa con `python -m minero.data.opciones importar RUTA`.
-Hasta que haya una fuente que él suba a diario, la estrategia queda fuera del papel y de la biblioteca.
+## En el trabajador (desde el 23 dic 2026)
+- Cada corrida baja el DIX.csv oficial de SqueezeMetrics y los índices de Cboe (VIX, VIX9D, VIX3M, VIX6M, VVIX,
+  SKEW, VIX1D, VXN) a estado/datos (DIX.csv y cboe/). Miguel permitió squeezemetrics.com, cdn.cboe.com y
+  cdn-api.cboe.com.
+- El DIX.csv oficial es idéntico a la copia de GitHub en los 3.904 días comunes y suma 31 días (9 nov a 22 dic).
+- SqueezeMetrics publica el dato unas 2 horas después del cierre (el del 22 dic: 17:59 de Nueva York, según
+  Last-Modified). La corrida de las 01:30 UTC (20:30 NY) ya lo tiene; los respaldos de 03:17, 05:47 y 08:13 UTC
+  también quedan antes de las 10:00 NY. Si falta el dato de la última sesión, el resumen lo avisa y las
+  estrategias con DIX no entran al día siguiente.
+- Maximo_nocturno_DIX_M30 entra al papel desde la sesión del 24 dic. Del 10 nov al 22 dic (días que la búsqueda
+  nunca vio con DIX) hizo 2 operaciones, -146 USD: muestra demasiado chica para decir algo.
+- El bloque del régimen en el generador sigue apagado (generator.usar_regimen): en las búsquedas de prueba no
+  mejoró los lotes.

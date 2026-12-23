@@ -1,10 +1,11 @@
 """Régimen diario de opciones: ¿los dealers están largos o cortos de gamma, y qué tan cara está la volatilidad?
 
 De dónde sale (ver data/opciones.py):
-  * GEX y DIX de SqueezeMetrics (S&P 500), diario desde mayo de 2011. Historia en raw/opciones/DIX.csv, armada
-    con una copia publicada en GitHub (espejo_lctl_DIX_VIX.csv, hasta el 6 nov 2026) más los archivos que Miguel
-    baja en su navegador y sube (data/opciones.py importar). El minero no baja este archivo solo.
-  * VIX y, si están bajados, los demás índices de volatilidad de Cboe (VIX9D, VIX3M, VVIX, SKEW, VXN...).
+  * GEX y DIX de SqueezeMetrics (S&P 500), diario desde mayo de 2011. Historia en estado/datos/DIX.csv, que el
+    trabajador baja en cada corrida (data/opciones.py). Si no está, se usa la copia publicada en GitHub
+    (espejo_lctl_DIX_VIX.csv, idéntica al oficial hasta el 6 nov 2026).
+  * Índices de volatilidad de Cboe en estado/datos/cboe (VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VIX1D, VXN),
+    bajados en cada corrida. Sin ellos, el VIX sale de la copia de GitHub (media OHLC, hasta el 6 nov 2026).
 
 Regla anti-futuro: el valor del día d se publica después del cierre de d. La sesión de futuros T (que
 empieza a las 18:00 del día anterior) usa SOLO el valor de la sesión anterior a T (fecha < T); si ese día
@@ -29,9 +30,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import RAW_DIR
+from .config import RAW_DIR, EXTRA_DIR
 
-CARPETA = RAW_DIR / "opciones"
+CARPETA = RAW_DIR / "opciones"        # copia de GitHub (espejo) y archivos de Cboe si algún día se bajan
+HISTORIA = EXTRA_DIR / "DIX.csv"      # el DIX.csv oficial, al día (data/opciones.py)
 VENTANA = 252
 
 
@@ -49,7 +51,7 @@ def _pct_movil(x: pd.Series, n=VENTANA, minimo=120):
 
 
 def _leer_squeeze():
-    of = CARPETA / "DIX.csv"
+    of = HISTORIA if HISTORIA.exists() else CARPETA / "DIX.csv"
     if of.exists():
         d = pd.read_csv(of)
         d.columns = [c.strip().lower() for c in d.columns]
@@ -74,15 +76,18 @@ def _leer_squeeze():
 
 
 def _leer_cboe(nombre):
-    p = CARPETA / f"{nombre}_History.csv"
+    p = EXTRA_DIR / "cboe" / f"{nombre}_History.csv"
+    if not p.exists():
+        p = CARPETA / f"{nombre}_History.csv"
     if not p.exists():
         return None
     d = pd.read_csv(p)
     d.columns = [c.strip().upper() for c in d.columns]
     fecha = "DATE" if "DATE" in d else d.columns[0]
-    d["date"] = pd.to_datetime(d[fecha], format="mixed")
-    col = "CLOSE" if "CLOSE" in d else d.columns[-1]
-    return d[["date", col]].rename(columns={col: nombre.lower()})
+    col = "CLOSE" if "CLOSE" in d else [c for c in d.columns if c != fecha][-1]
+    d["date"] = pd.to_datetime(d[fecha], format="mixed", errors="coerce")
+    d[col] = pd.to_numeric(d[col], errors="coerce")
+    return d.dropna(subset=["date"])[["date", col]].drop_duplicates("date", keep="last").rename(columns={col: nombre.lower()})
 
 
 @lru_cache(maxsize=2)

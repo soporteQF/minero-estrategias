@@ -314,6 +314,9 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
             return f"(mIni >= {a} and mIni < {z})"
         if "dia" in c:
             return "(" + " or ".join(f"diaSem == {int(d)}" for d in c["dia"]) + ")"
+        if "reg" in c:
+            self.faltantes.append(f"régimen de opciones ({c['reg'].get('var')}): el DIX y el GEX no existen en TradingView")
+            return "false"
         for op in ("gt", "lt", "xa", "xb"):
             if op in c:
                 A = self.expr(c[op][0]); B = self.expr(c[op][1])
