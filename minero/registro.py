@@ -40,6 +40,9 @@ def conectar(ruta=None):
     if "evidencia" not in cols:   # resultado de la prueba secuencial del papel
         c.execute("ALTER TABLE estrategias ADD COLUMN evidencia TEXT")
         c.commit()
+    if "motor" not in {r[1] for r in c.execute("PRAGMA table_info(papel)")}:   # versión del motor de cada sesión
+        c.execute("ALTER TABLE papel ADD COLUMN motor TEXT")
+        c.commit()
     if "modo" not in {r[1] for r in c.execute("PRAGMA table_info(corridas)")}:   # nocturno o mediodía
         c.execute("ALTER TABLE corridas ADD COLUMN modo TEXT DEFAULT 'nocturno'")
     if "origen" not in {r[1] for r in c.execute("PRAGMA table_info(corridas)")}:   # programada, respaldo o manual
@@ -86,10 +89,16 @@ def guardar_evidencia(c, eid, ev):
 
 
 def guardar_papel(c, eid, dias):
-    """dias: lista de (tday, pnl, ops)."""
-    c.executemany("INSERT OR REPLACE INTO papel (estrategia_id, tday, pnl, ops) VALUES (?,?,?,?)",
-                  [(eid, int(t), float(p), int(o)) for t, p, o in dias])
+    """dias: lista de (tday, pnl, ops). El papel ya guardado no se reescribe: solo entran las sesiones
+    posteriores a la última guardada. Así un roll, un cambio del motor o el precio de hoy no cambian
+    después el P&L 'en papel' de días pasados (ni las decisiones de retiro o confirmación).
+    Devuelve cuántas sesiones nuevas entraron."""
+    from .engine import MOTOR
+    ult = c.execute("SELECT MAX(tday) FROM papel WHERE estrategia_id=?", (eid,)).fetchone()[0] or 0
+    nuevas = [(eid, int(t), float(p), int(o), MOTOR) for t, p, o in dias if int(t) > ult]
+    c.executemany("INSERT OR IGNORE INTO papel (estrategia_id, tday, pnl, ops, motor) VALUES (?,?,?,?,?)", nuevas)
     c.commit()
+    return len(nuevas)
 
 
 def papel(c, eid):

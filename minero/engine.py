@@ -14,6 +14,9 @@ Reglas de llenado (conservadoras):
 import numpy as np
 import numba as nb
 
+# versión del motor: queda guardada con cada sesión de papel, para saber con qué reglas de llenado se calculó
+MOTOR = "2026-12-23"
+
 RAZONES = {1: "stop", 2: "objetivo", 3: "salida_regla", 4: "tiempo", 5: "cierre_sesion", 6: "stop_dia", 7: "objetivo_dia", 8: "trailing", 9: "giro"}
 
 

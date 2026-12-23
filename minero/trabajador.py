@@ -85,8 +85,9 @@ def paso_papel(c, conf, log, errores=None):
 def _papel_una(c, e, pc, n_cand, log):
     from .papel import seguir, diagnostico, expectativa, consistencia, texto_consistencia
     spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
-    dias, _ = seguir(spec, perfil, e["alta_tday"])
-    reg.guardar_papel(c, e["id"], dias)
+    calculados, _ = seguir(spec, perfil, e["alta_tday"])
+    reg.guardar_papel(c, e["id"], calculados)   # solo sesiones nuevas; lo ya guardado no cambia
+    dias = [(r["tday"], r["pnl"], r["ops"]) for r in reg.papel(c, e["id"])]
     b = json.loads(e["banda"])
     if "mu_fuera" not in (b.get("esperado") or {}):   # lo que prometía la historia antes del alta (una vez)
         b["esperado"] = expectativa(spec, perfil, e["alta_tday"])
