@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "30 1 * * *"      # corrida completa: 01:30 UTC = 20:30 en Nueva York en invierno (21:30 en verano)
     - cron: "0 17 * * *"      # corrida de mediodía: 17:00 UTC = 12:00 en Nueva York en invierno; solo busca y afina
+    # Respaldo: GitHub atrasa o salta a veces los horarios. Estos corren solo si esa corrida no se hizo
+    # todavía (lo decide scripts/vigilante.py con estado/ultimas.json); si ya corrió, terminan en segundos.
+    - cron: "17 3 * * *"      # respaldo de la completa
+    - cron: "47 5 * * *"      # respaldo de la completa
+    - cron: "13 8 * * *"      # respaldo de la completa
+    - cron: "23 18 * * *"     # respaldo de la de mediodía
+    - cron: "41 20 * * *"     # respaldo de la de mediodía
   workflow_dispatch:
     inputs:
       modo:
@@ -19,6 +26,10 @@ on:
         description: "Solo datos y seguimiento en papel"
         type: boolean
         default: false
+      simular:
+        description: "Prueba del vigilante: actuar como si arrancara por este horario (ej. 13 8 * * *)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -36,22 +47,36 @@ jobs:
       MINERO_PROCESOS: "2"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # lo último de main: si esta ejecución esperó en la cola, ve lo que dejó la anterior
+
+      - name: Vigilante (¿esta corrida ya se hizo?)
+        id: vig
+        env:
+          EVENTO: ${{ inputs.simular != '' && 'schedule' || github.event_name }}
+          HORARIO: ${{ inputs.simular || github.event.schedule }}
+          MODO_MANUAL: ${{ inputs.modo }}
+        run: python3 scripts/vigilante.py
 
       - uses: actions/setup-python@v5
+        if: steps.vig.outputs.correr == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Instalar dependencias
+        if: steps.vig.outputs.correr == 'true'
         run: pip install -r requirements.txt yfinance
 
       - name: Recuperar datos crudos guardados
+        if: steps.vig.outputs.correr == 'true'
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.minero_datos/raw
           key: datos-crudos-v1
 
       - name: Recuperar velas de cripto y forex
+        if: steps.vig.outputs.correr == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -61,25 +86,29 @@ jobs:
           restore-keys: cripto-forex-
 
       - name: Descargar datos crudos (solo la primera vez)
+        if: steps.vig.outputs.correr == 'true'
         run: python -m minero.data.descargar
 
       - name: Armar las series de 1 minuto
+        if: steps.vig.outputs.correr == 'true'
         run: python -m minero.data.build NQ ES YM
 
       - name: Ciclo del trabajador
+        if: steps.vig.outputs.correr == 'true'
         run: |
-          ARGS=""
-          if [ "${{ github.event.schedule }}" = "0 17 * * *" ] || [ "${{ inputs.modo }}" = "mediodia" ]; then ARGS="$ARGS --modo mediodia"; fi
+          ARGS="--modo ${{ steps.vig.outputs.modo }} --origen ${{ steps.vig.outputs.origen }}"
           if [ "${{ inputs.semanal }}" = "true" ]; then ARGS="$ARGS --semanal"; fi
           if [ "${{ inputs.sin_busqueda }}" = "true" ]; then ARGS="$ARGS --sin-busqueda"; fi
           python -m minero.trabajador $ARGS
 
       - name: Guardar el estado en el repo
+        if: steps.vig.outputs.correr == 'true'
         run: |
           git config user.name "minero-bot"
           git config user.email "minero-bot@users.noreply.github.com"
           git add estado
-          if [ "${{ github.event.schedule }}" = "0 17 * * *" ] || [ "${{ inputs.modo }}" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
+          if [ "${{ steps.vig.outputs.modo }}" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
+          if [ "${{ steps.vig.outputs.origen }}" = "respaldo" ]; then M="$M (respaldo)"; fi
           git commit -m "Trabajador: $M del $(date -u +%Y-%m-%d)" || exit 0
           git pull --rebase -X theirs origin main
           git push

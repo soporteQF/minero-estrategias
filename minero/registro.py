@@ -42,6 +42,8 @@ def conectar(ruta=None):
         c.commit()
     if "modo" not in {r[1] for r in c.execute("PRAGMA table_info(corridas)")}:   # nocturno o mediodía
         c.execute("ALTER TABLE corridas ADD COLUMN modo TEXT DEFAULT 'nocturno'")
+    if "origen" not in {r[1] for r in c.execute("PRAGMA table_info(corridas)")}:   # programada, respaldo o manual
+        c.execute("ALTER TABLE corridas ADD COLUMN origen TEXT DEFAULT 'programada'")
         c.commit()
     return c
 

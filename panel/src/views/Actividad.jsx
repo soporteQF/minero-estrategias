@@ -53,7 +53,7 @@ export default function Actividad({ datos }) {
       <Cabecera
         ojo="Actividad · historial del trabajador"
         titulo={<span className="grad">Qué hizo y cuándo</span>}
-        texto="El trabajador corre dos veces al día. La corrida completa, a las 20:30 de Nueva York (21:30 en verano), agrega los datos nuevos, sigue cada estrategia en papel, busca y afina. La de mediodía (12:00 de Nueva York en invierno) solo busca en otro mercado y sigue afinando, sin tocar el papel."
+        texto="El trabajador corre dos veces al día. La corrida completa, a las 20:30 de Nueva York (21:30 en verano), agrega los datos nuevos, sigue cada estrategia en papel, busca y afina. La de mediodía (12:00 de Nueva York en invierno) solo busca en otro mercado y sigue afinando, sin tocar el papel. Si GitHub atrasa o salta una, un respaldo la lanza unas horas después y queda marcada como «por el respaldo»."
       />
       <div className="rejilla g-2">
         <Panel>
@@ -65,6 +65,8 @@ export default function Actividad({ datos }) {
                 <span className={`corr-punto ${c.modo === "mediodia" ? "mediodia" : "completa"}`} />
                 <span className="num" style={{ flex: 1 }}>{fechaHora(c.inicio)}</span>
                 <Insignia clase={c.modo === "mediodia" ? "incubando" : "neutra"}>{c.modo === "mediodia" ? "mediodía" : "completa"}</Insignia>
+                {c.origen === "respaldo" && <Insignia clase="alerta">por el respaldo</Insignia>}
+                {c.origen === "manual" && <Insignia clase="neutra">a mano</Insignia>}
                 <span className="num dim">{duracion(c.inicio, c.fin)}</span>
                 <motion.span animate={{ rotate: abierta === i ? 180 : 0 }} transition={{ duration: 0.3 }} className="dim"><ChevronDown size={16} /></motion.span>
               </button>
@@ -109,6 +111,7 @@ export default function Actividad({ datos }) {
                 <tr><td className="muted">Perfil</td><td className="der">{String(conf.perfil || "").replace("_", " ")}</td></tr>
                 <tr><td className="muted">Mercados</td><td className="der num">{(conf.datos?.simbolos || []).join(" · ")}</td></tr>
                 <tr><td className="muted">Velas que prueba</td><td className="der num">{(conf.busqueda?.tfs || []).join(" · ")}</td></tr>
+                <tr><td className="muted">Respaldo si GitHub no corre a tiempo</td><td className="der num">completa 22:17, 00:47, 03:13 · mediodía 13:23, 15:41 (NY)</td></tr>
                 <tr><td className="muted">Correlación máxima</td><td className="der num">{num(conf.diversidad?.correlacion_max, 2)}</td></tr>
                 <tr><td className="muted">Candidatas en papel</td><td className="der num">hasta {conf.papel?.max_candidatas || conf.max_activas}</td></tr>
               </tbody>

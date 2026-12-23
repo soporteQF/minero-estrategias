@@ -197,7 +197,20 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="no
     return texto
 
 
-def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
+def marcar_ultima(modo, origen):
+    """Guarda cuándo terminó la última corrida de cada modo. El vigilante del workflow lo lee para no
+    lanzar una corrida de respaldo si esa ventana ya corrió (programada, de respaldo o a mano)."""
+    import datetime as _dt
+    ruta = Path(__file__).resolve().parent.parent / "estado" / "ultimas.json"
+    try:
+        u = json.loads(ruta.read_text())
+    except Exception:
+        u = {}
+    u[modo] = {"fin": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "origen": origen}
+    ruta.write_text(json.dumps(u, indent=1))
+
+
+def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="programada"):
     """modo nocturno: datos, papel, fondeo, búsqueda, afinado, biblioteca, carteras y panel.
     modo mediodia: solo busca, afina y puntúa (no toca el papel ni el fondeo)."""
     conf = cfg()
@@ -280,8 +293,10 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno"):
         except Exception as e:
             log(f"pine: error {e}")
     texto = escribir_resumen(datos, papel, busq, conf, afin, bib, modo)
-    c.execute("INSERT INTO corridas (inicio, fin, resumen, modo) VALUES (?,?,?,?)", (inicio, reg.ahora(), texto, modo))
+    c.execute("INSERT INTO corridas (inicio, fin, resumen, modo, origen) VALUES (?,?,?,?,?)",
+              (inicio, reg.ahora(), texto, modo, origen))
     c.commit()
+    marcar_ultima(modo, origen)
     try:
         from .panel import exportar
         exportar(c, log)
@@ -300,6 +315,7 @@ def main():
     ap.add_argument("--sin-busqueda", action="store_true")
     ap.add_argument("--semanal", action="store_true")
     ap.add_argument("--modo", default="nocturno", choices=["nocturno", "mediodia"])
+    ap.add_argument("--origen", default="programada", choices=["programada", "respaldo", "manual"])
     a = ap.parse_args()
     if a.accion == "alta":
         c = reg.conectar()
@@ -313,7 +329,7 @@ def main():
             print(f"{e['nombre']:<30} {e['estado']:<10} papel desde {e['alta_tday']}: {len(p)} sesiones, "
                   f"{sum(x['pnl'] for x in p):.0f} USD  {e['nota'] or ''}")
     else:
-        print(ciclo(a.sin_busqueda, a.semanal, a.modo))
+        print(ciclo(a.sin_busqueda, a.semanal, a.modo, a.origen))
 
 
 if __name__ == "__main__":

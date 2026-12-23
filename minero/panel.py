@@ -417,8 +417,8 @@ def exportar(c=None, log=print):
     nombres_id = {e["id"]: e["nombre"] for e in todas}
     for r in c.execute("SELECT fecha, estrategia_id, tipo, detalle FROM eventos ORDER BY id DESC LIMIT 200").fetchall():
         out["eventos"].append(dict(fecha=r[0], estrategia=nombres_id.get(r[1]), tipo=r[2], detalle=r[3]))
-    for r in c.execute("SELECT inicio, fin, resumen, modo FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
-        out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2], modo=r[3] or "nocturno"))
+    for r in c.execute("SELECT inicio, fin, resumen, modo, origen FROM corridas ORDER BY id DESC LIMIT 60").fetchall():
+        out["corridas"].append(dict(inicio=r[0], fin=r[1], resumen=r[2], modo=r[3] or "nocturno", origen=r[4] or "programada"))
     # lo que el generador está favoreciendo y las carteras por uso
     try:
         from .aprendizaje import cargar as _ap
