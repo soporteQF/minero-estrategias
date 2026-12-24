@@ -1,0 +1,59 @@
+{
+ "nombre": "EMA_VWAP_tal_cual_M3",
+ "simbolo": "NQ",
+ "tf": "M3",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "15:30",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "emv",
+      "n": 9,
+      "ancla": 0,
+      "modo": 1,
+      "prev": 1,
+      "esp": 3,
+      "maxr": 1,
+      "tol": 0.0,
+      "vivo": 1,
+      "ini": 570,
+      "fin": 960
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "limite",
+  "nivel": {
+   "i": "ema",
+   "n": 9
+  },
+  "atr": 0.0,
+  "validez": 1
+ },
+ "max_ops_dia": 20,
+ "stop": {
+  "atr": 3.0
+ },
+ "salida_larga": {
+  "lt": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "ema",
+    "n": 9
+   }
+  ]
+ }
+}

@@ -35,6 +35,6 @@ NOMBRE_CLASE = {"indices": "Índices de EE. UU.", "cripto": "Cripto", "forex": "
 def clase_de(sym):
     return SPECS.get(sym, {}).get("clase", "indices")
 
-TIMEFRAMES = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60}
+TIMEFRAMES = {"M1": 1, "M3": 3, "M5": 5, "M15": 15, "M30": 30, "H1": 60}
 RTH_OPEN = 9 * 60 + 30   # 9:30 ET en minutos del día
 RTH_CLOSE = 16 * 60      # 16:00 ET

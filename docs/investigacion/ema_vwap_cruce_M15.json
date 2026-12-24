@@ -1,0 +1,68 @@
+{
+ "nombre": "EMA_VWAP_cruce_M15",
+ "simbolo": "NQ",
+ "tf": "M15",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "10:00",
+  "ultima_entrada": "15:30",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "emv",
+      "n": 9,
+      "ancla": 1,
+      "modo": 0,
+      "prev": 4,
+      "esp": 3,
+      "maxr": 1,
+      "tol": 0.0,
+      "vivo": 1,
+      "ini": 570,
+      "fin": 960
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 0.5,
+      "look": 20
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 1,
+ "stop": {
+  "atr": 2.0
+ },
+ "salida_larga": {
+  "lt": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "ema",
+    "n": 30
+   }
+  ]
+ },
+ "objetivo": {
+  "r": 3
+ }
+}

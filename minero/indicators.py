@@ -524,6 +524,95 @@ def _vww(o, h, l, c, vw, sd, tday, a, dfr, vrel, k, acc, bal, setups, maxr, esp,
     return sig, st, tg
 
 
+@nb.njit(cache=True)
+def _emv(o, h, l, c, vw, em, a, tday, mod, modo, prev, esp, maxr, tol, vivo, ini, fin, look):
+    """Cruce de la EMA con el VWAP y retesteo de la EMA (reel "EMA x VWAP" de tqe_fifi_trades), en vela cerrada.
+    Cruce: la EMA pasa al otro lado del VWAP tras 'prev' velas o más del lado contrario, dentro de [ini, fin).
+    Confirmación: la primera vela que cierra más allá del VWAP y de la EMA (el punto verde del reel).
+    modo 0: entra ahí mismo, a mercado. modo 1: deja una orden límite en la EMA de la última vela cerrada, que se
+    mueve con ella, hasta 'esp' velas (el retesteo del reel; se usa con una orden límite en la EMA).
+    modo 2: espera que el precio toque la EMA (tolerancia tol x ATR) y entra a mercado cuando una vela a favor
+    cierra del lado correcto. maxr: retesteos que se aceptan por cruce. vivo=1: el cruce muere cuando una vela
+    cierra al otro lado de la EMA (el triángulo de salida). Devuelve señal (+1/-1) y stop (extremo del retesteo en
+    el modo 2, extremo de las últimas 'look' velas en los otros)."""
+    n = len(c)
+    sig = np.zeros(n); st = np.full(n, np.nan)
+    dia = -1; lado = 0; dur = 0; d = 0; conf = False; num = 0; edad = 0; lejos = False; toco = False; ext = 0.0
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; lado = 0; dur = 0; d = 0
+        if np.isnan(vw[i]) or np.isnan(a[i]) or np.isnan(em[i]):
+            continue
+        s = 1 if em[i] > vw[i] else (-1 if em[i] < vw[i] else lado)
+        if s != lado:
+            ok = lado != 0 and dur >= prev and mod[i] >= ini and mod[i] < fin
+            lado = s; dur = 1; d = s if ok else 0; conf = False; num = 0
+        else:
+            dur += 1
+        if d == 0:
+            continue
+        e = em[i]; t = tol * a[i]; nuevo = False
+        if not conf:
+            if d * (c[i] - vw[i]) > 0 and d * (c[i] - e) > 0:
+                conf = True; nuevo = True; edad = 0; lejos = True; toco = False
+            else:
+                continue
+        else:
+            edad += 1
+        x = l[i] if d > 0 else h[i]
+        j = 1
+        while j < look and i - j >= 0 and tday[i - j] == dia:
+            x = min(x, l[i - j]) if d > 0 else max(x, h[i - j])
+            j += 1
+        if modo == 0:
+            if nuevo:
+                sig[i] = d; st[i] = x; d = 0
+            continue
+        if modo == 1:
+            if not nuevo:
+                p = em[i - 1]
+                if (l[i] <= p) if d > 0 else (h[i] >= p):     # la orden ya se llenó en esta vela
+                    num += 1; edad = 0
+                    if num >= maxr:
+                        d = 0
+                        continue
+                if vivo and d * (c[i] - e) < 0:
+                    d = 0
+                    continue
+            if edad >= esp:
+                d = 0
+                continue
+            if d * (c[i] - e) > 0:
+                sig[i] = d; st[i] = x
+            continue
+        if nuevo:
+            continue
+        if vivo and d * (c[i] - e) < -t and d * (o[i] - e) > 0:
+            d = 0
+            continue
+        if (l[i] <= e + t) if d > 0 else (h[i] >= e - t):
+            if lejos and not toco:
+                toco = True; num += 1; ext = l[i] if d > 0 else h[i]; edad = 0
+            lejos = False
+        else:
+            lejos = True
+        if toco:
+            ext = min(ext, l[i]) if d > 0 else max(ext, h[i])
+        if edad >= esp:
+            if toco:
+                toco = False; edad = 0
+                if num >= maxr:
+                    d = 0
+            else:
+                d = 0
+            continue
+        if toco and d * (c[i] - e) > 0 and d * (c[i] - o[i]) > 0 and d * (c[i] - vw[i]) > 0:
+            sig[i] = d; st[i] = ext; toco = False; edad = 0
+            if num >= maxr:
+                d = 0
+    return sig, st
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -533,7 +622,7 @@ class Indicadores:
         from collections import OrderedDict
         self.b = b
         self._c = OrderedDict()
-        self.tfmin = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60}[b.tf]
+        self.tfmin = {"M1": 1, "M3": 3, "M5": 5, "M15": 15, "M30": 30, "H1": 60}[b.tf]
 
     def get(self, nombre, **p):
         clave = (nombre, tuple(sorted(p.items())))
@@ -656,6 +745,16 @@ class Indicadores:
             for q, x in zip(("vww", "vww_st", "vww_tg"), r):
                 self._c[(q, clave)] = x
             return r[("vww", "vww_st", "vww_tg").index(nombre)]
+        if nombre in ("emv", "emv_st"):    # reel de tqe_fifi_trades (ver _emv)
+            r = _emv(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                     self.get("vw_med", ancla=int(p.get("ancla", 0))), self.get("ema", n=int(p.get("n", 9))),
+                     self.get("atr", n=14), b.tday.astype(np.int64), b.mod.astype(np.int64), int(p.get("modo", 1)),
+                     int(p.get("prev", 1)), int(p.get("esp", 3)), int(p.get("maxr", 1)), float(p.get("tol", 0.0)),
+                     int(p.get("vivo", 1)), int(p.get("ini", 570)), int(p.get("fin", 960)), int(p.get("look", 6)))
+            clave = tuple(sorted(p.items()))
+            for q, x in zip(("emv", "emv_st"), r):
+                self._c[(q, clave)] = x
+            return r[0] if nombre == "emv" else r[1]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":

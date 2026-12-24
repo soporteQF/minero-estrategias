@@ -122,6 +122,19 @@ def _describir_vww(A):
     return out
 
 
+def _describir_emv(A):
+    """Cruce de la EMA con el VWAP: cruce, confirmación y cómo entra (modo 0, 1 o 2)."""
+    n, prev, modo = int(A.get("n", 9)), int(A.get("prev", 1)), int(A.get("modo", 1))
+    out = [f"La media exponencial de {n} velas cruza hacia arriba el VWAP {_anclaje(A)}"
+           + (f", tras {prev} velas o más por debajo" if prev > 1 else ""),
+           "Una vela cierra sobre el VWAP y sobre la media"]
+    if modo == 1:
+        out.append(f"Espera el regreso a la media con una orden límite (máximo {A.get('esp', 3)} velas)")
+    elif modo == 2:
+        out.append(f"El precio vuelve a tocar la media y una vela a favor cierra encima (máximo {A.get('esp', 3)} velas)")
+    return out
+
+
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
@@ -147,6 +160,8 @@ def describir_cond(c):
             return out
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "vww":
         return _describir_vww(c["gt"][0])
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "emv":
+        return _describir_emv(c["gt"][0])
     for k in ("gt", "lt"):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
@@ -215,6 +230,8 @@ def _dist(d, que):
         ex = f", más {_num(d['atr'])} ATR" if d.get("atr") else ""
         if i == "vww_st":
             return f"{que} detrás del extremo del retesteo{ex}"
+        if i == "emv_st":
+            return f"{que} detrás del extremo {'del retesteo' if int(d['nivel'].get('modo', 1)) == 2 else 'de las últimas velas'}{ex}"
         if i == "vww_tg":
             return (f"{que} a {_num(d['nivel']['rc'])} veces el riesgo" if d["nivel"].get("rc") and int(d["nivel"].get("setups", 15)) == 1
                     else f"{que} en el nivel que toca según la jugada (VWAP o banda)")
