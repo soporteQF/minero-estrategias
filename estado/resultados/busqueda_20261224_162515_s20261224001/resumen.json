@@ -1,0 +1,16 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "ETH",
+ "evaluadas": 4716,
+ "pruebas_acumuladas": 39317,
+ "positivas_is": 1590,
+ "examinadas": 3,
+ "robustas": 3,
+ "aprobadas": 3,
+ "pbo": 0.2,
+ "nombres_aprobadas": [
+  "gen_5cf29deb04",
+  "gen_d8f90e7af8",
+  "gen_d751d26a57"
+ ]
+}

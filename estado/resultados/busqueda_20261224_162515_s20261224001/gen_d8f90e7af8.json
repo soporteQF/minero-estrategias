@@ -1,0 +1,53 @@
+{
+ "simbolo": "ETH",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "04:00",
+  "ultima_entrada": "12:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "range_atr"
+     },
+     {
+      "v": 2.21
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "donch_hi",
+      "n": 40
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "range_atr"
+     },
+     {
+      "v": 1.98
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 2.15
+ },
+ "max_ops_dia": 2,
+ "nombre": "gen_d8f90e7af8"
+}
