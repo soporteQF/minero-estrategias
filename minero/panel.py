@@ -88,11 +88,38 @@ def nombre_expr(e):
     if i in ("ext_up", "ext_dn"):
         return (f"el extremo {'alto' if i == 'ext_up' else 'bajo'} proyectado del día "
                 f"({'mínimo' if i == 'ext_up' else 'máximo'} del día {'+' if i == 'ext_up' else '−'} rango típico de {e.get('look', 20)} días)")
+    if i in ("vwb_up", "vwb_dn"):
+        return f"la banda {'superior' if i == 'vwb_up' else 'inferior'} del VWAP {_anclaje(e)} ({_num(e.get('k', 1))} desviaciones)"
     return i
+
+
+def _anclaje(e):
+    return "desde las 9:30" if e.get("ancla") == 1 else "desde las 18:00"
 
 
 def _min(t):
     return t[:1].lower() + t[1:] if t else t
+
+
+def _describir_vww(A):
+    """VWAP Wave: aceptación fuera de las bandas del VWAP y qué jugadas tiene encendidas (suma de 1, 2, 4 y 8)."""
+    st = int(A.get("setups", 15))
+    out = [f"Bandas del VWAP {_anclaje(A)} a {_num(A.get('k', 1))} desviaciones"]
+    if st & 5:
+        out.append(f"El precio se acepta sobre la banda superior: {A['acc']} cierres seguidos fuera")
+    if st & 1:
+        out.append("Vuelve a tocar la banda superior y la vela cierra otra vez encima")
+    if st & 2:
+        out.append(f"En equilibrio ({A['bal']} cierres dentro): rechazo de la banda inferior hacia el VWAP")
+    if st & 4:
+        out.append("Rebote en el VWAP a favor del movimiento")
+    if st & 8:
+        out.append("Regreso adentro de las bandas tras fallar fuera")
+    if A.get("dmin", 0) > 0:
+        out.append(f"Delta aproximado de la vela de {_num(round(100 * A['dmin']))} % o más a favor (volumen de las velas de 1 minuto)")
+    if A.get("vmin", 0) > 0:
+        out.append(f"Volumen de la vela de {_num(A['vmin'])} veces su media de 20 velas o más")
+    return out
 
 
 def describir_cond(c):
@@ -118,6 +145,8 @@ def describir_cond(c):
                 out.append(f"El VWAP de las 18:00 subió en los últimos {A.get('pend', 60)} min al menos "
                            f"{_num(round(100 * A.get('thr', 0.026), 1))} % del rango medio de 14 días")
             return out
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "vww":
+        return _describir_vww(c["gt"][0])
     for k in ("gt", "lt"):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
@@ -181,6 +210,15 @@ def describir_cond(c):
 def _dist(d, que):
     if not d:
         return None
+    if "nivel" in d:
+        i = d["nivel"].get("i") if isinstance(d["nivel"], dict) else None
+        ex = f", más {_num(d['atr'])} ATR" if d.get("atr") else ""
+        if i == "vww_st":
+            return f"{que} detrás del extremo del retesteo{ex}"
+        if i == "vww_tg":
+            return (f"{que} a {_num(d['nivel']['rc'])} veces el riesgo" if d["nivel"].get("rc") and int(d["nivel"].get("setups", 15)) == 1
+                    else f"{que} en el nivel que toca según la jugada (VWAP o banda)")
+        return f"{que} en {nombre_expr(d['nivel'])}{ex}"
     if "atr" in d:
         return f"{que} a {_num(d['atr'])} ATR"
     if "pts" in d:
