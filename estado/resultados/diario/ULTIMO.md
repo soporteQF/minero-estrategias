@@ -1,9 +1,9 @@
 # Resumen del minero, 2026-12-24 (corrida de mediodía)
 
 ## Datos
-- NQ: 23481 barras nuevas, hasta 2026-12-24 11:14:00 (extra, yfinance)
-- ES: 11417 barras nuevas, hasta 2026-12-24 11:14:00 (extra, yfinance)
-- YM: 11257 barras nuevas, hasta 2026-12-24 11:14:00 (extra, yfinance)
+- NQ: 23553 barras nuevas, hasta 2026-12-24 12:26:00 (extra, yfinance)
+- ES: 11489 barras nuevas, hasta 2026-12-24 12:26:00 (extra, yfinance)
+- YM: 11329 barras nuevas, hasta 2026-12-24 12:26:00 (extra, yfinance)
 - BTC: 0 barras nuevas, hasta 2026-12-23 18:59:00 (binance)
 - ETH: 0 barras nuevas, hasta 2026-12-23 18:59:00 (binance)
 - EURUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
@@ -18,13 +18,13 @@
 
 
 ## Búsqueda
-- Evaluadas 4716, aprobadas 3, PBO del lote 0.2
-- Nuevas en incubación: gen_5cf29deb04
+- Evaluadas 4704, aprobadas 0, PBO del lote 0.6714285714285714
+- Nuevas en incubación: ninguna
 
 ## Afinado
-- ruptura_gap_ruido_M15: 22695 ensayos, afinando
+- ruptura_gap_ruido_M15: 24746 ensayos, terminado
 - Versión final: c31eea65a6
 - Cambios: zona de ruido 1,15× con 37 días (antes 1,15× y 24); entra 0,2 ATR más allá del borde; entradas de 09:45 a 12:00; stop a 2,5 ATR; trailing desde 2,5 ATR a 2,3 ATR
 
 ## Biblioteca
-- 97 estrategias guardadas, 0 nuevas hoy, 4 puntuadas por uso
+- 98 estrategias guardadas, 0 nuevas hoy, 1 puntuadas por uso
