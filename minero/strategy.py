@@ -33,11 +33,11 @@ ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "don
           "bb_up": "bb_dn", "bb_dn": "bb_up", "pdh": "pdl", "pdl": "pdh", "onh": "onl", "onl": "onh",
           "noise_up": "noise_dn", "noise_dn": "noise_up", "high": "low", "low": "high",
           "ext_up": "ext_dn", "ext_dn": "ext_up", "p_max": "p_min", "p_min": "p_max",
-          "rev_up": "rev_dn", "rev_dn": "rev_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
+          "rev_up": "rev_dn", "rev_dn": "rev_up", "vwb_up": "vwb_dn", "vwb_dn": "vwb_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
-OSC_0 = {"roc", "body", "dual"}          # centrados en 0: el espejo de x es -x
+OSC_0 = {"roc", "body", "dual", "delta", "vww"}          # centrados en 0: el espejo de x es -x
 # probabilidades y porcentajes: el espejo cambia el indicador (máximo <-> mínimo) pero no la comparación
-SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr"}
+SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr", "vrel"}
 
 
 def hm(s):
@@ -179,6 +179,19 @@ class Evaluador:
         raise ValueError(d)
 
 
+def _dist_nivel(ev, d, precio, sig, es_stop):
+    """Distancia hasta un nivel de precio: {"nivel": expresión del largo, "atr": margen opcional en ATR}.
+    El corto usa el espejo del nivel. El margen aleja el stop y acerca el objetivo."""
+    m = d.get("atr", 0.0) * np.nan_to_num(ev.atr, nan=0.0)
+    lv_l = ev.expr(d["nivel"]); lv_s = ev.expr(espejo(d["nivel"]))
+    if es_stop:
+        dl = precio - (lv_l - m); ds = (lv_s + m) - precio
+    else:
+        dl = (lv_l - m) - precio; ds = precio - (lv_s + m)
+    with np.errstate(invalid="ignore"):
+        return np.where(sig > 0, dl, np.where(sig < 0, ds, np.nan))
+
+
 def preparar(s, simbolo=None, perfil=None, m1df=None):
     """Devuelve los arreglos que necesita el motor para la estrategia s.
     m1df: datos de 1 minuto alternativos (por ejemplo, alterados para Monte Carlo)."""
@@ -211,8 +224,15 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
         larga[:] = False
     sig_tf = larga.astype(np.int8) - corta.astype(np.int8)
     sig_tf[larga & corta] = 0
-    sd_tf = ev.dist(s.get("stop"), b.c)
-    td_tf = ev.dist(s.get("objetivo"), b.c, sd_tf)
+    sd_tf = _dist_nivel(ev, s["stop"], b.c, sig_tf, True) if "nivel" in (s.get("stop") or {}) \
+        else ev.dist(s.get("stop"), b.c)
+    if "nivel" in (s.get("objetivo") or {}):
+        # objetivo en un nivel: si ya quedó atrás, o queda a menos de r_min veces el riesgo, no hay operación
+        td_tf = _dist_nivel(ev, s["objetivo"], b.c, sig_tf, False)
+        with np.errstate(invalid="ignore"):
+            sig_tf[(sig_tf != 0) & ~((td_tf > 0) & (td_tf >= s["objetivo"].get("r_min", 0.0) * sd_tf))] = 0
+    else:
+        td_tf = ev.dist(s.get("objetivo"), b.c, sd_tf)
     tr = s.get("trailing")
     ta_tf = tr["act_atr"] * ev.atr if tr else np.full(len(b), np.nan)
     tdist_tf = tr["dist_atr"] * ev.atr if tr else np.full(len(b), np.nan)

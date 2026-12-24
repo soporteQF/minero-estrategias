@@ -1,0 +1,74 @@
+{
+ "nombre": "VWAP_Wave_reel_tal_cual_M5",
+ "simbolo": "NQ",
+ "tf": "M5",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "15:30",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "vww",
+      "k": 1.0,
+      "acc": 3,
+      "bal": 6,
+      "setups": 15,
+      "maxr": 9,
+      "esp": 3,
+      "tol": 0.0,
+      "dmin": 0.0,
+      "vmin": 0.0,
+      "rc": 4.5,
+      "ancla": 0
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "nivel": {
+   "i": "vww_st",
+   "k": 1.0,
+   "acc": 3,
+   "bal": 6,
+   "setups": 15,
+   "maxr": 9,
+   "esp": 3,
+   "tol": 0.0,
+   "dmin": 0.0,
+   "vmin": 0.0,
+   "rc": 4.5,
+   "ancla": 0
+  },
+  "atr": 0.1
+ },
+ "objetivo": {
+  "nivel": {
+   "i": "vww_tg",
+   "k": 1.0,
+   "acc": 3,
+   "bal": 6,
+   "setups": 15,
+   "maxr": 9,
+   "esp": 3,
+   "tol": 0.0,
+   "dmin": 0.0,
+   "vmin": 0.0,
+   "rc": 4.5,
+   "ancla": 0
+  },
+  "r_min": 0.0
+ },
+ "max_ops_dia": 3
+}

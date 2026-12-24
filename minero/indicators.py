@@ -407,6 +407,123 @@ def _dual(c, h, l, vn, vd, tday, mod, tf, tipo, fin, cfin, maxc, filt, thr, pend
     return out
 
 
+@nb.njit(cache=True)
+def _vwap_sd(h, l, c, v, tday, mod, solo_rth):
+    """VWAP de la sesión y su desviación estándar ponderada por volumen (las bandas de TradingView)."""
+    n = len(c)
+    vw = np.full(n, np.nan); sd = np.full(n, np.nan)
+    pv = 0.0; p2 = 0.0; vv = 0.0; dia = -1; base = 0.0
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; pv = 0.0; p2 = 0.0; vv = 0.0; base = c[i]
+        if solo_rth and (mod[i] < 570 or mod[i] >= 960):
+            continue
+        x = (h[i] + l[i] + c[i]) / 3.0 - base     # restar una base evita perder precisión al elevar al cuadrado
+        w = v[i] if v[i] > 0 else 1.0
+        pv += x * w; p2 += x * x * w; vv += w
+        m = pv / vv
+        vw[i] = base + m; sd[i] = np.sqrt(max(p2 / vv - m * m, 0.0))
+    return vw, sd
+
+
+@nb.njit(cache=True)
+def _vww(o, h, l, c, vw, sd, tday, a, dfr, vrel, k, acc, bal, setups, maxr, esp, tol, dmin, vmin, rc):
+    """"VWAP Wave System" (reel de traderdrysdale), leído en vela cerrada. Bandas = VWAP +- k desviaciones.
+    Estado: 'acc' cierres seguidos fuera de una banda = descubrimiento de precio (solo a favor);
+            'bal' cierres seguidos dentro = balance (solo contra los extremos).
+    Setups (se suman): 1 continuación (retesteo de la banda por fuera, a favor);
+                       2 rechazo del extremo en balance; 4 rebote en el VWAP, primera vez tras descubrimiento;
+                       8 vuelta al valor (primer retesteo desde dentro de la banda que se perdió).
+    Entrada: la prueba del nivel empieza al tocarlo (tolerancia tol x ATR) y dura hasta 'esp' velas desde el
+    último toque; la primera vela a favor que cierra del lado correcto da la señal. dmin: delta aproximado a
+    favor mínimo (fracción del volumen, 0 = no se exige). vmin: volumen de la vela contra su media.
+    maxr: pruebas del mismo nivel que se aceptan (1 = solo la primera).
+    Devuelve señal, stop (extremo de la prueba) y objetivo (VWAP en 2 y 8, banda en 4, rc veces el riesgo en 1)."""
+    n = len(c)
+    sig = np.zeros(n); st = np.full(n, np.nan); tg = np.full(n, np.nan)
+    dia = -1; est = 0; previo = 0; cu = 0; cd = 0; ci = 0
+    # pruebas: 0 banda superior, 1 banda inferior, 2 VWAP
+    viva = np.zeros(3, np.int64); ext = np.zeros(3); num = np.zeros(3, np.int64)
+    ult = np.zeros(3, np.int64); lejos = np.ones(3, np.int64)
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; est = 0; previo = 0; cu = 0; cd = 0; ci = 0
+            viva[:] = 0; num[:] = 0; lejos[:] = 1
+        if np.isnan(vw[i]) or np.isnan(a[i]) or sd[i] <= 0:
+            continue
+        up = vw[i] + k * sd[i]; dn = vw[i] - k * sd[i]
+        antes = est
+        if c[i] > up:
+            cu += 1; cd = 0; ci = 0
+        elif c[i] < dn:
+            cd += 1; cu = 0; ci = 0
+        else:
+            ci += 1; cu = 0; cd = 0
+        if cu >= acc and est != 1:
+            est = 1
+        elif cd >= acc and est != -1:
+            est = -1
+        elif ci >= bal and est != 2:
+            previo = est; est = 2
+        if est != antes:
+            viva[:] = 0; num[0] = 0; num[1] = 0; lejos[0] = 0; lejos[1] = 0
+            if est != 2:
+                previo = 0; num[2] = 0; lejos[2] = 1
+        t = tol * a[i]
+        for j in range(3):
+            # d: +1 si la prueba del nivel j busca compra, -1 venta, 0 no se opera ahora
+            d = 0; bit = 0; niv = up if j == 0 else (dn if j == 1 else vw[i])
+            if j == 0:
+                if est == 1:
+                    d = 1; bit = 1
+                elif est == 2:
+                    d = -1; bit = 8 if previo == 1 and num[0] <= 1 else 2
+            elif j == 1:
+                if est == -1:
+                    d = -1; bit = 1
+                elif est == 2:
+                    d = 1; bit = 8 if previo == -1 and num[1] <= 1 else 2
+            else:
+                if est == 1 or (est == 2 and previo == 1):
+                    d = 1; bit = 4
+                elif est == -1 or (est == 2 and previo == -1):
+                    d = -1; bit = 4
+            if d == 0:
+                viva[j] = 0
+                continue
+            toca = l[i] <= niv + t if d > 0 else h[i] >= niv - t
+            if toca:
+                if viva[j] == 0 and lejos[j] == 1:
+                    viva[j] = 1; num[j] += 1; ext[j] = l[i] if d > 0 else h[i]
+                    if j == 0 and est == 2:
+                        bit = 8 if previo == 1 and num[0] <= 1 else 2
+                    elif j == 1 and est == 2:
+                        bit = 8 if previo == -1 and num[1] <= 1 else 2
+                ult[j] = i; lejos[j] = 0
+            else:
+                lejos[j] = 1
+            if viva[j] == 0:
+                continue
+            ext[j] = min(ext[j], l[i]) if d > 0 else max(ext[j], h[i])
+            if i - ult[j] > esp:
+                viva[j] = 0
+                continue
+            if (setups & bit) == 0 or num[j] > maxr:
+                continue
+            if d * (c[i] - niv) > 0 and d * (c[i] - o[i]) > 0 and d * dfr[i] >= dmin and vrel[i] >= vmin:
+                viva[j] = 0
+                if sig[i] == 0:
+                    sig[i] = d; st[i] = ext[j]
+                    riesgo = d * (c[i] - ext[j])
+                    if bit == 1:
+                        tg[i] = c[i] + d * rc * riesgo
+                    elif bit == 4:
+                        tg[i] = up if d > 0 else dn
+                    else:
+                        tg[i] = vw[i]
+    return sig, st, tg
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -425,7 +542,7 @@ class Indicadores:
             return self._c[clave]
         v = self._calc(nombre, **p)
         self._c[clave] = v
-        if len(self._c) > self.MAX_CACHE:
+        while len(self._c) > self.MAX_CACHE:      # vww guarda tres arreglos de una vez
             self._c.popitem(last=False)
         return v
 
@@ -513,6 +630,32 @@ class Indicadores:
             rel = ((b.mod.astype(np.int64) - 1080) % 1440)
             return _revisita(b.h.astype(float), b.l.astype(float), b.c.astype(float), b.tday.astype(np.int64), rel,
                              lvl, rt, int(p.get("look", 250)), nombre == "rev_up")
+        if nombre in ("vw_med", "vw_sd"):    # VWAP y su desviación; ancla 0 = 18:00, 1 = 9:30
+            r = _vwap_sd(b.h.astype(float), b.l.astype(float), b.c.astype(float), b.v.astype(float),
+                         b.tday.astype(np.int64), b.mod.astype(np.int64), bool(p.get("ancla", 0)))
+            return r[0] if nombre == "vw_med" else r[1]
+        if nombre in ("vwb_up", "vwb_dn"):   # bandas del VWAP a k desviaciones
+            an = int(p.get("ancla", 0)); k = float(p.get("k", 1.0)) * (1 if nombre == "vwb_up" else -1)
+            return self.get("vw_med", ancla=an) + k * self.get("vw_sd", ancla=an)
+        if nombre == "delta":   # delta aproximado de la vela (-1 a 1), con el signo de cada vela de 1 minuto
+            with np.errstate(invalid="ignore", divide="ignore"):
+                return np.where(b.v > 0, b.dv / np.where(b.v > 0, b.v, 1), 0.0)
+        if nombre == "vrel":    # volumen contra la media de las n velas anteriores
+            n = p.get("n", 20); m = np.r_[np.nan, sma(b.v.astype(float), n)[:-1]]
+            with np.errstate(invalid="ignore", divide="ignore"):
+                return np.nan_to_num(np.where(m > 0, b.v / np.where(m > 0, m, 1), 0.0))
+        if nombre in ("vww", "vww_st", "vww_tg"):    # reel de traderdrysdale (ver _vww)
+            an = int(p.get("ancla", 0))
+            r = _vww(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                     self.get("vw_med", ancla=an), self.get("vw_sd", ancla=an), b.tday.astype(np.int64),
+                     self.get("atr", n=14), self.get("delta"), self.get("vrel"), float(p.get("k", 1.0)),
+                     int(p.get("acc", 3)), int(p.get("bal", 6)), int(p.get("setups", 15)), int(p.get("maxr", 9)),
+                     int(p.get("esp", 3)), float(p.get("tol", 0.0)), float(p.get("dmin", 0.0)),
+                     float(p.get("vmin", 0.0)), float(p.get("rc", 4.5)))
+            clave = tuple(sorted(p.items()))
+            for q, x in zip(("vww", "vww_st", "vww_tg"), r):
+                self._c[(q, clave)] = x
+            return r[("vww", "vww_st", "vww_tg").index(nombre)]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":
