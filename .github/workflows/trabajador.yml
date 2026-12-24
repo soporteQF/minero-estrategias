@@ -6,10 +6,7 @@ on:
     - cron: "0 17 * * *"      # corrida de mediodía: 17:00 UTC = 12:00 en Nueva York en invierno; solo busca y afina
     # Respaldo: GitHub atrasa o salta a veces los horarios. Estos corren solo si esa corrida no se hizo
     # todavía (lo decide scripts/vigilante.py con estado/ultimas.json); si ya corrió, terminan en segundos.
-    - cron: "17 3 * * *"      # respaldo de la completa
-    - cron: "47 5 * * *"      # respaldo de la completa
     - cron: "13 8 * * *"      # respaldo de la completa
-    - cron: "23 18 * * *"     # respaldo de la de mediodía
     - cron: "41 20 * * *"     # respaldo de la de mediodía
   workflow_dispatch:
     inputs:
