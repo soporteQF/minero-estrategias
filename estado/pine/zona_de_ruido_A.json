@@ -21,7 +21,7 @@
    "px_ent": 26835.25,
    "px_sal": 26519.75,
    "razon": "cierre de sesión",
-   "pnl": 657.82,
+   "pnl": 660.46,
    "velas_5m": true
   },
   {
@@ -33,7 +33,7 @@
    "px_ent": 26049.25,
    "px_sal": 25248.25,
    "razon": "cierre de sesión",
-   "pnl": 1722.91,
+   "pnl": 1729.82,
    "velas_5m": true
   },
   {
@@ -43,7 +43,7 @@
    "fecha_salida": "2026-11-25",
    "dir": "venta",
    "px_ent": 25138.75,
-   "px_sal": 25206.25,
+   "px_sal": 25205.98,
    "razon": "stop",
    "pnl": -152.07,
    "velas_5m": true
@@ -57,7 +57,7 @@
    "px_ent": 26871.0,
    "px_sal": 26817.25,
    "razon": "salida por regla",
-   "pnl": -113.68,
+   "pnl": -114.12,
    "velas_5m": true
   },
   {
@@ -69,7 +69,7 @@
    "px_ent": 26289.5,
    "px_sal": 25996.0,
    "razon": "cierre de sesión",
-   "pnl": 624.58,
+   "pnl": 627.09,
    "velas_5m": true
   },
   {
@@ -81,7 +81,7 @@
    "px_ent": 26315.0,
    "px_sal": 26378.25,
    "razon": "salida por regla",
-   "pnl": 133.29,
+   "pnl": 133.83,
    "velas_5m": false
   },
   {
@@ -91,7 +91,7 @@
    "fecha_salida": "2026-12-14",
    "dir": "compra",
    "px_ent": 26587.0,
-   "px_sal": 26515.64,
+   "px_sal": 26515.92,
    "razon": "stop",
    "pnl": -152.03,
    "velas_5m": false
@@ -105,7 +105,7 @@
    "px_ent": 27286.75,
    "px_sal": 27697.25,
    "razon": "cierre de sesión",
-   "pnl": 842.16,
+   "pnl": 845.53,
    "velas_5m": false
   },
   {
@@ -115,7 +115,7 @@
    "fecha_salida": "2026-12-18",
    "dir": "compra",
    "px_ent": 28028.75,
-   "px_sal": 27953.53,
+   "px_sal": 27953.83,
    "razon": "stop",
    "pnl": -152.0,
    "velas_5m": false
@@ -126,10 +126,10 @@
    "salida": "12:45",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27582.75,
-   "px_sal": 27656.78,
+   "px_ent": 27583.75,
+   "px_sal": 27657.48,
    "razon": "stop",
-   "pnl": -152.01,
+   "pnl": -152.0,
    "velas_5m": false
   }
  ],
@@ -143,5 +143,5 @@
   "pct_entradas": 100.0,
   "pct_salidas": 99.3
  },
- "control_al": "2026-12-23"
+ "control_al": "2026-12-24"
 }

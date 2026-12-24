@@ -1,39 +1,39 @@
 {
  "bloques": {
-  "_cond_precio": 0.42813436563436563,
-  "_cond_osc": 0.21235014985014988,
-  "_cond_estructura": 0.18462787212787213,
-  "_cond_estadistica": 0.17488761238761238
+  "_cond_precio": 0.40503673140527413,
+  "_cond_osc": 0.20115189913899648,
+  "_cond_estructura": 0.17532798292435836,
+  "_cond_estadistica": 0.218483386531371
  },
  "niveles": [
   1.0,
   1.0,
   1.0,
+  1.3590625,
+  0.8603125,
   1.0,
-  0.86125,
-  1.0,
-  0.86125,
-  1.0,
-  1.0,
+  0.8603125,
   1.0,
   1.0,
-  1.0632142857142857,
+  1.3431250000000001,
+  1.0,
+  1.06375,
   1.0
  ],
  "info_bloques": [
   {
    "bloque": "precio contra un nivel",
    "clave": "_cond_precio",
-   "peso": 0.428,
+   "peso": 0.405,
    "base": 0.45,
-   "nota": 0.17,
-   "evidencia": 1.8,
-   "estrategias": 3
+   "nota": 0.2,
+   "evidencia": 1.87,
+   "estrategias": 5
   },
   {
    "bloque": "osciladores",
    "clave": "_cond_osc",
-   "peso": 0.212,
+   "peso": 0.201,
    "base": 0.2,
    "nota": 0.0,
    "evidencia": 0,
@@ -42,7 +42,7 @@
   {
    "bloque": "estructura del día",
    "clave": "_cond_estructura",
-   "peso": 0.185,
+   "peso": 0.175,
    "base": 0.2,
    "nota": -0.37,
    "evidencia": 0.8,
@@ -51,11 +51,11 @@
   {
    "bloque": "rango del día y niveles previos",
    "clave": "_cond_estadistica",
-   "peso": 0.175,
+   "peso": 0.218,
    "base": 0.15,
-   "nota": 0.0,
-   "evidencia": 0,
-   "estrategias": 0
+   "nota": 1.0,
+   "evidencia": 0.03,
+   "estrategias": 1
   }
  ],
  "info_niveles": [
@@ -82,14 +82,14 @@
   },
   {
    "nivel": "pdh",
-   "peso": 1.0,
-   "nota": 0.0,
-   "evidencia": 0,
-   "estrategias": 0
+   "peso": 1.359,
+   "nota": 0.96,
+   "evidencia": 0.07,
+   "estrategias": 2
   },
   {
    "nivel": "pdc",
-   "peso": 0.861,
+   "peso": 0.86,
    "nota": -0.37,
    "evidencia": 0.8,
    "estrategias": 2
@@ -103,7 +103,7 @@
   },
   {
    "nivel": "rth_open",
-   "peso": 0.861,
+   "peso": 0.86,
    "nota": -0.37,
    "evidencia": 0.8,
    "estrategias": 2
@@ -124,10 +124,10 @@
   },
   {
    "nivel": "donch_hi",
-   "peso": 1.0,
-   "nota": 0.0,
-   "evidencia": 0,
-   "estrategias": 0
+   "peso": 1.343,
+   "nota": 0.92,
+   "evidencia": 0.03,
+   "estrategias": 1
   },
   {
    "nivel": "bb_up",
@@ -138,7 +138,7 @@
   },
   {
    "nivel": "noise_up",
-   "peso": 1.063,
+   "peso": 1.064,
    "nota": 0.17,
    "evidencia": 1.4,
    "estrategias": 2
@@ -165,7 +165,7 @@
   {
    "nombre": "tendencia_tras_gap_M30",
    "estado": "incubando",
-   "nota": 0.17,
+   "nota": 0.16,
    "peso": 0.4,
    "bloques": [
     "estructura del día",
@@ -180,8 +180,27 @@
    "bloques": [
     "precio contra un nivel"
    ]
+  },
+  {
+   "nombre": "gen_a0dca348b4",
+   "estado": "incubando",
+   "nota": 0.92,
+   "peso": 0.03,
+   "bloques": [
+    "precio contra un nivel"
+   ]
+  },
+  {
+   "nombre": "gen_68e258765c",
+   "estado": "incubando",
+   "nota": 1.0,
+   "peso": 0.03,
+   "bloques": [
+    "precio contra un nivel",
+    "rango del día y niveles previos"
+   ]
   }
  ],
  "exploracion": 0.25,
- "calculado": "2026-12-23 21:52:44"
+ "calculado": "2026-12-24 07:50:11"
 }

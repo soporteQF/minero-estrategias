@@ -1,0 +1,12 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "EURUSD",
+ "evaluadas": 473,
+ "pruebas_acumuladas": 34601,
+ "positivas_is": 55,
+ "examinadas": 0,
+ "robustas": 0,
+ "aprobadas": 0,
+ "pbo": 0.8285714285714286,
+ "nombres_aprobadas": []
+}

@@ -789,3 +789,57 @@
 [2026-12-23 22:01:23] biblioteca: 93 estrategias, 0 nuevas hoy, 1 puntuadas, 0 al papel
 [2026-12-23 22:01:26] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1848 KB) en 2 s
 [2026-12-23 22:01:26] == fin del ciclo ==
+[2026-12-24 07:48:38] == ciclo del trabajador (nocturno) ==
+[2026-12-24 07:48:44] datos NQ: +23376 barras, hasta 2026-12-23 23:58:00
+[2026-12-24 07:48:46] datos ES: +11312 barras, hasta 2026-12-23 23:58:00
+[2026-12-24 07:48:48] datos YM: +11152 barras, hasta 2026-12-23 23:58:00
+[2026-12-24 07:48:49]   BTC: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-24 07:48:59]   BTC: 4.910.239 velas de 1 minuto. 2017-08-17 a 2026-12-23 18:59
+[2026-12-24 07:48:59] datos BTC: +1440 barras, hasta 2026-12-23 18:59:00
+[2026-12-24 07:48:59]   ETH: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-24 07:49:09]   ETH: 4.910.238 velas de 1 minuto. 2017-08-17 a 2026-12-23 18:59
+[2026-12-24 07:49:09] datos ETH: +1440 barras, hasta 2026-12-23 18:59:00
+[2026-12-24 07:49:13]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-24 07:49:25]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-24 07:49:25] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-24 07:49:29]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-24 07:49:42]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-24 07:49:42] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-24 07:49:46]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-24 07:49:58]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-24 07:49:58] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-24 07:49:59]   DIX importado: 1 días nuevos, historia 2011-05-02 a 2026-12-23 (3936 días)
+[2026-12-24 07:50:00]   Cboe: VIX hasta 2026-12-23, VIX9D hasta 2026-12-23, VIX3M hasta 2026-12-23, VIX6M hasta 2026-12-23, VVIX hasta 2026-12-23, SKEW hasta 2026-12-23, VIX1D hasta 2026-12-23, VXN hasta 2026-12-23
+[2026-12-24 07:50:00] opciones: DIX del 20261223 en el percentil 46% del año (gamma 67%)
+[2026-12-24 07:50:06]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159)
+[2026-12-24 07:50:11] reglas de fondeo
+[2026-12-24 07:50:11] prop: 0 estrategias recalculadas
+[2026-12-24 07:50:11] búsqueda nocturna
+[2026-12-24 07:50:11]   mercado de esta búsqueda: EURUSD
+[2026-12-24 07:50:11]   aprendizaje: precio contra un nivel 40 %, osciladores 20 %, estructura del día 18 %, rango del día y niveles previos 22 % (exploración 25 %)
+[2026-12-24 07:50:39]   pruebas acumuladas: 34601; el periodo ciego se consultó 174 veces en total
+[2026-12-24 07:50:39]   0 aprobadas nuevas en la biblioteca
+[2026-12-24 07:50:39] afinar
+[2026-12-24 07:50:39] Afinando ruptura_gap_ruido_M15: 18473 ensayos previos; esta tanda: 2000
+[2026-12-24 07:51:05]   gen 5: 735 ensayos nuevos, mejor puntaje en 2017-2021 7.664 (PF 4.094), 26 s
+[2026-12-24 07:51:23]   gen 10: 1259 ensayos nuevos, mejor puntaje en 2017-2021 7.664 (PF 4.094), 45 s
+[2026-12-24 07:51:42]   gen 15: 1797 ensayos nuevos, mejor puntaje en 2017-2021 7.664 (PF 4.094), 64 s
+[2026-12-24 07:51:51]   30 de las mejores en 2017-2021 también ganan en 2022-2023
+[2026-12-24 07:51:52]   la original: meseta 1.52 en 2022-2023, vecinas rentables 100 %
+[2026-12-24 07:52:19]   candidata c31eea65a6: meseta 3.24, vecinas rentables 100 %, examen 17/17
+[2026-12-24 07:52:22]   FINAL c31eea65a6: zona de ruido 1,15× con 37 días (antes 1,15× y 24); entra 0,2 ATR más allá del borde; entradas de 09:45 a 12:00; stop a 2,5 ATR; trailing desde 2,5 ATR a 2,3 ATR
+[2026-12-24 07:52:22]   Sharpe deflactado con 24099 ensayos: 0.515 | PBO del lote: 0.5
+[2026-12-24 07:52:23] Tanda lista: 2026 ensayos nuevos (20499 en total) en 104 s
+[2026-12-24 07:52:23] biblioteca
+[2026-12-24 07:52:23] biblioteca: 93 estrategias, familias sin cambios
+[2026-12-24 07:52:23] biblioteca: 93 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2026-12-24 07:52:23] carteras
+[2026-12-24 07:52:23]   cartera capital propio: Maximo_nocturno_DIX_M30, gen_b834892497, zona_de_ruido_A, gen_4dfa6856be
+[2026-12-24 07:53:14]   cartera evaluacion: Maximo_nocturno_DIX_M30, VWAP_Dual_M15, zona_de_ruido_A en ftmo_2step_50k
+[2026-12-24 07:54:03]   cartera fondeada: Maximo_nocturno_DIX_M30, gen_b834892497, gen_ff8e8f18c4 en ftmo_2step_50k
+[2026-12-24 07:54:03]   cartera real: 47 operaciones en papel, etapa 2
+[2026-12-24 07:54:03]   cartera evaluacion: 47 operaciones en papel, etapa 2
+[2026-12-24 07:54:03]   cartera fondeada: 0 operaciones en papel, etapa 2
+[2026-12-24 07:54:03] pine script
+[2026-12-24 07:54:06] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (1861 KB) en 2 s
+[2026-12-24 07:54:06] == fin del ciclo ==
