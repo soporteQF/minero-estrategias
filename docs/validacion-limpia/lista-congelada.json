@@ -1,0 +1,4000 @@
+{
+ "fecha": "2026-12-25T23:49:08.439983+00:00",
+ "commit_main": "1e4bfb380418695c3a9734e8ad100685b791ebb9",
+ "commit_ajuste_general": "0fdd7b281a569fb7bfc3e9092176883cdb416f75",
+ "estrategias": [
+  {
+   "nombre": "ruptura_gap_ruido_M15",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.15,
+         "look": 24
+        }
+       ],
+       "atr": 0.26
+      },
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.0
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 2.01
+    },
+    "trailing": {
+     "act_atr": 2.51,
+     "dist_atr": 1.19
+    },
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "ruptura_gap_ruido_M15"
+   },
+   "sha": "a0073ed7ad3c83bd"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "13:00"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "rth_open"
+        }
+       ],
+       "atr": 0.87
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.7
+    },
+    "max_ops_dia": 2,
+    "nombre": "tendencia_tras_gap_M30"
+   },
+   "sha": "ebb7c1d4d58fc4c2"
+  },
+  {
+   "nombre": "zona_de_ruido_A",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "zona_de_ruido_A",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:29",
+     "cierre": "15:59"
+    },
+    "lados": "ambos",
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "noise_up",
+       "k": 1.2,
+       "look": 20
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.2,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      }
+     ]
+    },
+    "stop": {
+     "pts": 75
+    },
+    "max_ops_dia": 20
+   },
+   "sha": "eec268658daee116"
+  },
+  {
+   "nombre": "gen_03bdda1a93",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "high"
+     },
+     "atr": 0.12,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.98
+    },
+    "max_ops_dia": 1,
+    "nombre": "gen_03bdda1a93"
+   },
+   "sha": "bf3c7e8203197074"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.99
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.33
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.95
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 9
+      }
+     ]
+    },
+    "trailing": {
+     "act_atr": 2.71,
+     "dist_atr": 1.38
+    },
+    "nombre": "gen_7c9cb6aeed"
+   },
+   "sha": "b31a733379999e8d"
+  },
+  {
+   "nombre": "gen_6601edd69c",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "stoch",
+         "n": 21
+        },
+        {
+         "v": 80
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "or_high",
+      "min": 30
+     },
+     "atr": 0.15,
+     "validez": 3
+    },
+    "stop": {
+     "atr": 2.17
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 0.63,
+     "dist_atr": 1.82
+    },
+    "nombre": "gen_6601edd69c"
+   },
+   "sha": "4d50e3eb03c37c56"
+  },
+  {
+   "nombre": "gen_b834892497",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "or_high",
+         "min": 15
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.03
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "objetivo": {
+     "r": 2.01
+    },
+    "nombre": "gen_b834892497"
+   },
+   "sha": "4588dece1667bb91"
+  },
+  {
+   "nombre": "gen_33492ca588",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "ambos",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.63
+    },
+    "max_ops_dia": 3,
+    "objetivo": {
+     "r": 2.58
+    },
+    "nombre": "gen_33492ca588"
+   },
+   "sha": "377321982c7b33ee"
+  },
+  {
+   "nombre": "gen_a0dca348b4",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "donch_hi",
+         "n": 24
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.04
+    },
+    "max_ops_dia": 3,
+    "nombre": "gen_a0dca348b4"
+   },
+   "sha": "bdbe41c6d203eac1"
+  },
+  {
+   "nombre": "gen_e463d7b7b4",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.25,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.17
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_e463d7b7b4"
+   },
+   "sha": "66dbd0a1bcd0c238"
+  },
+  {
+   "nombre": "gen_68e258765c",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "lt": [
+        {
+         "i": "rango_pct",
+         "look": 22
+        },
+        {
+         "v": 90
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 2.93
+    },
+    "max_ops_dia": 3,
+    "nombre": "gen_68e258765c"
+   },
+   "sha": "419547de4a10a92b"
+  },
+  {
+   "nombre": "gen_44351388a3",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "10:15",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.29,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 1.7
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_44351388a3"
+   },
+   "sha": "6fd1ea89b3dd0ae2"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.99
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.85
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 7
+      }
+     ]
+    },
+    "nombre": "gen_ff8e8f18c4"
+   },
+   "sha": "bc202c28594e9ccf"
+  },
+  {
+   "nombre": "gen_4dfa6856be",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "rth_open"
+        }
+       ],
+       "atr": 0.88
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.98
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 2.24,
+     "dist_atr": 2.35
+    },
+    "objetivo": {
+     "r": 1.07
+    },
+    "nombre": "gen_4dfa6856be"
+   },
+   "sha": "aa12e59d1507e7bb"
+  },
+  {
+   "nombre": "VWAP_Dual_M5",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "VWAP_Dual_M5",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:55",
+     "cierre": "15:59"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "dual",
+       "tipo": 2,
+       "filt": 1,
+       "maxc": 1,
+       "fin": 960,
+       "cfin": 720,
+       "thr": 0.02
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 20,
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "sha": "9f92fa916c845c41"
+  },
+  {
+   "nombre": "VWAP_Dual_M15",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "VWAP_Dual_M15",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:55",
+     "cierre": "15:59"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "dual",
+       "tipo": 2,
+       "filt": 1,
+       "maxc": 3,
+       "fin": 960,
+       "cfin": 960,
+       "thr": 0.02
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 20,
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "sha": "cc221f94525b949c"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "Maximo_nocturno_DIX_M30",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "15:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.84
+      },
+      {
+       "reg": {
+        "var": "dix_pct",
+        "min": 0.5
+       }
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 0.94
+    },
+    "max_ops_dia": 3
+   },
+   "sha": "45908ab1ed1b9bb9"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "VWAP_Wave_retesteo_M15",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "vww",
+         "k": 0.75,
+         "acc": 4,
+         "bal": 18,
+         "setups": 1,
+         "maxr": 9,
+         "esp": 5,
+         "tol": 0.25,
+         "dmin": 0.3,
+         "vmin": 1.0,
+         "rc": 6,
+         "ancla": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.6,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "nivel": {
+      "i": "vww_st",
+      "k": 0.75,
+      "acc": 4,
+      "bal": 18,
+      "setups": 1,
+      "maxr": 9,
+      "esp": 5,
+      "tol": 0.25,
+      "dmin": 0.3,
+      "vmin": 1.0,
+      "rc": 6,
+      "ancla": 0
+     },
+     "atr": 0.25
+    },
+    "objetivo": {
+     "nivel": {
+      "i": "vww_tg",
+      "k": 0.75,
+      "acc": 4,
+      "bal": 18,
+      "setups": 1,
+      "maxr": 9,
+      "esp": 5,
+      "tol": 0.25,
+      "dmin": 0.3,
+      "vmin": 1.0,
+      "rc": 6,
+      "ancla": 0
+     },
+     "r_min": 0.0
+    },
+    "max_ops_dia": 3,
+    "trailing": {
+     "act_atr": 1.0,
+     "dist_atr": 1.5
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwb_up",
+       "ancla": 0,
+       "k": 0.675
+      }
+     ]
+    }
+   },
+   "sha": "c749a98442f3a095"
+  },
+  {
+   "nombre": "gen_5cf29deb04",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ETH",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "02:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "donch_hi",
+         "n": 24
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "range_atr"
+        },
+        {
+         "v": 1.98
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "bb_up",
+         "n": 40,
+         "k": 2.47
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 2.26
+    },
+    "max_ops_dia": 2,
+    "nombre": "gen_5cf29deb04"
+   },
+   "sha": "66e402cbc579db4e"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "EMA_VWAP_cruce_M15",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "15:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "emv",
+         "n": 9,
+         "ancla": 1,
+         "modo": 0,
+         "prev": 4,
+         "esp": 3,
+         "maxr": 1,
+         "tol": 0.0,
+         "vivo": 1,
+         "ini": 570,
+         "fin": 960
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.5,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "atr": 2.0
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 30
+      }
+     ]
+    },
+    "objetivo": {
+     "r": 3
+    }
+   },
+   "sha": "3bc56299a0f31586"
+  },
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "Barrido_H1_cierre_dentro_M30",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "cisd",
+         "hm": 60,
+         "modo": 1,
+         "vida": 1,
+         "ret": 0.0,
+         "dmin": 1.0,
+         "dmax": 4.0,
+         "uno": 0,
+         "mecha": 0.2,
+         "giro": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "ema",
+         "n": 200
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "nivel": {
+      "i": "cisd_st",
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 1.0,
+      "dmax": 4.0,
+      "uno": 0,
+      "mecha": 0.2,
+      "giro": 0
+     },
+     "atr": 0.0
+    },
+    "objetivo": {
+     "nivel": {
+      "i": "cisd_tg",
+      "k": 1.0,
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 1.0,
+      "dmax": 4.0,
+      "uno": 0,
+      "mecha": 0.2,
+      "giro": 0
+     }
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "trailing": {
+     "act_atr": 2.0,
+     "dist_atr": 2.0
+    }
+   },
+   "sha": "c2c421632baeecd2"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "Rango_1h_y_VWAP_M15",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "15:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "orv",
+         "orb": 60,
+         "modo": 2,
+         "tol": 0.5,
+         "esp": 8,
+         "prev": 1,
+         "conf": 1,
+         "rota": 0,
+         "sk": 0.5,
+         "frc": 1.0,
+         "ext": 0,
+         "dmin": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.7,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 2,
+    "stop": {
+     "nivel": {
+      "i": "orv_st",
+      "orb": 60,
+      "modo": 2,
+      "tol": 0.5,
+      "esp": 8,
+      "prev": 1,
+      "conf": 1,
+      "rota": 0,
+      "sk": 0.5,
+      "frc": 1.0,
+      "ext": 0,
+      "dmin": 0
+     }
+    },
+    "objetivo": {
+     "r": 2.0
+    },
+    "trailing": {
+     "act_atr": 2.0,
+     "dist_atr": 2.0
+    }
+   },
+   "sha": "2cae324e4ce30138"
+  },
+  {
+   "nombre": "gen_342cbc3720",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "15:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.96
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 1.04
+    },
+    "nombre": "gen_342cbc3720"
+   },
+   "sha": "9e465ae717ecb1dd"
+  },
+  {
+   "nombre": "gen_7902e53c78",
+   "grupo": "papel",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.15,
+         "look": 24
+        }
+       ],
+       "atr": 0.26
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.29,
+     "validez": 2
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 2.51,
+     "dist_atr": 1.19
+    },
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_7902e53c78"
+   },
+   "sha": "cf879e75def49285"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "Caja_previa_apertura_M5",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:25",
+     "ultima_entrada": "11:00",
+     "cierre": "15:55"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "previa",
+       "ancho": 90,
+       "k": 1.2,
+       "look": 20
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "previa_h",
+      "ancho": 90,
+      "k": 1.2,
+      "look": 20
+     },
+     "atr": 0.0,
+     "validez": 18
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "pct": 0.7
+    },
+    "objetivo": {
+     "r": 4.0
+    }
+   },
+   "sha": "fa464a80903a8715"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5",
+   "grupo": "papel",
+   "spec": {
+    "nombre": "Continuacion_apertura_M5",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "10:00",
+     "cierre": "12:00"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "aper",
+       "caja": 5,
+       "fin": 30,
+       "ruido": 1.1,
+       "ancho": 90,
+       "k": 1.5,
+       "look": 20
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "pct": 0.15
+    },
+    "objetivo": {
+     "r": 6.0
+    }
+   },
+   "sha": "2f92c459801511a1"
+  },
+  {
+   "nombre": "gen_423527d082",
+   "grupo": "biblioteca",
+   "uso": "real",
+   "puesto": 4,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.99
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.85
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 7
+      }
+     ]
+    },
+    "nombre": "gen_423527d082"
+   },
+   "sha": "60a50021c1fffe8b"
+  },
+  {
+   "nombre": "gen_71c8316412",
+   "grupo": "biblioteca",
+   "uso": "real",
+   "puesto": 6,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:29",
+     "cierre": "15:59"
+    },
+    "lados": "ambos",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.2,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.2,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      }
+     ]
+    },
+    "stop": {
+     "pts": 75
+    },
+    "max_ops_dia": 20,
+    "nombre": "gen_71c8316412"
+   },
+   "sha": "448cf65a79a8385e"
+  },
+  {
+   "nombre": "gen_ac3c95019c",
+   "grupo": "biblioteca",
+   "uso": "real",
+   "puesto": 8,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.65,
+         "look": 15
+        }
+       ],
+       "atr": 0.52
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.87
+    },
+    "max_ops_dia": 1,
+    "nombre": "gen_ac3c95019c"
+   },
+   "sha": "39b519aad8a6f935"
+  },
+  {
+   "nombre": "gen_3cc5a2093c",
+   "grupo": "biblioteca",
+   "uso": "real",
+   "puesto": 9,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.65,
+         "look": 15
+        }
+       ],
+       "atr": 0.44
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.72
+    },
+    "max_ops_dia": 1,
+    "nombre": "gen_3cc5a2093c"
+   },
+   "sha": "bf9153c6510e9f58"
+  },
+  {
+   "nombre": "gen_49a0153e69",
+   "grupo": "biblioteca",
+   "uso": "real",
+   "puesto": 13,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.48,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.0
+    },
+    "max_ops_dia": 20,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_49a0153e69"
+   },
+   "sha": "ba8f26c3303c1dae"
+  },
+  {
+   "nombre": "gen_71ada7a440",
+   "grupo": "biblioteca",
+   "uso": "evaluacion",
+   "puesto": 9,
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.25,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.17
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "trailing": {
+     "act_atr": 2.24,
+     "dist_atr": 1.38
+    },
+    "nombre": "gen_71ada7a440"
+   },
+   "sha": "ae697b3cd105ea7d"
+  },
+  {
+   "nombre": "gen_1d04c2bfed",
+   "grupo": "biblioteca",
+   "uso": "evaluacion",
+   "puesto": 12,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "high"
+     },
+     "atr": 0.12,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.98
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 2.05
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "rth_open"
+      }
+     ]
+    },
+    "nombre": "gen_1d04c2bfed"
+   },
+   "sha": "3afbee865d133d0d"
+  },
+  {
+   "nombre": "gen_b07b389597",
+   "grupo": "biblioteca",
+   "uso": "evaluacion",
+   "puesto": 13,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.93,
+         "look": 25
+        }
+       ],
+       "atr": 0.26
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.0
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 2.72
+    },
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_b07b389597"
+   },
+   "sha": "fc0d6538ce8a0c71"
+  },
+  {
+   "nombre": "gen_423fdf74ae",
+   "grupo": "biblioteca",
+   "uso": "evaluacion",
+   "puesto": 14,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rsi",
+         "n": 10
+        },
+        {
+         "v": 58.47
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.84
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_423fdf74ae"
+   },
+   "sha": "8283b85630be4f6b"
+  },
+  {
+   "nombre": "gen_908272755e",
+   "grupo": "biblioteca",
+   "uso": "fondeada",
+   "puesto": 11,
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.65,
+         "look": 15
+        }
+       ],
+       "atr": 0.44
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.87
+    },
+    "max_ops_dia": 1,
+    "nombre": "gen_908272755e"
+   },
+   "sha": "797f6da89cccacdf"
+  },
+  {
+   "nombre": "ruptura_gap_ruido_M15_mitad",
+   "grupo": "version_gestion",
+   "base": "ruptura_gap_ruido_M15",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.15,
+         "look": 24
+        }
+       ],
+       "atr": 0.26
+      },
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.0
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 2.01
+    },
+    "trailing": {
+     "act_atr": 2.51,
+     "dist_atr": 1.19
+    },
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "ruptura_gap_ruido_M15_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "a5c31dbbeafddcd0"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30_mitad",
+   "grupo": "version_gestion",
+   "base": "tendencia_tras_gap_M30",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "13:00"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "rth_open"
+        }
+       ],
+       "atr": 0.87
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.7
+    },
+    "max_ops_dia": 2,
+    "nombre": "tendencia_tras_gap_M30_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "d613c63921c71494"
+  },
+  {
+   "nombre": "zona_de_ruido_A_mitad",
+   "grupo": "version_gestion",
+   "base": "zona_de_ruido_A",
+   "spec": {
+    "nombre": "zona_de_ruido_A_mitad",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:29",
+     "cierre": "15:59"
+    },
+    "lados": "ambos",
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "noise_up",
+       "k": 1.2,
+       "look": 20
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.2,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      }
+     ]
+    },
+    "stop": {
+     "pts": 75
+    },
+    "max_ops_dia": 20,
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "67ad0ff19a1e6cda"
+  },
+  {
+   "nombre": "gen_03bdda1a93_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_03bdda1a93",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M5",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "high"
+     },
+     "atr": 0.12,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.98
+    },
+    "max_ops_dia": 1,
+    "nombre": "gen_03bdda1a93_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "4edf75f8131623c9"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_7c9cb6aeed",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.99
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.33
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.95
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 9
+      }
+     ]
+    },
+    "trailing": {
+     "act_atr": 2.71,
+     "dist_atr": 1.38
+    },
+    "nombre": "gen_7c9cb6aeed_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "432ddf5f99d54b4b"
+  },
+  {
+   "nombre": "gen_6601edd69c_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_6601edd69c",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "stoch",
+         "n": 21
+        },
+        {
+         "v": 80
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "or_high",
+      "min": 30
+     },
+     "atr": 0.15,
+     "validez": 3
+    },
+    "stop": {
+     "atr": 2.17
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 0.63,
+     "dist_atr": 1.82
+    },
+    "nombre": "gen_6601edd69c_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "75ce7d57a79752a7"
+  },
+  {
+   "nombre": "gen_b834892497_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_b834892497",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "or_high",
+         "min": 15
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.03
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "objetivo": {
+     "r": 2.01
+    },
+    "nombre": "gen_b834892497_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "79ddeae5cc388e9c"
+  },
+  {
+   "nombre": "gen_33492ca588_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_33492ca588",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "ambos",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.63
+    },
+    "max_ops_dia": 3,
+    "objetivo": {
+     "r": 2.58
+    },
+    "nombre": "gen_33492ca588_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "2af7546cc84b8b55"
+  },
+  {
+   "nombre": "gen_a0dca348b4_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_a0dca348b4",
+   "spec": {
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "donch_hi",
+         "n": 24
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.04
+    },
+    "max_ops_dia": 3,
+    "nombre": "gen_a0dca348b4_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "79f6c8b9d538be17"
+  },
+  {
+   "nombre": "gen_e463d7b7b4_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_e463d7b7b4",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.25,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 2.17
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_e463d7b7b4_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "663692031eb5c885"
+  },
+  {
+   "nombre": "gen_68e258765c_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_68e258765c",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "11:30",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "lt": [
+        {
+         "i": "rango_pct",
+         "look": 22
+        },
+        {
+         "v": 90
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 2.93
+    },
+    "max_ops_dia": 3,
+    "nombre": "gen_68e258765c_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "1c743bb202907d1f"
+  },
+  {
+   "nombre": "gen_44351388a3_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_44351388a3",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "10:15",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.29,
+     "validez": 2
+    },
+    "stop": {
+     "atr": 1.7
+    },
+    "max_ops_dia": 1,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_44351388a3_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "c8357853485e34cf"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_ff8e8f18c4",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "xa": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.99
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.85
+    },
+    "max_ops_dia": 2,
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 7
+      }
+     ]
+    },
+    "nombre": "gen_ff8e8f18c4_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "8fdba0309a08cf58"
+  },
+  {
+   "nombre": "gen_4dfa6856be_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_4dfa6856be",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "rth_open"
+        },
+        {
+         "i": "pdc"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "rth_open"
+        }
+       ],
+       "atr": 0.88
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 3.98
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 2.24,
+     "dist_atr": 2.35
+    },
+    "objetivo": {
+     "r": 1.07
+    },
+    "nombre": "gen_4dfa6856be_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "7c677f0027dc7e77"
+  },
+  {
+   "nombre": "VWAP_Dual_M5_mitad",
+   "grupo": "version_gestion",
+   "base": "VWAP_Dual_M5",
+   "spec": {
+    "nombre": "VWAP_Dual_M5_mitad",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:55",
+     "cierre": "15:59"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "dual",
+       "tipo": 2,
+       "filt": 1,
+       "maxc": 1,
+       "fin": 960,
+       "cfin": 720,
+       "thr": 0.02
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 20,
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      }
+     ]
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "ae53628fc1186bf0"
+  },
+  {
+   "nombre": "VWAP_Dual_M15_mitad",
+   "grupo": "version_gestion",
+   "base": "VWAP_Dual_M15",
+   "spec": {
+    "nombre": "VWAP_Dual_M15_mitad",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "15:55",
+     "cierre": "15:59"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "dual",
+       "tipo": 2,
+       "filt": 1,
+       "maxc": 3,
+       "fin": 960,
+       "cfin": 960,
+       "thr": 0.02
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 20,
+    "salida_larga": {
+     "o": [
+      {
+       "lt": [
+        {
+         "i": "vwap"
+        },
+        {
+         "i": "vwap_eth"
+        }
+       ]
+      },
+      {
+       "lt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      }
+     ]
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "0ca1f9eebd35ad19"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30_mitad",
+   "grupo": "version_gestion",
+   "base": "Maximo_nocturno_DIX_M30",
+   "spec": {
+    "nombre": "Maximo_nocturno_DIX_M30_mitad",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "15:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "onh"
+        }
+       ],
+       "atr": 0.84
+      },
+      {
+       "reg": {
+        "var": "dix_pct",
+        "min": 0.5
+       }
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 0.94
+    },
+    "max_ops_dia": 3,
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "a701930380f0901c"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15_mitad",
+   "grupo": "version_gestion",
+   "base": "VWAP_Wave_retesteo_M15",
+   "spec": {
+    "nombre": "VWAP_Wave_retesteo_M15_mitad",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "14:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "vww",
+         "k": 0.75,
+         "acc": 4,
+         "bal": 18,
+         "setups": 1,
+         "maxr": 9,
+         "esp": 5,
+         "tol": 0.25,
+         "dmin": 0.3,
+         "vmin": 1.0,
+         "rc": 6,
+         "ancla": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.6,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "nivel": {
+      "i": "vww_st",
+      "k": 0.75,
+      "acc": 4,
+      "bal": 18,
+      "setups": 1,
+      "maxr": 9,
+      "esp": 5,
+      "tol": 0.25,
+      "dmin": 0.3,
+      "vmin": 1.0,
+      "rc": 6,
+      "ancla": 0
+     },
+     "atr": 0.25
+    },
+    "objetivo": {
+     "nivel": {
+      "i": "vww_tg",
+      "k": 0.75,
+      "acc": 4,
+      "bal": 18,
+      "setups": 1,
+      "maxr": 9,
+      "esp": 5,
+      "tol": 0.25,
+      "dmin": 0.3,
+      "vmin": 1.0,
+      "rc": 6,
+      "ancla": 0
+     },
+     "r_min": 0.0
+    },
+    "max_ops_dia": 3,
+    "trailing": {
+     "act_atr": 1.0,
+     "dist_atr": 1.5
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwb_up",
+       "ancla": 0,
+       "k": 0.675
+      }
+     ]
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "fda9b8ad5a2bfd17"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15_mitad",
+   "grupo": "version_gestion",
+   "base": "EMA_VWAP_cruce_M15",
+   "spec": {
+    "nombre": "EMA_VWAP_cruce_M15_mitad",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "15:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "emv",
+         "n": 9,
+         "ancla": 1,
+         "modo": 0,
+         "prev": 4,
+         "esp": 3,
+         "maxr": 1,
+         "tol": 0.0,
+         "vivo": 1,
+         "ini": 570,
+         "fin": 960
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.5,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "atr": 2.0
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "ema",
+       "n": 30
+      }
+     ]
+    },
+    "objetivo": {
+     "r": 3
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "4bc0cd43f8663554"
+  },
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30_mitad",
+   "grupo": "version_gestion",
+   "base": "Barrido_H1_cierre_dentro_M30",
+   "spec": {
+    "nombre": "Barrido_H1_cierre_dentro_M30_mitad",
+    "simbolo": "NQ",
+    "tf": "M30",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:00",
+     "ultima_entrada": "12:00",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "cisd",
+         "hm": 60,
+         "modo": 1,
+         "vida": 1,
+         "ret": 0.0,
+         "dmin": 1.0,
+         "dmax": 4.0,
+         "uno": 0,
+         "mecha": 0.2,
+         "giro": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "ema",
+         "n": 200
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "nivel": {
+      "i": "cisd_st",
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 1.0,
+      "dmax": 4.0,
+      "uno": 0,
+      "mecha": 0.2,
+      "giro": 0
+     },
+     "atr": 0.0
+    },
+    "objetivo": {
+     "nivel": {
+      "i": "cisd_tg",
+      "k": 1.0,
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 1.0,
+      "dmax": 4.0,
+      "uno": 0,
+      "mecha": 0.2,
+      "giro": 0
+     }
+    },
+    "salida_larga": {
+     "lt": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "trailing": {
+     "act_atr": 2.0,
+     "dist_atr": 2.0
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "caf9b9e2d634786c"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15_mitad",
+   "grupo": "version_gestion",
+   "base": "Rango_1h_y_VWAP_M15",
+   "spec": {
+    "nombre": "Rango_1h_y_VWAP_M15_mitad",
+    "simbolo": "NQ",
+    "tf": "M15",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "10:30",
+     "ultima_entrada": "15:30",
+     "cierre": "15:58"
+    },
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "orv",
+         "orb": 60,
+         "modo": 2,
+         "tol": 0.5,
+         "esp": 8,
+         "prev": 1,
+         "conf": 1,
+         "rota": 0,
+         "sk": 0.5,
+         "frc": 1.0,
+         "ext": 0,
+         "dmin": 0
+        },
+        {
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 0.7,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 2,
+    "stop": {
+     "nivel": {
+      "i": "orv_st",
+      "orb": 60,
+      "modo": 2,
+      "tol": 0.5,
+      "esp": 8,
+      "prev": 1,
+      "conf": 1,
+      "rota": 0,
+      "sk": 0.5,
+      "frc": 1.0,
+      "ext": 0,
+      "dmin": 0
+     }
+    },
+    "objetivo": {
+     "r": 2.0
+    },
+    "trailing": {
+     "act_atr": 2.0,
+     "dist_atr": 2.0
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "1c2b4c00d135a49a"
+  },
+  {
+   "nombre": "gen_342cbc3720_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_342cbc3720",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "11:00",
+     "ultima_entrada": "15:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "vwap"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.0,
+         "look": 20
+        }
+       ]
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "stop": {
+     "atr": 1.96
+    },
+    "max_ops_dia": 1,
+    "objetivo": {
+     "r": 1.04
+    },
+    "nombre": "gen_342cbc3720_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "99370c2611c26fc5"
+  },
+  {
+   "nombre": "gen_7902e53c78_mitad",
+   "grupo": "version_gestion",
+   "base": "gen_7902e53c78",
+   "spec": {
+    "simbolo": "ES",
+    "tf": "M15",
+    "sesion": {
+     "inicio": "09:45",
+     "ultima_entrada": "13:00",
+     "cierre": "15:58"
+    },
+    "lados": "largo",
+    "entrada_larga": {
+     "y": [
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "pdh"
+        }
+       ]
+      },
+      {
+       "gt": [
+        {
+         "i": "close"
+        },
+        {
+         "i": "noise_up",
+         "k": 1.15,
+         "look": 24
+        }
+       ],
+       "atr": 0.26
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "donch_hi",
+      "n": 3
+     },
+     "atr": 0.29,
+     "validez": 2
+    },
+    "stop": {
+     "pts": 50
+    },
+    "max_ops_dia": 1,
+    "trailing": {
+     "act_atr": 2.51,
+     "dist_atr": 1.19
+    },
+    "salida_larga": {
+     "xb": [
+      {
+       "i": "close"
+      },
+      {
+       "i": "vwap"
+      }
+     ]
+    },
+    "nombre": "gen_7902e53c78_mitad",
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "3432c50bb1eed158"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5_mitad",
+   "grupo": "version_gestion",
+   "base": "Caja_previa_apertura_M5",
+   "spec": {
+    "nombre": "Caja_previa_apertura_M5_mitad",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:25",
+     "ultima_entrada": "11:00",
+     "cierre": "15:55"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "previa",
+       "ancho": 90,
+       "k": 1.2,
+       "look": 20
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "previa_h",
+      "ancho": 90,
+      "k": 1.2,
+      "look": 20
+     },
+     "atr": 0.0,
+     "validez": 18
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "pct": 0.7
+    },
+    "objetivo": {
+     "r": 4.0
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "6015f7ea68729959"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5_mitad",
+   "grupo": "version_gestion",
+   "base": "Continuacion_apertura_M5",
+   "spec": {
+    "nombre": "Continuacion_apertura_M5_mitad",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:30",
+     "ultima_entrada": "10:00",
+     "cierre": "12:00"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "aper",
+       "caja": 5,
+       "fin": 30,
+       "ruido": 1.1,
+       "ancho": 90,
+       "k": 1.5,
+       "look": 20
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "mercado"
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "pct": 0.15
+    },
+    "objetivo": {
+     "r": 6.0
+    },
+    "gestion": {
+     "parcial": [
+      {
+       "r": 1.5,
+       "frac": 0.5
+      }
+     ]
+    }
+   },
+   "sha": "6f466068c1d92434"
+  },
+  {
+   "nombre": "Caja_previa_suma_a_favor",
+   "grupo": "version_gestion",
+   "base": "Caja_previa_apertura_M5",
+   "spec": {
+    "nombre": "Caja_previa_suma_a_favor",
+    "simbolo": "NQ",
+    "tf": "M5",
+    "lados": "ambos",
+    "sesion": {
+     "inicio": "09:25",
+     "ultima_entrada": "11:00",
+     "cierre": "15:55"
+    },
+    "entrada_larga": {
+     "gt": [
+      {
+       "i": "previa",
+       "ancho": 90,
+       "k": 1.2,
+       "look": 20
+      },
+      {
+       "v": 0.5
+      }
+     ]
+    },
+    "orden": {
+     "tipo": "stop",
+     "nivel": {
+      "i": "previa_h",
+      "ancho": 90,
+      "k": 1.2,
+      "look": 20
+     },
+     "atr": 0.0,
+     "validez": 18
+    },
+    "max_ops_dia": 1,
+    "stop": {
+     "pct": 0.7
+    },
+    "objetivo": {
+     "r": 4.0
+    },
+    "gestion": {
+     "sumar": {
+      "modo": "favor",
+      "en": [
+       1.0
+      ],
+      "pesos": [
+       1
+      ],
+      "stop": "sigue"
+     }
+    }
+   },
+   "sha": "a825900715c0f354"
+  }
+ ]
+}
