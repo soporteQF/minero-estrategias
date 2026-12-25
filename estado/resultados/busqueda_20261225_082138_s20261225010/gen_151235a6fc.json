@@ -1,0 +1,59 @@
+{
+ "simbolo": "ES",
+ "tf": "M15",
+ "sesion": {
+  "inicio": "09:45",
+  "ultima_entrada": "13:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "rth_open"
+     }
+    ],
+    "atr": 0.87
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 1.23,
+      "look": 24
+     }
+    ],
+    "atr": 0.26
+   },
+   {
+    "gt": [
+     {
+      "i": "rth_open"
+     },
+     {
+      "i": "pdc"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 3.98
+ },
+ "max_ops_dia": 2,
+ "objetivo": {
+  "r": 1.07
+ },
+ "nombre": "gen_151235a6fc"
+}

@@ -1,11 +1,11 @@
 # Resumen del minero, 2026-12-25
 
 ## Datos
-- NQ: 23587 barras nuevas, hasta 2026-12-24 13:00:00 (extra, github_nqdata)
-- ES: 11523 barras nuevas, hasta 2026-12-24 13:00:00 (extra, yfinance)
-- YM: 11363 barras nuevas, hasta 2026-12-24 13:00:00 (extra, yfinance)
-- BTC: 1440 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
-- ETH: 1440 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
+- NQ: 23587 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
+- ES: 11523 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
+- YM: 11363 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
+- BTC: 0 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
+- ETH: 0 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
 - EURUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - GBPUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - USDJPY: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
@@ -36,6 +36,9 @@
 | gen_5cf29deb04 | incubando | 0 | 0 | 0 |
 | EMA_VWAP_cruce_M15 | incubando | 0 | 0 | 0 |
 | Barrido_H1_cierre_dentro_M30 | incubando | 0 | 0 | 0 |
+| Rango_1h_y_VWAP_M15 | incubando | 0 | 0 | 0 |
+| gen_342cbc3720 | incubando | 0 | 0 | 0 |
+| gen_7902e53c78 | incubando | 0 | 0 | 0 |
 
 - ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159) | 12 operaciones en 52 sesiones, consistencia 4 %; faltan unas 102 sesiones para 30 operaciones
 - tendencia_tras_gap_M30: incubación superada: 52 sesiones en papel: acumulado 607 USD (esperado 570, malo -599); caída -375 (límite -1034) | 12 operaciones en 52 sesiones, consistencia 63 %; faltan unas 71 sesiones para 30 operaciones
@@ -58,10 +61,13 @@
 - gen_5cf29deb04: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 232 sesiones para 30 operaciones
 - EMA_VWAP_cruce_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 77 sesiones para 30 operaciones
 - Barrido_H1_cierre_dentro_M30: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 132 sesiones para 30 operaciones
+- Rango_1h_y_VWAP_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 53 sesiones para 30 operaciones
+- gen_342cbc3720: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 114 sesiones para 30 operaciones
+- gen_7902e53c78: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 168 sesiones para 30 operaciones
 
 ## Búsqueda
-- Evaluadas 459, aprobadas 0, PBO del lote 0.8142857142857143
-- Nuevas en incubación: ninguna
+- Evaluadas 470, aprobadas 7, PBO del lote 0.2857142857142857
+- Nuevas en incubación: gen_342cbc3720, gen_7902e53c78
 
 ## Biblioteca
-- 99 estrategias guardadas, 0 nuevas hoy, 1 puntuadas por uso
+- 104 estrategias guardadas, 0 nuevas hoy, 5 puntuadas por uso
