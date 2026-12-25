@@ -39,6 +39,7 @@
 | Rango_1h_y_VWAP_M15 | incubando | 0 | 0 | 0 |
 | gen_342cbc3720 | incubando | 0 | 0 | 0 |
 | gen_7902e53c78 | incubando | 0 | 0 | 0 |
+| Caja_previa_apertura_M5 | incubando | 0 | 0 | 0 |
 
 - ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159) | 12 operaciones en 52 sesiones, consistencia 4 %; faltan unas 102 sesiones para 30 operaciones
 - tendencia_tras_gap_M30: incubación superada: 52 sesiones en papel: acumulado 607 USD (esperado 570, malo -599); caída -375 (límite -1034) | 12 operaciones en 52 sesiones, consistencia 63 %; faltan unas 71 sesiones para 30 operaciones
@@ -64,10 +65,7 @@
 - Rango_1h_y_VWAP_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 53 sesiones para 30 operaciones
 - gen_342cbc3720: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 114 sesiones para 30 operaciones
 - gen_7902e53c78: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 168 sesiones para 30 operaciones
-
-## Búsqueda
-- Evaluadas 470, aprobadas 7, PBO del lote 0.2857142857142857
-- Nuevas en incubación: gen_342cbc3720, gen_7902e53c78
+- Caja_previa_apertura_M5: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 60 sesiones para 30 operaciones
 
 ## Biblioteca
-- 104 estrategias guardadas, 0 nuevas hoy, 5 puntuadas por uso
+- 105 estrategias guardadas, 0 nuevas hoy, 1 puntuadas por uso
