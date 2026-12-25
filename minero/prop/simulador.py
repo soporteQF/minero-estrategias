@@ -198,6 +198,7 @@ class Historial:
     def __init__(self, tr, dias, comm=1.5):
         """comm: comisión de ida y vuelta por micro. Si tr trae las columnas 'comm' y 'pv_ref' (una cartera
         con mercados distintos), se usan las de cada operación en vez de un solo valor para todas."""
+        self.lote = dict(micros=1, micros_max=1, unidades=1.0)     # ver gestion.lote()
         tr = tr.sort_values(["tday", "entrada"], kind="stable")
         if "comm" in tr and "pv_ref" in tr:
             comm = tr["comm"].to_numpy(float)
@@ -233,6 +234,15 @@ def caminos(pool, K, L, bloque=5, seed=1):
     return pool[idx].astype(np.int64)
 
 
+def _tope_unidades(h, P, esc_m):
+    """Los topes de contratos de la firma cuentan micros reales; el simulador cuenta unidades del motor."""
+    f = h.lote["micros_max"] / h.lote["unidades"]
+    if f == 1:
+        return P, esc_m
+    P = P.copy(); P[CMAX] /= f
+    return P, esc_m / f
+
+
 # ---------------------------------------------------------------- simulación completa
 def simular(h: Historial, regla: dict, g_eval: dict, g_fond: dict | None, C, ses_eval=120, ses_fond=250):
     """g_eval / g_fond: {'micros': n, 'stop_dia': usd, 'meta_dia': usd}. C: matriz de caminos."""
@@ -241,6 +251,7 @@ def simular(h: Historial, regla: dict, g_eval: dict, g_fond: dict | None, C, ses
     vivos = np.ones(K, bool); ses_tot = np.zeros(K, np.int64); quema = np.zeros(K, bool)
     for fase in regla["fases"]:
         P, eu, em, du, dm = vector(fase, None, ses_eval)
+        P, em = _tope_unidades(h, P, em)
         cod, fin, ses, _, _, _ = correr(h.pnl, h.mae, h.mfe, h.d0, h.d1, C, inicio, P, eu, em, du, dm,
                                         float(g_eval["micros"]), float(g_eval.get("stop_dia", 0)),
                                         float(g_eval.get("meta_dia", 0)), False)
@@ -257,6 +268,7 @@ def simular(h: Historial, regla: dict, g_eval: dict, g_fond: dict | None, C, ses
     if regla.get("fondeada") and g_fond is not None and pasa.any():
         f = regla["fondeada"]
         P, eu, em, du, dm = vector(f, f["pago"], ses_fond)
+        P, em = _tope_unidades(h, P, em)
         cod, fin, ses, pag, npg, bfin = correr(h.pnl, h.mae, h.mfe, h.d0, h.d1, C, inicio, P, eu, em, du, dm,
                                                float(g_fond["micros"]), float(g_fond.get("stop_dia", 0)),
                                                float(g_fond.get("meta_dia", 0)), True)

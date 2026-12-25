@@ -129,13 +129,13 @@ def _por_firma(h, regla, K):
     Ct = caminos(h.indices(*ENTRENO), K, L, seed=11)
     ci = h.indices(*CIEGO)
     Cc = caminos(ci, K, L, seed=12) if len(ci) > 20 else None
-    base = dict(micros=1, stop_dia=0, meta_dia=0)
+    base = dict(micros=h.lote["unidades"], stop_dia=0, meta_dia=0)
     out = dict(regla=regla["id"], firma=regla["firma"], programa=regla["programa"], mercado=regla["mercado"],
                no_verificado=len(R.avisos(regla)), precio=(regla.get("precio") or {}).get("evaluacion"))
     # evaluación: el manejo que pasa más rápido, sin mirar la fondeada
     solo_eval = {**regla, "fondeada": None}
     mejor, v = None, -1.0
-    for g in _rejilla(regla, regla["fases"][0], False):
+    for g in _rejilla(regla, regla["fases"][0], False, h.lote):
         x = _rapido(simular(h, solo_eval, g, None, Ct))
         if x > v:
             mejor, v = g, x
@@ -149,7 +149,7 @@ def _por_firma(h, regla, K):
     if regla.get("fondeada"):
         solo_f = {**regla, "fases": [], "precio": None}
         mejor, v, prudente = None, -math.inf, False
-        for g in _rejilla(regla, regla["fondeada"], True):
+        for g in _rejilla(regla, regla["fondeada"], True, h.lote):
             o = simular(h, solo_f, base, g, Ct)
             ok = (o.get("quema_fondeada_si_pasa_pct") or 0) <= QUEMA_MAX
             x = o["pagado_medio"]

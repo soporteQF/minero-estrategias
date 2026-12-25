@@ -34,7 +34,10 @@ def historial_de(estrategia: dict) -> Historial:
     perfil = profiles.cargar("dinero_real")
     sym = estrategia.get("simbolo", "NQ")
     tr = backtest(estrategia, perfil=perfil)
-    return Historial(tr, sesiones(sym), comm=comision_de(sym, perfil))
+    h = Historial(tr, sesiones(sym), comm=comision_de(sym, perfil))
+    from ..gestion import lote
+    h.lote = lote(estrategia)       # con parciales o sumas no se puede operar 1 solo micro
+    return h
 
 
 def comision_de(sym, perfil):
@@ -46,10 +49,18 @@ def comision_de(sym, perfil):
     return spec["comm"] * perfil.get("comision", 1.5) / 1.5
 
 
-def _rejilla(regla, fase, fondeada):
+def _rejilla(regla, fase, fondeada, lote=None):
+    """Los tamaños a probar. "micros" son unidades del motor (el riesgo de 1 micro con entrada única); si la estrategia
+    parte la posición, solo valen los múltiplos de su lote y se anota cuántos micros reales son."""
     cmax = fase.get("contratos_max_micro") or 60
     dd = fase["drawdown"]["monto"]
-    ms = [m for m in MICROS if m <= cmax]
+    lote = lote or dict(micros=1, micros_max=1, unidades=1.0)
+    reales = {}
+    if lote["micros_max"] == 1:
+        ms = [m for m in MICROS if m <= cmax]
+    else:
+        ms = [k * lote["unidades"] for k in MICROS if k * lote["micros_max"] <= cmax] or [lote["unidades"]]
+        reales = {k * lote["unidades"]: dict(micros_entrada=k * lote["micros"], micros_max=k * lote["micros_max"]) for k in MICROS}
     stops = [0] + [round(dd * x) for x in (0.2, 0.35, 0.5)]
     if fondeada:
         p = regla["fondeada"]["pago"]
@@ -61,7 +72,7 @@ def _rejilla(regla, fase, fondeada):
         cons = fase.get("consistencia") or 0
         if cons:
             metas.append(round(obj * cons * 0.95))
-    return [dict(micros=m, stop_dia=s, meta_dia=t) for m in ms for s in stops for t in sorted(set(metas))]
+    return [dict(micros=m, stop_dia=s, meta_dia=t, **reales.get(m, {})) for m in ms for s in stops for t in sorted(set(metas))]
 
 
 def _ses(regla):
@@ -81,16 +92,16 @@ def adaptar(h: Historial, regla: dict, K=1500, seed=3, objetivo="valor"):
     L = _ses(regla)
     tr_pool = h.indices(*ENTRENO); ci_pool = h.indices(*CIEGO)
     Ct = caminos(tr_pool, K, L, seed=seed)
-    base_eval = dict(micros=1, stop_dia=0, meta_dia=0)
+    base_eval = dict(micros=h.lote["unidades"], stop_dia=0, meta_dia=0)
     mejor_f, F = None, 0.0
     if regla.get("fondeada"):
-        for g in _rejilla(regla, regla["fondeada"], True):
+        for g in _rejilla(regla, regla["fondeada"], True, h.lote):
             # la fondeada se mide sola: caminos que "pasan" en 0 sesiones (fase de evaluación vacía)
             o = simular(h, {**regla, "fases": [], "precio": None}, base_eval, g, Ct)
             if mejor_f is None or o["pagado_medio"] > F:
                 mejor_f, F = g, o["pagado_medio"]
     mejor_e, V = None, -math.inf
-    for g in _rejilla(regla, regla["fases"][0], False):
+    for g in _rejilla(regla, regla["fases"][0], False, h.lote):
         o = simular(h, regla, g, mejor_f, Ct) if mejor_f else simular(h, {**regla, "fondeada": None}, g, None, Ct)
         val = _valor(o, F, objetivo) if mejor_f else o["pasa_pct"] - 0.01 * (o["ses_pasar_med"] or 999)
         if val > V:
@@ -117,6 +128,9 @@ def dinero_real(h: Historial, capital=10000, K=2000, seed=5):
     dd95 = float(np.percentile(dd, 95))
     anual = float(np.mean(eq[:, -1]))
     micros = int(0.20 * capital // dd95) if dd95 > 0 else 1
+    u = h.lote["unidades"]
+    if u != 1:
+        micros = int(micros // u) * u
     return dict(capital=capital, anual_por_micro=anual, dd95_por_micro=dd95, micros_sugeridos=micros,
                 capital_para_1_micro=dd95 / 0.20,
                 anual_sugerido=anual * micros, dd95_sugerido=dd95 * micros)

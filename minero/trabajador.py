@@ -149,6 +149,15 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
         aplicar(log, c)
     except Exception as e:
         log(f"  aprendizaje: error {e}")
+    from .generator import usar_gestion
+    pg = float(b.get("gestion_prob", 0.0))      # 0 = la búsqueda de siempre; más = nacen estrategias con parciales, sumas, etc.
+    try:                                        # lo que el ajuste a fondo aprendió (solo de 2017-2021) guía qué probar más
+        from .ajustar import CARPETA as _CA, pesos_de
+        ap = json.loads((_CA / "aprendido.json").read_text(encoding="utf-8"))
+        pesos_g = pesos_de(ap, {"simbolo": sym, "entrada_larga": {}})
+    except (OSError, ValueError):
+        pesos_g = None
+    usar_gestion(pg, pesos_g)
     act = reg.activas(c)
     # las activas siembran la evolución, llevadas al mercado de hoy
     inicial = [dict(json.loads(e["spec"]), simbolo=sym) for e in act]
@@ -345,6 +354,14 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             afin = paso_afinar(conf, log)
         except Exception as e:
             log(f"afinar: error {e}"); errores.append(f"afinar: {e}")
+    if not sin_busqueda and conf.get("ajustar", {}).get("activo"):
+        try:
+            from .ajustar import paso_ajustar
+            log("ajuste a fondo")
+            paso_ajustar(c, conf, log)
+        except Exception as e:
+            c.rollback()
+            log(f"ajuste: error {e}"); errores.append(f"ajuste: {e}")
     bib = None
     try:
         from .biblioteca import paso_biblioteca

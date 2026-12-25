@@ -1,6 +1,7 @@
 """Métricas de una lista de operaciones."""
 import numpy as np
 import pandas as pd
+import numba as nb
 
 
 def con_dias_operados(tr: pd.DataFrame, dias) -> np.ndarray:
@@ -156,3 +157,47 @@ def pbo(matriz: np.ndarray, s: int = 8) -> float:
         malos += np.log(w / (1 - w)) <= 0
         total += 1
     return malos / total
+
+
+# ---------------------------------------------------------------- racha de pérdidas
+@nb.njit(cache=True)
+def _rachas_barajadas(g, n, caminos, semilla):
+    np.random.seed(semilla)
+    largo = np.zeros(caminos); usd = np.zeros(caminos)
+    for k in range(caminos):
+        c = 0; s = 0.0; mc = 0; ms = 0.0
+        for _ in range(n):
+            x = g[np.random.randint(0, len(g))]
+            if x < 0:
+                c += 1; s += x
+                if c > mc:
+                    mc = c
+                if s < ms:
+                    ms = s
+            else:
+                c = 0; s = 0.0
+        largo[k] = mc; usd[k] = ms
+    return largo, usd
+
+
+def rachas(pnl, ops_anio, caminos=2000, semilla=7):
+    """Pérdidas seguidas que hay que esperar en UN AÑO, barajando las operaciones: la típica (mediana) y la mala
+    (solo 1 de cada 20 años es peor), con lo que cuestan en USD. La máxima vista en el historial es una sola
+    tirada de dados, por eso va aparte y no decide nada."""
+    g = np.asarray(pnl, float)
+    n = int(round(ops_anio))
+    if len(g) < 20 or n < 2:
+        return None
+    L, U = _rachas_barajadas(g, n, caminos, semilla)
+    vista = racha_max(g)
+    return dict(tipica=int(np.percentile(L, 50)), mala=int(np.ceil(np.percentile(L, 95))), usd_tipica=round(float(np.percentile(U, 50))),
+                usd_mala=round(float(np.percentile(U, 5))), vista=int(vista), ops_anio=n, acierto=round(100 * float((g > 0).mean()), 1))
+
+
+def racha_mala_rapida(pnl, ops_anio):
+    """La racha mala (p95 en un año) por fórmula, sin barajar: P(ninguna racha >= k) = exp(-n (1-q) q^k)."""
+    g = np.asarray(pnl, float)
+    q = float((g < 0).mean()) if len(g) else 0.0
+    if q <= 0 or q >= 1 or ops_anio < 2:
+        return 0.0
+    return max(0.0, float(np.log(ops_anio * (1 - q) / 0.0513) / -np.log(q)))

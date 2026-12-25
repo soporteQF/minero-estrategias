@@ -13,8 +13,9 @@ import random
 import time
 import hashlib
 import numpy as np
+import pandas as pd
 from multiprocessing import Pool
-from .strategy import backtest
+from .rapido import operaciones
 from .metrics import stats
 from .validate import sesiones, recorte, PERIODOS
 
@@ -149,6 +150,27 @@ def usar_regimen(activo=True, peso=None):
         BLOQUES = [(f, x * (1 - w)) for f, x in BLOQUES] + [(_cond_regimen, w)]
 
 
+# Gestión de la posición dentro de la búsqueda: con qué probabilidad nace (y muta) una estrategia con ella. 0 = como
+# siempre. Las opciones salen de variables.py: declarar una nueva allí la suma también aquí.
+GESTION = {"prob": 0.0, "pesos": {}}
+GESTION_VARS = ("parcial", "proteger", "seguir", "sumar_contra", "sumar_contra2", "sumar_favor", "pausa", "medio_tamano", "max_velas",
+                "objetivo", "acercar")
+
+
+def usar_gestion(prob=0.0, pesos=None):
+    """prob: 0 la apaga. pesos: por grupo de variables, lo aprendido por el ajuste (aprendizaje.gestion)."""
+    GESTION["prob"] = float(prob); GESTION["pesos"] = dict(pesos or {})
+
+
+def poner_gestion(s, r):
+    from .variables import VARIABLES
+    v = r.choices(GESTION_VARS, weights=[GESTION["pesos"].get(VARIABLES[k].grupo, 1.0) for k in GESTION_VARS])[0]
+    if v == "seguir":
+        s.pop("trailing", None)
+    VARIABLES[v].poner(s, **copy.deepcopy(r.choice(VARIABLES[v].valores())))
+    return s
+
+
 def bloque(r):
     x = r.random(); acc = 0
     for f, w in BLOQUES:
@@ -215,6 +237,8 @@ def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
                       "atr": round(r.uniform(0.0, 0.3), 2), "validez": r.choice([1, 2, 3])}
     if r.random() < 0.3:
         s["salida_larga"] = _salida(r)
+    if GESTION["prob"] and r.random() < GESTION["prob"]:
+        poner_gestion(s, r)
     return s
 
 
@@ -246,6 +270,7 @@ def complejidad(s):
     n += 1 if "trailing" in s else 0
     n += 1 if "salida_larga" in s else 0
     n += 1 if s["orden"]["tipo"] != "mercado" else 0
+    n += len(s.get("gestion") or {}) + (1 if s.get("max_barras") else 0)
     return n
 
 
@@ -261,7 +286,7 @@ def cruce(a, b, r):
     pool = ca + cb
     k = r.choice([1, 2, 2, 3])
     h["entrada_larga"] = {"y": copy.deepcopy(r.sample(pool, min(k, len(pool))))}
-    for clave in ("stop", "objetivo", "trailing", "orden", "salida_larga", "sesion", "tf", "max_ops_dia", "lados"):
+    for clave in ("stop", "objetivo", "trailing", "orden", "salida_larga", "sesion", "tf", "max_ops_dia", "lados", *(("gestion",) if GESTION["prob"] else ())):
         if r.random() < 0.5:
             if clave in b:
                 h[clave] = copy.deepcopy(b[clave])
@@ -287,6 +312,11 @@ def _mut_num(x, r):
 
 def mutar(s, r, tfs=("M5", "M15", "M30")):
     s = copy.deepcopy(s)
+    if GESTION["prob"] and r.random() < 0.5 * GESTION["prob"]:
+        if s.get("gestion") and r.random() < 0.3:
+            s.pop("gestion")
+            return s
+        return poner_gestion(s, r)
     t = r.random()
     conds = s["entrada_larga"]["y"]
     if t < 0.35:
@@ -328,8 +358,8 @@ def puntaje(s):
     try:
         sym = s.get("simbolo", "NQ")
         a, b = PERIODOS["IS"]
-        tr = recorte(backtest(s, perfil=_PERFIL or None, hasta=b), a, b)   # solo hasta el fin del IS
-        st = stats(tr, sesiones(sym, a, b))
+        o = operaciones(s, perfil=_PERFIL or None, hasta=b)   # solo hasta el fin del IS; motor compacto (mismo resultado)
+        st = stats(recorte(pd.DataFrame({"tday": o["tday"], "pnl": o["pnl"]}), a, b), sesiones(sym, a, b))
     except Exception as e:  # una estrategia rota no debe tumbar la búsqueda
         return -1e9, {"error": str(e)[:200]}
     pf = st.get("pf", np.nan)

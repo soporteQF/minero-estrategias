@@ -48,7 +48,7 @@ def bloques_estadisticos(spec):
     return sorted(usados)
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes"]
 RAZON = {1: "stop", 2: "objetivo", 3: "regla de salida", 4: "tiempo", 5: "cierre de sesión", 6: "stop diario",
-         7: "objetivo diario", 8: "trailing", 9: "giro"}
+         7: "objetivo diario", 8: "trailing", 9: "giro", 10: "stop protegido"}
 
 
 def _num(x):
@@ -347,11 +347,17 @@ def describir(s):
     for x in (_dist(s.get("stop"), "Stop"), _dist(s.get("objetivo"), "Objetivo")):
         if x:
             R["salida"].append(x)
+    if (s.get("stop") or {}).get("x"):
+        R["salida"][0] += f", a {_num(s['stop']['x'])} veces esa distancia"
     t = s.get("trailing")
-    if t:
+    if t and "act_r" in t:
+        R["salida"].append(f"Trailing: se activa al ir {_num(t['act_r'])} veces el riesgo a favor y sigue a {_num(t['dist_r'])} veces el riesgo")
+    elif t:
         R["salida"].append(f"Trailing: se activa a {_num(t['act_atr'])} ATR a favor y sigue a {_num(t['dist_atr'])} ATR")
     if s.get("salida_larga"):
         R["salida"].append("Sale si " + _min(" y ".join(describir_cond(s["salida_larga"]))))
+    from . import gestion
+    R["salida"] += gestion.describir(s)
     if s.get("max_barras"):
         R["salida"].append(f"Sale tras {s['max_barras']} velas")
     if s.get("max_ops_dia"):
@@ -437,6 +443,39 @@ def _pine(nombre):
         return None
 
 
+def _ajuste(spec):
+    """El último ajuste a fondo de esta estrategia: antes y después, y por qué se quedó o cambió. None = pendiente."""
+    from . import ajustar
+    from .generator import huella
+    r = ajustar.cargar(huella({k: v for k, v in spec.items() if k != "descripcion"}))
+    if not r or r.get("estado") != "listo":
+        return None
+    out = {k: r.get(k) for k in ("decision", "veredicto", "original", "sensibilidad", "evaluacion", "calculado")}
+    for k in ("elegida", "tranquila"):
+        v = r.get(k)
+        out[k] = dict({x: v.get(x) for x in ("cambios", "ficha", "lote", "examen")}, reglas=describir(v["spec"])) if v else None
+    return out
+
+
+def _validacion_limpia(nombre):
+    """La prueba en años que nadie usó para diseñar (la hace otro proceso, una sola pasada). El archivo es
+    estado/validacion_limpia/<nombre>.json con estado "pasa" o "no_pasa", periodo, y los números. Si no existe, el panel
+    dice "pendiente": aquí nunca se inventa un resultado."""
+    from .config import ESTADO_DIR
+    p = ESTADO_DIR / "validacion_limpia" / f"{nombre}.json"
+    try:
+        v = json.loads(p.read_text(encoding="utf-8"))
+        return v if v.get("estado") in ("pasa", "no_pasa") else None
+    except (OSError, ValueError):
+        return None
+
+
+def _rachas(tr, dias):
+    from .metrics import rachas, sesiones_anio
+    t = tr[(tr.tday >= dias[0]) & (tr.tday <= dias[-1])]
+    return rachas(t["pnl"].values, len(t) / max(len(dias) / sesiones_anio(dias), 0.1)) if len(t) else None
+
+
 def exportar(c=None, log=print):
     t0 = time.time()
     from .strategy import backtest
@@ -520,7 +559,7 @@ def exportar(c=None, log=print):
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
             simbolo=sym, clase=SPECS[sym].get("clase", "indices"), tf=spec.get("tf"), lados=spec.get("lados"),
             estadisticos=bloques_estadisticos(spec),
-            equity=eq,
+            equity=eq, rachas=_rachas(tr, ses), ajuste=_ajuste(spec), validacion_limpia=_validacion_limpia(e["nombre"]),
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
             banda=banda, validacion=val, prop=_prop(e["nombre"], log), pine=_pine(e["nombre"]),

@@ -935,6 +935,11 @@ def huella(spec):
 def traducir(spec, perfil=None, ref=None, titulo=None, id_estrategia=None):
     """Devuelve dict con codigo (o None), faltantes y avisos."""
     t = Traductor(spec, perfil, ref)
+    from . import gestion
+    if gestion.de(spec):
+        t.faltantes.append("gestión de la posición (parciales, proteger, sumar o pausas): todavía sin traducción")
+    if "act_r" in (spec.get("trailing") or {}) or "x" in (spec.get("stop") or {}):
+        t.faltantes.append("stop o seguimiento medido en veces el riesgo: todavía sin traducción")
     titulo = titulo or spec.get("nombre", "estrategia")
     r = t.generar(titulo.replace('"', "'"), id_estrategia or spec.get("nombre", ""))
     faltantes = sorted(set(t.faltantes))

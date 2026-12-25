@@ -580,3 +580,83 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 @media (max-width: 900px) { .pine-datos { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .pine-acciones { flex-wrap: wrap; } }
 
+
+/* ---------- ficha: rachas, confianza, antes y después, meseta ---------- */
+.racha-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.racha-cifras .etq, .nivel-cab span { font-size: 12px; color: var(--muted); }
+.racha-n { font-size: 38px; font-weight: 560; letter-spacing: -0.04em; line-height: 1.15; margin-top: 4px; }
+.racha-n small { font-family: var(--sans); font-size: 12.5px; font-weight: 450; color: var(--muted); letter-spacing: 0; margin-left: 7px; }
+.racha-fila { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 16px; }
+.racha-fila i { width: 17px; height: 17px; border-radius: 6px; }
+.racha-fila i.normal { background: linear-gradient(160deg, #ff7c8d, #e2465d); box-shadow: 0 0 14px -3px rgba(255, 93, 115, 0.6); }
+.racha-fila i.malo { border: 1.5px dashed rgba(255, 93, 115, 0.55); background: rgba(255, 93, 115, 0.07); }
+.racha-txt { margin: 0; color: var(--muted); font-size: 13px; }
+
+.conf { display: grid; gap: 14px; }
+.conf-pruebas { display: grid; gap: 9px; font-size: 13px; }
+.conf-cuadros { display: flex; gap: 4px; }
+.conf-cuadros i { flex: 1; height: 8px; border-radius: 3px; background: var(--up); opacity: 0.85; }
+.conf-cuadros i.no { background: var(--down); }
+.nivel-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.nivel-cab span { color: var(--text); font-size: 13px; }
+.nivel-cab b { font-weight: 560; white-space: nowrap; }
+.nivel-riel, .liston-riel { position: relative; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.06); margin: 7px 0 6px; }
+.nivel-riel > div, .liston-riel > div { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
+.nivel-riel > i, .liston-riel > i { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: rgba(255, 255, 255, 0.6); }
+.nivel-det { color: var(--muted); font-size: 12px; margin: 0; }
+.limpia { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line-hi); background: rgba(255, 255, 255, 0.02); font-size: 13px; }
+.limpia b { display: block; font-weight: 560; }
+.limpia span { color: var(--muted); font-size: 12px; }
+.limpia-ic { width: 28px; height: 28px; flex: none; border-radius: 9px; display: grid; place-items: center; color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+.limpia.pasa { border: 1px solid rgba(46, 230, 166, 0.28); background: rgba(46, 230, 166, 0.06); }
+.limpia.pasa .limpia-ic { color: var(--up); background: var(--up-soft); }
+.limpia.no_pasa { border: 1px solid rgba(255, 93, 115, 0.3); background: rgba(255, 93, 115, 0.06); }
+.limpia.no_pasa .limpia-ic { color: var(--down); background: var(--down-soft); }
+
+.pendiente { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 14px; border: 1px dashed var(--line-hi); }
+.pendiente b { font-weight: 560; }
+.pendiente p { margin: 4px 0 0; font-size: 13px; }
+.ad-ver { margin-bottom: 16px; }
+.nota.ad-ver:not(.ok):not(.warn) { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); }
+.ad-mandos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.ad { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+.ad-tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ad-tabla th { text-align: right; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 0; }
+.ad-tabla td { padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: right; white-space: nowrap; }
+.ad-tabla td:first-child { text-align: left; color: var(--muted); white-space: normal; padding-right: 10px; }
+.ad-tabla td:last-child { font-weight: 560; }
+.ad-tabla .ad-fl { width: 34px; text-align: center; color: var(--dim); }
+.ad-tabla .ad-fl svg { vertical-align: middle; }
+.ad-lado { padding-top: 8px; display: grid; gap: 12px; }
+.ad-lado ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13px; }
+.ad-lado li { padding-left: 15px; position: relative; }
+.ad-lado li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.ad-lote { margin: 0; font-size: 12.5px; color: var(--muted); }
+.liston-cab { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+
+.curvas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.curva { padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.018); min-width: 0; }
+.curva-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.curva-cab b { font-weight: 550; font-size: 13px; }
+.curva-val { font-size: 12.5px; margin: 5px 0 6px; }
+
+.falta { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 9px; }
+.falta-t { text-transform: none; letter-spacing: 0; font-weight: 450; color: var(--muted); font-size: 12px; }
+.falta-f { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.falta-f .check { flex: none; }
+.check.esp { background: rgba(255, 255, 255, 0.05); color: var(--muted); }
+
+@media (max-width: 900px) { .ad { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 700px) {
+  .racha-n { font-size: 32px; }
+  .racha-n small { display: block; margin: 0 0 2px; }
+  .curvas { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .curva { padding: 11px; }
+  .ad-mandos .seg { width: 100%; }
+  .ad-mandos .seg button { flex: 1; padding: 6px 4px; }
+}
+@media (max-width: 440px) { .curvas { grid-template-columns: 1fr; } }
+
+.ev { display: grid; gap: 14px; margin-top: 4px; }
+.ev-bt { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 8px; }
+.ev-bt b { font-weight: 560; white-space: nowrap; }

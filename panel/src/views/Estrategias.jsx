@@ -11,6 +11,7 @@ import { NombreEst, Evidencia } from "../ui/etapas";
 import Temporalidades from "./Temporalidades";
 import Cuentas from "./Cuentas";
 import { PanelPine } from "../ui/Pine";
+import Ficha, { LoQueFalta } from "./Ficha";
 
 function Prueba({ p, i }) {
   const enVista = useEnVista();
@@ -197,8 +198,11 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
             </div>
           </div>
           <Evidencia ev={s.evidencia} estado={s.estado} />
+          <LoQueFalta s={s} />
         </Panel>
       )}
+
+      <Ficha s={s} />
 
       <PanelPine pine={s.pine} />
 

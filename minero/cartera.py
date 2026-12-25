@@ -104,11 +104,12 @@ def paso_cartera(c, conf, log=print):
         for n in sel:
             tr = info[n]["tr"].copy()
             sym = info[n]["spec"].get("simbolo", "NQ")
-            com = comision_de(sym, perfil)
-            den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
-            ok = den.abs() > 1e-9
-            tr["comm"] = com
-            tr["pv_ref"] = float(np.median(((tr["pnl"] + com) / den)[ok])) if ok.any() else 0.0
+            if "pv_ref" not in tr:      # con gestión (varias partes) el motor ya trae las dos columnas
+                com = comision_de(sym, perfil)
+                den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
+                ok = den.abs() > 1e-9
+                tr["comm"] = com
+                tr["pv_ref"] = float(np.median(((tr["pnl"] + com) / den)[ok])) if ok.any() else 0.0
             i = np.searchsorted(dias, tr["tday"].to_numpy(), "left")
             tr = tr[i < len(dias)].assign(tday=dias[i[i < len(dias)]])
             partes.append(tr)
