@@ -1,0 +1,19 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "ES",
+ "evaluadas": 4686,
+ "pruebas_acumuladas": 49636,
+ "positivas_is": 2683,
+ "examinadas": 15,
+ "robustas": 15,
+ "aprobadas": 6,
+ "pbo": 0.6142857142857143,
+ "nombres_aprobadas": [
+  "gen_9da76926b7",
+  "gen_b86111f976",
+  "gen_29e36305b8",
+  "gen_66501d2d22",
+  "gen_93ade1c5ab",
+  "gen_c25973c22c"
+ ]
+}
