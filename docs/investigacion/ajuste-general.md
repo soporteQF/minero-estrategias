@@ -1,6 +1,6 @@
 # Ajuste a fondo para todas las estrategias (25-dic-2026)
 
-**En una línea:** el minero ya sabe probar todo lo en cualquier estrategia. Afinar cada una por separado no gana dinero nuevo; cerrar la mitad a 1,5 veces el riesgo sí ayuda a pasar evaluaciones. Activado el 25-dic-2026.
+**En una línea:** el minero ya sabe probarlo todo en cualquier estrategia. Afinar cada una por separado no gana dinero nuevo; cerrar la mitad a 1,5 veces el riesgo sí ayuda a pasar evaluaciones. Activado el 25-dic-2026.
 
 ## Qué prueba ahora (antes: solo zona de ruido y sin parciales)
 Parciales, proteger, acercar el objetivo con el tiempo, objetivo más chico que el stop, promediar en contra o a favor con pérdida total fija, stop que sigue, pausas tras pérdidas, filtros, horarios, temporalidades, combinación con otros indicadores y los números propios de cada una. Unas 1.400 variantes por estrategia en medio minuto. Agregar otra variable es declarar una línea.
