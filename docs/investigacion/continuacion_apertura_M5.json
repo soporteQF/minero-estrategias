@@ -1,0 +1,37 @@
+{
+ "nombre": "Continuacion_apertura_M5",
+ "simbolo": "NQ",
+ "tf": "M5",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "10:00",
+  "cierre": "12:00"
+ },
+ "entrada_larga": {
+  "gt": [
+   {
+    "i": "aper",
+    "caja": 5,
+    "fin": 30,
+    "ruido": 1.1,
+    "ancho": 90,
+    "k": 1.5,
+    "look": 20
+   },
+   {
+    "v": 0.5
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 1,
+ "stop": {
+  "pct": 0.15
+ },
+ "objetivo": {
+  "r": 6.0
+ }
+}

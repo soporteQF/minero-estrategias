@@ -189,6 +189,17 @@ def _describir_previa(A):
     return out
 
 
+def _describir_aper(A):
+    f = int(A.get("fin", 30))
+    out = [f"En los primeros {f} minutos desde las 9:30, la vela cierra por encima del máximo de los {int(A.get('caja', 5))} minutos previos y del máximo de la vela anterior",
+           "Al llegar a las 9:30, el precio está por encima de donde abrió la noche (18:00)"]
+    if A.get("ruido", 1.1):
+        out.append(f"El precio se alejó de la apertura más de {_num(A.get('ruido', 1.1))} veces lo normal a esa hora")
+    if A.get("k", 1.5):
+        out.append(f"La caja de los {int(A.get('ancho', 90))} minutos previos a la apertura mide como mucho {_num(A.get('k', 1.5))} veces lo normal")
+    return out
+
+
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
@@ -220,6 +231,8 @@ def describir_cond(c):
         return _describir_cisd(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "previa":
         return _describir_previa(c["gt"][0])
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "aper":
+        return _describir_aper(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "orv":
         return _describir_orv(c["gt"][0])
     for k in ("gt", "lt"):

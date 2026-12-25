@@ -823,6 +823,59 @@ def _previa(o, h, l, c, tday, mod, tf, ancho, k, look):
     return sig, hi, lo
 
 
+@nb.njit(cache=True)
+def _aper(o, h, l, c, tday, mod, tf, caja, fin, ruido, ancho, k, look):
+    """Continuación en la apertura de Nueva York (reel de visionclub.io, "modelo de continuación del precio justo").
+    Caja: máximo y mínimo de los 'caja' minutos previos a las 9:30 (como mínimo, la última vela previa). Señal +1 / -1 en cada vela que acaba hasta 'fin'
+    minutos después de las 9:30 y cierra más allá de la caja y del extremo de la vela anterior, a favor de la noche
+    (18:00 -> 9:30) y alejada de la apertura más de 'ruido' veces el movimiento medio a esa hora (últimos 'look' días).
+    k: la caja de los 'ancho' minutos previos no mide más de k veces la mediana de las últimas 'look'; 0 lo quita."""
+    n = len(c)
+    sig = np.zeros(n)
+    slots = max(fin // tf, 1)
+    mov = np.full((look, slots), np.nan); hoy = np.full(slots, np.nan); nd = 0
+    hist = np.full(look, np.nan); nh = 0
+    dia = -1; ab = np.nan; bh = bl = wh = wl = np.nan; ap = np.nan; velas = 0; lado = 0.0
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1 and not np.isnan(ap):
+                mov[nd % look, :] = hoy; nd += 1
+            hoy[:] = np.nan
+            dia = tday[i]; ab = o[i]; bh = bl = wh = wl = np.nan; ap = np.nan; velas = 0; lado = 0.0
+        m = mod[i]
+        if 570 - ancho <= m < 570:
+            wh = h[i] if np.isnan(wh) else max(wh, h[i]); wl = l[i] if np.isnan(wl) else min(wl, l[i])
+            velas += 1
+            if m + tf > 570 - caja:      # con velas más largas que la caja, la última vela previa
+                bh = h[i] if np.isnan(bh) else max(bh, h[i]); bl = l[i] if np.isnan(bl) else min(bl, l[i])
+            if m + tf >= 570 and velas * tf >= 0.8 * ancho and wh > wl:
+                w = (wh - wl) / c[i]
+                cabe = k <= 0
+                if not cabe and nh >= look // 2:
+                    cabe = w <= k * np.nanmedian(hist)
+                hist[nh % look] = w; nh += 1
+                if cabe and c[i] != ab:
+                    lado = 1.0 if c[i] > ab else -1.0
+        elif 570 <= m and m + tf <= 570 + fin:
+            if m == 570:
+                ap = o[i]
+            if np.isnan(ap):
+                continue
+            j = (m - 570) // tf
+            hoy[j] = abs(c[i] / ap - 1.0)
+            if lado == 0 or nd < look // 2 or np.isnan(bh):
+                continue
+            tot = 0.0; cnt = 0
+            for q in range(look):
+                if not np.isnan(mov[q, j]):
+                    tot += mov[q, j]; cnt += 1
+            if cnt < look // 2 or not lado * (c[i] / ap - 1.0) > ruido * tot / cnt:
+                continue
+            if (lado > 0 and c[i] > bh and c[i] > h[i - 1]) or (lado < 0 and c[i] < bl and c[i] < l[i - 1]):
+                sig[i] = lado
+    return sig
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -997,6 +1050,11 @@ class Indicadores:
                             float(p.get("k", 1.2)), int(p.get("look", 20)))
                 self._c[("previa_todo", clave)] = r
             return r[("previa", "previa_h", "previa_l").index(nombre)]
+        if nombre == "aper":    # continuación en la apertura (ver _aper)
+            return _aper(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                         b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, int(p.get("caja", 5)),
+                         int(p.get("fin", 30)), float(p.get("ruido", 1.1)), int(p.get("ancho", 90)),
+                         float(p.get("k", 1.5)), int(p.get("look", 20)))
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":
