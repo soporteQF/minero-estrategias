@@ -22,6 +22,7 @@ NOMBRES = {
     "close": "el cierre", "open": "la apertura de la vela", "high": "el máximo", "low": "el mínimo",
     "vwap": "el VWAP", "vwap_eth": "el VWAP de 24 horas", "rth_open": "la apertura de las 9:30",
     "pdc": "el cierre de ayer", "pdh": "el máximo de ayer", "pdl": "el mínimo de ayer",
+    "previa_h": "el máximo de la caja previa", "previa_l": "el mínimo de la caja previa",
     "onh": "el máximo nocturno", "onl": "el mínimo nocturno",
     "pwh": "el máximo de la semana pasada", "pwl": "el mínimo de la semana pasada",
 }
@@ -181,6 +182,13 @@ def _describir_orv(A):
     return out
 
 
+def _describir_previa(A):
+    out = ["Al llegar a las 9:30, el precio está por encima de donde abrió la noche (18:00)"]
+    if A.get("k", 1.2):
+        out.append(f"La caja de los {int(A.get('ancho', 90))} minutos previos a la apertura mide como mucho {_num(A.get('k', 1.2))} veces lo normal")
+    return out
+
+
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
@@ -210,6 +218,8 @@ def describir_cond(c):
         return _describir_emv(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "cisd":
         return _describir_cisd(c["gt"][0])
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "previa":
+        return _describir_previa(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "orv":
         return _describir_orv(c["gt"][0])
     for k in ("gt", "lt"):

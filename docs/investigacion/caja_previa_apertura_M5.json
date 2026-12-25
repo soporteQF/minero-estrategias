@@ -1,0 +1,42 @@
+{
+ "nombre": "Caja_previa_apertura_M5",
+ "simbolo": "NQ",
+ "tf": "M5",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:25",
+  "ultima_entrada": "11:00",
+  "cierre": "15:55"
+ },
+ "entrada_larga": {
+  "gt": [
+   {
+    "i": "previa",
+    "ancho": 90,
+    "k": 1.2,
+    "look": 20
+   },
+   {
+    "v": 0.5
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "previa_h",
+   "ancho": 90,
+   "k": 1.2,
+   "look": 20
+  },
+  "atr": 0.0,
+  "validez": 18
+ },
+ "max_ops_dia": 1,
+ "stop": {
+  "pct": 0.7
+ },
+ "objetivo": {
+  "r": 4.0
+ }
+}

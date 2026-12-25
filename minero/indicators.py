@@ -791,6 +791,38 @@ def _orv(o, h, l, c, vw, a, tday, mod, orb, modo, tol, esp, prev, conf, rota, sk
     return sig, st, tg
 
 
+@nb.njit(cache=True)
+def _previa(o, h, l, c, tday, mod, tf, ancho, k, look):
+    """Caja de los 'ancho' minutos anteriores a las 9:30 (reel de fxgerardgarcia: el rango previo a la apertura).
+    Devuelve, desde el cierre de la vela que acaba a las 9:30: señal solo en esa vela (+1 si la noche va subiendo desde
+    las 18:00, -1 si va bajando), y máximo y mínimo de la caja para poner la orden en la ruptura.
+    k: si la caja mide más de k veces la mediana de las últimas 'look' cajas (en % del precio), no hay señal; 0 lo quita."""
+    n = len(c)
+    sig = np.zeros(n); hi = np.full(n, np.nan); lo = np.full(n, np.nan)
+    hist = np.full(look, np.nan); nh = 0
+    dia = -1; ab = np.nan; bh = np.nan; bl = np.nan; velas = 0; listo = False
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; ab = o[i]; bh = np.nan; bl = np.nan; velas = 0; listo = False
+        m = mod[i]
+        if 570 - ancho <= m < 570:
+            bh = h[i] if np.isnan(bh) else max(bh, h[i])
+            bl = l[i] if np.isnan(bl) else min(bl, l[i])
+            velas += 1
+            if m + tf >= 570 and velas * tf >= 0.8 * ancho and bh > bl:
+                listo = True
+                w = (bh - bl) / c[i]
+                cabe = k <= 0
+                if not cabe and nh >= look // 2:
+                    cabe = w <= k * np.nanmedian(hist)
+                if cabe and c[i] != ab:
+                    sig[i] = 1.0 if c[i] > ab else -1.0
+                hist[nh % look] = w; nh += 1
+        if listo:
+            hi[i] = bh; lo[i] = bl
+    return sig, hi, lo
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -956,6 +988,15 @@ class Indicadores:
             for q, x in zip(("orv", "orv_st", "orv_tg"), r):
                 self._c[(q, clave)] = x
             return r[("orv", "orv_st", "orv_tg").index(nombre)]
+        if nombre in ("previa", "previa_h", "previa_l"):    # caja previa a la apertura (ver _previa)
+            clave = tuple(sorted(p.items()))
+            r = self._c.get(("previa_todo", clave))
+            if r is None:
+                r = _previa(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                            b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, int(p.get("ancho", 90)),
+                            float(p.get("k", 1.2)), int(p.get("look", 20)))
+                self._c[("previa_todo", clave)] = r
+            return r[("previa", "previa_h", "previa_l").index(nombre)]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":
