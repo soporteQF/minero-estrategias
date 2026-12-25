@@ -10,6 +10,7 @@ from . import registro as reg
 
 IDEA = [   # (indicador de la entrada, nombre de la idea), en orden de prioridad
     ("dual", "VWAP Dual"), ("vww", "VWAP Wave"), ("emv", "Cruce EMA y VWAP"), ("cisd", "Barrido y CISD"),
+    ("orv", "Rango de apertura y VWAP"),
     ("noise_up", "Zona de ruido"), ("noise_dn", "Zona de ruido"),
     ("or_high", "Rango de apertura"), ("or_low", "Rango de apertura"),
     ("donch_hi", "Ruptura de canal"), ("donch_lo", "Ruptura de canal"),

@@ -1,0 +1,75 @@
+{
+ "nombre": "Rango_1h_y_VWAP_M15",
+ "simbolo": "NQ",
+ "tf": "M15",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "10:30",
+  "ultima_entrada": "15:30",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "orv",
+      "orb": 60,
+      "modo": 2,
+      "tol": 0.5,
+      "esp": 8,
+      "prev": 1,
+      "conf": 1,
+      "rota": 0,
+      "sk": 0.5,
+      "frc": 1.0,
+      "ext": 0,
+      "dmin": 0
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 0.7,
+      "look": 20
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 2,
+ "stop": {
+  "nivel": {
+   "i": "orv_st",
+   "orb": 60,
+   "modo": 2,
+   "tol": 0.5,
+   "esp": 8,
+   "prev": 1,
+   "conf": 1,
+   "rota": 0,
+   "sk": 0.5,
+   "frc": 1.0,
+   "ext": 0,
+   "dmin": 0
+  }
+ },
+ "objetivo": {
+  "r": 2.0
+ },
+ "trailing": {
+  "act_atr": 2.0,
+  "dist_atr": 2.0
+ }
+}

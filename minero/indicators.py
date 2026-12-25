@@ -721,6 +721,76 @@ def _cisd(o, h, l, c, a, tday, mod, tf, hm, modo, vida, ret, dmin, dmax, uno, me
     return sig, st, og, lv
 
 
+@nb.njit(cache=True)
+def _orv(o, h, l, c, vw, a, tday, mod, orb, modo, tol, esp, prev, conf, rota, sk, frc, ext, dmin):
+    """Rango de apertura + retroceso al VWAP de las 9:30 (TikTok de keywap_), en vela cerrada.
+    Rango: los primeros 'orb' minutos desde las 9:30; antes de que terminen no hay señal.
+    modo 0, rebote: al menos 'prev' velas seguidas cerraron de un lado del VWAP, el precio vuelve a tocarlo (a 'tol' ATR
+    o menos) sin cerrar al otro lado, y en esa vela o en las 'esp' siguientes una vela a favor confirma. conf 1: debe
+    cerrar más allá del extremo de la vela anterior; conf 0: basta con que sea a favor.
+    modo 1, cruce: tras 'prev' cierres del otro lado, una vela deja todo su cuerpo más allá del VWAP. modo 2: los dos.
+    rota 1: solo si el extremo del rango a favor ya se rompió; 2: solo si todavía no.
+    Objetivo: el extremo del rango a favor si no se tocó todavía; si ya se tocó, el extremo del día desde las 9:30. Se
+    aleja 'ext' veces el rango. En el cruce se busca la fracción 'frc' del camino (el video se queda antes del extremo).
+    Stop: 'sk' veces el rango, desde el cierre. dmin: tamaño mínimo del rango en ATR.
+    Devuelve señal, nivel del stop y nivel del objetivo."""
+    n = len(c)
+    sig = np.zeros(n); st = np.full(n, np.nan); tg = np.full(n, np.nan)
+    dia = -1; rh = np.nan; rl = np.nan; dh = np.nan; dl = np.nan
+    lado = 0; cuenta = 0; toque = -1; tomado_h = False; tomado_l = False
+    for i in range(n):
+        if tday[i] != dia:
+            dia = tday[i]; rh = np.nan; rl = np.nan; dh = np.nan; dl = np.nan
+            lado = 0; cuenta = 0; toque = -1; tomado_h = False; tomado_l = False
+        m = mod[i]
+        if m < 570 or m >= 960 or np.isnan(vw[i]):
+            continue
+        dh = h[i] if np.isnan(dh) else max(dh, h[i])
+        dl = l[i] if np.isnan(dl) else min(dl, l[i])
+        z = 1 if c[i] > vw[i] else (-1 if c[i] < vw[i] else 0)
+        listo = m >= 570 + orb and not np.isnan(rh)
+        if not listo:
+            rh = dh; rl = dl
+        s = 0; cruce = False
+        if z != 0 and z != lado:
+            if listo and modo >= 1 and lado != 0 and cuenta >= prev and z * (o[i] - vw[i]) > 0 and z * (c[i] - o[i]) > 0:
+                s = z; cruce = True
+            elif listo and modo >= 1 and lado != 0 and cuenta >= prev:
+                cuenta = -1                        # cerró al otro lado sin todo el cuerpo: puede confirmar la siguiente
+            else:
+                cuenta = 0
+            if cuenta == -1:
+                lado = z; toque = -1
+            else:
+                lado = z; cuenta = 1; toque = -1
+        elif z != 0:
+            if cuenta == -1:
+                cuenta = 1
+                if listo and z * (o[i] - vw[i]) > 0 and z * (c[i] - o[i]) > 0:
+                    s = z; cruce = True
+            x = l[i] if z > 0 else h[i]
+            if not cruce and cuenta >= prev and z * (x - vw[i]) <= tol * a[i]:
+                toque = i
+            cuenta += 1
+            if listo and modo != 1 and not cruce and toque >= 0 and i - toque <= esp and z * (c[i] - o[i]) > 0:
+                y = h[i - 1] if z > 0 else l[i - 1]
+                if conf == 0 or z * (c[i] - y) > 0:
+                    s = z; toque = -1
+        if s != 0 and a[i] == a[i]:
+            r = rh - rl
+            tomado = tomado_h if s > 0 else tomado_l
+            if r > 0 and r >= dmin * a[i] and not (rota == 1 and not tomado) and not (rota == 2 and tomado):
+                e = (dh if tomado else rh) if s > 0 else (dl if tomado else rl)
+                e += s * ext * r
+                if cruce:
+                    e = c[i] + frc * (e - c[i])
+                sig[i] = s; st[i] = c[i] - s * sk * r; tg[i] = e
+        if listo:
+            tomado_h = tomado_h or h[i] >= rh
+            tomado_l = tomado_l or l[i] <= rl
+    return sig, st, tg
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -876,6 +946,16 @@ class Indicadores:
             if nombre == "cisd_tg":        # objetivo -k del reel: el tramo barrido-origen proyectado k veces desde el origen
                 return r[2] + k * (r[2] - r[1])
             return r[("cisd", "cisd_st", None, "cisd_lv").index(nombre)]
+        if nombre in ("orv", "orv_st", "orv_tg"):    # TikTok de keywap_: rango de apertura y VWAP (ver _orv)
+            r = _orv(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float), self.get("vwap"),
+                     self.get("atr", n=14), b.tday.astype(np.int64), b.mod.astype(np.int64), int(p.get("orb", 15)),
+                     int(p.get("modo", 2)), float(p.get("tol", 0.0)), int(p.get("esp", 5)), int(p.get("prev", 5)),
+                     int(p.get("conf", 1)), int(p.get("rota", 0)), float(p.get("sk", 0.5)), float(p.get("frc", 0.7)),
+                     float(p.get("ext", 0.0)), float(p.get("dmin", 0.0)))
+            clave = tuple(sorted(p.items()))
+            for q, x in zip(("orv", "orv_st", "orv_tg"), r):
+                self._c[(q, clave)] = x
+            return r[("orv", "orv_st", "orv_tg").index(nombre)]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":

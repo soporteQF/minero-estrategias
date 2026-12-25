@@ -35,7 +35,7 @@ ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "don
           "ext_up": "ext_dn", "ext_dn": "ext_up", "p_max": "p_min", "p_min": "p_max",
           "rev_up": "rev_dn", "rev_dn": "rev_up", "vwb_up": "vwb_dn", "vwb_dn": "vwb_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
-OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv", "cisd"}          # centrados en 0: el espejo de x es -x
+OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv", "cisd", "orv"}          # centrados en 0: el espejo de x es -x
 # probabilidades y porcentajes: el espejo cambia el indicador (máximo <-> mínimo) pero no la comparación
 SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr", "vrel"}
 

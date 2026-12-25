@@ -164,6 +164,23 @@ def _describir_cisd(A):
     return out
 
 
+def _describir_orv(A):
+    """Rango de apertura y retroceso al VWAP (TikTok de keywap_): rebote, cruce o los dos."""
+    orb, modo, prev = int(A.get("orb", 15)), int(A.get("modo", 2)), int(A.get("prev", 5))
+    velas = lambda k: f"{k} vela{'s' if k > 1 else ''}"
+    reb = (f"Tras {velas(prev)} o más cerrando sobre el VWAP desde las 9:30, el precio vuelve a "
+           + (f"{_num(A['tol'])} ATR de él o menos" if A.get("tol") else "tocarlo") + " sin cerrar debajo, y una vela a favor "
+           + ("cierra sobre el máximo de la anterior" if int(A.get("conf", 1)) else "lo confirma") + f" (máximo {velas(int(A.get('esp', 5)))} después)")
+    cru = f"Tras {velas(prev)} o más cerrando bajo el VWAP desde las 9:30, una vela deja todo su cuerpo por encima"
+    out = [f"Espera los primeros {orb} minutos: su máximo y su mínimo son el rango de apertura",
+           {0: reb, 1: cru, 2: reb + "; o " + _min(cru)}[modo]]
+    if int(A.get("rota", 0)):
+        out.append("El precio " + ("ya pasó" if int(A["rota"]) == 1 else "todavía no pasó") + " el máximo del rango de apertura")
+    if A.get("dmin"):
+        out.append(f"El rango de apertura mide al menos {_num(A['dmin'])} ATR")
+    return out
+
+
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
@@ -193,6 +210,8 @@ def describir_cond(c):
         return _describir_emv(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "cisd":
         return _describir_cisd(c["gt"][0])
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "orv":
+        return _describir_orv(c["gt"][0])
     for k in ("gt", "lt"):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
@@ -267,6 +286,14 @@ def _dist(d, que):
             return f"{que} detrás del extremo {'del barrido' if int(d['nivel'].get('modo', 1)) < 4 else 'contrario de la vela que rompe'}{ex}"
         if i == "cisd_tg":
             return f"{que} a {_num(d['nivel'].get('k', 1))} veces el tramo del barrido, proyectado desde su origen"
+        if i == "orv_st":
+            return f"{que} a {_num(d['nivel'].get('sk', 0.5))} veces el rango de apertura"
+        if i == "orv_tg":
+            q = d["nivel"]
+            return (f"{que} en el extremo del rango de apertura, o en el del día si ya se tocó"
+                    + (f", más {_num(q['ext'])} veces el rango" if q.get("ext") else "")
+                    + (f" (al {round(100 * q.get('frc', 0.7))} % del camino en los cruces)" if int(q.get("modo", 2)) and q.get("frc", 0.7) != 1 else "")
+                    + (f"; solo si queda a {_num(d['r_min'])} veces el riesgo o más" if d.get("r_min") else ""))
         if i == "vww_tg":
             return (f"{que} a {_num(d['nivel']['rc'])} veces el riesgo" if d["nivel"].get("rc") and int(d["nivel"].get("setups", 15)) == 1
                     else f"{que} en el nivel que toca según la jugada (VWAP o banda)")

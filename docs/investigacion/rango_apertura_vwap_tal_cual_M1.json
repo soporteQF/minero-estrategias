@@ -1,0 +1,72 @@
+{
+ "nombre": "Rango_apertura_y_VWAP_tal_cual_M1",
+ "simbolo": "NQ",
+ "tf": "M1",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "11:00",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "orv",
+      "orb": 15,
+      "modo": 2,
+      "tol": 0.0,
+      "esp": 5,
+      "prev": 5,
+      "conf": 0,
+      "rota": 0,
+      "sk": 0.5,
+      "frc": 0.7,
+      "ext": 0.0,
+      "dmin": 0.0
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 3,
+ "stop": {
+  "nivel": {
+   "i": "orv_st",
+   "orb": 15,
+   "modo": 2,
+   "tol": 0.0,
+   "esp": 5,
+   "prev": 5,
+   "conf": 0,
+   "rota": 0,
+   "sk": 0.5,
+   "frc": 0.7,
+   "ext": 0.0,
+   "dmin": 0.0
+  }
+ },
+ "objetivo": {
+  "nivel": {
+   "i": "orv_tg",
+   "orb": 15,
+   "modo": 2,
+   "tol": 0.0,
+   "esp": 5,
+   "prev": 5,
+   "conf": 0,
+   "rota": 0,
+   "sk": 0.5,
+   "frc": 0.7,
+   "ext": 0.0,
+   "dmin": 0.0
+  }
+ }
+}
