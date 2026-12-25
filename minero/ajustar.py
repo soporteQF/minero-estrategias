@@ -517,7 +517,7 @@ def paso_ajustar(c, conf, log=print, procesos=None, maximo=None):
         s = json.loads(sp); cola.setdefault(huella({k: v for k, v in s.items() if k != "descripcion"}), s)
     from .config import STORE_DIR
     hechos = {h: cargar(h) for h in cola}
-    pend = [s for h, s in cola.items() if (hechos[h] or {}).get("version") != VERSION and (STORE_DIR / f"{s.get('simbolo', 'NQ')}_M1.parquet").exists()
+    pend = [s for h, s in cola.items() if not s.get("gestion") and (hechos[h] or {}).get("version") != VERSION and (STORE_DIR / f"{s.get('simbolo', 'NQ')}_M1.parquet").exists()
             and not s.get("nombre", "").endswith("_v2")]
     lote = pend[: maximo or a.get("por_corrida", 12)]
     todos = [json.loads(p.read_text(encoding="utf-8")) for p in CARPETA.glob("*.json") if p.name != "aprendido.json"]

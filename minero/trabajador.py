@@ -66,7 +66,9 @@ def paso_papel(c, conf, log, errores=None):
     de los caminos simulados en acumulado o caída)."""
     pc = conf["papel"]
     act = reg.activas(c)
-    n_cand = max(len(act), 5)   # el listón sube con las que corren a la vez (mínimo 5)
+    from .gestion import paralelas
+    otras = paralelas([dict(json.loads(e["spec"]), nombre=e["nombre"]) for e in act])
+    n_cand = max(len(act) - len(otras), 5)   # el listón sube con las que corren a la vez (mínimo 5)
     filas = []
     for e in act:
         # una estrategia con un problema (datos de su mercado, spec rota) no tumba el papel de las demás

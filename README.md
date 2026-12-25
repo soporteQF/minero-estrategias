@@ -115,6 +115,20 @@ Trabajador nocturno, eligiendo el modo.
 6. Opcional, para programarlo: Programador de tareas de Windows -> Crear tarea básica -> Diaria -> Iniciar un
    programa -> `correr_trabajador.bat`.
 
+## Ajuste a fondo: cualquier estrategia, todas las variables
+
+`minero/ajustar.py` prueba en cualquier estrategia unas 1.400 variantes: parciales, proteger, acercar el objetivo, objetivo
+menor que el stop, sumar en contra o a favor (siempre con stop y pérdida total fija), pausas, filtros, horarios, temporalidad
+y sus números propios. Las variables se declaran en `minero/variables.py`; agregar una es una sola declaración.
+
+- Busca con 2017-2021, exige que las vecinas también funcionen y que la mejora supere un listón que sube con cada prueba.
+  2024 en adelante se mira al final y no cambia la elección.
+- Va por turnos (`minero.json` -> `ajustar`, 12 por corrida), primero las de papel. No cambia lo que ya corre: una versión que
+  pasa el listón y el examen entra a la biblioteca como estrategia nueva (`_v2`).
+- En tu PC: `python -m minero.ajustar strategies/mi_estrategia.json` (solo informa).
+- Una estrategia con la misma lógica que otra activa y distinta `gestion` es una versión paralela: corre en papel al lado,
+  pero no suma en la cartera ni sube el listón de las demás.
+
 ## Modo afinar: una estrategia, miles de variantes, una versión final
 
 `minero/afinar.py` toma una estrategia que ya funciona y prueba miles de variantes a su alrededor

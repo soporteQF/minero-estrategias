@@ -98,7 +98,7 @@
     "nota": "Modo afinar: cada noche prueba 'por_noche' variantes más alrededor de la primera estrategia de la cola que no haya terminado. Termina al llegar a 'total' ensayos o cuando la versión final no cambia en 'estable_corridas' tandas seguidas; entonces pasa a la siguiente. En tu PC: python -m minero.afinar --ensayos 20000"
   },
   "ajustar": {
-    "activo": false,
+    "activo": true,
     "por_corrida": 12,
     "nota": "Ajuste a fondo de cualquier estrategia (minero/ajustar.py): gestión, filtros, horario, temporalidad y números propios, unas 1.500 variantes cada una. Va por turnos, primero las de papel. Solo informa y aprende: una versión que supere el listón y el examen entra a la biblioteca como estrategia nueva, nunca reemplaza a la que corre."
   },

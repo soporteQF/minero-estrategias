@@ -441,7 +441,9 @@ def candidatas_papel(c, conf, log=print):
     pc = conf.get("papel", {})
     tope = int(pc.get("max_candidatas", 25))
     umbral = conf.get("diversidad", {}).get("correlacion_max", 0.6)
+    from .gestion import paralelas
     act = reg.activas(c)
+    tope += len(paralelas([dict(json.loads(e["spec"]), nombre=e["nombre"]) for e in act]))   # no ocupan lugar
     if len(act) >= tope:
         return []
     perfil = profiles.cargar(conf["perfil"])

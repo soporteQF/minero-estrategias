@@ -443,9 +443,18 @@ def _pine(nombre):
         return None
 
 
-def _ajuste(spec):
-    """El último ajuste a fondo de esta estrategia: antes y después, y por qué se quedó o cambió. None = pendiente."""
+def _ajuste(spec, original=None):
+    """El último ajuste a fondo de esta estrategia: antes y después, y por qué se quedó o cambió. None = pendiente.
+    original: la spec de la que esta es una versión con otra gestión; entonces se comparan las dos."""
     from . import ajustar
+    if original:
+        from . import gestion
+        a = _ajuste(original) or {}
+        perfil = profiles.cargar("dinero_real"); dias = ajustar.sesgo_dias(spec.get("simbolo", "NQ"))
+        ver = lambda s: ajustar.ficha(s, perfil, dias)
+        return dict(veredicto="paralela", original=ver(original), decision=None, tranquila=None, sensibilidad=a.get("sensibilidad"),
+                    evaluacion=ajustar.evaluacion(original), calculado=time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
+                    elegida=dict(cambios=gestion.describir(spec), ficha=ver(spec), lote=gestion.lote(spec), examen=None, reglas=describir(spec)))
     from .generator import huella
     r = ajustar.cargar(huella({k: v for k, v in spec.items() if k != "descripcion"}))
     if not r or r.get("estado") != "listo":
@@ -496,6 +505,9 @@ def exportar(c=None, log=print):
     titulos = _titulos(c)
     out["titulos"] = titulos
     diarios = {}
+    from .gestion import paralelas
+    specs = {e["nombre"]: dict(json.loads(e["spec"]), nombre=e["nombre"]) for e in todas}
+    otras = paralelas([specs[e["nombre"]] for e in todas if e["estado"] != "retirada"])
     for e in todas:
         spec = json.loads(e["spec"])
         perfil = profiles.cargar(e["perfil"])
@@ -559,7 +571,7 @@ def exportar(c=None, log=print):
             descripcion=spec.get("descripcion", ""), reglas=describir(spec), spec=spec,
             simbolo=sym, clase=SPECS[sym].get("clase", "indices"), tf=spec.get("tf"), lados=spec.get("lados"),
             estadisticos=bloques_estadisticos(spec),
-            equity=eq, rachas=_rachas(tr, ses), ajuste=_ajuste(spec), validacion_limpia=_validacion_limpia(e["nombre"]),
+            equity=eq, rachas=_rachas(tr, ses), ajuste=_ajuste(spec, specs.get(otras.get(e["nombre"]))), version_de=otras.get(e["nombre"]), validacion_limpia=_validacion_limpia(e["nombre"]),
             stats=_estadisticas(d.values),
             papel=pdias, papel_stats=_estadisticas([p["pnl"] for p in pdias]),
             banda=banda, validacion=val, prop=_prop(e["nombre"], log), pine=_pine(e["nombre"]),
@@ -577,7 +589,8 @@ def exportar(c=None, log=print):
         ))
 
     # cartera: estrategias no retiradas
-    act = [s for s in out["estrategias"] if s["estado"] != "retirada"]
+    # una versión paralela (misma estrategia, otra gestión) es la misma apuesta: se ve aparte y no suma
+    act = [s for s in out["estrategias"] if s["estado"] != "retirada" and not s["version_de"]]
     if act:
         tot = sum(diarios[s["nombre"]] for s in act)
         out["cartera"] = dict(nombres=[s["nombre"] for s in act], equity=np.round(np.cumsum(tot.values)).astype(int).tolist(),

@@ -16,6 +16,8 @@ pueden hacer con 1 micro; lote() dice cuántos micros reales hacen falta y a cu�
 Sumar en contra NUNCA va sin stop: el stop es común y no se mueve, y el tamaño baja para que la pérdida total,
 con todo lleno, sea la misma que la de una entrada única.
 """
+import json
+
 import numpy as np
 
 MODOS = {"contra": 1, "favor": 2, "favor_cierre": 3}
@@ -144,3 +146,14 @@ def describir(s):
         L.append(f"Necesita al menos {lt['micros']} {'micro' if lt['micros'] == 1 else 'micros'} al entrar"
                  + (f" y hasta {lt['micros_max']} abiertos" if lt["micros_max"] > lt["micros"] else ""))
     return L
+
+
+def _pelada(s):
+    return json.dumps({k: v for k, v in s.items() if k not in ("nombre", "descripcion", "gestion")}, sort_keys=True)
+
+
+def paralelas(specs):
+    """{nombre de la versión: nombre de la original} para las que son otra ya activa con distinta gestión. Corren en papel
+    al lado para compararlas, pero son la misma apuesta: no suman en la cartera ni suben el listón de las demás."""
+    orig = {_pelada(s): s.get("nombre") for s in specs if not de(s)}
+    return {s["nombre"]: orig[_pelada(s)] for s in specs if de(s) and _pelada(s) in orig}

@@ -96,6 +96,7 @@ const FILAS = [
 const dato = (f, k) => (!f ? null : k === "racha" ? f.racha?.mala : k === "usd_racha" ? f.racha?.usd_mala : f[k]);
 
 const VEREDICTOS = {
+  paralela: { t: "Versión para evaluaciones", c: "neutra", x: "Corre en papel al lado de la original, que sigue igual, para compararlas con datos nuevos. No suma en la cartera del Resumen." },
   original: { t: "Se queda la original", c: "neutra", x: "Ninguna variante la superó con las mismas reglas." },
   suerte: { t: "Se queda la original", c: "alerta", x: "Hay una versión con mejores números, pero la mejora no supera lo que saldría por suerte con tantas pruebas." },
   no_aprueba: { t: "Se queda la original", c: "alerta", x: "La mejora supera el listón, pero la versión nueva no aprueba el examen completo." },

@@ -128,3 +128,12 @@ def test_rachas():
     assert r["tipica"] < r["mala"] and r["usd_mala"] == -100 * r["mala"] or abs(r["usd_mala"] + 100 * r["mala"]) <= 100
     assert abs(racha_mala_rapida(g, 200) - r["mala"]) <= 2
     assert rachas([1.0] * 5, 200) is None
+
+
+def test_version_paralela_no_cuenta_como_otra():
+    from minero.gestion import paralelas
+    a = {"nombre": "a", "tf": "M5", "stop": {"pts": 10}}
+    b = dict(a, nombre="b", descripcion="x", gestion={"parcial": [{"r": 1.5, "frac": 0.5}]})
+    otra = dict(b, nombre="c", stop={"pts": 20})
+    assert paralelas([a, b, otra]) == {"b": "a"}
+    assert paralelas([b]) == {} and paralelas([a]) == {}
