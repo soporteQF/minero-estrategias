@@ -586,8 +586,9 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .racha-cifras .etq, .nivel-cab span { font-size: 12px; color: var(--muted); }
 .racha-n { font-size: 38px; font-weight: 560; letter-spacing: -0.04em; line-height: 1.15; margin-top: 4px; }
 .racha-n small { font-family: var(--sans); font-size: 12.5px; font-weight: 450; color: var(--muted); letter-spacing: 0; margin-left: 7px; }
-.racha-fila { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 16px; }
-.racha-fila i { width: 17px; height: 17px; border-radius: 6px; }
+.racha { display: flex; flex-direction: column; justify-content: space-evenly; min-height: 250px; }
+.racha-fila { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
+.racha-fila i { width: 24px; height: 24px; border-radius: 8px; }
 .racha-fila i.normal { background: linear-gradient(160deg, #ff7c8d, #e2465d); box-shadow: 0 0 14px -3px rgba(255, 93, 115, 0.6); }
 .racha-fila i.malo { border: 1.5px dashed rgba(255, 93, 115, 0.55); background: rgba(255, 93, 115, 0.07); }
 .racha-txt { margin: 0; color: var(--muted); font-size: 13px; }
@@ -634,7 +635,7 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .ad-lote { margin: 0; font-size: 12.5px; color: var(--muted); }
 .liston-cab { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
 
-.curvas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.curvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .curva { padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.018); min-width: 0; }
 .curva-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .curva-cab b { font-weight: 550; font-size: 13px; }
@@ -648,6 +649,8 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 
 @media (max-width: 900px) { .ad { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 700px) {
+  .racha { min-height: 0; }
+  .racha-fila i { width: 17px; height: 17px; border-radius: 6px; }
   .racha-n { font-size: 32px; }
   .racha-n small { display: block; margin: 0 0 2px; }
   .curvas { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -657,6 +660,8 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 }
 @media (max-width: 440px) { .curvas { grid-template-columns: 1fr; } }
 
-.ev { display: grid; gap: 14px; margin-top: 4px; }
+.ev { display: grid; gap: 14px; margin-top: 18px; }
 .ev-bt { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 8px; }
 .ev-bt b { font-weight: 560; white-space: nowrap; }
+
+.curva-cab { min-height: 40px; }
