@@ -21,7 +21,7 @@
    "px_ent": 26835.25,
    "px_sal": 26519.75,
    "razon": "cierre de sesión",
-   "pnl": 660.46,
+   "pnl": 663.39,
    "velas_5m": true
   },
   {
@@ -33,7 +33,7 @@
    "px_ent": 26049.25,
    "px_sal": 25248.25,
    "razon": "cierre de sesión",
-   "pnl": 1729.82,
+   "pnl": 1737.47,
    "velas_5m": true
   },
   {
@@ -43,9 +43,9 @@
    "fecha_salida": "2026-11-25",
    "dir": "venta",
    "px_ent": 25138.75,
-   "px_sal": 25205.98,
+   "px_sal": 25205.68,
    "razon": "stop",
-   "pnl": -152.07,
+   "pnl": -152.08,
    "velas_5m": true
   },
   {
@@ -57,7 +57,7 @@
    "px_ent": 26871.0,
    "px_sal": 26817.25,
    "razon": "salida por regla",
-   "pnl": -114.12,
+   "pnl": -114.62,
    "velas_5m": true
   },
   {
@@ -69,7 +69,7 @@
    "px_ent": 26289.5,
    "px_sal": 25996.0,
    "razon": "cierre de sesión",
-   "pnl": 627.09,
+   "pnl": 629.87,
    "velas_5m": true
   },
   {
@@ -81,7 +81,7 @@
    "px_ent": 26315.0,
    "px_sal": 26378.25,
    "razon": "salida por regla",
-   "pnl": 133.83,
+   "pnl": 134.43,
    "velas_5m": false
   },
   {
@@ -91,7 +91,7 @@
    "fecha_salida": "2026-12-14",
    "dir": "compra",
    "px_ent": 26587.0,
-   "px_sal": 26515.92,
+   "px_sal": 26516.23,
    "razon": "stop",
    "pnl": -152.03,
    "velas_5m": false
@@ -105,7 +105,7 @@
    "px_ent": 27286.75,
    "px_sal": 27697.25,
    "razon": "cierre de sesión",
-   "pnl": 845.53,
+   "pnl": 849.28,
    "velas_5m": false
   },
   {
@@ -115,7 +115,7 @@
    "fecha_salida": "2026-12-18",
    "dir": "compra",
    "px_ent": 28028.75,
-   "px_sal": 27953.83,
+   "px_sal": 27954.16,
    "razon": "stop",
    "pnl": -152.0,
    "velas_5m": false
@@ -127,9 +127,9 @@
    "fecha_salida": "2026-12-22",
    "dir": "venta",
    "px_ent": 27583.75,
-   "px_sal": 27657.48,
+   "px_sal": 27657.16,
    "razon": "stop",
-   "pnl": -152.0,
+   "pnl": -152.01,
    "velas_5m": false
   }
  ],
@@ -137,11 +137,11 @@
   "desde": "2024-01-01",
   "control_iguales": 10,
   "control_total": 10,
-  "ops_minero": 606,
+  "ops_minero": 607,
   "ops_tradingview": 606,
   "entradas_iguales": 606,
-  "pct_entradas": 100.0,
+  "pct_entradas": 99.8,
   "pct_salidas": 99.3
  },
- "control_al": "2026-12-24"
+ "control_al": "2026-12-25"
 }

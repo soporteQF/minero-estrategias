@@ -1,0 +1,111 @@
+{
+ "estrategia": "gen_5cf29deb04_valor",
+ "fecha": "2026-12-25",
+ "firma": "83259d920dbd",
+ "cuentas": [
+  {
+   "objetivo": "valor",
+   "regla": "myfundedperps_elite_50k",
+   "firma": "MyFundedPerps",
+   "programa": "1-Step Elite 3% DLL 50K (perpetuos cripto)",
+   "mercado": "perpetuos",
+   "gestion_eval": {
+    "micros": 6,
+    "stop_dia": 0,
+    "meta_dia": 0
+   },
+   "gestion_fondeada": null,
+   "entreno": {
+    "pasa_pct": 29.533333333333335,
+    "quema_eval_pct": 57.733333333333334,
+    "sin_terminar_pct": 12.733333333333333,
+    "ses_pasar_med": 50.0,
+    "ses_intento_med": 54.900666666666666,
+    "costo_medio": 435.0,
+    "valor_esperado": -435.0,
+    "precio_equilibrio": 0.0
+   },
+   "ciego": {
+    "pasa_pct": 20.866666666666667,
+    "quema_eval_pct": 65.13333333333333,
+    "sin_terminar_pct": 14.000000000000002,
+    "ses_pasar_med": 52.0,
+    "ses_intento_med": 56.82,
+    "costo_medio": 435.0,
+    "valor_esperado": -435.0,
+    "precio_equilibrio": 0.0
+   },
+   "no_verificado": [
+    "fondeada: Drawdown y reparto exactos de la fondeada no estaban en lo leído ('hasta 90%').",
+    "perdida_diaria.tipo: No dice si tocarla rompe la cuenta; se asume que sí (lo más estricto)."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 0.0,
+    "quema_eval_pct": 0.0,
+    "sin_terminar_pct": 100.0,
+    "ses_pasar_med": NaN,
+    "ses_intento_med": 120.0,
+    "costo_medio": 435.0,
+    "valor_esperado": -435.0,
+    "precio_equilibrio": 0.0
+   }
+  },
+  {
+   "objetivo": "valor",
+   "regla": "tradeify_perps_50k",
+   "firma": "Tradeify",
+   "programa": "Tradeify Perps 50K (perpetuos cripto)",
+   "mercado": "perpetuos",
+   "gestion_eval": {
+    "micros": 8,
+    "stop_dia": 0,
+    "meta_dia": 0
+   },
+   "gestion_fondeada": null,
+   "entreno": {
+    "pasa_pct": 38.6,
+    "quema_eval_pct": 51.2,
+    "sin_terminar_pct": 10.2,
+    "ses_pasar_med": 45.0,
+    "ses_intento_med": 49.74666666666667,
+    "costo_medio": 387.0,
+    "valor_esperado": -387.0,
+    "precio_equilibrio": 0.0
+   },
+   "ciego": {
+    "pasa_pct": 26.8,
+    "quema_eval_pct": 65.53333333333333,
+    "sin_terminar_pct": 7.666666666666666,
+    "ses_pasar_med": 40.0,
+    "ses_intento_med": 45.50333333333333,
+    "costo_medio": 387.0,
+    "valor_esperado": -387.0,
+    "precio_equilibrio": 0.0
+   },
+   "no_verificado": [
+    "fondeada: Las reglas de la cuenta fondeada no estaban en lo leído; no se simula la fase fondeada.",
+    "perdida_diaria.tipo: Dice 'soft breach'; se interpreta como pausa del día."
+   ],
+   "sin_adaptar_entreno": {
+    "pasa_pct": 0.0,
+    "quema_eval_pct": 0.0,
+    "sin_terminar_pct": 100.0,
+    "ses_pasar_med": NaN,
+    "ses_intento_med": 120.0,
+    "costo_medio": 387.0,
+    "valor_esperado": -387.0,
+    "precio_equilibrio": 0.0
+   }
+  }
+ ],
+ "dinero_real": {
+  "capital": 10000,
+  "anual_por_micro": 1326.3726268752014,
+  "dd95_por_micro": 1525.0121196382838,
+  "micros_sugeridos": 1,
+  "capital_para_1_micro": 7625.060598191419,
+  "anual_sugerido": 1326.3726268752014,
+  "dd95_sugerido": 1525.0121196382838
+ },
+ "calculado": "2026-12-25T07:23:51"
+}

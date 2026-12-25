@@ -1,105 +1,106 @@
 {
- "calculado": "2026-12-24 07:52:23",
+ "calculado": "2026-12-25 07:25:02",
  "confirmadas": 1,
- "candidatas": 16,
+ "candidatas": 20,
  "nota": "con las que están en papel, mientras se confirman",
  "carteras": [
   {
    "uso": "real",
    "estrategias": [
     "Maximo_nocturno_DIX_M30",
-    "gen_b834892497",
-    "zona_de_ruido_A",
-    "gen_4dfa6856be"
+    "VWAP_Wave_retesteo_M15",
+    "Barrido_H1_cierre_dentro_M30",
+    "gen_5cf29deb04"
    ],
    "entreno": {
-    "sharpe": 2.37,
-    "anual": 15127.0,
-    "dd": -4255.0
+    "sharpe": 2.99,
+    "anual": 15531.0,
+    "dd": -1915.0
    },
    "ciego": {
-    "sharpe": 1.54,
-    "anual": 10593.0,
-    "dd": -3106.0
+    "sharpe": 1.51,
+    "anual": 6273.0,
+    "dd": -3328.0
    },
-   "capital_para_1_micro": 21596,
+   "capital_para_1_micro": 14294,
    "sola": [
     {
      "nombre": "Maximo_nocturno_DIX_M30",
      "entreno": {
       "sharpe": 2.03,
-      "anual": 4693.0,
-      "dd": -784.0
+      "anual": 4714.0,
+      "dd": -788.0
      },
      "ciego": {
       "sharpe": 1.16,
-      "anual": 2508.0,
-      "dd": -1247.0
+      "anual": 2519.0,
+      "dd": -1252.0
      }
     },
     {
-     "nombre": "gen_b834892497",
+     "nombre": "VWAP_Wave_retesteo_M15",
      "entreno": {
-      "sharpe": 1.58,
-      "anual": 2270.0,
-      "dd": -1259.0
+      "sharpe": 1.97,
+      "anual": 5572.0,
+      "dd": -1629.0
      },
      "ciego": {
-      "sharpe": 0.81,
-      "anual": 1007.0,
-      "dd": -981.0
+      "sharpe": 0.79,
+      "anual": 1895.0,
+      "dd": -2488.0
      }
     },
     {
-     "nombre": "zona_de_ruido_A",
+     "nombre": "Barrido_H1_cierre_dentro_M30",
      "entreno": {
-      "sharpe": 1.61,
-      "anual": 6407.0,
-      "dd": -3933.0
+      "sharpe": 1.57,
+      "anual": 3458.0,
+      "dd": -1775.0
      },
      "ciego": {
-      "sharpe": 1.35,
-      "anual": 6448.0,
-      "dd": -2747.0
+      "sharpe": 0.66,
+      "anual": 1214.0,
+      "dd": -2397.0
      }
     },
     {
-     "nombre": "gen_4dfa6856be",
+     "nombre": "gen_5cf29deb04",
      "entreno": {
-      "sharpe": 1.19,
-      "anual": 1758.0,
-      "dd": -1631.0
+      "sharpe": 1.15,
+      "anual": 1787.0,
+      "dd": -1332.0
      },
      "ciego": {
-      "sharpe": 0.56,
-      "anual": 630.0,
-      "dd": -1042.0
+      "sharpe": 0.46,
+      "anual": 644.0,
+      "dd": -1374.0
      }
     }
    ],
-   "correlacion_max": 0.37,
+   "correlacion_max": 0.26,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 47,
-    "sesiones": 52,
+    "ops": 0,
+    "sesiones": 0,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 55.7,
-    "ops_por_sesion": 1.49,
-    "sesiones_para_etapa3": 30,
-    "z": 0.93,
-    "p_consistencia": 0.823,
-    "p_positiva": 0.9927,
+    "mu_esperado": 47.1,
+    "ops_por_sesion": 1.0,
+    "sesiones_para_etapa3": 39,
+    "z": 0.0,
+    "p_consistencia": 0.5,
+    "p_positiva": 0.897,
     "alfa": 0.01667,
-    "mu_papel": 112.3,
-    "rinde_pct": 202.0,
-    "p_papel": 0.9886,
+    "mu_papel": null,
+    "rinde_pct": null,
+    "p_papel": 0.5,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
-     "gen_b834892497",
-     "gen_4dfa6856be"
+     "VWAP_Wave_retesteo_M15",
+     "Barrido_H1_cierre_dentro_M30",
+     "gen_5cf29deb04"
     ]
    }
   },
@@ -107,7 +108,7 @@
    "uso": "evaluacion",
    "estrategias": [
     "Maximo_nocturno_DIX_M30",
-    "VWAP_Dual_M15",
+    "VWAP_Dual_M5",
     "zona_de_ruido_A"
    ],
    "regla": "ftmo_2step_50k",
@@ -119,13 +120,13 @@
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 53.3,
+     "pasa_pct": 55.0,
      "ses": 21.0
     },
-    "pasa_pct": 40.7,
-    "ses": 25.0,
-    "quema_pct": 59.3,
-    "puntaje": 32.5
+    "pasa_pct": 46.2,
+    "ses": 26.0,
+    "quema_pct": 53.8,
+    "puntaje": 35.5
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",
@@ -136,16 +137,16 @@
       "meta_dia": 0
      },
      "entreno": {
-      "pasa_pct": 69.3,
+      "pasa_pct": 69.0,
       "ses": 77.0
      },
-     "pasa_pct": 44.5,
+     "pasa_pct": 44.7,
      "ses": 100.0,
-     "quema_pct": 17.7,
+     "quema_pct": 17.5,
      "puntaje": 8.9
     }
    },
-   "correlacion_max": 0.47,
+   "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
     "ops": 47,
@@ -154,19 +155,19 @@
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 58.6,
-    "ops_por_sesion": 2.08,
+    "mu_esperado": 70.2,
+    "ops_por_sesion": 1.9,
     "sesiones_para_etapa3": 21,
-    "z": 0.86,
-    "p_consistencia": 0.8052,
-    "p_positiva": 0.9866,
+    "z": 0.83,
+    "p_consistencia": 0.7972,
+    "p_positiva": 0.9915,
     "alfa": 0.01667,
-    "mu_papel": 115.4,
-    "rinde_pct": 197.0,
-    "p_papel": 0.9798,
+    "mu_papel": 127.0,
+    "rinde_pct": 181.0,
+    "p_papel": 0.9838,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
-     "VWAP_Dual_M15"
+     "VWAP_Dual_M5"
     ]
    }
   },
@@ -174,8 +175,8 @@
    "uso": "fondeada",
    "estrategias": [
     "Maximo_nocturno_DIX_M30",
-    "gen_b834892497",
-    "gen_ff8e8f18c4"
+    "Barrido_H1_cierre_dentro_M30",
+    "gen_b834892497"
    ],
    "regla": "ftmo_2step_50k",
    "firma": "FTMO Challenge 2-Step 50K (CFD)",
@@ -185,12 +186,12 @@
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 23526.0,
-    "cobrado": 11511.0,
-    "cobra_pct": 91.7,
-    "retiros": 7.51,
-    "quema_pct": 66.3,
-    "puntaje": 11511.0
+    "entreno_cobrado": 25278.0,
+    "cobrado": 8286.0,
+    "cobra_pct": 89.3,
+    "retiros": 6.0,
+    "quema_pct": 84.2,
+    "puntaje": 8286.0
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",
@@ -200,12 +201,12 @@
       "stop_dia": 1750,
       "meta_dia": 0
      },
-     "entreno_cobrado": 15101.0,
-     "cobrado": 8644.0,
+     "entreno_cobrado": 14111.0,
+     "cobrado": 8684.0,
      "cobra_pct": 94.0,
      "retiros": 7.18,
-     "quema_pct": 31.3,
-     "puntaje": 8644.0
+     "quema_pct": 31.5,
+     "puntaje": 8684.0
     }
    },
    "correlacion_max": 0.37,
@@ -217,20 +218,20 @@
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 31.4,
-    "ops_por_sesion": 0.73,
-    "sesiones_para_etapa3": 42,
-    "z": -0.11,
-    "p_consistencia": 0.4573,
-    "p_positiva": 0.8931,
+    "mu_esperado": 34.5,
+    "ops_por_sesion": 0.64,
+    "sesiones_para_etapa3": 47,
+    "z": -0.07,
+    "p_consistencia": 0.4734,
+    "p_positiva": 0.8822,
     "alfa": 0.01667,
-    "mu_papel": 19.2,
-    "rinde_pct": 61.0,
-    "p_papel": 0.5391,
+    "mu_papel": 28.4,
+    "rinde_pct": 82.0,
+    "p_papel": 0.5498,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
-     "gen_b834892497",
-     "gen_ff8e8f18c4"
+     "Barrido_H1_cierre_dentro_M30",
+     "gen_b834892497"
     ]
    }
   }
