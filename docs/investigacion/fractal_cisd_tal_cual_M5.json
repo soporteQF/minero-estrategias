@@ -1,0 +1,68 @@
+{
+ "nombre": "Fractal_CISD_tal_cual_M5",
+ "simbolo": "NQ",
+ "tf": "M5",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "18:00",
+  "ultima_entrada": "15:30",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "cisd",
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 0.0,
+      "dmax": 0.0,
+      "uno": 0,
+      "mecha": 0.0,
+      "giro": 1
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 20,
+ "stop": {
+  "nivel": {
+   "i": "cisd_st",
+   "hm": 60,
+   "modo": 1,
+   "vida": 1,
+   "ret": 0.0,
+   "dmin": 0.0,
+   "dmax": 0.0,
+   "uno": 0,
+   "mecha": 0.0,
+   "giro": 1
+  },
+  "atr": 0.0
+ },
+ "objetivo": {
+  "nivel": {
+   "i": "cisd_tg",
+   "k": 2.0,
+   "hm": 60,
+   "modo": 1,
+   "vida": 1,
+   "ret": 0.0,
+   "dmin": 0.0,
+   "dmax": 0.0,
+   "uno": 0,
+   "mecha": 0.0,
+   "giro": 1
+  }
+ }
+}

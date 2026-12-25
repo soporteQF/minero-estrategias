@@ -1,0 +1,93 @@
+{
+ "nombre": "Barrido_H1_cierre_dentro_M30",
+ "simbolo": "NQ",
+ "tf": "M30",
+ "lados": "ambos",
+ "sesion": {
+  "inicio": "10:00",
+  "ultima_entrada": "12:00",
+  "cierre": "15:58"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "cisd",
+      "hm": 60,
+      "modo": 1,
+      "vida": 1,
+      "ret": 0.0,
+      "dmin": 1.0,
+      "dmax": 4.0,
+      "uno": 0,
+      "mecha": 0.2,
+      "giro": 0
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "ema",
+      "n": 200
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 1,
+ "stop": {
+  "nivel": {
+   "i": "cisd_st",
+   "hm": 60,
+   "modo": 1,
+   "vida": 1,
+   "ret": 0.0,
+   "dmin": 1.0,
+   "dmax": 4.0,
+   "uno": 0,
+   "mecha": 0.2,
+   "giro": 0
+  },
+  "atr": 0.0
+ },
+ "objetivo": {
+  "nivel": {
+   "i": "cisd_tg",
+   "k": 1.0,
+   "hm": 60,
+   "modo": 1,
+   "vida": 1,
+   "ret": 0.0,
+   "dmin": 1.0,
+   "dmax": 4.0,
+   "uno": 0,
+   "mecha": 0.2,
+   "giro": 0
+  }
+ },
+ "salida_larga": {
+  "lt": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "vwap"
+   }
+  ]
+ },
+ "trailing": {
+  "act_atr": 2.0,
+  "dist_atr": 2.0
+ }
+}

@@ -135,6 +135,35 @@ def _describir_emv(A):
     return out
 
 
+def _describir_cisd(A):
+    """Fractal de velas mayores + CISD: barrido, cierre de vuelta (o fuera) y cómo entra (modos 0 a 5)."""
+    hm, modo = int(A.get("hm", 60)), int(A.get("modo", 1))
+    h = {30: "media hora", 60: "1 hora", 90: "hora y media", 120: "2 horas", 240: "4 horas"}.get(hm, f"{hm} minutos")
+    vida = int(A.get("vida", 1)); plazo = f"en la{'s ' + str(vida) + ' velas' if vida > 1 else ' vela'} de {h} siguiente{'s' if vida > 1 else ''}"
+    linea = "la línea CISD (la apertura de la racha bajista que hizo el barrido)"
+    if modo == 4:
+        return [f"La vela de {h} rompe el máximo de la anterior y cierra por encima"]
+    if modo == 5:
+        return [f"La vela de {h} barre el máximo de la anterior y cierra de vuelta dentro",
+                f"El giro falla: una vela cierra por encima del barrido {plazo}"]
+    out = [f"La vela de {h} barre el mínimo de la anterior" + (" (sin barrer también el máximo)" if A.get("uno") else "")]
+    if modo == 0:
+        return out + [f"Una vela cierra por encima de {linea}"]
+    m = float(A.get("mecha", 0) or 0)
+    out.append("Cierra de vuelta dentro de su rango" + (f", con una mecha de al menos {round(m * 100)} % de la vela" if m else ""))
+    if modo == 3 and A.get("giro", 1):
+        out.append(f"Una vela cierra por encima de {linea}, antes de ese cierre o {plazo}")
+    elif A.get("giro", 1):
+        out.append(f"Antes de ese cierre, una vela ya cerró por encima de {linea}")
+    if modo == 2:
+        out.append(f"Orden límite {'en' if not A.get('ret') else 'por debajo de'} esa línea, {plazo}")
+    if A.get("dmin") or A.get("dmax"):
+        t = f"al menos {_num(A['dmin'])}" if A.get("dmin") else ""
+        t += (" y " if t else "") + (f"como mucho {_num(A['dmax'])}" if A.get("dmax") else "")
+        out.append(f"El tramo del barrido mide {t} ATR")
+    return out
+
+
 def describir_cond(c):
     if not isinstance(c, dict):
         return [str(c)]
@@ -162,6 +191,8 @@ def describir_cond(c):
         return _describir_vww(c["gt"][0])
     if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "emv":
         return _describir_emv(c["gt"][0])
+    if "gt" in c and isinstance(c["gt"][0], dict) and c["gt"][0].get("i") == "cisd":
+        return _describir_cisd(c["gt"][0])
     for k in ("gt", "lt"):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
@@ -232,6 +263,10 @@ def _dist(d, que):
             return f"{que} detrás del extremo del retesteo{ex}"
         if i == "emv_st":
             return f"{que} detrás del extremo {'del retesteo' if int(d['nivel'].get('modo', 1)) == 2 else 'de las últimas velas'}{ex}"
+        if i == "cisd_st":
+            return f"{que} detrás del extremo {'del barrido' if int(d['nivel'].get('modo', 1)) < 4 else 'contrario de la vela que rompe'}{ex}"
+        if i == "cisd_tg":
+            return f"{que} a {_num(d['nivel'].get('k', 1))} veces el tramo del barrido, proyectado desde su origen"
         if i == "vww_tg":
             return (f"{que} a {_num(d['nivel']['rc'])} veces el riesgo" if d["nivel"].get("rc") and int(d["nivel"].get("setups", 15)) == 1
                     else f"{que} en el nivel que toca según la jugada (VWAP o banda)")

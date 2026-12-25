@@ -21,7 +21,7 @@ from .metrics import stats, por_anio, diario, sharpe_deflactado, sesiones_anio
 from . import profiles
 
 PERIODOS = {"IS": (20170101, 20211231), "OOS": (20220101, 20231231), "CIEGO": (20240101, 20991231)}
-CLAVES_NUM = {"prev", "acc", "bal", "dmin", "vmin", "rc", "r_min", "thr", "n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
+CLAVES_NUM = {"mecha", "dmax", "prev", "acc", "bal", "dmin", "vmin", "rc", "r_min", "thr", "n", "k", "look", "min", "atr", "pts", "pct", "r", "act_atr", "dist_atr", "v", "validez", "max_barras"}
 
 
 @lru_cache(maxsize=16)

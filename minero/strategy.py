@@ -35,7 +35,7 @@ ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "don
           "ext_up": "ext_dn", "ext_dn": "ext_up", "p_max": "p_min", "p_min": "p_max",
           "rev_up": "rev_dn", "rev_dn": "rev_up", "vwb_up": "vwb_dn", "vwb_dn": "vwb_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
-OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv"}          # centrados en 0: el espejo de x es -x
+OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv", "cisd"}          # centrados en 0: el espejo de x es -x
 # probabilidades y porcentajes: el espejo cambia el indicador (máximo <-> mínimo) pero no la comparación
 SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr", "vrel"}
 
@@ -224,11 +224,17 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
         larga[:] = False
     sig_tf = larga.astype(np.int8) - corta.astype(np.int8)
     sig_tf[larga & corta] = 0
-    sd_tf = _dist_nivel(ev, s["stop"], b.c, sig_tf, True) if "nivel" in (s.get("stop") or {}) \
+    # con una orden límite el riesgo se mide desde el precio de la orden, no desde el cierre
+    ref = b.c
+    orden = s.get("orden", {"tipo": "mercado"})
+    if orden["tipo"] == "limite":
+        m = orden.get("atr", 0.0) * ev.atr
+        ref = np.where(sig_tf > 0, ev.expr(orden["nivel"]) - m, np.where(sig_tf < 0, ev.expr(espejo(orden["nivel"])) + m, b.c))
+    sd_tf = _dist_nivel(ev, s["stop"], ref, sig_tf, True) if "nivel" in (s.get("stop") or {}) \
         else ev.dist(s.get("stop"), b.c)
     if "nivel" in (s.get("objetivo") or {}):
         # objetivo en un nivel: si ya quedó atrás, o queda a menos de r_min veces el riesgo, no hay operación
-        td_tf = _dist_nivel(ev, s["objetivo"], b.c, sig_tf, False)
+        td_tf = _dist_nivel(ev, s["objetivo"], ref, sig_tf, False)
         with np.errstate(invalid="ignore"):
             sig_tf[(sig_tf != 0) & ~((td_tf > 0) & (td_tf >= s["objetivo"].get("r_min", 0.0) * sd_tf))] = 0
     else:
@@ -236,7 +242,6 @@ def preparar(s, simbolo=None, perfil=None, m1df=None):
     tr = s.get("trailing")
     ta_tf = tr["act_atr"] * ev.atr if tr else np.full(len(b), np.nan)
     tdist_tf = tr["dist_atr"] * ev.atr if tr else np.full(len(b), np.nan)
-    orden = s.get("orden", {"tipo": "mercado"})
     etype = {"mercado": 0, "stop": 1, "limite": 2}[orden["tipo"]]
     if etype:
         lv_l = ev.expr(orden["nivel"]) + orden.get("atr", 0.0) * ev.atr

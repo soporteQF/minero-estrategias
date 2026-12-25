@@ -613,6 +613,114 @@ def _emv(o, h, l, c, vw, em, a, tday, mod, modo, prev, esp, maxr, tol, vivo, ini
     return sig, st
 
 
+@nb.njit(cache=True)
+def _cisd(o, h, l, c, a, tday, mod, tf, hm, modo, vida, ret, dmin, dmax, uno, mecha, giro):
+    """Fractal de tres velas mayores + CISD (reel "Fractal + CISD" de dc_sniperflow), en vela cerrada.
+    Velas mayores de 'hm' minutos contadas desde las 18:00 NY (con 60 son las horas de reloj de TradingView).
+    C1 deja un mínimo; C2 lo barre; la línea CISD es la apertura de la primera vela de la racha bajista que llegó al
+    mínimo del barrido, y el CISD es una vela menor que cierra por encima. Todo en espejo para los cortos.
+    modo 0: entra en el CISD, si ya cerró de vuelta dentro de C1. modo 1: además espera que C2 cierre dentro de C1 y
+    entra en ese cierre (el orden del reel). modo 2: tras el modo 1 deja una orden límite en la línea CISD (ret 0) o a
+    la fracción 'ret' entre la línea y el mínimo, durante 'vida' velas mayores. modo 3: como el 1, pero acepta que el
+    CISD llegue en las 'vida' velas mayores siguientes. modo 4 (al revés): C2 cierra fuera de C1, sigue la ruptura.
+    modo 5 (al revés): el fractal se completó y una vela menor cierra más allá del barrido; sigue la ruptura.
+    dmin / dmax: tamaño del tramo barrido-origen en ATR. uno=1: descarta si C2 barrió los dos lados.
+    mecha: parte mínima del rango de C2 que debe ser mecha del lado barrido (0 a 1). giro=0: no exige el CISD.
+    Devuelve señal, stop (extremo contrario), origen del tramo (de ahí se proyectan los objetivos) y línea."""
+    n = len(c)
+    sig = np.zeros(n); st = np.full(n, np.nan); og = np.full(n, np.nan); lv = np.full(n, np.nan)
+    for d in (1, -1):
+        dia = -1; blo = -1; ph = np.nan; pl = np.nan; qh = np.nan; ql = np.nan; qo = np.nan
+        barrio = False; hecho = False; usado = False; ext = np.nan; linea = np.nan; orig = np.nan
+        act = 0; acisd = False; ax = np.nan; al = np.nan; ao = np.nan; am = np.nan
+        for i in range(n):
+            rel = (mod[i] - 1080) % 1440
+            k = rel // hm
+            if tday[i] != dia:
+                dia = tday[i]; blo = -1; act = 0
+            if k != blo:
+                if blo >= 0 and k == blo + 1:
+                    ph = qh; pl = ql
+                else:
+                    ph = np.nan; pl = np.nan
+                    act = 0
+                if act > 0 and blo >= 0:
+                    act -= 1
+                blo = k; qo = o[i]; qh = h[i]; ql = l[i]; barrio = False; hecho = False; usado = False
+            else:
+                qh = max(qh, h[i]); ql = min(ql, l[i])
+            x = l[i] if d > 0 else h[i]; y = h[i] if d > 0 else l[i]
+            nivel = pl if d > 0 else ph                 # el lado de C1 que se barre
+            otro = ph if d > 0 else pl
+            s = 0; sx = np.nan; so = np.nan; sl = np.nan
+            # ---- fractal ya completo: retesteo, CISD tardío o fallo
+            if act > 0:
+                am = max(am, y) if d > 0 else min(am, y)
+                if d * (x - ax) < 0:
+                    if modo == 5 and d * (c[i] - ax) < 0:
+                        s = -d; sx = am; so = ax; sl = ax
+                    if modo != 5 or s != 0:
+                        act = 0
+                elif modo == 3 and d * (c[i] - al) > 0:
+                    s = d; sx = ax; so = ao; sl = al; act = 0
+                elif modo == 2:
+                    if d * (x - al) <= 0:
+                        act = 0
+                    elif not (act == 1 and rel + tf >= (k + 1) * hm):
+                        s = d; sx = ax; so = ao; sl = al
+            # ---- barrido de C1 por la vela mayor en curso
+            if not np.isnan(nivel):
+                if d * (x - nivel) < 0 and (not barrio or d * (x - ext) < 0):
+                    barrio = True; ext = x; hecho = False
+                    j = i
+                    if d * (c[i] - o[i]) >= 0 and i > 0:
+                        j = i - 1
+                    if d * (c[j] - o[j]) < 0:
+                        while j > 0 and tday[j - 1] == dia and d * (c[j - 1] - o[j - 1]) < 0:
+                            j -= 1
+                    else:
+                        j = i
+                    linea = o[j]; orig = y
+                    for q in range(j, i):
+                        orig = max(orig, h[q]) if d > 0 else min(orig, l[q])
+                doble = uno == 1 and (qh > ph and ql < pl)
+                if barrio and not hecho and d * (c[i] - linea) > 0:
+                    hecho = True
+                if modo == 0 and barrio and hecho and not usado and not doble and d * (c[i] - nivel) > 0:
+                    usado = True; s = d; sx = ext; so = orig; sl = linea
+                if rel + tf >= (k + 1) * hm and barrio and not doble:       # cierre de C2
+                    dentro = d * (c[i] - nivel) > 0 and d * (otro - c[i]) > 0
+                    if mecha > 0 and dentro:
+                        cuerpo = min(d * qo, d * c[i]) - d * ext
+                        dentro = cuerpo >= mecha * (qh - ql)
+                    if giro == 0:
+                        hecho = True
+                    if modo == 1 and dentro and hecho:
+                        s = d; sx = ext; so = orig; sl = linea
+                    if modo == 3 and dentro and hecho:
+                        s = d; sx = ext; so = orig; sl = linea
+                    elif modo == 3 and dentro:
+                        act = vida + 1; ax = ext; al = linea; ao = orig; am = y
+                    if modo == 2 and dentro and hecho:
+                        act = vida + 1; ax = ext; al = linea - ret * (linea - ext); ao = orig; am = y
+                        s = d; sx = ext; so = orig; sl = al
+                    if modo == 5 and dentro and hecho:
+                        act = vida + 1; ax = ext; al = linea; ao = orig; am = qh if d > 0 else ql
+                    if modo == 4 and d * (c[i] - nivel) < 0:
+                        s = -d; sx = qh if d > 0 else ql; so = ext; sl = nivel
+            if s != 0 and a[i] == a[i]:
+                t = abs(so - sx)
+                if t >= dmin * a[i] and (dmax <= 0 or t <= dmax * a[i]):
+                    if sig[i] != 0:
+                        sig[i] = 9          # señales de los dos lados a la vez: ninguna
+                    else:
+                        sig[i] = s; st[i] = sx; og[i] = so; lv[i] = sl
+    for i in range(n):
+        if sig[i] == 9:
+            sig[i] = 0; st[i] = np.nan; og[i] = np.nan; lv[i] = np.nan
+    return sig, st, og, lv
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -755,6 +863,19 @@ class Indicadores:
             for q, x in zip(("emv", "emv_st"), r):
                 self._c[(q, clave)] = x
             return r[0] if nombre == "emv" else r[1]
+        if nombre in ("cisd", "cisd_st", "cisd_lv", "cisd_tg"):    # reel de dc_sniperflow (ver _cisd)
+            k = p.pop("k", 1.0)
+            r = self._c.get(("cisd_todo", tuple(sorted(p.items()))))
+            if r is None:
+                r = _cisd(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float), self.get("atr", n=14),
+                          b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, int(p.get("hm", 60)),
+                          int(p.get("modo", 1)), int(p.get("vida", 1)), float(p.get("ret", 0.0)),
+                          float(p.get("dmin", 0.0)), float(p.get("dmax", 0.0)), int(p.get("uno", 0)),
+                          float(p.get("mecha", 0.0)), int(p.get("giro", 1)))
+                self._c[("cisd_todo", tuple(sorted(p.items())))] = r
+            if nombre == "cisd_tg":        # objetivo -k del reel: el tramo barrido-origen proyectado k veces desde el origen
+                return r[2] + k * (r[2] - r[1])
+            return r[("cisd", "cisd_st", None, "cisd_lv").index(nombre)]
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":
