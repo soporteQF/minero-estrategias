@@ -59,3 +59,12 @@ Son robustez sobre años ya vistos. No prueban que la ventaja sea real: solo la 
 - **Alto:** pasa la limpia y ninguna extra falla.
 - **Medio:** pasa la limpia y falla alguna extra, o duda en la limpia y pasa todas las extra.
 - **Bajo:** el resto. **Alerta:** falla la limpia.
+
+## Enmiendas, todas antes de correr la primera estrategia en estos años
+**25-dic-2026, 1. La ventana limpia termina el 29-jul-2016, no el 28-oct.** Al armar los datos vi que el almacén actual ya tenía desde agosto de 2016, y los informes de muchas estrategias de papel muestran su resultado de "2016". No se usó para elegir, pero se vio. Se quita para todas. Queda del 2-ene-2014 al 29-jul-2016, unas 645 sesiones.
+
+**2. Datos comprobados** (sin mirar estrategias): hora de Nueva York confirmada por el salto de volumen de las 9:30; 0 velas incoherentes y 0 saltos mayores de 2 % en un minuto de 2014 a 2018; 98,5 % (NQ) y 99,9 % (ES) de los cierres de 2017-2018 a 2 ticks o menos de los datos actuales.
+
+**3. Cambio de contrato 2014-2016:** siempre en la sesión del lunes de la semana de vencimiento. Los archivos no traen el contrato siguiente, así que la proporción es una estimación por tasas y dividendos (NQ -0,08 %; ES -0,42 % hasta 2015 y -0,38 % en 2016). El error posible, cerca de 0,1 %, solo toca los niveles del día anterior unos 4 lunes al año.
+
+**4. Motor:** rama ajuste-general para todas (sin gestión calcula lo mismo que main; se comprueba en el control).
