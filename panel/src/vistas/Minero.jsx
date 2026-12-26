@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
-import { fecha, fechaHora, hace, nombreBonito, num, pct, ponerTitulos, usd } from "../lib/fmt";
+import { conTildes, fecha, fechaHora, horaLima, hace, nombreBonito, num, pct, ponerTitulos, usd } from "../lib/fmt";
 import { MERCADO } from "../lib/etapas";
 import { Bloque, Cifra, Elegir, Mas, Palabra, Pares, Partes, Tabla } from "../ui/piezas";
 import { Curva } from "../ui/Graficos";
@@ -68,7 +68,7 @@ function Texto({ md }) {
 
 const EVENTO = { alta: "empieza en papel", pine: "script de TradingView al día", viva: "ya tiene operaciones en papel", confirmada: "lista para 1 micro", incubando: "vuelve a incubar", retirada: "retirada" };
 // "búsqueda busqueda_2026…; papel desde 20261225; estado incubando" -> solo de dónde vino: lo demás ya lo dice la línea
-const detalle = (e) => conNombres((e.detalle || "").replace(/;\s*papel desde \d+/, "").replace(/;\s*estado \w+/, "").replace(/^búsqueda busqueda_\w+/, "la encontró una búsqueda")).replace(/^./, (c) => c.toUpperCase());
+const detalle = (e) => conTildes(conNombres((e.detalle || "").replace(/;\s*papel desde \d+/, "").replace(/;\s*estado \w+/, "").replace(/^búsqueda busqueda_\w+/, "la encontró una búsqueda"))).replace(/^./, (c) => c.toUpperCase());
 const ORIGEN = { respaldo: "por el respaldo", manual: "a mano" };
 
 function Corridas({ m, base, ir }) {
@@ -79,10 +79,10 @@ function Corridas({ m, base, ir }) {
     <>
       <Proxima />
       <div className="par">
-        <Bloque t="Corridas" d="Toca una para leer lo que hizo. Hora UTC.">
+        <Bloque t="Corridas" d="Toca una para leer lo que hizo.">
           <div className="corridas">{m.corridas.slice(0, ver).map((c, i) => (
             <div key={c.inicio + i}>
-              <button aria-expanded={ab === i} onClick={() => setAb(ab === i ? -1 : i)}><b>{fechaHora(c.inicio)}</b><span>{c.modo === "mediodia" ? "de mediodía" : "completa"}{ORIGEN[c.origen] ? `, ${ORIGEN[c.origen]}` : ""}</span><em>{tardo(c.inicio, c.fin)}</em></button>
+              <button aria-expanded={ab === i} onClick={() => setAb(ab === i ? -1 : i)}><b>{horaLima(c.inicio)}</b><span>{c.modo === "mediodia" ? "de mediodía" : "completa"}{ORIGEN[c.origen] ? `, ${ORIGEN[c.origen]}` : ""}</span><em>{tardo(c.inicio, c.fin)}</em></button>
               {ab === i && <Texto md={c.resumen} />}
             </div>
           ))}</div>
@@ -90,13 +90,13 @@ function Corridas({ m, base, ir }) {
         </Bloque>
         <Bloque t="Qué cambió" d="Altas, ascensos y retiros.">
           <ul className="eventos">{evs.slice(0, nev).map((e, i) => (
-            <li key={i}><small>{fechaHora(e.fecha)}</small>{existe.has(e.estrategia) ? <button className="enlace" onClick={() => ir(`estrategias/${e.estrategia}`)}>{nombreBonito(e.estrategia)}</button> : <b>{nombreBonito(e.estrategia || "minero")}</b>}: {EVENTO[e.tipo] || e.tipo}.{e.tipo !== "pine" && <p>{detalle(e)}</p>}</li>
+            <li key={i}><small>{horaLima(e.fecha)}</small>{existe.has(e.estrategia) ? <button className="enlace" onClick={() => ir(`estrategias/${e.estrategia}`)}>{nombreBonito(e.estrategia)}</button> : <b>{nombreBonito(e.estrategia || "minero")}</b>}: {EVENTO[e.tipo] || e.tipo}.{e.tipo !== "pine" && <p>{detalle(e)}</p>}</li>
           ))}</ul>
           <Mas total={evs.length} visibles={nev} paso={20} ver={setNev} />
           <label className="casilla"><input type="checkbox" checked={pine} onChange={(z) => setPine(z.target.checked)} />Ver también los scripts de TradingView</label>
         </Bloque>
       </div>
-      <details><summary>Cómo trabaja cada día</summary><p>Corre dos veces. La completa, a las 20:30 de Nueva York (21:30 en verano), agrega los datos nuevos, sigue cada estrategia en papel, busca y afina. La de mediodía (12:00 de Nueva York en invierno) solo busca en otro mercado y sigue afinando, sin tocar el papel. Si GitHub atrasa o salta una, un respaldo la lanza unas horas después: la completa a las 22:17, 00:47 o 03:13 y la de mediodía a las 13:23 o 15:41, hora de Nueva York.</p></details>
+      <details><summary>Cómo trabaja cada día</summary><p>Corre dos veces. La completa, a las 20:30, agrega los datos nuevos, sigue cada estrategia en papel, busca y afina. La de mediodía, a las 12:00, solo busca en otro mercado y sigue afinando, sin tocar el papel. Si GitHub atrasa o salta una, un respaldo la lanza unas horas después: la completa a las 22:17, 00:47 o 03:13 y la de mediodía a las 13:23 o 15:41. Todo en hora de Lima.</p></details>
     </>
   );
 }
@@ -120,7 +120,7 @@ function Busquedas({ m, ir }) {
       </Bloque>
       {b && (
         <Bloque t="Una búsqueda por dentro">
-          <select aria-label="Búsqueda" value={i} onChange={(e) => setI(+e.target.value)}>{bs.map((x, j) => <option key={x.carpeta} value={j}>{fechaHora(x.fecha)} · {x.simbolo || "NQ"} · {num(x.evaluadas)} probadas, {x.aprobadas} aprobadas</option>)}</select>
+          <select aria-label="Búsqueda" value={i} onChange={(e) => setI(+e.target.value)}>{bs.map((x, j) => <option key={x.carpeta} value={j}>{horaLima(x.fecha)} · {x.simbolo || "NQ"} · {num(x.evaluadas)} probadas, {x.aprobadas} aprobadas</option>)}</select>
           <ol className="embudo">{pasos.map(([t, s, v]) => <li key={t}><span>{t}<small>{s}</small></span><i><b style={{ width: `${v ? Math.max(1.5, 100 * Math.sqrt(v / Math.max(1, b.evaluadas))) : 0}%` }} /></i><em>{num(v)}</em></li>)}</ol>
           <p><Palabra k="pbo" />: {num(b.pbo * 100, 0)} %. {b.pbo < 0.5 ? "Está por debajo de 50 %: la mejor del lote suele seguir siendo buena fuera de él." : "De 50 % para arriba, el lote se parece demasiado a ruido: ninguna se da por buena solo por ganar ahí."}</p>
           <Tabla clave={(c, j) => c.nombre + j} filas={b.candidatas || []} alTocar={(c) => reg(c.nombre) && (() => ir(`estrategias/${reg(c.nombre)}`))} cols={[
@@ -211,7 +211,7 @@ function Datos({ m, base }) {
         <Pares filas={[
           ["Perfil", String(c.perfil || "").replace("_", " ")], ["Mercados", (c.datos?.simbolos || []).join(", ")], ["Velas que prueba", (c.busqueda?.tfs || []).join(", ")],
           [<Palabra key="j" k="juntas" />, `hasta ${num(c.diversidad?.correlacion_max, 2)}`, "si se parece más a otra, no entra"], ["Candidatas en papel", `hasta ${c.papel?.max_candidatas || c.max_activas}`],
-          ["Inteligencia artificial", on ? `activa, ${ia.proveedor}` : "apagada", "solo comentaría el resumen, nunca decide; se cambia en minero.json"], ["Panel actualizado", hace(base.generado), `${fechaHora(base.generado.replace("T", " ").slice(0, 16))} UTC`],
+          ["Inteligencia artificial", on ? `activa, ${ia.proveedor}` : "apagada", "solo comentaría el resumen, nunca decide; se cambia en minero.json"], ["Panel actualizado", hace(base.generado), horaLima(base.generado)],
         ]} />
       </Bloque>
     </>

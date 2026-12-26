@@ -42,6 +42,17 @@ export function fechaHora(s) {
   return `${d} ${MESES[m - 1]} ${y}${h ? " · " + h.slice(0, 5) : ""}`;
 }
 
+// el minero guarda sus horas en UTC; aquí se leen en hora de Lima, que no cambia en verano
+export function horaLima(s) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(s || "");
+  if (!m) return fechaHora(s);
+  const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5]));
+  return fechaHora(d.toISOString().slice(0, 16).replace("T", " "));
+}
+
+// solo al mostrar: los nombres guardados no llevan tilde
+export const conTildes = (t) => (t || "").replace(/\b([Mm])aximo\b/g, "$1áximo").replace(/\b([Cc])ontinuacion\b/g, "$1ontinuación");
+
 let TITULOS = {};
 export function ponerTitulos(t) {
   TITULOS = { ...TITULOS, ...t };
@@ -49,9 +60,9 @@ export function ponerTitulos(t) {
 
 // nombre en español para mostrar; el id interno queda como dato secundario
 export function nombreBonito(n) {
-  if (n && TITULOS[n]) return TITULOS[n];
+  if (n && TITULOS[n]) return conTildes(TITULOS[n]);
   if (n && n.startsWith("gen_")) return "Candidata descartada";
-  return (n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  return conTildes((n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()));
 }
 
 // "Zona de ruido M5 · compras de mediodía" -> { titulo: "Zona de ruido M5", detalle: "compras de mediodía" }

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useDatos } from "../lib/datos";
-import { duracion, fecha, fechaHora, mercado, num, partesNombre, usd, textoDiag, velas } from "../lib/fmt";
+import { duracion, fecha, fechaHora, horaLima, mercado, num, partesNombre, usd, textoDiag, velas } from "../lib/fmt";
 import { MERCADO } from "../lib/etapas";
 import { TestigoGrande } from "../ui/Testigo";
 import { SellosExplicados } from "../ui/Sellos";
@@ -133,7 +133,7 @@ function Reglas({ x, s, b, base, ir }) {
         <Pares filas={[
           ["Origen", origen === "manual" ? "Alta manual" : origen.replace(/^./, (c) => c.toUpperCase())],
           s && ["En papel desde", fecha(s.alta)],
-          b && ["Guardada", `${fechaHora(b.fecha)} UTC`],
+          b && ["Guardada", horaLima(b.fecha)],
           b?.familia && ["Familia", familia.length ? `${b.familia}, con ${familia.length} que se mueven casi igual` : `${b.familia}, no hay otra igual`],
           b?.ops_semana != null && ["Operaciones por semana", num(b.ops_semana, 1)],
           x.n.startsWith("gen_") && ["Identificador", x.n.slice(4)],

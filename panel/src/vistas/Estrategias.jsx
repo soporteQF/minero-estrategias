@@ -6,6 +6,9 @@ import { Testigo, topeDe } from "../ui/Testigo";
 import { Sellos } from "../ui/Sellos";
 import { Elegir, Mas } from "../ui/piezas";
 
+// buscar "maximo" encuentra "Máximo"
+const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 const MODOS = [["etapa", "Por etapa"], ["real", "Capital propio"], ["evaluacion", "Evaluación"], ["fondeada", "Cuenta fondeada"]];
 const EXPLICA = {
   real: "Lo que rinde al año sobre el capital que pide cada micro, para que la caída de un año malo no pase del 20 % de la cuenta. Con datos de 2024 en adelante, que nunca se usaron para elegir.",
@@ -20,10 +23,10 @@ export default function Estrategias({ base, ir }) {
   const pon = (x) => setE((a) => ({ ...a, ...x }));
   useEffect(() => { memoria = e; }, [e]);
   const [U, mal] = useDatos(e.modo === "etapa" ? null : "usos.json");
-  const q = useDeferredValue(e.q.trim().toLowerCase());
+  const q = useDeferredValue(sinTildes(e.q.trim()));
   const max = useMemo(() => topeDe(base.lista), [base]);
   const mercados = useMemo(() => [...new Set(base.lista.map((x) => x.s))], [base]);
-  const xs = useMemo(() => base.lista.filter((x) => (e.mk === "todos" || x.s === e.mk) && (!q || `${x.t} ${x.n} ${x.s} ${x.f || ""}`.toLowerCase().includes(q))), [base, e.mk, q]);
+  const xs = useMemo(() => base.lista.filter((x) => (e.mk === "todos" || x.s === e.mk) && (!q || sinTildes(`${x.t} ${x.n} ${x.s} ${x.f || ""}`).includes(q))), [base, e.mk, q]);
   const abrir = (n) => ir(`estrategias/${n}`);
   return (
     <>

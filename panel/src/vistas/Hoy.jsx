@@ -4,7 +4,7 @@ import { Sellos } from "../ui/Sellos";
 import { Copiar, Estado } from "../ui/Pine";
 import { Bloque } from "../ui/piezas";
 import { GRUPOS, colorDe, MERCADO } from "../lib/etapas";
-import { duracion, mercado, num, partesNombre, usd, textoDiag, fechaHora } from "../lib/fmt";
+import { duracion, mercado, num, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
 
 let perforado = false; // los testigos bajan solo la primera vez que abres el panel
 
@@ -134,7 +134,7 @@ export default function Hoy({ base, ir }) {
         </Bloque>
       )}
 
-      {c && <p className="ultima">Última corrida: {fechaHora(c.inicio)} UTC, {c.modo === "mediodia" ? "de mediodía" : "completa"}. <button className="enlace" onClick={() => ir("minero")}>Qué hizo</button></p>}
+      {c && <p className="ultima">Última corrida: {horaLima(c.inicio)}, {c.modo === "mediodia" ? "de mediodía" : "completa"}. <button className="enlace" onClick={() => ir("minero")}>Qué hizo</button></p>}
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { num, fecha, velas } from "../lib/fmt";
+import { num, fecha, horaLima, velas } from "../lib/fmt";
 import { grupoDe } from "../lib/etapas";
 
 function copiar(texto) {
@@ -73,7 +73,7 @@ export function PasosTV({ x, pine, irOps }) {
           <p className="sub">
             {cc && <>Comparado vela a vela con el minero desde el {fecha(Number(cc.desde.replaceAll("-", "")))}: {num(cc.pct_entradas_ind ?? cc.pct_entradas, 1)} % de las entradas iguales y {num(cc.pct_salidas_ind ?? cc.pct_salidas, 1)} % salen en la misma vela, en {num(cc.ops_minero)} operaciones. </>}
             {pine.sintaxis && <>Revisión del código: {sintaxisOk ? "sin errores" : pine.sintaxis !== "ok" ? pine.sintaxis : pine.sintaxis_indicador}, con un analizador público, porque TradingView no deja comprobarlo desde fuera. </>}
-            {pine.generado && <>Generado el {pine.generado}; se rehace solo si la estrategia cambia.</>}
+            {pine.generado && <>Generado el {horaLima(pine.generado)}; se rehace solo si la estrategia cambia.</>}
           </p>
         </>
       )}

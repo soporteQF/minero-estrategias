@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
 import { colorDe, grupoDe } from "../lib/etapas";
-import { duracion, fecha, fechaHora, manejo, mercado, nombreBonito, num, partesNombre, usd } from "../lib/fmt";
+import { duracion, fecha, horaLima, manejo, mercado, nombreBonito, num, partesNombre, usd } from "../lib/fmt";
 import { Testigo, topeDe } from "../ui/Testigo";
 import { Curva, Parecidas } from "../ui/Graficos";
 import { Bloque, Cifra, Elegir, Palabra, Pares } from "../ui/piezas";
@@ -69,7 +69,7 @@ function Combinacion({ k, C, d, por, ir }) {
       ]} />
       {series && <><h3>Juntas y por separado</h3><Curva fechas={d.fechas} series={series} periodos={d.periodos} alto={270} caida={false} />
         <p className="leyenda">{series.map((s) => <span key={s.t}><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke={s.color} strokeWidth={s.g + 0.6} strokeDasharray={s.d} /></svg>{s.t}</span>)}</p></>}
-      <p className="sub">{C.nota === "solo con confirmadas" ? "Se arma solo con estrategias confirmadas." : `Mientras haya menos de 3 confirmadas, se arma con las ${C.candidatas} que están en papel.`} Calculada el {fechaHora(C.calculado)} UTC.</p>
+      <p className="sub">{C.nota === "solo con confirmadas" ? "Se arma solo con estrategias confirmadas." : `Mientras haya menos de 3 confirmadas, se arma con las ${C.candidatas} que están en papel.`} Calculada el {horaLima(C.calculado)}.</p>
     </Bloque>
   );
 }
