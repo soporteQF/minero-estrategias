@@ -88,9 +88,9 @@ export const CurvaViva = memo(function CurvaViva({ fechas, equity, periodos, pap
       <div ref={ref} className="graf" style={{ height: alto }} onPointerMove={mover} onPointerDown={mover} onPointerLeave={salir}>
         {g && (
           <svg width={w} height={alto} role="img" aria-label={`Dinero acumulado: ${usd(c.v[n - 1], { signo: true })}, ${reposo}. Peor caída ${usd(dd[g.pi])}`}>
-            {g.ejes.map((v) => <g key={v}><path d={`M0 ${g.y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 8} y={g.y(v) + 4}>{cortoUsd(v)}</text></g>)}
+            {g.ejes.map((v) => <g key={v}><path d={`M0 ${g.y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} />{(ult !== "PAPEL" || r === "papel" || Math.abs(g.y(v) - g.y(c.v[n - 1])) > 13) && <text x={w - m.r + 8} y={g.y(v) + 4}>{cortoUsd(v)}</text>}</g>)}
             {g.anios.map(([i, a]) => <text key={`${i}`} x={Math.min(g.x(i), w - m.r - 26)} y={h - 5}>{a}</text>)}
-            {g.l.map(([k, , a, b], i) => { const cabe = b - a > 70; return cabe && r !== "papel" && <g key={k}>{i > 0 && <path d={`M${a} 8V${h - m.b}`} className="linde" />}<text x={a + (i ? 7 : 0)} y={18} className="tramo" style={{ fill: k === "IS" ? "var(--gris)" : TRAMO[k][1] }}>{TRAMO[k][0]}</text></g>; })}
+            {g.l.map(([k, , a, b], i) => { const cabe = (k === "CIEGO" ? w - m.r : b) - a > 70; return k !== "PAPEL" && r !== "papel" && <g key={k}>{i > 0 && <path d={`M${a} ${cabe ? 8 : m.t}V${h - m.b}`} className="linde" />}{cabe && <text x={a + (i ? 7 : 0)} y={18} className="tramo" style={{ fill: k === "IS" ? "var(--gris)" : TRAMO[k][1] }}>{TRAMO[k][0]}</text>}</g>; })}
             <g key={r + c.f.length + c.v[n - 1]} className="descubre">
               <path d={g.area} className="area" />
               {g.l.map(([k, d]) => <path key={k} d={d} fill="none" stroke={TRAMO[k][1]} strokeWidth={k === "PAPEL" ? 2.8 : 2} strokeLinejoin="round" strokeLinecap="round" />)}
@@ -98,7 +98,7 @@ export const CurvaViva = memo(function CurvaViva({ fechas, equity, periodos, pap
               <path d={g.cd} className="caida" />
             </g>
             <circle cx={g.x(n - 1)} cy={g.y(c.v[n - 1])} r="5" fill={TRAMO[ult][1]} stroke="var(--papel)" strokeWidth="2" />
-            {ult === "PAPEL" && r !== "papel" && <text x={g.x(n - 1) - 4} y={Math.max(14, g.y(c.v[n - 1]) - 12)} textAnchor="end" className="tramo" style={{ fill: "var(--vivo)" }}>En papel</text>}
+            {ult === "PAPEL" && r !== "papel" && <text x={w - m.r + 8} y={g.y(c.v[n - 1]) + 4} className="tramo" style={{ fill: "var(--vivo)" }}>Papel</text>}
             <text x={g.x(g.pi) > (w - m.r) / 2 ? g.x(g.pi) - 8 : g.x(g.pi) + 8} y={alto - 8} textAnchor={g.x(g.pi) > (w - m.r) / 2 ? "end" : "start"} className="tramo" style={{ fill: "var(--siena)" }}>Peor caída {usd(dd[g.pi])}</text>
           </svg>
         )}

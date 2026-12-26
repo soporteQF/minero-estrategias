@@ -41,7 +41,7 @@ export function TestigoGrande({ x, anios }) {
       {filas.map(([a, v, k], i) => (
         <div key={a} style={{ "--k": k }}>
           <span>{a}</span>
-          <i><b className={v < 0 ? "pierde" : ""} style={{ width: `${Math.max(1, (100 * Math.abs(v || 0)) / max)}%`, background: v < 0 ? undefined : colorDe(x.s), animationDelay: `${i * 25}ms` }} /></i>
+          <i><b className={v < 0 ? "pierde" : ""} style={{ width: `${Math.max(1, (100 * Math.abs(v || 0)) / max)}%`, background: v < 0 ? undefined : "var(--t2)", animationDelay: `${i * 25}ms` }} /></i>
           <em>{usd(v, { signo: true })}</em>
         </div>
       ))}

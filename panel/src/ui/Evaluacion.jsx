@@ -36,7 +36,7 @@ export function Evaluacion({ s, fechas, reglas }) {
     return o;
   }, [s, fechas, r, mic]);
   if (!c || !xs.length) return null;
-  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 300, m = { l: 0, r: 54, t: 26, b: 24 };
+  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 320, m = { l: 0, r: 54, t: 26, b: 44 };
   let k = sel ?? xs.findLastIndex((q) => q.fin !== "sigue");
   k = Math.max(0, Math.min(xs.length - 1, k));
   const q = xs[k], lo = Math.min(-r.dd, ...xs.flatMap((z) => z.v)) * 1.04, x = esc(0, MAX, 0, w - m.r), y = esc(lo, r.obj * 1.12, alto - m.b, m.t);
@@ -53,8 +53,8 @@ export function Evaluacion({ s, fechas, reglas }) {
         {w > 0 && (
           <svg width={w} height={alto} role="img" aria-label={`Intento que empezó el ${fecha(q.f)}: ${FIN[q.fin][0]} en ${P} sesiones`}>
             {cortes(lo, r.obj, 5).filter((v) => v !== r.obj).map((v) => <g key={v}><path d={`M0 ${y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 8} y={y(v) + 4}>{cortoUsd(v)}</text></g>)}
-            <path d={`M0 ${y(r.obj)}H${w - m.r}`} stroke="var(--sube)" strokeWidth="2" /><text x="0" y={y(r.obj) - 7} className="tramo" style={{ fill: "var(--sube)" }}>Meta {usd(r.obj, { signo: true })}</text>
-            {xs.map((z, i) => i !== k && <path key={z.f} d={li(z.v)} fill="none" stroke={FIN[z.fin][1]} strokeWidth="1.2" opacity=".3" />)}
+            <path d={`M0 ${y(r.obj)}H${w - m.r}`} stroke="var(--sube)" strokeWidth="2" /><text x={w - m.r} y={y(r.obj) - 9} textAnchor="end" className="tramo" style={{ fill: "var(--sube)" }}>Meta {usd(r.obj, { signo: true })}</text>
+            {xs.map((z, i) => i !== k && <path key={z.f} d={li(z.v)} fill="none" stroke={FIN[z.fin][1]} strokeWidth="1.2" opacity={w < 500 ? 0.18 : 0.3} />)}
             <path d={li(q.lim)} fill="none" stroke="var(--siena)" strokeWidth="2" strokeDasharray="5 4" /><text x="0" y={y(-r.dd) + 17} className="tramo" style={{ fill: "var(--siena)" }}>Límite de pérdida</text>
             <path d={li(q.v)} fill="none" stroke="var(--tinta)" strokeWidth="2.6" strokeLinejoin="round" />
             <circle cx={x(P)} cy={y(Math.min(q.v[P], r.obj * 1.12))} r="6" fill={FIN[q.fin][1]} stroke="var(--papel)" strokeWidth="2" />
