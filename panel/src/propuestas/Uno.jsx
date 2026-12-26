@@ -56,9 +56,15 @@ function motor3d(lienzo, etiquetas) {
         cx.beginPath(); cara(D2, C, P(x1, b, za), P(x0, b, za)); cx.fillStyle = css(mezcla(c, [255, 255, 255], 0.3), l); cx.fill();
         cx.beginPath(); cara(A, B, C, D2); cx.fillStyle = css(c, 0.9 * l); cx.fill();
       };
+      // los pilares van de una vez, por color; encima, las velas una a una
+      for (const [de, a2, c] of [[0, Math.min(N, Math.max(0, ciego)), VIEJO], [Math.max(0, ciego), N, NUEVO]]) {
+        cx.beginPath();
+        for (let i = de; i < a2; i++) { const lo = Math.min(v[i][0], v[i][1]) * gr(i); if (lo <= 0) continue; const x0 = i * w + w * 0.07, x1 = x0 + w * 0.86; cara(P(x0, 0, zb), P(x1, 0, zb), P(x1, lo, zb), P(x0, lo, zb)); }
+        cx.fillStyle = css(c, 0.9); cx.fill();
+      }
       for (let j = 0; j < N; j++) {
         const i = lado ? N - 1 - j : j, [a, z, h, l] = v[i], q = gr(i), lo = Math.min(a, z) * q, hi = Math.max(a, z) * q, m = S.marca === i;
-        if (lo > 0) caja(i, 0, lo, i >= ciego ? NUEVO : VIEJO, m);
+        if (m && lo > 0) caja(i, 0, lo, i >= ciego ? NUEVO : VIEJO, m);
         if (h * q > hi || l * q < lo) { const x = (i + 0.5) * w, y1 = P(x, h * q, (za + zb) / 2), y0 = P(x, hi, (za + zb) / 2); cx.beginPath(); cx.moveTo(...y1); cx.lineTo(...y0); cx.strokeStyle = "#7f9399"; cx.lineWidth = movil ? 0.8 : 1.4; cx.stroke(); }
         caja(i, lo, Math.max(hi, lo + S.esc * 0.004), z >= a ? SUBE : BAJA, m);
       }
@@ -71,10 +77,10 @@ function motor3d(lienzo, etiquetas) {
 
 export default function Uno({ base, M }) {
   const h = useHoy(base, M), { sel, c, ran } = h;
-  const [i, setI] = useState(null), [frente, setFrente] = useState(false);
+  const [frente, setFrente] = useState(false);
   const zona = useRef(), lienzo = useRef(), rot = useRef(), m = useRef(), r = useRef(), est = useRef({});
   const tam = useTam(zona);
-  est.current = { c, i };
+  est.current.c = c;
   useEffect(() => {
     const spans = [];
     m.current = motor3d(lienzo.current, (pr) => {
@@ -94,7 +100,7 @@ export default function Uno({ base, M }) {
   }, []);
   useEffect(() => {
     if (!m.current) return;
-    const S = m.current.S; S.esc = c.alto; S.marca = -1; setI(null);
+    const S = m.current.S; S.esc = c.alto; S.marca = -1; est.current.i = null;
     m.current.filas(h.grupos.flatMap((g) => g.xs).map((x) => ({ n: x.n, c: serie(M, x.n, ran) })), sel.n);
     if (quieto()) { S.crece = 1; r.current.pide(); return; }
     S.crece = 0; return anima(1300, (t) => { S.crece = t; r.current.pide(); }, null, true);
@@ -104,10 +110,10 @@ export default function Uno({ base, M }) {
   const mueve = (e) => {
     const b = zona.current.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, izq = cel() ? 0.06 : 0.14, N = c.v.length;
     const k = Math.max(0, Math.min(N - 1, Math.floor(((x - izq) / (cel() ? 0.78 : 0.7)) * N)));
+    est.current.i = k;
     if (m.current) { const S = m.current.S; S.marca = k; if (e.pointerType === "mouse" && !quieto()) S.px = x - 0.5; r.current.pide(); }
-    est.current.i = k; if (k !== i) setI(k);
   };
-  const sale = () => { setI(null); est.current.i = null; if (m.current) { m.current.S.marca = -1; r.current.pide(); } };
+  const sale = () => { est.current.i = null; if (m.current) { m.current.S.marca = -1; r.current.pide(); } };
   const caida = M.dd[sel.n];
   return (
     <div className="uno">

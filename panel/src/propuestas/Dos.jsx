@@ -43,7 +43,9 @@ function esfera(cx, T, c, t) {
   ps.forEach((v) => { const [x, y] = C(R(v), ang(0) + 0.0); cx.fillText(miles(v), x - T * 0.004, y + T * 0.024); });
 }
 
-function Caratula({ h, i, setI }) {
+function Caratula({ h }) {
+  const [i, setI] = useState(null);
+  useEffect(() => setI(null), [h.sel, h.ran]);
   const { c, sel } = h, caja = useRef(), lienzo = useRef(), aguja = useRef(), capa = useRef(), brillo = useRef(), tam = useTam(caja), st = useRef({ x: 0, y: 0, tx: 0, ty: 0, a: null }), rj = useRef();
   const N = c.v.length, vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
@@ -93,8 +95,7 @@ function Chico({ v }) {
   return <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#15181a" /><path d={d} stroke="currentColor" strokeWidth="3.6" /></svg>;
 }
 export default function Dos({ base, M }) {
-  const h = useHoy(base, M), { sel, c, ran } = h, [i, setI] = useState(null);
-  useEffect(() => setI(null), [sel, ran]);
+  const h = useHoy(base, M), { sel, c, ran } = h;
   return (
     <div className="dos">
       <Nav />
@@ -105,7 +106,7 @@ export default function Dos({ base, M }) {
           <Hacer x={sel} />
           <p className="cuenta">La curva da la vuelta de izquierda a derecha y se abre cuando gana. Verde, el mes sumó; acero, restó. Resultado {desde(ran, c)}. Su peor caída fue de {usd(M.dd[sel.n])}. {sel.ops ? `En papel lleva ${usd(sel.pap, { signo: true })}. ` : ""}{leFalta(sel)}</p>
         </div>
-        <div className="pieza"><Caratula h={h} i={i} setI={setI} /><Periodo h={h} /></div>
+        <div className="pieza"><Caratula h={h} /><Periodo h={h} /></div>
       </main>
       <Lista h={h} dibujo={(x) => <Chico v={M.e[x.n]} />} />
       <Avisos h={h} />

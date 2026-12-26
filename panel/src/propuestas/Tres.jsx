@@ -31,7 +31,9 @@ function graba(cx, W, H, c, t, luz) {
   cx.lineWidth = movil ? 3.2 : 4.6; cx.lineCap = "round";
   for (let i = 0; i < N; i++) { const [a, b] = c.v[i], q = Math.max(0, Math.min(1, t * 1.7 - (i / N) * 0.7)); cx.beginPath(); cx.moveTo(X(i / N), piso - (piso - y(a)) * q); cx.lineTo(X((i + 1) / N), piso - (piso - y(b)) * q); cx.strokeStyle = b >= a ? "#06a840" : "#0a1f1c"; cx.stroke(); }
 }
-function Billete({ h, i, setI }) {
+function Billete({ h }) {
+  const [i, setI] = useState(null);
+  useEffect(() => setI(null), [h.sel, h.ran]);
   const { c, sel } = h, caja = useRef(), lienzo = useRef(), tam = useTam(caja), L = useRef({ x: -0.7, y: 0.5, tx: -0.7, t: 0 }), rj = useRef();
   const N = c.v.length, q = tam && cotas(tam.w, tam.h, c), vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
@@ -66,13 +68,12 @@ function Raya({ v }) {
   return <svg viewBox="0 0 150 50" preserveAspectRatio="none" aria-hidden="true">{[0.85, 0.7, 0.55, 0.4, 0.25, 0.1].map((e) => <path key={e} d={f(e)} strokeWidth=".8" />)}<path d={f(1)} className="cr" strokeWidth="2.2" /></svg>;
 }
 export default function Tres({ base, M }) {
-  const h = useHoy(base, M), { sel, c, ran } = h, [i, setI] = useState(null);
-  useEffect(() => setI(null), [sel, ran]);
+  const h = useHoy(base, M), { sel, c, ran } = h;
   return (
     <div className="tres">
       <Nav />
       <h1>{h.titulo}</h1>
-      <Billete h={h} i={i} setI={setI} />
+      <Billete h={h} />
       <div className="franja"><Nombre x={sel} /><Hacer x={sel} /><Periodo h={h} /></div>
       <section className="bajo">
         <ul className="rosetas">{SELLOS.map((s, k) => <li key={s.k}><Roseta v={sel.se[k]} k={k} /><b>{s.t}</b><small>{sel.se[k] === 1 ? "Aprobado" : sel.se[k] === 0.5 ? "En duda" : k === 2 && sel.ops ? `${sel.ops} de 30` : "Falta"}</small></li>)}</ul>
