@@ -12,3 +12,9 @@ sesiones y cambios de contrato. Sin el archivo, el almacén sale idéntico al de
 - **Nunca subir ese archivo a este repositorio:** es público y los datos de mercado no se pueden redistribuir.
 - Los años 2011 a jul-2016 quedan fuera a propósito: son el examen limpio, no datos de búsqueda.
 - Con las velas limpias, las 26 estrategias en papel conservan su resultado del examen (25 aprobadas antes y después).
+
+## Cuando el repositorio vuelva a ser privado
+
+1. `python scripts/velas_al_repo.py CARPETA` copia los archivos a `estado/datos/limpias/`. Se niega si el repositorio no es privado.
+2. `git add -f estado/datos/limpias`, commit y push.
+3. Una corrida completa; se comparan las etapas antes y después.

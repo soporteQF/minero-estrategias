@@ -309,8 +309,11 @@ def importados(sym):
 
 def velas_limpias(sym):
     """Velas de 1 minuto de tus propias exportaciones, ya reunidas por minero.data.limpias en
-    raw/privado/{SYM}_limpias.parquet (ts NY, o, h, l, c sin ajustar, v). Nunca van al repositorio. None si no están."""
-    p = RAW_DIR / "privado" / f"{sym}_limpias.parquet"
+    raw/privado/{SYM}_limpias.parquet, o en estado/datos/limpias/ si el repositorio es privado (scripts/velas_al_repo.py).
+    Columnas: ts NY, o, h, l, c sin ajustar, v. None si no están."""
+    from ..config import EXTRA_DIR
+    p = next((x for x in (RAW_DIR / "privado" / f"{sym}_limpias.parquet", EXTRA_DIR / "limpias" / f"{sym}_limpias.parquet") if x.exists()),
+             RAW_DIR / "privado" / f"{sym}_limpias.parquet")
     if not p.exists():
         return None
     d = pd.read_parquet(p)
