@@ -49,7 +49,7 @@ h1{font-weight:640;font-stretch:88%;font-size:clamp(33px,8.6vw,62px);line-height
  nav{position:absolute;inset:0 auto auto max(190px,calc(50% - 440px));background:none;color:var(--gris);display:flex;gap:26px}
  nav button{height:50px;border-top:0;border-bottom:4px solid transparent;font-size:15px}nav .on{color:var(--tinta)}
  h1{padding:34px 0 26px;max-width:22ch}
- .bandeja{padding:0 max(18px,calc(50% - 602px)) 0 max(60px,calc(50% - 560px));gap:10px}
+ .bandeja{padding:0 max(18px,calc(50% - 602px)) 0 max(74px,calc(50% - 548px));gap:10px}
  .anios{left:max(8px,calc(50% - 612px))}
   .nucleo{width:36px}.nucleos{gap:3px}
  .ficha{grid-template-columns:1.1fr 1fr 1.2fr;gap:44px;align-items:start;padding:30px 0}

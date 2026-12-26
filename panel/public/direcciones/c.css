@@ -41,3 +41,4 @@ h2+p{color:var(--tenue);max-width:60ch;padding-bottom:14px}
  .cols{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.copiar{text-align:center}

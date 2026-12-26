@@ -43,3 +43,4 @@ nav button{height:60px;font-weight:700;font-size:15px;text-align:center}nav .on{
  .mas{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.nivel h2{text-wrap:balance}@media(min-width:900px){.nivel h2{max-width:6.5em}}
