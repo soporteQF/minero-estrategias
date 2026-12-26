@@ -106,11 +106,11 @@ details[open]>summary{margin-bottom:6px}
 .ultima{margin-top:34px;color:var(--gris)}.ultima .enlace{color:var(--tinta)}
 
 /* filas de estrategias */
-.fila{display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center;border-top:1px solid var(--linea);padding:11px 0;width:100%;content-visibility:auto;contain-intrinsic-size:auto 74px}
+.fila{display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center;border-top:1px solid var(--linea);padding:11px 0;width:100%}
 .fila .testigo{flex:none}
 .nom b{display:block;font-weight:650;font-size:16.5px;line-height:1.2}
 .puesto{color:var(--gris);font-weight:500;margin-right:7px}
-.dato{text-align:right;white-space:nowrap}.dato b{font-weight:650}
+.dato{text-align:right;white-space:nowrap}.dato b{font-weight:650}.solo-ancho small{white-space:normal}
 .dos .fila{display:flex;gap:12px}.dos .abre{flex:1;display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center}
 .dos .boton{height:44px;padding:0 13px;font-size:14.5px;min-width:76px}
 .titulos{display:none}
@@ -153,6 +153,7 @@ details[open]>summary{margin-bottom:6px}
 .pares div{display:grid;grid-template-columns:1fr auto;gap:4px 18px;border-top:1px solid var(--linea);padding:10px 0;align-items:baseline}
 .pares dd{font-weight:640;text-align:right;max-width:44vw;overflow-wrap:anywhere}
 .mal{border-left:8px solid var(--siena);padding:2px 0 2px 14px;margin-top:34px}
+.mandos+.bloque{padding-top:22px}
 .ancla{scroll-margin-top:110px;display:block;height:0;margin:0!important}
 .tv ol{counter-reset:p;max-width:68ch}.tv ol li{counter-increment:p;padding:9px 0 9px 30px;border-top:1px solid var(--linea);position:relative}
 .tv ol li:before{content:counter(p);position:absolute;left:0;font-weight:700}
@@ -167,7 +168,7 @@ details[open]>summary{margin-bottom:6px}
 /* tablas: en el celular cada fila se apila */
 .tabla{width:100%;border-collapse:collapse;font-size:14.5px;border-top:2px solid var(--tinta)}
 .tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tabla tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px 14px;padding:12px 0;border-bottom:1px solid var(--linea);content-visibility:auto;contain-intrinsic-size:auto 120px}
+.tabla tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px 14px;padding:12px 0;border-bottom:1px solid var(--linea)}
 .tabla th[scope=row]{grid-column:1/-1;text-align:left;font-weight:650;font-size:16px;line-height:1.25}.tabla th span{font-weight:400;color:var(--gris)}
 .tabla td:before{content:attr(data-t);display:block;font-size:12.5px;color:var(--gris);line-height:1.25}
 .tabla td b{font-weight:680}
@@ -201,7 +202,7 @@ details[open]>summary{margin-bottom:6px}
 .corridas>div{border-top:1px solid var(--linea)}.corridas button{display:grid;grid-template-columns:1fr auto;width:100%;padding:11px 0;gap:0 12px}.corridas span{color:var(--gris);font-size:14px}.corridas em{grid-row:1/3;grid-column:2;align-self:center;color:var(--gris)}
 .corridas b{font-weight:640}
 .texto{background:var(--roca);padding:4px 14px 14px;margin-bottom:12px;font-size:14.5px;overflow-wrap:anywhere}.texto p{padding:3px 0;line-height:1.4}.texto .punto{position:relative;padding-left:18px}.texto .punto:before{background:var(--gris)}
-.eventos li{padding:10px 0;border-top:1px solid var(--linea);line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 70px}.eventos p{font-size:14px;color:var(--gris);overflow-wrap:anywhere}
+.eventos li{padding:10px 0;border-top:1px solid var(--linea);line-height:1.35}.eventos p{font-size:14px;color:var(--gris);overflow-wrap:anywhere}
 .embudo{margin:18px 0}.embudo li{display:grid;grid-template-columns:minmax(126px,34%) 1fr 48px;gap:12px;align-items:center;padding:6px 0;line-height:1.25}
 .embudo i{height:26px;background:var(--roca)}.embudo i b{display:block;height:100%;background:var(--tinta)}.embudo em{text-align:right;font-weight:650}
 
