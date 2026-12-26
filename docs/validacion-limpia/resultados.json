@@ -1,0 +1,3851 @@
+{
+ "generado": "2026-12-26",
+ "criterio": "docs/validacion-limpia/criterio.md",
+ "estrategias": [
+  {
+   "nombre": "ruptura_gap_ruido_M15",
+   "titulo": "Ruptura gap ruido M15",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 98.0,
+     "pf": 1.056,
+     "pf_ic90": [
+      0.69,
+      1.58
+     ],
+     "neto": 473.0,
+     "dd": -2247.0,
+     "racha": 6.0,
+     "acierto": 46.9,
+     "sharpe": 0.14,
+     "p_gana": 0.5878,
+     "p_si_igual": 0.0397,
+     "sharpe_2022": 1.23,
+     "pf_2022": 1.544,
+     "pf_epoca": 0.972,
+     "neto_epoca": -247.0,
+     "anios": {
+      "2014": [
+       38,
+       972
+      ],
+      "2015": [
+       34,
+       -777
+      ],
+      "2016": [
+       26,
+       278
+      ]
+     },
+     "media_op": 4.8,
+     "media_op_siempre": -10.2
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 96,
+     "pf": 1.387,
+     "neto": 1523.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.544,
+      "1 min": 1.386,
+      "2 min": 1.316,
+      "5 min": 1.291
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.096
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.529,
+     "pf_min": 1.457,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed",
+   "titulo": "Rango nocturno M30 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 146.0,
+     "pf": 1.816,
+     "pf_ic90": [
+      1.28,
+      2.58
+     ],
+     "neto": 8072.0,
+     "dd": -1255.0,
+     "racha": 6.0,
+     "acierto": 54.8,
+     "sharpe": 1.72,
+     "p_gana": 0.9984,
+     "p_si_igual": 0.7078,
+     "sharpe_2022": 1.4,
+     "pf_2022": 1.622,
+     "pf_epoca": 1.676,
+     "neto_epoca": 7019.0,
+     "anios": {
+      "2014": [
+       72,
+       4578
+      ],
+      "2015": [
+       47,
+       1486
+      ],
+      "2016": [
+       27,
+       2008
+      ]
+     },
+     "media_op": 55.3,
+     "media_op_siempre": -1.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 125,
+     "pf": 1.394,
+     "neto": 2134.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.622,
+      "1 min": 1.676,
+      "2 min": 1.631,
+      "5 min": 1.604
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.569
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.622,
+     "pf_min": 1.572,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_a0dca348b4",
+   "titulo": "Ruptura de canal M30 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 183.0,
+     "pf": 1.128,
+     "pf_ic90": [
+      0.82,
+      1.57
+     ],
+     "neto": 2203.0,
+     "dd": -3540.0,
+     "racha": 4.0,
+     "acierto": 55.2,
+     "sharpe": 0.4,
+     "p_gana": 0.7489,
+     "p_si_igual": 0.3864,
+     "sharpe_2022": 0.58,
+     "pf_2022": 1.199,
+     "pf_epoca": 1.056,
+     "neto_epoca": 992.0,
+     "anios": {
+      "2014": [
+       78,
+       2005
+      ],
+      "2015": [
+       71,
+       -1168
+      ],
+      "2016": [
+       34,
+       1366
+      ]
+     },
+     "media_op": 12.0,
+     "media_op_siempre": 4.6
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 168,
+     "pf": 1.112,
+     "neto": 978.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.199,
+      "1 min": 1.207,
+      "2 min": 1.208,
+      "5 min": 1.217
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.316
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.2,
+     "pf_min": 1.171,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4",
+   "titulo": "Rango nocturno ES M15 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 181.0,
+     "pf": 1.279,
+     "pf_ic90": [
+      0.9,
+      1.77
+     ],
+     "neto": 1585.0,
+     "dd": -1004.0,
+     "racha": 10.0,
+     "acierto": 43.6,
+     "sharpe": 0.76,
+     "p_gana": 0.9037,
+     "p_si_igual": 0.2785,
+     "sharpe_2022": 1.08,
+     "pf_2022": 1.408,
+     "pf_epoca": 1.058,
+     "neto_epoca": 372.0,
+     "anios": {
+      "2014": [
+       78,
+       -469
+      ],
+      "2015": [
+       59,
+       1239
+      ],
+      "2016": [
+       44,
+       815
+      ]
+     },
+     "media_op": 8.8,
+     "media_op_siempre": -4.0
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 203,
+     "pf": 1.724,
+     "neto": 7455.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.408,
+      "1 min": 1.371,
+      "2 min": 1.428,
+      "5 min": 1.328
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.349
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.403,
+     "pf_min": 1.344,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30",
+   "titulo": "Maximo nocturno DIX M30",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 154.0,
+     "pf": 2.201,
+     "pf_ic90": [
+      1.59,
+      3.01
+     ],
+     "neto": 10197.0,
+     "dd": -1183.0,
+     "racha": 5.0,
+     "acierto": 50.6,
+     "sharpe": 2.14,
+     "p_gana": 1.0,
+     "p_si_igual": 0.7255,
+     "sharpe_2022": 1.81,
+     "pf_2022": 1.987,
+     "pf_epoca": 2.056,
+     "neto_epoca": 9311.0,
+     "anios": {
+      "2014": [
+       35,
+       2657
+      ],
+      "2015": [
+       84,
+       3984
+      ],
+      "2016": [
+       35,
+       3556
+      ]
+     },
+     "media_op": 66.2,
+     "media_op_siempre": 4.0
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 149,
+     "pf": 1.666,
+     "neto": 3356.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.987,
+      "1 min": 1.927,
+      "2 min": 1.719,
+      "5 min": 1.743
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.799
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.965,
+     "pf_min": 1.926,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30",
+   "titulo": "Barrido H1 cierre dentro M30",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 152.0,
+     "pf": 1.535,
+     "pf_ic90": [
+      1.05,
+      2.21
+     ],
+     "neto": 3518.0,
+     "dd": -1071.0,
+     "racha": 6.0,
+     "acierto": 44.1,
+     "sharpe": 1.09,
+     "p_gana": 0.969,
+     "p_si_igual": 0.5032,
+     "sharpe_2022": 1.09,
+     "pf_2022": 1.593,
+     "pf_epoca": 1.346,
+     "neto_epoca": 2500.0,
+     "anios": {
+      "2014": [
+       51,
+       1838
+      ],
+      "2015": [
+       69,
+       1635
+      ],
+      "2016": [
+       32,
+       45
+      ]
+     },
+     "media_op": 23.1,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 160,
+     "pf": 1.419,
+     "neto": 1915.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.593,
+      "1 min": 1.217,
+      "2 min": 1.2,
+      "5 min": 1.367
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.132
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.536,
+     "pf_min": 1.421,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5",
+   "titulo": "Caja previa apertura M5",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 330.0,
+     "pf": 1.131,
+     "pf_ic90": [
+      0.89,
+      1.4
+     ],
+     "neto": 5397.0,
+     "dd": -4011.0,
+     "racha": 8.0,
+     "acierto": 50.0,
+     "sharpe": 0.56,
+     "p_gana": 0.8297,
+     "p_si_igual": 0.1806,
+     "sharpe_2022": 1.12,
+     "pf_2022": 1.284,
+     "pf_epoca": 1.069,
+     "neto_epoca": 2937.0,
+     "anios": {
+      "2014": [
+       124,
+       2335
+      ],
+      "2015": [
+       133,
+       461
+      ],
+      "2016": [
+       73,
+       2600
+      ]
+     },
+     "media_op": 16.4,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 326,
+     "pf": 0.898,
+     "neto": -2647.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.284,
+      "1 min": 1.286,
+      "2 min": 1.293,
+      "5 min": 1.244
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.175
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.26,
+     "pf_min": 1.217,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "gen_ac3c95019c",
+   "titulo": "Zona de ruido M5 · compras de media mañana, al cierre II",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 168.0,
+     "pf": 1.583,
+     "pf_ic90": [
+      1.15,
+      2.12
+     ],
+     "neto": 6591.0,
+     "dd": -1332.0,
+     "racha": 5.0,
+     "acierto": 45.2,
+     "sharpe": 1.42,
+     "p_gana": 0.9955,
+     "p_si_igual": 0.8096,
+     "sharpe_2022": 0.92,
+     "pf_2022": 1.472,
+     "pf_epoca": 1.454,
+     "neto_epoca": 5399.0,
+     "anios": {
+      "2014": [
+       72,
+       1898
+      ],
+      "2015": [
+       58,
+       1177
+      ],
+      "2016": [
+       38,
+       3515
+      ]
+     },
+     "media_op": 39.2,
+     "media_op_siempre": 8.6
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 170,
+     "pf": 1.328,
+     "neto": 2329.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.472,
+      "1 min": 1.597,
+      "2 min": 1.525,
+      "5 min": 1.407
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.36
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.455,
+     "pf_min": 1.395,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_1d04c2bfed",
+   "titulo": "Zona de ruido M5 · compras de mediodía, objetivo 2R y salida por señal",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 129.0,
+     "pf": 1.749,
+     "pf_ic90": [
+      1.25,
+      2.52
+     ],
+     "neto": 6929.0,
+     "dd": -1354.0,
+     "racha": 4.0,
+     "acierto": 55.0,
+     "sharpe": 1.6,
+     "p_gana": 0.9975,
+     "p_si_igual": 0.7664,
+     "sharpe_2022": 1.18,
+     "pf_2022": 1.511,
+     "pf_epoca": 1.594,
+     "neto_epoca": 5782.0,
+     "anios": {
+      "2014": [
+       51,
+       2311
+      ],
+      "2015": [
+       50,
+       1538
+      ],
+      "2016": [
+       28,
+       3080
+      ]
+     },
+     "media_op": 53.7,
+     "media_op_siempre": 3.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 130,
+     "pf": 1.27,
+     "neto": 1647.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.511,
+      "1 min": 1.462,
+      "2 min": 1.472,
+      "5 min": 1.399
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.371
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.469,
+     "pf_min": 1.402,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "ruptura_gap_ruido_M15_mitad",
+   "titulo": "ruptura_gap_ruido_M15_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 98.0,
+     "pf": 1.055,
+     "pf_ic90": [
+      0.7,
+      1.58
+     ],
+     "neto": 469.0,
+     "dd": -2247.0,
+     "racha": 6.0,
+     "acierto": 46.9,
+     "sharpe": 0.13,
+     "p_gana": 0.5843,
+     "p_si_igual": 0.0377,
+     "sharpe_2022": 1.24,
+     "pf_2022": 1.55,
+     "pf_epoca": 0.973,
+     "neto_epoca": -236.0,
+     "anios": {
+      "2014": [
+       38,
+       955
+      ],
+      "2015": [
+       34,
+       -745
+      ],
+      "2016": [
+       26,
+       259
+      ]
+     },
+     "media_op": 4.8,
+     "media_op_siempre": -9.8
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 96,
+     "pf": 1.378,
+     "neto": 1488.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed_mitad",
+   "titulo": "gen_7c9cb6aeed_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 146.0,
+     "pf": 1.815,
+     "pf_ic90": [
+      1.28,
+      2.58
+     ],
+     "neto": 8065.0,
+     "dd": -1255.0,
+     "racha": 6.0,
+     "acierto": 54.8,
+     "sharpe": 1.71,
+     "p_gana": 0.9984,
+     "p_si_igual": 0.706,
+     "sharpe_2022": 1.4,
+     "pf_2022": 1.622,
+     "pf_epoca": 1.676,
+     "neto_epoca": 7024.0,
+     "anios": {
+      "2014": [
+       72,
+       4587
+      ],
+      "2015": [
+       47,
+       1487
+      ],
+      "2016": [
+       27,
+       1990
+      ]
+     },
+     "media_op": 55.2,
+     "media_op_siempre": -1.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 125,
+     "pf": 1.394,
+     "neto": 2134.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_a0dca348b4_mitad",
+   "titulo": "gen_a0dca348b4_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 183.0,
+     "pf": 1.132,
+     "pf_ic90": [
+      0.83,
+      1.58
+     ],
+     "neto": 2250.0,
+     "dd": -3581.0,
+     "racha": 4.0,
+     "acierto": 55.7,
+     "sharpe": 0.41,
+     "p_gana": 0.7557,
+     "p_si_igual": 0.3967,
+     "sharpe_2022": 0.57,
+     "pf_2022": 1.196,
+     "pf_epoca": 1.061,
+     "neto_epoca": 1067.0,
+     "anios": {
+      "2014": [
+       78,
+       2123
+      ],
+      "2015": [
+       71,
+       -1159
+      ],
+      "2016": [
+       34,
+       1286
+      ]
+     },
+     "media_op": 12.3,
+     "media_op_siempre": 2.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 168,
+     "pf": 1.139,
+     "neto": 1191.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4_mitad",
+   "titulo": "gen_ff8e8f18c4_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 181.0,
+     "pf": 1.24,
+     "pf_ic90": [
+      0.89,
+      1.7
+     ],
+     "neto": 1364.0,
+     "dd": -931.0,
+     "racha": 10.0,
+     "acierto": 43.6,
+     "sharpe": 0.7,
+     "p_gana": 0.8897,
+     "p_si_igual": 0.2907,
+     "sharpe_2022": 1.0,
+     "pf_2022": 1.341,
+     "pf_epoca": 1.036,
+     "neto_epoca": 229.0,
+     "anios": {
+      "2014": [
+       78,
+       -445
+      ],
+      "2015": [
+       59,
+       986
+      ],
+      "2016": [
+       44,
+       823
+      ]
+     },
+     "media_op": 7.5,
+     "media_op_siempre": -3.9
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 203,
+     "pf": 1.562,
+     "neto": 5785.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30_mitad",
+   "titulo": "Maximo_nocturno_DIX_M30_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 154.0,
+     "pf": 1.975,
+     "pf_ic90": [
+      1.45,
+      2.68
+     ],
+     "neto": 7646.0,
+     "dd": -1113.0,
+     "racha": 5.0,
+     "acierto": 56.5,
+     "sharpe": 2.03,
+     "p_gana": 0.9998,
+     "p_si_igual": 0.763,
+     "sharpe_2022": 1.65,
+     "pf_2022": 1.779,
+     "pf_epoca": 1.82,
+     "neto_epoca": 6756.0,
+     "anios": {
+      "2014": [
+       35,
+       2195
+      ],
+      "2015": [
+       84,
+       2975
+      ],
+      "2016": [
+       35,
+       2476
+      ]
+     },
+     "media_op": 49.6,
+     "media_op_siempre": 0.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 149,
+     "pf": 1.602,
+     "neto": 2782.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15_mitad",
+   "titulo": "Rango_1h_y_VWAP_M15_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 366.0,
+     "pf": 1.101,
+     "pf_ic90": [
+      0.89,
+      1.36
+     ],
+     "neto": 3360.0,
+     "dd": -2905.0,
+     "racha": 6.0,
+     "acierto": 48.4,
+     "sharpe": 0.46,
+     "p_gana": 0.7887,
+     "p_si_igual": 0.0376,
+     "sharpe_2022": 1.55,
+     "pf_2022": 1.386,
+     "pf_epoca": 1.026,
+     "neto_epoca": 904.0,
+     "anios": {
+      "2014": [
+       138,
+       2813
+      ],
+      "2015": [
+       150,
+       877
+      ],
+      "2016": [
+       78,
+       -331
+      ]
+     },
+     "media_op": 9.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 407,
+     "pf": 1.136,
+     "neto": 2489.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5_mitad",
+   "titulo": "Continuacion_apertura_M5_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 147.0,
+     "pf": 1.526,
+     "pf_ic90": [
+      1.12,
+      2.06
+     ],
+     "neto": 3429.0,
+     "dd": -702.0,
+     "racha": 5.0,
+     "acierto": 49.0,
+     "sharpe": 1.32,
+     "p_gana": 0.9862,
+     "p_si_igual": 0.5218,
+     "sharpe_2022": 1.29,
+     "pf_2022": 1.482,
+     "pf_epoca": 1.404,
+     "neto_epoca": 2763.0,
+     "anios": {
+      "2014": [
+       53,
+       1310
+      ],
+      "2015": [
+       64,
+       1091
+      ],
+      "2016": [
+       30,
+       1027
+      ]
+     },
+     "media_op": 23.3,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 173,
+     "pf": 0.997,
+     "neto": -17.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30",
+   "titulo": "Tendencia tras gap M30",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 161.0,
+     "pf": 1.26,
+     "pf_ic90": [
+      0.9,
+      1.81
+     ],
+     "neto": 2009.0,
+     "dd": -2078.0,
+     "racha": 4.0,
+     "acierto": 57.1,
+     "sharpe": 0.69,
+     "p_gana": 0.8559,
+     "p_si_igual": 0.2249,
+     "sharpe_2022": 1.2,
+     "pf_2022": 1.468,
+     "pf_epoca": 1.046,
+     "neto_epoca": 400.0,
+     "anios": {
+      "2014": [
+       72,
+       861
+      ],
+      "2015": [
+       59,
+       -1296
+      ],
+      "2016": [
+       30,
+       2444
+      ]
+     },
+     "media_op": 12.5,
+     "media_op_siempre": -1.2
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 151,
+     "pf": 1.099,
+     "neto": 460.0
+    },
+    "entrada_tarde": {
+     "estado": "falla",
+     "pf": {
+      "0 min": 1.468,
+      "1 min": 1.127,
+      "2 min": 1.127,
+      "5 min": 1.101
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.081
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.46,
+     "pf_min": 1.378,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "gen_6601edd69c",
+   "titulo": "Máximo de ayer M15 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 163.0,
+     "pf": 1.35,
+     "pf_ic90": [
+      0.96,
+      1.89
+     ],
+     "neto": 3360.0,
+     "dd": -1856.0,
+     "racha": 6.0,
+     "acierto": 44.2,
+     "sharpe": 0.88,
+     "p_gana": 0.9247,
+     "p_si_igual": 0.5166,
+     "sharpe_2022": 0.85,
+     "pf_2022": 1.34,
+     "pf_epoca": 1.215,
+     "neto_epoca": 2200.0,
+     "anios": {
+      "2014": [
+       67,
+       2104
+      ],
+      "2015": [
+       60,
+       -79
+      ],
+      "2016": [
+       36,
+       1335
+      ]
+     },
+     "media_op": 20.6,
+     "media_op_siempre": 7.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 146,
+     "pf": 1.172,
+     "neto": 861.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.34,
+      "1 min": 1.171,
+      "2 min": 1.206,
+      "5 min": 1.145
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.279
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.313,
+     "pf_min": 1.268,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_e463d7b7b4",
+   "titulo": "Máximo de ayer ES M30 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 133.0,
+     "pf": 1.093,
+     "pf_ic90": [
+      0.77,
+      1.54
+     ],
+     "neto": 537.0,
+     "dd": -1548.0,
+     "racha": 5.0,
+     "acierto": 45.9,
+     "sharpe": 0.26,
+     "p_gana": 0.6647,
+     "p_si_igual": 0.1279,
+     "sharpe_2022": 0.95,
+     "pf_2022": 1.416,
+     "pf_epoca": 0.909,
+     "neto_epoca": -583.0,
+     "anios": {
+      "2014": [
+       58,
+       -847
+      ],
+      "2015": [
+       44,
+       63
+      ],
+      "2016": [
+       31,
+       1321
+      ]
+     },
+     "media_op": 4.0,
+     "media_op_siempre": 6.6
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 145,
+     "pf": 1.169,
+     "neto": 1945.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.416,
+      "1 min": 1.249,
+      "2 min": 1.233,
+      "5 min": 1.218
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.189
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.393,
+     "pf_min": 1.347,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "gen_4dfa6856be",
+   "titulo": "Gap y zona de ruido ES M15 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 137.0,
+     "pf": 1.175,
+     "pf_ic90": [
+      0.82,
+      1.69
+     ],
+     "neto": 1448.0,
+     "dd": -1358.0,
+     "racha": 4.0,
+     "acierto": 55.5,
+     "sharpe": 0.46,
+     "p_gana": 0.7884,
+     "p_si_igual": 0.243,
+     "sharpe_2022": 0.87,
+     "pf_2022": 1.363,
+     "pf_epoca": 1.046,
+     "neto_epoca": 405.0,
+     "anios": {
+      "2014": [
+       51,
+       -150
+      ],
+      "2015": [
+       51,
+       109
+      ],
+      "2016": [
+       35,
+       1489
+      ]
+     },
+     "media_op": 10.6,
+     "media_op_siempre": 4.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 126,
+     "pf": 1.119,
+     "neto": 1686.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.363,
+      "1 min": 1.15,
+      "2 min": 1.19,
+      "5 min": 1.124
+     }
+    },
+    "reloj_corrido": {
+     "estado": "falla",
+     "pf_mediano": 0.921
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.357,
+     "pf_min": 1.262,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15",
+   "titulo": "VWAP Wave retesteo M15",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 207.0,
+     "pf": 1.205,
+     "pf_ic90": [
+      0.86,
+      1.68
+     ],
+     "neto": 3019.0,
+     "dd": -2319.0,
+     "racha": 4.0,
+     "acierto": 48.8,
+     "sharpe": 0.56,
+     "p_gana": 0.8534,
+     "p_si_igual": 0.0558,
+     "sharpe_2022": 1.43,
+     "pf_2022": 1.512,
+     "pf_epoca": 1.084,
+     "neto_epoca": 1317.0,
+     "anios": {
+      "2014": [
+       71,
+       1889
+      ],
+      "2015": [
+       79,
+       -267
+      ],
+      "2016": [
+       57,
+       1397
+      ]
+     },
+     "media_op": 14.6,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 243,
+     "pf": 1.038,
+     "neto": 301.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.512,
+      "1 min": 1.417,
+      "2 min": 1.385,
+      "5 min": 1.468
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.14
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.376,
+     "pf_min": 1.259,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15",
+   "titulo": "Rango 1h y VWAP M15",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 366.0,
+     "pf": 1.116,
+     "pf_ic90": [
+      0.9,
+      1.38
+     ],
+     "neto": 3856.0,
+     "dd": -2756.0,
+     "racha": 7.0,
+     "acierto": 48.1,
+     "sharpe": 0.52,
+     "p_gana": 0.8154,
+     "p_si_igual": 0.0442,
+     "sharpe_2022": 1.57,
+     "pf_2022": 1.41,
+     "pf_epoca": 1.055,
+     "neto_epoca": 1875.0,
+     "anios": {
+      "2014": [
+       138,
+       3618
+      ],
+      "2015": [
+       150,
+       984
+      ],
+      "2016": [
+       78,
+       -746
+      ]
+     },
+     "media_op": 10.5,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 407,
+     "pf": 1.144,
+     "neto": 2653.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.41,
+      "1 min": 1.378,
+      "2 min": 1.462,
+      "5 min": 1.396
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.243
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.38,
+     "pf_min": 1.334,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5",
+   "titulo": "Continuacion apertura M5",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 147.0,
+     "pf": 1.561,
+     "pf_ic90": [
+      1.12,
+      2.12
+     ],
+     "neto": 4516.0,
+     "dd": -781.0,
+     "racha": 9.0,
+     "acierto": 36.7,
+     "sharpe": 1.27,
+     "p_gana": 0.9831,
+     "p_si_igual": 0.2602,
+     "sharpe_2022": 1.68,
+     "pf_2022": 1.75,
+     "pf_epoca": 1.426,
+     "neto_epoca": 3645.0,
+     "anios": {
+      "2014": [
+       53,
+       1896
+      ],
+      "2015": [
+       64,
+       1149
+      ],
+      "2016": [
+       30,
+       1471
+      ]
+     },
+     "media_op": 30.7,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 173,
+     "pf": 1.041,
+     "neto": 270.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.75,
+      "1 min": 1.621,
+      "2 min": 1.605,
+      "5 min": 1.361
+     }
+    },
+    "reloj_corrido": {
+     "estado": "no aplica"
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.736,
+     "pf_min": 1.689,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_3cc5a2093c",
+   "titulo": "Zona de ruido M5 · compras de media mañana",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 171.0,
+     "pf": 1.616,
+     "pf_ic90": [
+      1.18,
+      2.17
+     ],
+     "neto": 6902.0,
+     "dd": -1507.0,
+     "racha": 5.0,
+     "acierto": 44.4,
+     "sharpe": 1.47,
+     "p_gana": 0.997,
+     "p_si_igual": 0.8479,
+     "sharpe_2022": 0.89,
+     "pf_2022": 1.454,
+     "pf_epoca": 1.359,
+     "neto_epoca": 4420.0,
+     "anios": {
+      "2014": [
+       72,
+       2296
+      ],
+      "2015": [
+       60,
+       917
+      ],
+      "2016": [
+       39,
+       3690
+      ]
+     },
+     "media_op": 40.4,
+     "media_op_siempre": 7.9
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 172,
+     "pf": 1.343,
+     "neto": 2368.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.454,
+      "1 min": 1.573,
+      "2 min": 1.526,
+      "5 min": 1.273
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.341
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.441,
+     "pf_min": 1.39,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_b07b389597",
+   "titulo": "Gap y zona de ruido M15 · compras de media mañana, objetivo 2,7R y salida en VWAP II",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 125.0,
+     "pf": 1.277,
+     "pf_ic90": [
+      0.88,
+      1.8
+     ],
+     "neto": 2941.0,
+     "dd": -1536.0,
+     "racha": 6.0,
+     "acierto": 38.4,
+     "sharpe": 0.66,
+     "p_gana": 0.8621,
+     "p_si_igual": 0.0882,
+     "sharpe_2022": 1.49,
+     "pf_2022": 1.708,
+     "pf_epoca": 1.183,
+     "neto_epoca": 2044.0,
+     "anios": {
+      "2014": [
+       49,
+       542
+      ],
+      "2015": [
+       43,
+       1793
+      ],
+      "2016": [
+       33,
+       606
+      ]
+     },
+     "media_op": 23.5,
+     "media_op_siempre": -6.3
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 127,
+     "pf": 1.546,
+     "neto": 2917.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.708,
+      "1 min": 1.527,
+      "2 min": 1.525,
+      "5 min": 1.577
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.209
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.685,
+     "pf_min": 1.595,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30_mitad",
+   "titulo": "tendencia_tras_gap_M30_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 161.0,
+     "pf": 1.259,
+     "pf_ic90": [
+      0.9,
+      1.81
+     ],
+     "neto": 2002.0,
+     "dd": -2086.0,
+     "racha": 4.0,
+     "acierto": 57.1,
+     "sharpe": 0.69,
+     "p_gana": 0.8549,
+     "p_si_igual": 0.2004,
+     "sharpe_2022": 1.26,
+     "pf_2022": 1.493,
+     "pf_epoca": 1.048,
+     "neto_epoca": 414.0,
+     "anios": {
+      "2014": [
+       72,
+       801
+      ],
+      "2015": [
+       59,
+       -1261
+      ],
+      "2016": [
+       30,
+       2462
+      ]
+     },
+     "media_op": 12.4,
+     "media_op_siempre": -0.9
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 151,
+     "pf": 1.101,
+     "neto": 469.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_6601edd69c_mitad",
+   "titulo": "gen_6601edd69c_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 163.0,
+     "pf": 1.356,
+     "pf_ic90": [
+      0.97,
+      1.9
+     ],
+     "neto": 3419.0,
+     "dd": -1852.0,
+     "racha": 6.0,
+     "acierto": 44.2,
+     "sharpe": 0.91,
+     "p_gana": 0.933,
+     "p_si_igual": 0.5629,
+     "sharpe_2022": 0.82,
+     "pf_2022": 1.314,
+     "pf_epoca": 1.221,
+     "neto_epoca": 2260.0,
+     "anios": {
+      "2014": [
+       67,
+       1936
+      ],
+      "2015": [
+       60,
+       51
+      ],
+      "2016": [
+       36,
+       1433
+      ]
+     },
+     "media_op": 21.0,
+     "media_op_siempre": 5.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 146,
+     "pf": 1.199,
+     "neto": 997.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_e463d7b7b4_mitad",
+   "titulo": "gen_e463d7b7b4_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 133.0,
+     "pf": 1.099,
+     "pf_ic90": [
+      0.77,
+      1.55
+     ],
+     "neto": 575.0,
+     "dd": -1507.0,
+     "racha": 5.0,
+     "acierto": 45.9,
+     "sharpe": 0.28,
+     "p_gana": 0.6743,
+     "p_si_igual": 0.1508,
+     "sharpe_2022": 0.9,
+     "pf_2022": 1.386,
+     "pf_epoca": 0.919,
+     "neto_epoca": -519.0,
+     "anios": {
+      "2014": [
+       58,
+       -814
+      ],
+      "2015": [
+       44,
+       70
+      ],
+      "2016": [
+       31,
+       1320
+      ]
+     },
+     "media_op": 4.3,
+     "media_op_siempre": 5.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 145,
+     "pf": 1.174,
+     "neto": 1976.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_4dfa6856be_mitad",
+   "titulo": "gen_4dfa6856be_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 137.0,
+     "pf": 1.175,
+     "pf_ic90": [
+      0.82,
+      1.69
+     ],
+     "neto": 1448.0,
+     "dd": -1358.0,
+     "racha": 4.0,
+     "acierto": 55.5,
+     "sharpe": 0.46,
+     "p_gana": 0.7884,
+     "p_si_igual": 0.243,
+     "sharpe_2022": 0.87,
+     "pf_2022": 1.363,
+     "pf_epoca": 1.046,
+     "neto_epoca": 405.0,
+     "anios": {
+      "2014": [
+       51,
+       -150
+      ],
+      "2015": [
+       51,
+       109
+      ],
+      "2016": [
+       35,
+       1489
+      ]
+     },
+     "media_op": 10.6,
+     "media_op_siempre": 4.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 126,
+     "pf": 1.119,
+     "neto": 1686.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15_mitad",
+   "titulo": "VWAP_Wave_retesteo_M15_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 207.0,
+     "pf": 1.183,
+     "pf_ic90": [
+      0.84,
+      1.64
+     ],
+     "neto": 2702.0,
+     "dd": -2261.0,
+     "racha": 4.0,
+     "acierto": 48.8,
+     "sharpe": 0.52,
+     "p_gana": 0.8303,
+     "p_si_igual": 0.0586,
+     "sharpe_2022": 1.39,
+     "pf_2022": 1.48,
+     "pf_epoca": 1.066,
+     "neto_epoca": 1045.0,
+     "anios": {
+      "2014": [
+       71,
+       1696
+      ],
+      "2015": [
+       79,
+       16
+      ],
+      "2016": [
+       57,
+       991
+      ]
+     },
+     "media_op": 13.1,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 243,
+     "pf": 1.034,
+     "neto": 267.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_342cbc3720_mitad",
+   "titulo": "gen_342cbc3720_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 179.0,
+     "pf": 1.863,
+     "pf_ic90": [
+      1.39,
+      2.56
+     ],
+     "neto": 5147.0,
+     "dd": -762.0,
+     "racha": 5.0,
+     "acierto": 62.0,
+     "sharpe": 2.17,
+     "p_gana": 0.9999,
+     "p_si_igual": 0.9705,
+     "sharpe_2022": 1.03,
+     "pf_2022": 1.363,
+     "pf_epoca": 1.661,
+     "neto_epoca": 4269.0,
+     "anios": {
+      "2014": [
+       69,
+       836
+      ],
+      "2015": [
+       70,
+       2693
+      ],
+      "2016": [
+       40,
+       1619
+      ]
+     },
+     "media_op": 28.8,
+     "media_op_siempre": 2.2
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 168,
+     "pf": 1.382,
+     "neto": 4558.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Caja_previa_suma_a_favor",
+   "titulo": "Caja_previa_suma_a_favor",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 330.0,
+     "pf": 1.172,
+     "pf_ic90": [
+      0.92,
+      1.46
+     ],
+     "neto": 7392.0,
+     "dd": -4170.0,
+     "racha": 8.0,
+     "acierto": 48.8,
+     "sharpe": 0.66,
+     "p_gana": 0.8734,
+     "p_si_igual": 0.1938,
+     "sharpe_2022": 1.19,
+     "pf_2022": 1.357,
+     "pf_epoca": 1.111,
+     "neto_epoca": 4927.0,
+     "anios": {
+      "2014": [
+       124,
+       2798
+      ],
+      "2015": [
+       133,
+       -58
+      ],
+      "2016": [
+       73,
+       4652
+      ]
+     },
+     "media_op": 22.4,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 326,
+     "pf": 0.91,
+     "neto": -2370.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "zona_de_ruido_A",
+   "titulo": "Zona de ruido A",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 508.0,
+     "pf": 1.277,
+     "pf_ic90": [
+      1.02,
+      1.57
+     ],
+     "neto": 9228.0,
+     "dd": -3166.0,
+     "racha": 8.0,
+     "acierto": 35.8,
+     "sharpe": 1.14,
+     "p_gana": 0.9794,
+     "p_si_igual": 0.2789,
+     "sharpe_2022": 1.49,
+     "pf_2022": 1.415,
+     "pf_epoca": 1.134,
+     "neto_epoca": 4852.0,
+     "anios": {
+      "2014": [
+       201,
+       2288
+      ],
+      "2015": [
+       188,
+       6558
+      ],
+      "2016": [
+       119,
+       382
+      ]
+     },
+     "media_op": 18.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 517,
+     "pf": 1.093,
+     "neto": 1942.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.415,
+      "1 min": 1.334,
+      "2 min": 1.28,
+      "5 min": 1.122
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.148
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.392,
+     "pf_min": 1.36,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_b834892497",
+   "titulo": "Rango de apertura M30 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 101.0,
+     "pf": 1.546,
+     "pf_ic90": [
+      1.04,
+      2.21
+     ],
+     "neto": 3327.0,
+     "dd": -817.0,
+     "racha": 6.0,
+     "acierto": 46.5,
+     "sharpe": 1.12,
+     "p_gana": 0.9722,
+     "p_si_igual": 0.5306,
+     "sharpe_2022": 1.08,
+     "pf_2022": 1.512,
+     "pf_epoca": 1.459,
+     "neto_epoca": 2923.0,
+     "anios": {
+      "2014": [
+       45,
+       120
+      ],
+      "2015": [
+       35,
+       624
+      ],
+      "2016": [
+       21,
+       2583
+      ]
+     },
+     "media_op": 32.9,
+     "media_op_siempre": 8.4
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 94,
+     "pf": 1.66,
+     "neto": 2091.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.512,
+      "1 min": 1.292,
+      "2 min": 1.22,
+      "5 min": 1.108
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.316
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.464,
+     "pf_min": 1.354,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_68e258765c",
+   "titulo": "Máximo de ayer ES M30 · compras de media mañana, al cierre",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 146.0,
+     "pf": 0.875,
+     "pf_ic90": [
+      0.61,
+      1.26
+     ],
+     "neto": -1021.0,
+     "dd": -2278.0,
+     "racha": 8.0,
+     "acierto": 47.9,
+     "sharpe": -0.38,
+     "p_gana": 0.2614,
+     "p_si_igual": 0.0937,
+     "sharpe_2022": 0.41,
+     "pf_2022": 1.153,
+     "pf_epoca": 0.777,
+     "neto_epoca": -1914.0,
+     "anios": {
+      "2014": [
+       68,
+       -1435
+      ],
+      "2015": [
+       45,
+       34
+      ],
+      "2016": [
+       33,
+       380
+      ]
+     },
+     "media_op": -7.0,
+     "media_op_siempre": 4.3
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "NQ",
+     "ops": 145,
+     "pf": 0.994,
+     "neto": -72.0
+    },
+    "entrada_tarde": {
+     "estado": "falla",
+     "pf": {
+      "0 min": 1.153,
+      "1 min": 1.044,
+      "2 min": 1.055,
+      "5 min": 1.04
+     }
+    },
+    "reloj_corrido": {
+     "estado": "falla",
+     "pf_mediano": 1.029
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.138,
+     "pf_min": 1.053,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "VWAP_Dual_M5",
+   "titulo": "VWAP Dual M5",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 507.0,
+     "pf": 1.467,
+     "pf_ic90": [
+      1.16,
+      1.83
+     ],
+     "neto": 14343.0,
+     "dd": -1968.0,
+     "racha": 20.0,
+     "acierto": 25.0,
+     "sharpe": 1.54,
+     "p_gana": 0.997,
+     "p_si_igual": 0.5339,
+     "sharpe_2022": 1.5,
+     "pf_2022": 1.448,
+     "pf_epoca": 1.328,
+     "neto_epoca": 10861.0,
+     "anios": {
+      "2014": [
+       189,
+       1476
+      ],
+      "2015": [
+       205,
+       6950
+      ],
+      "2016": [
+       113,
+       5917
+      ]
+     },
+     "media_op": 28.3,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 504,
+     "pf": 1.142,
+     "neto": 2767.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.448,
+      "1 min": 1.2,
+      "2 min": 1.315,
+      "5 min": 1.129
+     }
+    },
+    "reloj_corrido": {
+     "estado": "no aplica"
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.403,
+     "pf_min": 1.382,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_5cf29deb04",
+   "titulo": "Ruptura de canal ETH M30 · compras de Londres",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "sin datos"
+    }
+   },
+   "confianza": "sin datos"
+  },
+  {
+   "nombre": "gen_342cbc3720",
+   "titulo": "Zona de ruido ES M15 · compras de mediodía",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 179.0,
+     "pf": 1.863,
+     "pf_ic90": [
+      1.39,
+      2.56
+     ],
+     "neto": 5147.0,
+     "dd": -762.0,
+     "racha": 5.0,
+     "acierto": 62.0,
+     "sharpe": 2.17,
+     "p_gana": 0.9999,
+     "p_si_igual": 0.9705,
+     "sharpe_2022": 1.03,
+     "pf_2022": 1.363,
+     "pf_epoca": 1.661,
+     "neto_epoca": 4269.0,
+     "anios": {
+      "2014": [
+       69,
+       836
+      ],
+      "2015": [
+       70,
+       2693
+      ],
+      "2016": [
+       40,
+       1619
+      ]
+     },
+     "media_op": 28.8,
+     "media_op_siempre": 2.2
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 168,
+     "pf": 1.382,
+     "neto": 4558.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.363,
+      "1 min": 1.295,
+      "2 min": 1.432,
+      "5 min": 1.393
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.146
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.374,
+     "pf_min": 1.314,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_423527d082",
+   "titulo": "Rango nocturno M15 · compras de media mañana",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 203.0,
+     "pf": 1.724,
+     "pf_ic90": [
+      1.27,
+      2.32
+     ],
+     "neto": 7455.0,
+     "dd": -1010.0,
+     "racha": 8.0,
+     "acierto": 48.3,
+     "sharpe": 1.66,
+     "p_gana": 0.9984,
+     "p_si_igual": 0.676,
+     "sharpe_2022": 1.4,
+     "pf_2022": 1.564,
+     "pf_epoca": 1.548,
+     "neto_epoca": 6021.0,
+     "anios": {
+      "2014": [
+       97,
+       2088
+      ],
+      "2015": [
+       71,
+       2036
+      ],
+      "2016": [
+       35,
+       3331
+      ]
+     },
+     "media_op": 36.7,
+     "media_op_siempre": -5.4
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 181,
+     "pf": 1.279,
+     "neto": 1585.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.564,
+      "1 min": 1.475,
+      "2 min": 1.465,
+      "5 min": 1.448
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.633
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.575,
+     "pf_min": 1.492,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_49a0153e69",
+   "titulo": "Gap y zona de ruido M15 · compras de media mañana, salida en VWAP",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 91.0,
+     "pf": 1.454,
+     "pf_ic90": [
+      0.92,
+      2.2
+     ],
+     "neto": 3519.0,
+     "dd": -1092.0,
+     "racha": 6.0,
+     "acierto": 44.0,
+     "sharpe": 0.86,
+     "p_gana": 0.9301,
+     "p_si_igual": 0.2263,
+     "sharpe_2022": 1.3,
+     "pf_2022": 1.73,
+     "pf_epoca": 1.349,
+     "neto_epoca": 2843.0,
+     "anios": {
+      "2014": [
+       31,
+       644
+      ],
+      "2015": [
+       32,
+       1136
+      ],
+      "2016": [
+       28,
+       1738
+      ]
+     },
+     "media_op": 38.7,
+     "media_op_siempre": 2.1
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 84,
+     "pf": 1.852,
+     "neto": 2973.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.73,
+      "1 min": 1.629,
+      "2 min": 1.613,
+      "5 min": 1.585
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.229
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.686,
+     "pf_min": 1.627,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_423fdf74ae",
+   "titulo": "Apertura M30 · compras de media mañana, salida en VWAP",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 204.0,
+     "pf": 1.377,
+     "pf_ic90": [
+      1.02,
+      1.86
+     ],
+     "neto": 5586.0,
+     "dd": -2054.0,
+     "racha": 7.0,
+     "acierto": 42.6,
+     "sharpe": 1.06,
+     "p_gana": 0.9668,
+     "p_si_igual": 0.4615,
+     "sharpe_2022": 1.12,
+     "pf_2022": 1.388,
+     "pf_epoca": 1.26,
+     "neto_epoca": 4070.0,
+     "anios": {
+      "2014": [
+       92,
+       2688
+      ],
+      "2015": [
+       72,
+       132
+      ],
+      "2016": [
+       40,
+       2766
+      ]
+     },
+     "media_op": 27.4,
+     "media_op_siempre": 2.3
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 192,
+     "pf": 1.667,
+     "neto": 4521.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.388,
+      "1 min": 1.27,
+      "2 min": 1.255,
+      "5 min": 1.223
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.32
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.385,
+     "pf_min": 1.346,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "zona_de_ruido_A_mitad",
+   "titulo": "zona_de_ruido_A_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 508.0,
+     "pf": 1.246,
+     "pf_ic90": [
+      1.02,
+      1.5
+     ],
+     "neto": 7419.0,
+     "dd": -2456.0,
+     "racha": 8.0,
+     "acierto": 41.5,
+     "sharpe": 1.19,
+     "p_gana": 0.9768,
+     "p_si_igual": 0.324,
+     "sharpe_2022": 1.47,
+     "pf_2022": 1.315,
+     "pf_epoca": 1.102,
+     "neto_epoca": 3364.0,
+     "anios": {
+      "2014": [
+       201,
+       1265
+      ],
+      "2015": [
+       188,
+       6072
+      ],
+      "2016": [
+       119,
+       83
+      ]
+     },
+     "media_op": 14.6,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 517,
+     "pf": 1.052,
+     "neto": 1042.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_b834892497_mitad",
+   "titulo": "gen_b834892497_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 101.0,
+     "pf": 1.616,
+     "pf_ic90": [
+      1.09,
+      2.36
+     ],
+     "neto": 3305.0,
+     "dd": -884.0,
+     "racha": 4.0,
+     "acierto": 55.4,
+     "sharpe": 1.23,
+     "p_gana": 0.9802,
+     "p_si_igual": 0.591,
+     "sharpe_2022": 1.1,
+     "pf_2022": 1.507,
+     "pf_epoca": 1.503,
+     "neto_epoca": 2848.0,
+     "anios": {
+      "2014": [
+       45,
+       586
+      ],
+      "2015": [
+       35,
+       523
+      ],
+      "2016": [
+       21,
+       2196
+      ]
+     },
+     "media_op": 32.7,
+     "media_op_siempre": 7.9
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 94,
+     "pf": 1.822,
+     "neto": 2282.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_68e258765c_mitad",
+   "titulo": "gen_68e258765c_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 146.0,
+     "pf": 0.883,
+     "pf_ic90": [
+      0.62,
+      1.27
+     ],
+     "neto": -959.0,
+     "dd": -2257.0,
+     "racha": 8.0,
+     "acierto": 47.9,
+     "sharpe": -0.36,
+     "p_gana": 0.2742,
+     "p_si_igual": 0.1096,
+     "sharpe_2022": 0.38,
+     "pf_2022": 1.141,
+     "pf_epoca": 0.786,
+     "neto_epoca": -1837.0,
+     "anios": {
+      "2014": [
+       68,
+       -1433
+      ],
+      "2015": [
+       45,
+       56
+      ],
+      "2016": [
+       33,
+       418
+      ]
+     },
+     "media_op": -6.6,
+     "media_op_siempre": 3.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 145,
+     "pf": 1.002,
+     "neto": 25.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "VWAP_Dual_M5_mitad",
+   "titulo": "VWAP_Dual_M5_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 507.0,
+     "pf": 1.334,
+     "pf_ic90": [
+      1.1,
+      1.62
+     ],
+     "neto": 8756.0,
+     "dd": -1520.0,
+     "racha": 10.0,
+     "acierto": 39.4,
+     "sharpe": 1.44,
+     "p_gana": 0.9951,
+     "p_si_igual": 0.3876,
+     "sharpe_2022": 1.61,
+     "pf_2022": 1.403,
+     "pf_epoca": 1.215,
+     "neto_epoca": 5989.0,
+     "anios": {
+      "2014": [
+       189,
+       1403
+      ],
+      "2015": [
+       205,
+       4281
+      ],
+      "2016": [
+       113,
+       3073
+      ]
+     },
+     "media_op": 17.3,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 504,
+     "pf": 1.074,
+     "neto": 1268.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15_mitad",
+   "titulo": "EMA_VWAP_cruce_M15_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 267.0,
+     "pf": 1.364,
+     "pf_ic90": [
+      1.08,
+      1.71
+     ],
+     "neto": 8376.0,
+     "dd": -2319.0,
+     "racha": 6.0,
+     "acierto": 47.9,
+     "sharpe": 1.29,
+     "p_gana": 0.9856,
+     "p_si_igual": 0.4195,
+     "sharpe_2022": 1.42,
+     "pf_2022": 1.434,
+     "pf_epoca": 1.255,
+     "neto_epoca": 6178.0,
+     "anios": {
+      "2014": [
+       105,
+       3501
+      ],
+      "2015": [
+       107,
+       5081
+      ],
+      "2016": [
+       55,
+       -206
+      ]
+     },
+     "media_op": 31.4,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 269,
+     "pf": 1.477,
+     "neto": 5546.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_7902e53c78_mitad",
+   "titulo": "gen_7902e53c78_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 98.0,
+     "pf": 0.973,
+     "pf_ic90": [
+      0.67,
+      1.44
+     ],
+     "neto": -129.0,
+     "dd": -980.0,
+     "racha": 5.0,
+     "acierto": 43.9,
+     "sharpe": -0.07,
+     "p_gana": 0.4485,
+     "p_si_igual": 0.1406,
+     "sharpe_2022": 0.57,
+     "pf_2022": 1.235,
+     "pf_epoca": 0.872,
+     "neto_epoca": -656.0,
+     "anios": {
+      "2014": [
+       34,
+       -281
+      ],
+      "2015": [
+       33,
+       -107
+      ],
+      "2016": [
+       31,
+       259
+      ]
+     },
+     "media_op": -1.3,
+     "media_op_siempre": -2.1
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 92,
+     "pf": 1.336,
+     "neto": 2212.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_03bdda1a93",
+   "titulo": "Zona de ruido M5 · compras de mediodía",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 129.0,
+     "pf": 1.749,
+     "pf_ic90": [
+      1.23,
+      2.56
+     ],
+     "neto": 7111.0,
+     "dd": -1354.0,
+     "racha": 4.0,
+     "acierto": 55.0,
+     "sharpe": 1.55,
+     "p_gana": 0.9959,
+     "p_si_igual": 0.8062,
+     "sharpe_2022": 1.03,
+     "pf_2022": 1.638,
+     "pf_epoca": 1.592,
+     "neto_epoca": 5901.0,
+     "anios": {
+      "2014": [
+       51,
+       2254
+      ],
+      "2015": [
+       50,
+       1712
+      ],
+      "2016": [
+       28,
+       3145
+      ]
+     },
+     "media_op": 55.1,
+     "media_op_siempre": 8.0
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 130,
+     "pf": 1.283,
+     "neto": 1754.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.638,
+      "1 min": 1.634,
+      "2 min": 1.645,
+      "5 min": 1.56
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.525
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.594,
+     "pf_min": 1.521,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_33492ca588",
+   "titulo": "Rango nocturno M15 · compras y ventas de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 365.0,
+     "pf": 1.09,
+     "pf_ic90": [
+      0.87,
+      1.37
+     ],
+     "neto": 3723.0,
+     "dd": -5241.0,
+     "racha": 8.0,
+     "acierto": 52.9,
+     "sharpe": 0.39,
+     "p_gana": 0.7695,
+     "p_si_igual": 0.2168,
+     "sharpe_2022": 0.82,
+     "pf_2022": 1.199,
+     "pf_epoca": 1.004,
+     "neto_epoca": 180.0,
+     "anios": {
+      "2014": [
+       158,
+       3018
+      ],
+      "2015": [
+       136,
+       3395
+      ],
+      "2016": [
+       71,
+       -2690
+      ]
+     },
+     "media_op": 10.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 336,
+     "pf": 0.98,
+     "neto": -457.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.199,
+      "1 min": 1.194,
+      "2 min": 1.214,
+      "5 min": 1.187
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.135
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.191,
+     "pf_min": 1.178,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "gen_44351388a3",
+   "titulo": "Máximo de ayer ES M15 · compras de apertura",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 92.0,
+     "pf": 1.244,
+     "pf_ic90": [
+      0.79,
+      1.87
+     ],
+     "neto": 854.0,
+     "dd": -531.0,
+     "racha": 5.0,
+     "acierto": 38.0,
+     "sharpe": 0.52,
+     "p_gana": 0.8037,
+     "p_si_igual": 0.3198,
+     "sharpe_2022": 0.79,
+     "pf_2022": 1.419,
+     "pf_epoca": 1.056,
+     "neto_epoca": 218.0,
+     "anios": {
+      "2014": [
+       41,
+       152
+      ],
+      "2015": [
+       26,
+       215
+      ],
+      "2016": [
+       25,
+       487
+      ]
+     },
+     "media_op": 9.3,
+     "media_op_siempre": 1.7
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 95,
+     "pf": 1.236,
+     "neto": 1492.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.419,
+      "1 min": 1.411,
+      "2 min": 1.44,
+      "5 min": 1.461
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.109
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.418,
+     "pf_min": 1.349,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "VWAP_Dual_M15",
+   "titulo": "VWAP Dual M15",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 634.0,
+     "pf": 1.276,
+     "pf_ic90": [
+      1.03,
+      1.54
+     ],
+     "neto": 10293.0,
+     "dd": -3614.0,
+     "racha": 26.0,
+     "acierto": 25.2,
+     "sharpe": 1.1,
+     "p_gana": 0.972,
+     "p_si_igual": 0.5768,
+     "sharpe_2022": 0.99,
+     "pf_2022": 1.227,
+     "pf_epoca": 1.101,
+     "neto_epoca": 4092.0,
+     "anios": {
+      "2014": [
+       252,
+       7415
+      ],
+      "2015": [
+       240,
+       1911
+      ],
+      "2016": [
+       142,
+       967
+      ]
+     },
+     "media_op": 16.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 614,
+     "pf": 1.166,
+     "neto": 3457.0
+    },
+    "entrada_tarde": {
+     "estado": "falla",
+     "pf": {
+      "0 min": 1.227,
+      "1 min": 1.137,
+      "2 min": 1.113,
+      "5 min": 1.104
+     }
+    },
+    "reloj_corrido": {
+     "estado": "no aplica"
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.195,
+     "pf_min": 1.137,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15",
+   "titulo": "EMA VWAP cruce M15",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 267.0,
+     "pf": 1.391,
+     "pf_ic90": [
+      1.08,
+      1.76
+     ],
+     "neto": 9222.0,
+     "dd": -2482.0,
+     "racha": 7.0,
+     "acierto": 46.1,
+     "sharpe": 1.29,
+     "p_gana": 0.984,
+     "p_si_igual": 0.5167,
+     "sharpe_2022": 1.26,
+     "pf_2022": 1.407,
+     "pf_epoca": 1.276,
+     "neto_epoca": 6854.0,
+     "anios": {
+      "2014": [
+       105,
+       4007
+      ],
+      "2015": [
+       107,
+       5347
+      ],
+      "2016": [
+       55,
+       -132
+      ]
+     },
+     "media_op": 34.5,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 269,
+     "pf": 1.443,
+     "neto": 5296.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.407,
+      "1 min": 1.325,
+      "2 min": 1.409,
+      "5 min": 1.363
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.26
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.361,
+     "pf_min": 1.308,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_7902e53c78",
+   "titulo": "Zona de ruido ES M15 · compras de media mañana",
+   "grupo": "papel",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 98.0,
+     "pf": 0.973,
+     "pf_ic90": [
+      0.67,
+      1.44
+     ],
+     "neto": -129.0,
+     "dd": -980.0,
+     "racha": 5.0,
+     "acierto": 43.9,
+     "sharpe": -0.07,
+     "p_gana": 0.4485,
+     "p_si_igual": 0.1457,
+     "sharpe_2022": 0.55,
+     "pf_2022": 1.231,
+     "pf_epoca": 0.872,
+     "neto_epoca": -656.0,
+     "anios": {
+      "2014": [
+       34,
+       -281
+      ],
+      "2015": [
+       33,
+       -107
+      ],
+      "2016": [
+       31,
+       259
+      ]
+     },
+     "media_op": -1.3,
+     "media_op_siempre": -2.0
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 92,
+     "pf": 1.333,
+     "neto": 2194.0
+    },
+    "entrada_tarde": {
+     "estado": "falla",
+     "pf": {
+      "0 min": 1.231,
+      "1 min": 1.093,
+      "2 min": 1.081,
+      "5 min": 1.065
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.078
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.24,
+     "pf_min": 1.198,
+     "corridas": 20
+    }
+   },
+   "confianza": "bajo"
+  },
+  {
+   "nombre": "gen_71c8316412",
+   "titulo": "Zona de ruido M30 · compras y ventas de mediodía",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 508.0,
+     "pf": 1.277,
+     "pf_ic90": [
+      1.02,
+      1.57
+     ],
+     "neto": 9228.0,
+     "dd": -3166.0,
+     "racha": 8.0,
+     "acierto": 35.8,
+     "sharpe": 1.14,
+     "p_gana": 0.9794,
+     "p_si_igual": 0.2789,
+     "sharpe_2022": 1.49,
+     "pf_2022": 1.415,
+     "pf_epoca": 1.134,
+     "neto_epoca": 4852.0,
+     "anios": {
+      "2014": [
+       201,
+       2288
+      ],
+      "2015": [
+       188,
+       6558
+      ],
+      "2016": [
+       119,
+       382
+      ]
+     },
+     "media_op": 18.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 517,
+     "pf": 1.093,
+     "neto": 1942.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.415,
+      "1 min": 1.334,
+      "2 min": 1.28,
+      "5 min": 1.122
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.148
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.392,
+     "pf_min": 1.36,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_71ada7a440",
+   "titulo": "Máximo de ayer ES M30 · compras de media mañana, stop móvil y salida en VWAP",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 133.0,
+     "pf": 1.102,
+     "pf_ic90": [
+      0.77,
+      1.56
+     ],
+     "neto": 579.0,
+     "dd": -1459.0,
+     "racha": 5.0,
+     "acierto": 47.4,
+     "sharpe": 0.28,
+     "p_gana": 0.6756,
+     "p_si_igual": 0.1375,
+     "sharpe_2022": 0.94,
+     "pf_2022": 1.408,
+     "pf_epoca": 0.904,
+     "neto_epoca": -609.0,
+     "anios": {
+      "2014": [
+       58,
+       -734
+      ],
+      "2015": [
+       44,
+       -89
+      ],
+      "2016": [
+       31,
+       1402
+      ]
+     },
+     "media_op": 4.4,
+     "media_op_siempre": 7.3
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 144,
+     "pf": 1.109,
+     "neto": 1208.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.408,
+      "1 min": 1.174,
+      "2 min": 1.153,
+      "5 min": 1.134
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.203
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.382,
+     "pf_min": 1.334,
+     "corridas": 20
+    }
+   },
+   "confianza": "medio"
+  },
+  {
+   "nombre": "gen_908272755e",
+   "titulo": "Zona de ruido M5 · compras de media mañana, al cierre",
+   "grupo": "biblioteca",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 171.0,
+     "pf": 1.581,
+     "pf_ic90": [
+      1.16,
+      2.12
+     ],
+     "neto": 6774.0,
+     "dd": -1605.0,
+     "racha": 5.0,
+     "acierto": 45.6,
+     "sharpe": 1.42,
+     "p_gana": 0.9956,
+     "p_si_igual": 0.845,
+     "sharpe_2022": 0.84,
+     "pf_2022": 1.414,
+     "pf_epoca": 1.476,
+     "neto_epoca": 5759.0,
+     "anios": {
+      "2014": [
+       72,
+       2249
+      ],
+      "2015": [
+       60,
+       968
+      ],
+      "2016": [
+       39,
+       3557
+      ]
+     },
+     "media_op": 39.6,
+     "media_op_siempre": 8.6
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 172,
+     "pf": 1.329,
+     "neto": 2337.0
+    },
+    "entrada_tarde": {
+     "estado": "pasa",
+     "pf": {
+      "0 min": 1.414,
+      "1 min": 1.568,
+      "2 min": 1.511,
+      "5 min": 1.424
+     }
+    },
+    "reloj_corrido": {
+     "estado": "pasa",
+     "pf_mediano": 1.321
+    },
+    "ruido": {
+     "estado": "pasa",
+     "pf_mediano": 1.41,
+     "pf_min": 1.337,
+     "corridas": 20
+    }
+   },
+   "confianza": "alto"
+  },
+  {
+   "nombre": "gen_03bdda1a93_mitad",
+   "titulo": "gen_03bdda1a93_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 129.0,
+     "pf": 1.695,
+     "pf_ic90": [
+      1.2,
+      2.46
+     ],
+     "neto": 6601.0,
+     "dd": -1354.0,
+     "racha": 4.0,
+     "acierto": 55.0,
+     "sharpe": 1.5,
+     "p_gana": 0.9944,
+     "p_si_igual": 0.747,
+     "sharpe_2022": 1.11,
+     "pf_2022": 1.55,
+     "pf_epoca": 1.54,
+     "neto_epoca": 5389.0,
+     "anios": {
+      "2014": [
+       51,
+       2164
+      ],
+      "2015": [
+       50,
+       1618
+      ],
+      "2016": [
+       28,
+       2819
+      ]
+     },
+     "media_op": 51.2,
+     "media_op_siempre": 4.5
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 130,
+     "pf": 1.254,
+     "neto": 1575.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_33492ca588_mitad",
+   "titulo": "gen_33492ca588_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 365.0,
+     "pf": 1.081,
+     "pf_ic90": [
+      0.87,
+      1.35
+     ],
+     "neto": 3351.0,
+     "dd": -5405.0,
+     "racha": 8.0,
+     "acierto": 52.9,
+     "sharpe": 0.36,
+     "p_gana": 0.7467,
+     "p_si_igual": 0.1776,
+     "sharpe_2022": 0.87,
+     "pf_2022": 1.208,
+     "pf_epoca": 0.997,
+     "neto_epoca": -150.0,
+     "anios": {
+      "2014": [
+       158,
+       2748
+      ],
+      "2015": [
+       136,
+       3388
+      ],
+      "2016": [
+       71,
+       -2784
+      ]
+     },
+     "media_op": 9.2,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 336,
+     "pf": 0.969,
+     "neto": -707.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "gen_44351388a3_mitad",
+   "titulo": "gen_44351388a3_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 92.0,
+     "pf": 1.269,
+     "pf_ic90": [
+      0.83,
+      1.88
+     ],
+     "neto": 892.0,
+     "dd": -430.0,
+     "racha": 5.0,
+     "acierto": 43.5,
+     "sharpe": 0.6,
+     "p_gana": 0.8379,
+     "p_si_igual": 0.4137,
+     "sharpe_2022": 0.72,
+     "pf_2022": 1.334,
+     "pf_epoca": 1.1,
+     "neto_epoca": 366.0,
+     "anios": {
+      "2014": [
+       41,
+       218
+      ],
+      "2015": [
+       26,
+       356
+      ],
+      "2016": [
+       25,
+       318
+      ]
+     },
+     "media_op": 9.7,
+     "media_op_siempre": 1.4
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "NQ",
+     "ops": 95,
+     "pf": 1.128,
+     "neto": 795.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "VWAP_Dual_M15_mitad",
+   "titulo": "VWAP_Dual_M15_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 634.0,
+     "pf": 1.153,
+     "pf_ic90": [
+      0.97,
+      1.36
+     ],
+     "neto": 5067.0,
+     "dd": -3105.0,
+     "racha": 12.0,
+     "acierto": 35.8,
+     "sharpe": 0.81,
+     "p_gana": 0.9089,
+     "p_si_igual": 0.3818,
+     "sharpe_2022": 1.0,
+     "pf_2022": 1.187,
+     "pf_epoca": 0.997,
+     "neto_epoca": -124.0,
+     "anios": {
+      "2014": [
+       252,
+       4708
+      ],
+      "2015": [
+       240,
+       28
+      ],
+      "2016": [
+       142,
+       332
+      ]
+     },
+     "media_op": 8.0,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 614,
+     "pf": 1.07,
+     "neto": 1381.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30_mitad",
+   "titulo": "Barrido_H1_cierre_dentro_M30_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "pasa",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 152.0,
+     "pf": 1.652,
+     "pf_ic90": [
+      1.14,
+      2.36
+     ],
+     "neto": 4077.0,
+     "dd": -802.0,
+     "racha": 5.0,
+     "acierto": 46.7,
+     "sharpe": 1.31,
+     "p_gana": 0.9894,
+     "p_si_igual": 0.699,
+     "sharpe_2022": 1.0,
+     "pf_2022": 1.502,
+     "pf_epoca": 1.437,
+     "neto_epoca": 3040.0,
+     "anios": {
+      "2014": [
+       51,
+       1835
+      ],
+      "2015": [
+       69,
+       1885
+      ],
+      "2016": [
+       32,
+       357
+      ]
+     },
+     "media_op": 26.8,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "pasa",
+     "mercado": "ES",
+     "ops": 160,
+     "pf": 1.431,
+     "neto": 1967.0
+    }
+   },
+   "confianza": "solo comparación"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5_mitad",
+   "titulo": "Caja_previa_apertura_M5_mitad",
+   "grupo": "version_gestion",
+   "pruebas": {
+    "anios_nuevos": {
+     "estado": "duda",
+     "periodo": "ene 2014 a jul 2016",
+     "ops": 330.0,
+     "pf": 1.115,
+     "pf_ic90": [
+      0.89,
+      1.38
+     ],
+     "neto": 4744.0,
+     "dd": -4114.0,
+     "racha": 8.0,
+     "acierto": 50.0,
+     "sharpe": 0.5,
+     "p_gana": 0.8074,
+     "p_si_igual": 0.1339,
+     "sharpe_2022": 1.2,
+     "pf_2022": 1.287,
+     "pf_epoca": 1.056,
+     "neto_epoca": 2371.0,
+     "anios": {
+      "2014": [
+       124,
+       2211
+      ],
+      "2015": [
+       133,
+       626
+      ],
+      "2016": [
+       73,
+       1908
+      ]
+     },
+     "media_op": 14.4,
+     "media_op_siempre": null
+    },
+    "mercado_hermano": {
+     "estado": "falla",
+     "mercado": "ES",
+     "ops": 326,
+     "pf": 0.904,
+     "neto": -2498.0
+    }
+   },
+   "confianza": "solo comparación"
+  }
+ ]
+}

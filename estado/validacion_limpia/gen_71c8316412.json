@@ -1,0 +1,11 @@
+{
+ "estado": "pasa",
+ "veredicto": "pasa",
+ "periodo": "ene 2014 a jul 2016",
+ "texto": "Pasa: 508 operaciones entre ene 2014 y jul 2016, factor de beneficio 1,28. Confianza de todas las pruebas: alto.",
+ "ops": 508.0,
+ "pf": 1.277,
+ "neto": 9228.0,
+ "dd": -3166.0,
+ "confianza": "alto"
+}

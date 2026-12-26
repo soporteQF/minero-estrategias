@@ -1,0 +1,11 @@
+{
+ "estado": "no_pasa",
+ "veredicto": "duda",
+ "periodo": "ene 2014 a jul 2016",
+ "texto": "En duda, no es un fallo: 133 operaciones entre ene 2014 y jul 2016, factor de beneficio 1,10. Confianza de todas las pruebas: medio.",
+ "ops": 133.0,
+ "pf": 1.102,
+ "neto": 579.0,
+ "dd": -1459.0,
+ "confianza": "medio"
+}
