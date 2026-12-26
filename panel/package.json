@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "datos": "node scripts/copiar-datos.mjs",
+    "comprobar": "node scripts/comprobar-datos.mjs",
     "dev": "npm run datos && vite",
     "build": "npm run datos && vite build",
     "preview": "vite preview"
