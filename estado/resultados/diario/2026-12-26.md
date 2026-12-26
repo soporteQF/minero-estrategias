@@ -4,8 +4,8 @@
 - NQ: 23587 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
 - ES: 11523 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
 - YM: 11363 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
-- BTC: 1440 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
-- ETH: 1440 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
+- BTC: 0 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
+- ETH: 0 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
 - EURUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - GBPUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - USDJPY: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
@@ -71,5 +71,9 @@
 - Continuacion_apertura_M5: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 20 sesiones para 30 operaciones. lista para demo (10 sesiones y 5 operaciones)
 - zona_de_ruido_A_mitad: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 36 sesiones para 30 operaciones
 
+## Búsqueda
+- Evaluadas 462, aprobadas 15, PBO del lote 0.5
+- Nuevas en incubación: ninguna
+
 ## Biblioteca
-- 115 estrategias guardadas, 0 nuevas hoy, 0 puntuadas por uso
+- 128 estrategias guardadas, 0 nuevas hoy, 13 puntuadas por uso

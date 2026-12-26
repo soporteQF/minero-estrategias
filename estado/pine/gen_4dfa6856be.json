@@ -49,7 +49,7 @@
    "px_ent": 7849.25,
    "px_sal": 7806.22,
    "razon": "stop",
-   "pnl": -206.71,
+   "pnl": -206.72,
    "velas_5m": false
   },
   {
@@ -97,7 +97,7 @@
    "px_ent": 7775.0,
    "px_sal": 7795.02,
    "razon": "objetivo",
-   "pnl": 95.0,
+   "pnl": 95.01,
    "velas_5m": false
   },
   {
@@ -109,7 +109,7 @@
    "px_ent": 7787.75,
    "px_sal": 7754.63,
    "razon": "stop",
-   "pnl": -160.87,
+   "pnl": -160.88,
    "velas_5m": false
   },
   {
@@ -145,7 +145,7 @@
    "px_ent": 7181.5,
    "px_sal": 7237.09,
    "razon": "objetivo",
-   "pnl": 288.58,
+   "pnl": 288.59,
    "velas_5m": false
   }
  ],

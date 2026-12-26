@@ -1500,3 +1500,91 @@
 [2026-12-26 03:56:54] pine: 116 de 116 aprobadas con script e indicador; 1 hechos ahora
 [2026-12-26 03:57:05] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (2902 KB) en 10 s
 [2026-12-26 03:57:05] == fin del ciclo ==
+[2026-12-26 04:15:28] == ciclo del trabajador (nocturno) ==
+[2026-12-26 04:15:32] datos NQ: +23587 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 04:15:34] datos ES: +11523 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 04:15:36] datos YM: +11363 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 04:15:37]   BTC: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-26 04:15:45]   BTC: 4.913.119 velas de 1 minuto. 2017-08-17 a 2026-12-25 18:59
+[2026-12-26 04:15:45] datos BTC: +0 barras, hasta 2026-12-25 18:59:00
+[2026-12-26 04:15:45]   ETH: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-26 04:15:53]   ETH: 4.913.118 velas de 1 minuto. 2017-08-17 a 2026-12-25 18:59
+[2026-12-26 04:15:53] datos ETH: +0 barras, hasta 2026-12-25 18:59:00
+[2026-12-26 04:15:57]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 04:16:07]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 04:16:07] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 04:16:11]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 04:16:21]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 04:16:21] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 04:16:25]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 04:16:35]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 04:16:35] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 04:16:36]   DIX importado: 0 días nuevos, historia 2011-05-02 a 2026-12-24 (3937 días)
+[2026-12-26 04:16:37]   Cboe: VIX hasta 2026-12-24, VIX9D hasta 2026-12-24, VIX3M hasta 2026-12-24, VIX6M hasta 2026-12-24, VVIX hasta 2026-12-24, SKEW hasta 2026-12-24, VIX1D hasta 2026-12-24, VXN hasta 2026-12-24
+[2026-12-26 04:16:37] opciones: DIX del 20261224 en el percentil 51% del año (gamma 46%)
+[2026-12-26 04:16:42]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159)
+[2026-12-26 04:16:54] reglas de fondeo
+[2026-12-26 04:16:54] prop: 0 estrategias recalculadas
+[2026-12-26 04:16:54] búsqueda nocturna
+[2026-12-26 04:16:54]   mercado de esta búsqueda: NQ
+[2026-12-26 04:16:54]   aprendizaje: precio contra un nivel 40 %, osciladores 20 %, estructura del día 18 %, rango del día y niveles previos 22 % (exploración 25 %)
+[2026-12-26 04:17:45]   pruebas acumuladas: 141460; el periodo ciego se consultó 287 veces en total
+[2026-12-26 04:17:46]   13 aprobadas nuevas en la biblioteca
+[2026-12-26 04:17:46] afinar
+[2026-12-26 04:17:46]   afinar: nada en la cola
+[2026-12-26 04:17:46] ajuste a fondo
+[2026-12-26 04:18:00]   ajuste gen_d6a7ad0ffa: suerte (mejora 0.52 contra listón 3.42, 1801 pruebas, 14 s)
+[2026-12-26 04:18:06]   ajuste gen_707963425a: suerte (mejora 1.42 contra listón 3.43, 1861 pruebas, 19 s)
+[2026-12-26 04:18:13]   ajuste gen_1e1d8d961e: original (mejora 0.0 contra listón 3.41, 1720 pruebas, 8 s)
+[2026-12-26 04:18:15]   ajuste gen_649ffe5927: suerte (mejora 0.45 contra listón 3.41, 1768 pruebas, 15 s)
+[2026-12-26 04:18:21]   ajuste gen_835db56cff: original (mejora 0.0 contra listón 3.43, 1875 pruebas, 8 s)
+[2026-12-26 04:18:23]   ajuste gen_c5cc533d3b: original (mejora 0.0 contra listón 3.39, 1610 pruebas, 8 s)
+[2026-12-26 04:18:39]   ajuste gen_8335bf56b8: suerte (mejora 1.98 contra listón 3.44, 1943 pruebas, 16 s)
+[2026-12-26 04:18:39]   ajuste gen_c6d7ddaee6: suerte (mejora 2.81 contra listón 3.44, 1919 pruebas, 18 s)
+[2026-12-26 04:18:51]   ajuste gen_085572fcc7: suerte (mejora 1.46 contra listón 3.44, 1963 pruebas, 12 s)
+[2026-12-26 04:18:55]   ajuste gen_ffd1f23a91: suerte (mejora 2.41 contra listón 3.42, 1797 pruebas, 16 s)
+[2026-12-26 04:19:07]   ajuste gen_f14a2c506b: suerte (mejora 2.79 contra listón 3.41, 1754 pruebas, 16 s)
+[2026-12-26 04:19:10]   ajuste gen_53dd7591f4: original (mejora 0.0 contra listón 3.42, 1805 pruebas, 16 s)
+[2026-12-26 04:19:10] ajuste: 12 estrategias en 84 s; quedan 63
+[2026-12-26 04:19:10] biblioteca
+[2026-12-26 04:19:14]   biblioteca gen_53dd7591f4: puntuada en 3 s
+[2026-12-26 04:19:17]   biblioteca gen_56eea50b66: puntuada en 3 s
+[2026-12-26 04:19:20]   biblioteca gen_d6a7ad0ffa: puntuada en 3 s
+[2026-12-26 04:19:23]   biblioteca gen_707963425a: puntuada en 3 s
+[2026-12-26 04:19:27]   biblioteca gen_649ffe5927: puntuada en 3 s
+[2026-12-26 04:19:30]   biblioteca gen_1e1d8d961e: puntuada en 4 s
+[2026-12-26 04:19:34]   biblioteca gen_835db56cff: puntuada en 3 s
+[2026-12-26 04:19:37]   biblioteca gen_c5cc533d3b: puntuada en 3 s
+[2026-12-26 04:19:40]   biblioteca gen_c6d7ddaee6: puntuada en 3 s
+[2026-12-26 04:19:43]   biblioteca gen_8335bf56b8: puntuada en 3 s
+[2026-12-26 04:19:46]   biblioteca gen_ffd1f23a91: puntuada en 3 s
+[2026-12-26 04:19:49]   biblioteca gen_085572fcc7: puntuada en 3 s
+[2026-12-26 04:19:52]   biblioteca gen_f14a2c506b: puntuada en 3 s
+[2026-12-26 04:19:56] biblioteca: 128 estrategias en 27 familias
+[2026-12-26 04:19:56] biblioteca: 128 estrategias, 0 nuevas hoy, 13 puntuadas, 0 al papel
+[2026-12-26 04:19:56] examen de 2014 a 2016: lo dan 13 por única vez
+[2026-12-26 04:20:26] carteras
+[2026-12-26 04:20:26]   cartera capital propio: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, Barrido_H1_cierre_dentro_M30, VWAP_Wave_retesteo_M15
+[2026-12-26 04:21:29]   cartera evaluacion: Maximo_nocturno_DIX_M30, VWAP_Dual_M5, tendencia_tras_gap_M30 en ftmo_2step_50k
+[2026-12-26 04:22:35]   cartera fondeada: Continuacion_apertura_M5, Maximo_nocturno_DIX_M30, gen_b834892497 en ftmo_2step_50k
+[2026-12-26 04:22:35]   cartera real: 0 operaciones en papel, etapa 2
+[2026-12-26 04:22:35]   cartera evaluacion: 12 operaciones en papel, etapa 2
+[2026-12-26 04:22:35]   cartera fondeada: 0 operaciones en papel, etapa 2
+[2026-12-26 04:22:35] pine script
+[2026-12-26 04:24:41] pine Maximo_nocturno_DIX_M30: generado 100.0
+[2026-12-26 04:24:41] pine gen_53dd7591f4: generado 100.0
+[2026-12-26 04:24:41] pine gen_56eea50b66: generado 100.0
+[2026-12-26 04:24:41] pine gen_d6a7ad0ffa: generado 100.0
+[2026-12-26 04:24:41] pine gen_707963425a: generado 100.0
+[2026-12-26 04:24:41] pine gen_649ffe5927: generado 100.0
+[2026-12-26 04:24:41] pine gen_1e1d8d961e: generado 100.0
+[2026-12-26 04:24:41] pine gen_835db56cff: generado 100.0
+[2026-12-26 04:24:41] pine gen_c5cc533d3b: generado 100.0
+[2026-12-26 04:24:41] pine gen_c6d7ddaee6: generado 100.0
+[2026-12-26 04:24:41] pine gen_8335bf56b8: generado 100.0
+[2026-12-26 04:24:41] pine gen_ffd1f23a91: generado 100.0
+[2026-12-26 04:24:41] pine gen_085572fcc7: generado 100.0
+[2026-12-26 04:24:41] pine gen_f14a2c506b: generado 100.0
+[2026-12-26 04:24:42] pine: 129 de 129 aprobadas con script e indicador; 14 hechos ahora
+[2026-12-26 04:24:45] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (3024 KB) en 3 s
+[2026-12-26 04:24:45] == fin del ciclo ==

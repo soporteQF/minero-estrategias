@@ -1,0 +1,34 @@
+{
+ "nombre": "gen_56eea50b66",
+ "titulo": "Rango nocturno M30 · compras de mediodía, al cierre",
+ "huella": "139f6642a983",
+ "ref": 28276.5,
+ "generado": "2026-12-26 04:22 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El DIX no existe en TradingView. El script trae anotadas las sesiones a favor hasta el 28/12/2026. Después de esa fecha no da señales hasta que copies el script de nuevo o añadas la sesión en sus ajustes; el panel dice cada noche si toca.",
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 11785,
+  "senales": 238,
+  "ops_minero": 29,
+  "distintas": 0,
+  "ops_tradingview": 29,
+  "pct_entradas": 100.0,
+  "pct_salidas": 96.6,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 96.6,
+  "ok": true
+ },
+ "regimen": {
+  "hasta": 20261228,
+  "a_favor": true
+ }
+}

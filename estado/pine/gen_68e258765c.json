@@ -36,7 +36,7 @@
    "px_ent": 7624.75,
    "px_sal": 7609.83,
    "razon": "cierre de sesión",
-   "pnl": -74.64,
+   "pnl": -74.65,
    "velas_5m": false
   },
   {
@@ -48,7 +48,7 @@
    "px_ent": 7674.5,
    "px_sal": 7698.11,
    "razon": "cierre de sesión",
-   "pnl": 114.28,
+   "pnl": 114.29,
    "velas_5m": false
   },
   {
@@ -120,7 +120,7 @@
    "px_ent": 7773.25,
    "px_sal": 7735.67,
    "razon": "stop",
-   "pnl": -182.67,
+   "pnl": -182.68,
    "velas_5m": false
   },
   {
@@ -132,7 +132,7 @@
    "px_ent": 7885.5,
    "px_sal": 7874.25,
    "razon": "cierre de sesión",
-   "pnl": -54.96,
+   "pnl": -54.97,
    "velas_5m": false
   },
   {
@@ -144,7 +144,7 @@
    "px_ent": 7394.5,
    "px_sal": 7444.25,
    "razon": "cierre de sesión",
-   "pnl": 250.63,
+   "pnl": 250.64,
    "velas_5m": false
   }
  ],

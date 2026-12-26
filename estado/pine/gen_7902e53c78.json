@@ -131,21 +131,21 @@
    "fecha_salida": "2026-12-18",
    "dir": "compra",
    "px_ent": 7313.5,
-   "px_sal": 7367.46,
+   "px_sal": 7367.47,
    "razon": "trailing",
-   "pnl": 275.01,
+   "pnl": 275.05,
    "velas_5m": false
   },
   {
    "fecha": "2026-12-24",
-   "entrada": "10:15",
+   "entrada": "10:03",
    "salida": "12:45",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 7493.25,
+   "px_ent": 7487.25,
    "px_sal": 7485.5,
    "razon": "salida por regla",
-   "pnl": -40.26,
+   "pnl": -10.71,
    "velas_5m": false
   }
  ],

@@ -141,10 +141,10 @@
    "salida": "11:12",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27174.75,
-   "px_sal": 27419.32,
+   "px_ent": 27174.0,
+   "px_sal": 27418.58,
    "razon": "objetivo",
-   "pnl": 507.48,
+   "pnl": 507.51,
    "velas_5m": false
   }
  ],

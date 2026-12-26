@@ -138,13 +138,13 @@
   {
    "fecha": "2026-12-17",
    "entrada": "11:00",
-   "salida": "12:05",
+   "salida": "11:54",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27355.75,
-   "px_sal": 27553.9,
+   "px_ent": 27355.25,
+   "px_sal": 27553.4,
    "razon": "objetivo",
-   "pnl": 408.14,
+   "pnl": 408.15,
    "velas_5m": false
   }
  ],
