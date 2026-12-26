@@ -65,7 +65,7 @@ function PorEtapa({ xs, max, e, pon, abrir }) {
       <section key={g.k} className={`bloque grupo-l ${g.k}`}>
         <h2>{g.t} <i>{g.xs.length}</i></h2>
         <p className="sub">{g.d}</p>
-        <div className={`filas ${guardada ? "corta" : "larga"}`}>
+        <div className={`filas ${guardada ? "corta" : "larga"} ${g.k === "demo" ? "ritmo" : ""}`}>
           <div className="titulos" aria-hidden="true"><span>Estrategia</span><span>Sellos</span>{guardada ? <span>Al año desde 2024</span> : <><span>En papel</span><span>Se parece a su historial</span><span>Paso siguiente</span></>}</div>
           {g.xs.slice(0, ver).map((x) => (
             <button key={x.n} className="fila abre" onClick={() => abrir(x.n)}>

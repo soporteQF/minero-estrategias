@@ -91,7 +91,8 @@ details[open]>summary{margin-bottom:6px}
 .mas{position:absolute;right:0;top:0;height:34px;padding:0 12px;background:var(--tinta);color:#fff;font-size:13.5px;font-weight:650}
 .mas[hidden]{display:none}
 .elegida{display:grid;gap:12px;padding:14px 0 4px}
-.quien b{display:block;font-size:24px;font-stretch:88%;font-weight:680;line-height:1.08;margin-top:7px;letter-spacing:-.012em}
+.quien{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.quien b{width:100%;order:2;display:block;font-size:24px;font-stretch:88%;font-weight:680;line-height:1.08;margin-top:7px;letter-spacing:-.012em}
 .estado{display:inline-block;font-weight:650;font-size:13.5px;padding:3px 8px;background:none;box-shadow:inset 0 0 0 2px var(--tinta)}
 .estado.micro,.estado.escalar{background:var(--tinta);color:#fff}.estado.demo{background:var(--ocre);box-shadow:none}.estado.alerta,.estado.retirada{background:var(--siena);color:#fff;box-shadow:none}
 .medio{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.medio p{font-size:14.5px;line-height:1.35}
@@ -120,6 +121,7 @@ details[open]>summary{margin-bottom:6px}
 .larga .testigo,.corta .testigo,.uso .testigo{grid-row:1/3}
 .larga .sellos,.corta .sellos,.uso .sellos{grid-row:2}
 .solo-ancho{display:none}
+@media(max-width:899px){.ritmo .dato{display:none}.ritmo .dato:last-child{display:block}.ritmo .dato small{max-width:150px}}
 .uso .detalle{grid-column:2/4;font-size:14px;color:var(--gris);line-height:1.35}.uso .detalle b{font-weight:600;color:var(--tinta)}
 .pie-l{margin-top:16px}
 
