@@ -137,12 +137,12 @@ function Busquedas({ m, ir }) {
 
 function Aprende({ a }) {
   if (!a) return <p className="nada">Todavía no hay nada que aprender: hacen falta estrategias en papel.</p>;
-  const inf = a.info_bloques || [], es = [...(a.estrategias || [])].sort((x, y) => y.nota - x.nota), max = Math.max(...inf.flatMap((x) => [x.peso, x.base]), 0.01);
+  const inf = a.info_bloques || [], es = [...(a.estrategias || [])].sort((x, y) => y.nota - x.nota);
   return (
     <>
       <Bloque t="Qué tipo de regla usa más" d={`Mira cómo les va en papel a las estrategias y usa más lo que aguanta. Siempre reparte parejo un ${num(100 * (a.exploracion || 0.25), 0)} % para seguir explorando. La raya es de donde partió.`}>
         <div className="niveles">{inf.map((x) => (
-          <div key={x.clave} className="nivel"><span>{x.bloque.replace(/^./, (c) => c.toUpperCase())}</span><b>{num(100 * x.peso, 0)} %</b><i><u style={{ width: `${(100 * x.peso) / max}%` }} /><s style={{ left: `${(100 * x.base) / max}%` }} /></i><small>{x.estrategias ? `Nota ${x.nota > 0 ? "+" : ""}${num(x.nota, 2)}, por ${x.estrategias} ${x.estrategias === 1 ? "estrategia" : "estrategias"}` : "Sin datos todavía"}</small></div>
+          <div key={x.clave} className="nivel"><span>{x.bloque.replace(/^./, (c) => c.toUpperCase())}</span><b>{num(100 * x.peso, 0)} %</b><i><u style={{ width: `${100 * x.peso}%` }} /><s style={{ left: `${100 * x.base}%` }} /></i><small>{x.estrategias ? `Nota ${x.nota > 0 ? "+" : ""}${num(x.nota, 2)}, por ${x.estrategias} ${x.estrategias === 1 ? "estrategia" : "estrategias"}` : "Sin datos todavía"}</small></div>
         ))}</div>
       </Bloque>
       <Bloque t="De dónde sale la nota" d="Va de −1, si todas se retiraron, a +1, si todas se pueden subir de tamaño. Cuenta más quien lleva más operaciones.">
