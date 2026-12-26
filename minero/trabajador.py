@@ -400,7 +400,7 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         try:
             from .pine import paso_pine
             log("pine script")
-            paso_pine(c, conf, log)
+            errores += [f"TradingView: {a}" for a in paso_pine(c, conf, log)]
         except Exception as e:
             log(f"pine: error {e}"); errores.append(f"pine: {e}")
     errores = list(dict.fromkeys(errores))   # el papel puede correr dos veces: sin repetidos

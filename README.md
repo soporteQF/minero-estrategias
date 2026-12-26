@@ -208,17 +208,23 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 
 ## Pine Script para TradingView
 
-Cuando una estrategia llega a la etapa "lista para 1 micro o evaluación barata", el ciclo nocturno genera su
-Pine Script v6 (`minero/pine.py`) y lo guarda en `estado/pine/<estrategia>.pine`, junto a un `.json` con:
+Toda estrategia que aprueba el examen (las de papel y las de la biblioteca) tiene dos scripts en Pine Script v6, que genera
+el ciclo nocturno (`minero/pine.py` y `minero/pine_bloques.py`) en `estado/pine/`:
 
-- la **lista de control**: las operaciones que el minero espera en las últimas semanas (fecha, hora de Nueva York,
-  dirección, precios), para compararlas con el Probador de estrategias de TradingView;
-- la **concordancia vela a vela**: el minero simula la estrategia con las reglas de llenado de TradingView y cuenta
-  cuántas entradas y salidas coinciden con su motor minuto a minuto (2024 en adelante);
-- la revisión de **sintaxis** con `pynescript` (TradingView no permite compilar desde fuera).
+- `<estrategia>_indicador.pine`: para operar. Marca la señal, la entrada (o la orden pendiente), el stop, el objetivo, los
+  cierres parciales y la salida por regla o por hora, con tabla de estado y alertas;
+- `<estrategia>.pine`: para el Probador de estrategias;
+- `<estrategia>.json`: avisos, comprobación y, en las que están en papel, la lista de control de las últimas operaciones.
 
-Cada bloque del generador tiene su traducción. Las probabilidades de máximo/mínimo hecho y de revisita
-(`p_max`, `p_min`, `rev_up`, `rev_dn`) no se traducen porque necesitan 250 días de historia por hora, más de lo
-que TradingView carga en velas cortas: si una estrategia las usa, no se genera script y el panel dice por qué.
-El script se vuelve a generar solo si la estrategia cambia o el precio de referencia se mueve más de un 2 %.
-En el panel: botón "Copiar Pine" en la ficha de la estrategia y la lista de control debajo de la escalera.
+**Comprobación.** `minero/pine_emulador.py` corre el texto de cada script vela a vela con nuestras velas y las reglas de
+llenado de TradingView. Las señales, las salidas y las distancias de stop, objetivo y trailing tienen que ser idénticas a las
+del motor, y al menos el 95 % de las entradas también. Si no, el script no se entrega y el resumen de la corrida lo dice.
+
+**Datos que TradingView no tiene.** El DIX: el script lleva escritas las sesiones a favor y el panel dice cada noche si la
+siguiente lo está. Las probabilidades de 250 días: el script lleva escrito su resumen por hora y sigue contando desde ahí. El
+delta: se aproxima con velas de 1 minuto, igual que en el minero, y solo hay unas 70 sesiones hacia atrás.
+
+**Bloques nuevos.** `tests/test_pine.py` falla si el minero gana un indicador o una gestión sin traducción, o si la
+traducción no da los mismos valores. Lo que falta hoy: gestión distinta de los parciales, y velas de 1 hora.
+
+Un script no es permiso para operar con dinero real: el panel pone siempre al lado la etapa de la estrategia.

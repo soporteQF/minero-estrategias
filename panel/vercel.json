@@ -34,6 +34,15 @@
       ]
     },
     {
+      "source": "/pine/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/datos.json",
       "headers": [
         {
