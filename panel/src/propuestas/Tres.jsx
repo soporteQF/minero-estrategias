@@ -12,17 +12,16 @@ const cotas = (W, H, c) => { const m = W < 820, x0 = m ? 0 : W * 0.03, x1 = m ? 
 function graba(cx, W, H, c, t, luz) {
   const { x0, x1, piso, y, X } = cotas(W, H, c), N = c.v.length, movil = W < 820;
   cx.clearRect(0, 0, W, H);
-  const P = movil ? 130 : 260, z = new Float32Array(P + 1), dz = new Float32Array(P + 1);
+  const P = movil ? 130 : 180, z = new Float32Array(P + 1), dz = new Float32Array(P + 1);
   const val = (f) => { const q = f * N, i = Math.min(N - 1, Math.floor(q)), [a, b] = c.v[i]; return a + (b - a) * (q - i); };
   for (let j = 0; j <= P; j++) { const f = j / P; z[j] = Math.max(0, (piso - y(val(Math.min(0.9999, f)))) * Math.max(0, Math.min(1, t * 1.7 - f * 0.7))); }
   for (let j = 0; j <= P; j++) dz[j] = (z[Math.min(P, j + 2)] - z[Math.max(0, j - 2)]) / 4 / ((x1 - x0) / P);
-  const filas = movil ? 32 : 54, hondo = H * 0.27;
+  const filas = movil ? 32 : 46, hondo = H * 0.27;
   // la ladera baja hacia quien mira, con pliegues que nacen de los meses malos
   for (let r = 0; r <= filas; r++) {
     const d = r / filas, base = piso + d * hondo, pf = Math.pow(1 - d, 1.55), pp = 1.55 * Math.pow(1 - d, 0.55);
     const alto = new Float32Array(P + 1);
     for (let j = 0; j <= P; j++) { const s = Math.round(j + Math.sin(d * 5 + j * 0.05) * d * 9), k = Math.max(0, Math.min(P, s)); alto[j] = base - z[k] * pf - Math.max(0, dz[k]) * Math.sin(d * Math.PI) * 13; }
-    cx.beginPath(); cx.moveTo(x0, alto[0]); for (let j = 1; j <= P; j++) cx.lineTo(X(j / P), alto[j]); cx.lineTo(x1, H); cx.lineTo(x0, H); cx.closePath(); cx.fillStyle = "#dde6e1"; cx.fill();
     cx.beginPath();
     const g = [];
     for (let j = 0; j <= P; j++) { const k = Math.max(0, Math.min(P, Math.round(j + Math.sin(d * 5 + j * 0.05) * d * 9))), nx = -dz[k] * 1.5, ny = pp * z[k] / hondo * 0.75, l = Math.hypot(nx, ny, 1), lam = (nx * luz[0] + ny * luz[1] + 0.55) / l; g[j] = (movil ? 0.45 : 0.4) + Math.max(0, Math.min(1, 0.7 - lam * 0.72)) * (movil ? 3.3 : 4.8) * (0.35 + 0.65 * Math.min(1, z[k] / 50)); }
@@ -37,7 +36,7 @@ function Billete({ h, i, setI }) {
   const N = c.v.length, q = tam && cotas(tam.w, tam.h, c), vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
     if (!tam) return;
-    const d = Math.min(cel() ? 2 : 1.6, devicePixelRatio), cx = lienzo.current.getContext("2d"), s = L.current; lienzo.current.width = tam.w * d; lienzo.current.height = tam.h * d;
+    const d = Math.min(cel() ? 2 : 1.35, devicePixelRatio), cx = lienzo.current.getContext("2d"), s = L.current; lienzo.current.width = tam.w * d; lienzo.current.height = tam.h * d;
     const r = rj.current = reloj(() => { s.x += (s.tx - s.x) * 0.13; cx.setTransform(d, 0, 0, d, 0, 0); graba(cx, tam.w, tam.h, c, s.t, [s.x, s.y]); return Math.abs(s.tx - s.x) > 0.004; });
     let para; if (quieto()) { s.t = 1; r.pide(); } else { s.t = 0; para = anima(1300, (t) => { s.t = t; r.pide(); }); }
     const sc = () => { if (cel() && !quieto() && scrollY < tam.h * 1.3) { s.tx = -0.7 + Math.min(1.5, scrollY / 260); r.pide(); } }; addEventListener("scroll", sc, { passive: true });

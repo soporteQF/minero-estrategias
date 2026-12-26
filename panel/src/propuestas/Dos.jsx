@@ -27,13 +27,14 @@ function esfera(cx, T, c, t) {
     const [tx, ty] = C(0.945, ang(f)); cx.save(); cx.translate(tx, ty); const b = ang(f), abajo = Math.sin(b) > 0.35; cx.rotate(b + (abajo ? -Math.PI / 2 : Math.PI / 2)); cx.fillStyle = "#c5cccd"; cx.fillText(N > 14 ? (N > 40 && cel() ? `’${String(Math.floor(q / 100)).slice(2)}` : Math.floor(q / 100)) : mes(q).slice(0, 3), 0, 0); cx.restore();
   });
   // láminas: cada mes es una pieza que sale del centro
-  const n = Math.ceil(N * t), paso = (A1 - A0) / N * G;
+  const tonos = new Map(), n = Math.ceil(N * t), paso = (A1 - A0) / N * G;
   for (let i = 0; i < n; i++) {
     const [a, z] = c.v[i], a0 = ang(i / N) + paso * 0.09, a1 = a0 + paso * 0.82, r1 = R(Math.min(a, z)), r2 = R(Math.max(a, z)), nunca = i >= c.ciego;
     const cuna = (p, q) => { cx.beginPath(); cx.arc(k, k, p * k, a0, a1); cx.arc(k, k, q * k, a1, a0, true); cx.closePath(); };
     const m = (a0 + a1) / 2, luz = 0.5 + 0.5 * Math.cos(m + 2.2);
-    cuna(R0 - 0.005, r1); const g = cx.createRadialGradient(k, k, R0 * k, k, k, R1 * k), b = Math.round((nunca ? 62 : 36) + luz * (nunca ? 40 : 26));
-    g.addColorStop(0, "#0b0d0e"); g.addColorStop(1, `rgb(${b},${b + 5},${b + 6})`); cx.fillStyle = g; cx.fill();
+    cuna(R0 - 0.005, r1); const b = Math.round(((nunca ? 62 : 36) + luz * (nunca ? 40 : 26)) / 8) * 8; let g = tonos.get(b);
+    if (!g) { g = cx.createRadialGradient(k, k, R0 * k, k, k, R1 * k); g.addColorStop(0, "#0b0d0e"); g.addColorStop(1, `rgb(${b},${b + 5},${b + 6})`); tonos.set(b, g); }
+    cx.fillStyle = g; cx.fill();
     cuna(r1, Math.max(r2, r1 + 0.015)); cx.fillStyle = z >= a ? LUZ : ACERO; cx.fill();
     cx.beginPath(); cx.arc(k, k, Math.max(r2, r1 + 0.015) * k, a0, a1); cx.lineWidth = T * 0.0016; cx.strokeStyle = "rgba(255,255,255,.65)"; cx.stroke();
   }
@@ -43,7 +44,7 @@ function esfera(cx, T, c, t) {
 }
 
 function Caratula({ h, i, setI }) {
-  const { c, sel } = h, caja = useRef(), lienzo = useRef(), aguja = useRef(), capa = useRef(), tam = useTam(caja), st = useRef({ x: 0, y: 0, tx: 0, ty: 0, a: null }), rj = useRef();
+  const { c, sel } = h, caja = useRef(), lienzo = useRef(), aguja = useRef(), capa = useRef(), brillo = useRef(), tam = useTam(caja), st = useRef({ x: 0, y: 0, tx: 0, ty: 0, a: null }), rj = useRef();
   const N = c.v.length, vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
     if (!tam) return;
@@ -57,7 +58,7 @@ function Caratula({ h, i, setI }) {
     const s = st.current, r = rj.current = reloj(() => {
       s.x += (s.tx - s.x) * 0.12; s.y += (s.ty - s.y) * 0.12; const da = (s.ta ?? 0) - (s.a ?? s.ta ?? 0); s.a = (s.a ?? s.ta ?? 0) + da * 0.2;
       capa.current.style.transform = `rotateX(${(-s.y * 11).toFixed(2)}deg) rotateY(${(s.x * 11).toFixed(2)}deg)`;
-      capa.current.style.setProperty("--bx", `${(s.x * 70).toFixed(1)}px`); capa.current.style.setProperty("--by", `${(s.y * 70).toFixed(1)}px`);
+      brillo.current.style.transform = `translate3d(${(s.x * 70).toFixed(1)}px,${(s.y * 50).toFixed(1)}px,56px)`;
       aguja.current.style.transform = `translateZ(26px) rotate(${s.a.toFixed(2)}deg)`;
       return Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.002 || Math.abs(da) > 0.05;
     });
@@ -77,11 +78,11 @@ function Caratula({ h, i, setI }) {
   return (
     <div className="reloj" ref={caja} onPointerMove={mueve} onPointerDown={mueve} onPointerLeave={() => setI(null)} role="img" aria-label={`Curva de capital de ${sel.t} dispuesta como la esfera de un reloj`}>
       <div className="capa" ref={capa}>
-        <div className="cajon" /><div className="disco" /><canvas ref={lienzo} />
+        <div className="cajon" /><canvas ref={lienzo} />
         <div className="aguja" ref={aguja}><i /></div>
         <div className="centro"><strong>{usd(c.v[vi][1], { signo: true })}</strong><span>{mes(c.m[vi])}</span></div>
         <div className="sub"><svg viewBox="-50 -50 100 100"><circle r="40" fill="none" stroke="#000" strokeWidth="7" /><circle r="40" fill="none" stroke={LUZ} strokeWidth="5" pathLength="100" strokeDasharray={`${pap * 100} 100`} transform="rotate(-90)" /></svg><b>{sel.ops || 0}</b><span>de {meta} en papel</span></div>
-        <div className="vidrio" />
+        <div className="vidrio" ref={brillo} />
       </div>
       <ul className="marcas">{SELLOS.map((s, k) => <li key={s.k} className={se[k] === 1 ? "si" : se[k] === 0.5 ? "duda" : ""}><i />{s.t}<span className="oc">{se[k] === 1 ? ": hecho" : ": falta"}</span></li>)}</ul>
     </div>

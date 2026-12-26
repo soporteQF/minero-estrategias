@@ -97,7 +97,7 @@ export default function Uno({ base, M }) {
     if (quieto()) { S.crece = 1; r.current.pide(); return; }
     S.crece = 0; return anima(1300, (t) => { S.crece = t; r.current.pide(); }, null, true);
   }, [sel, ran]); // eslint-disable-line
-  useEffect(() => { if (tam && m.current) { m.current.tam(tam.w, tam.h, Math.min(devicePixelRatio, cel() ? 2 : 1.75)); r.current.pide(); } }, [tam]);
+  useEffect(() => { if (tam && m.current) { m.current.tam(tam.w, tam.h, Math.min(devicePixelRatio, cel() ? 2 : 1.4)); r.current.pide(); } }, [tam]);
   useEffect(() => { if (!m.current) return; const S = m.current.S, a = S.frente, b = frente ? 1 : 0; if (a === b) return; if (quieto()) { S.frente = b; r.current.pide(); return; } return anima(800, (t) => { S.frente = a + (b - a) * t; r.current.pide(); }); }, [frente]);
   const mueve = (e) => {
     const b = zona.current.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, izq = cel() ? 0.06 : 0.14, N = c.v.length;
