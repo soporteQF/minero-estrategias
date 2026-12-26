@@ -9,7 +9,7 @@ const VERDE = "#06c54b", ROJO = "#f7525f";
 /* De miles a unas pocas: el chorro se angosta en cada filtro. El ancho sigue la raíz del número, para que las últimas se vean */
 export function Embudo({ pasos }) {
   const [ref, w] = useAncho(), [caja, visto] = useVisto(), tapa = useRef(null);
-  const n = pasos.length, alza = w < 820, H = alza ? n * 82 : 360, eje = alza ? w * 0.23 : 210, g = alza ? w * 0.19 : 104;
+  const n = pasos.length, alza = w < 820, H = alza ? n * 82 : 360, eje = alza ? w * 0.23 : 188, g = alza ? w * 0.19 : 92;
   const largo = alza ? H : w, paso = largo / n, r = (v) => Math.max(v ? 2.5 : 0.6, g * Math.sqrt(v / Math.max(1, pasos[0][2])));
   const cuerpo = useMemo(() => {
     if (!w) return "";
@@ -25,7 +25,7 @@ export function Embudo({ pasos }) {
         <defs><linearGradient id="chorro" x1="0" y1="0" x2={alza ? 1 : 0} y2={alza ? 0 : 1}><stop offset="0" stopColor="#04803a" /><stop offset=".32" stopColor="#4fe888" /><stop offset=".62" stopColor={VERDE} /><stop offset="1" stopColor="#035a27" /></linearGradient><clipPath id="corta"><rect ref={tapa} width={alza ? w : 0} height={alza ? 0 : H} /></clipPath></defs>
         {pasos.map((p, i) => i > 0 && <path key={p[0]} d={alza ? `M0 ${i * paso}H${w}` : `M${i * paso} 0V${H}`} stroke="#2b3032" />)}
         <path d={cuerpo} transform="translate(0 7)" fill="rgba(0,0,0,.55)" clipPath="url(#corta)" /><path d={cuerpo} fill="url(#chorro)" clipPath="url(#corta)" />
-        {pasos.map(([t, s, v], i) => { const x = alza ? w * 0.47 : i * paso + 18, y = alza ? i * paso + 34 : 56; return <g key={t}><text className="e-n" x={x} y={y}>{num(v)}</text><text className="e-t" x={x} y={alza ? y + 21 : H - 34}>{t}</text><text x={x} y={alza ? y + 38 : H - 13}>{s}</text></g>; })}
+        {pasos.map(([t, s, v], i) => { const x = alza ? w * 0.47 : i * paso + (i ? 18 : 26), y = alza ? i * paso + 34 : 56; return <g key={t}><text className="e-n" x={x} y={y}>{num(v)}</text><text className="e-t" x={x} y={alza ? y + 21 : H - 34}>{t}</text><text x={x} y={alza ? y + 38 : H - 13}>{s}</text></g>; })}
       </svg>}
     </div></div>
   );

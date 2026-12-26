@@ -34,7 +34,7 @@ const porCaida = (s) => s.fin / Math.max(1, -s.dd[s.pi]);
 const diceJuntas = (c) => {
   const [a, b] = c.S; if (!b) return null;
   const p = porCaida(a), q = porCaida(b);
-  return `Por cada $1 de su peor caída, juntas ganaron ${usd(p, { decimales: 2 })} y ${b.t} sola ${usd(q, { decimales: 2 })}. ${p > q ? "Juntarlas reparte el riesgo." : "En este periodo, sola rindió mejor por su riesgo."}`;
+  return `Juntas ganaron ${num(p, 0)} veces su peor caída; ${b.t} sola, ${num(q, 0)}. ${p > q ? "Juntarlas reparte el riesgo." : "En este periodo, sola rindió mejor por su riesgo."}`;
 };
 
 function Combinacion({ k, C, d, por }) {

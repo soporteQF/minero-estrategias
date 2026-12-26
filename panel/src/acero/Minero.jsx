@@ -112,7 +112,7 @@ const porTanda = (b) => (b?.islas || 0) * (b?.poblacion || 0) * ((b?.generacione
 
 function Busquedas({ m }) {
   const [d, mal] = useDatos("busquedas.json");
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(0), [ver, setVer] = useState(8);
   if (mal) return <p className="nada">No se pudieron cargar las búsquedas.</p>;
   if (!d) return <div className="espera vidrio" />;
   const bs = [...d.busquedas].reverse(), b = bs[i], q = m.config?.busqueda || {};
@@ -135,12 +135,13 @@ function Busquedas({ m }) {
       {b && (
         <Bloque t="¿Cómo les fue a las mejores de esa búsqueda?" d={horaLima(b.fecha)}>
           <p><Palabra k="pbo" />: {num(b.pbo * 100, 0)} %. {b.pbo < 0.5 ? "Está por debajo de 50 %: la mejor del lote suele seguir siendo buena fuera de él." : "De 50 % para arriba, el lote se parece demasiado a ruido: ninguna se da por buena solo por ganar ahí."}</p>
-          <Tabla clave={(c, j) => c.nombre + j} filas={b.candidatas || []} alTocar={(c) => reg(c.nombre) && (() => { location.hash = `estrategias/${reg(c.nombre)}`; })} cols={[
-            ["n", "Candidata", (c) => <>{nombreBonito(reg(c.nombre) || c.nombre)}<small>{String(c.nombre).startsWith("gen_") ? `id ${c.nombre.slice(4)}` : ""}</small></>],
+          <Tabla clave={(c, j) => c.nombre + j} filas={(b.candidatas || []).slice(0, ver)} alTocar={(c) => reg(c.nombre) && (() => { location.hash = `estrategias/${reg(c.nombre)}`; })} cols={[
+            ["n", "Candidata", (c) => nombreBonito(reg(c.nombre) || c.nombre)],
             ["r", "Resultado", (c) => (reg(c.nombre) ? <b>En papel</b> : c.aprobada ? "Aprobada, parecida a otra" : "No pasó")],
             ["a", "Por cada $1, 2017 a 2021", (c) => num(c.is_pf, 2)], ["b", "2022 y 2023", (c) => num(c.oos_pf, 2)], ["c", "Desde 2024", (c) => num(c.ciego_pf, 2)],
             ["d", "Ganado desde 2024", (c) => usd(c.ciego_neto, { signo: true })], ["e", <Palabra key="s" k="suerte">No es suerte</Palabra>, (c) => num(c.sharpe_defl, 2), "No es suerte"], ["f", "Reglas", (c) => num(c.complejidad)],
           ]} />
+          <Mas total={(b.candidatas || []).length} visibles={ver} paso={12} ver={setVer} />
         </Bloque>
       )}
     </>
