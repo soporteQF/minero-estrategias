@@ -32,7 +32,7 @@ export function Canal({ banda, papel }) {
     return { ac: ac.slice(0, N), p1: p1.slice(0, N), p5: p5.slice(0, N), p50: p50.slice(0, N), p95: p50.map((v, i) => 2 * v - p5[i]).slice(0, N), N };
   }, [banda, papel]);
   const rec = useRef(null), lee = useRef(null), pt = useRef(null), chico = w < 640, alto = chico ? 300 : 400, m = { l: chico ? 58 : 52, r: chico ? 14 : 190, t: 34, b: 34 };
-  const lo = Math.min(...c.p1, ...c.ac), hi = Math.max(...c.p95, ...c.ac) * 1.04, X = esc(0, c.N - 1, m.l, w - m.r), Y = esc(lo, hi, alto - m.b, m.t), k = c.ac.length - 1;
+  const lo = Math.min(...c.p1, ...c.ac) * (chico ? 1.18 : 1), hi = Math.max(...c.p95, ...c.ac) * 1.04, X = esc(0, c.N - 1, m.l, w - m.r), Y = esc(lo, hi, alto - m.b, m.t), k = c.ac.length - 1;
   const li = (v) => v.map((q, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(q).toFixed(1)}`).join("");
   const zona = `${li(c.p95)}${[...c.p5].map((q, i) => [q, i]).reverse().map(([q, i]) => `L${X(i).toFixed(1)} ${Y(q).toFixed(1)}`).join("")}z`;
   useLayoutEffect(() => { if (!w || !visto || !rec.current) return; return anima(1100, (q) => rec.current?.setAttribute("width", q === 1 ? w : X(k * q) + 6)); }, [w, visto]); // eslint-disable-line
@@ -52,9 +52,9 @@ export function Canal({ banda, papel }) {
           <g clipPath="url(#corre)"><path d={li(c.ac)} transform="translate(0 4)" stroke="rgba(0,0,0,.35)" strokeWidth="5" fill="none" strokeLinejoin="round" /><path d={li(c.ac)} stroke="#0c0e0f" strokeWidth="4" fill="none" strokeLinejoin="round" strokeLinecap="round" /></g>
           <circle cx={X(k)} cy={Y(c.ac[k])} r="7" fill="#06c54b" stroke="#0c0e0f" strokeWidth="3" />
           <text className="f" x={X(k)} y={Y(c.ac[k]) - 17} textAnchor="middle">{usd(c.ac[k], { signo: true })}</text>
-          <text className="f" x={rot.x} y={Y(c.p95[fin]) + (chico ? 24 : 6)} textAnchor={rot.anchor}>Lo normal, hasta aquí</text>
+          <text className="f" x={rot.x} y={chico ? (Y(c.p50[fin]) + Y(c.p5[fin])) / 2 + 4 : Y(c.p95[fin]) + 6} textAnchor={rot.anchor}>{chico ? "Zona normal" : "Lo normal, hasta aquí"}</text>
           <text className="f" x={rot.x} y={Y(c.p50[fin]) + (chico ? -8 : 5)} textAnchor={rot.anchor}>Lo esperado</text>
-          <text className="f" x={rot.x} y={Y(c.p1[fin]) + (chico ? -9 : 5)} textAnchor={rot.anchor} style={{ fill: "#8d0b17" }}>Aquí salta la alerta</text>
+          <text className="f" x={rot.x} y={Y(c.p1[fin]) + (chico ? 21 : 5)} textAnchor={rot.anchor} style={{ fill: "#8d0b17" }}>Aquí salta la alerta</text>
           {cortes(0, fin, chico ? 3 : 7).filter((t) => t && Number.isInteger(t) && X(t) < w - m.r - 24).map((t, i) => <text key={t} x={X(t)} y={alto - 8} textAnchor="middle">{i ? t : `sesión ${t}`}</text>)}
         </svg>}
         <i className="bola negra" ref={pt} />

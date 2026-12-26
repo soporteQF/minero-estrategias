@@ -159,7 +159,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   const Y = (v) => yb - ((v - q.lo) / (techo - q.lo)) * (yb - L.t), D = (v) => H - L.hd + 4 + (v / q.hondo) * (L.hd - 20);
   const i0 = Math.max(0, Math.floor(q.a)), letra = chico ? 13 : 15;
   cx.clearRect(0, 0, w, H); cx.lineJoin = cx.lineCap = "round"; cx.textBaseline = "alphabetic";
-  const texto = (t, x, y, col, al = "left", peso = 500) => { cx.font = `${peso} ${letra}px Acero`; cx.textAlign = al; cx.lineWidth = 4; cx.strokeStyle = "rgba(12,14,15,.85)"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
+  const texto = (t, x, y, col, al = "left", peso = 500) => { cx.font = `${peso} ${letra}px Acero`; cx.textAlign = al; cx.lineWidth = 5; cx.strokeStyle = "rgba(12,14,15,.9)"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
   // marcas de dinero, grabadas en el vidrio
   const ejes = cortes(q.lo, techo, chico ? 3 : 4).filter((v) => Y(v) > L.t + 8);
   ejes.forEach((v) => { const y = Math.round(Y(v)) + 0.5; cx.lineWidth = 1; cx.strokeStyle = v === 0 ? "#5d6668" : "#2b3032"; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke(); });
@@ -185,7 +185,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   });
   cx.lineWidth = 1; cx.strokeStyle = "#5d6668"; cx.beginPath(); cx.moveTo(0, D(0) - 0.5); cx.lineTo(w, D(0) - 0.5); cx.stroke();
   ejes.forEach((v) => texto(cortoUsd(v), x0, Y(v) - 6, "#aeb8ba"));
-  if (hayC) texto(chico ? "No vio estos años" : "Años que no vio al diseñarse", chico ? Math.min(xc + 6, w - 112) : xc + 10, chico ? 14 : 18, "#dfe5e6");
+  if (hayC && (sola || !chico)) texto(chico ? "No vio estos años" : "Años que no vio al diseñarse", chico ? Math.min(xc + 6, w - 112) : xc + 10, chico ? 14 : 18, "#dfe5e6");
   // años o meses
   let ant = -99;
   for (let i = Math.ceil(q.a) + 1; i < N; i++) {

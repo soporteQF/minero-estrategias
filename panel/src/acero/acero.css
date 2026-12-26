@@ -71,7 +71,7 @@ footer{padding:64px var(--m) 60px;display:grid;grid-template-columns:1fr 1fr;gap
   .pantalla{margin:0 6px;border-width:7px;border-radius:20px;padding:16px 0 6px}.pantalla:after{border-radius:13px}
   .p-alto{flex-direction:column;padding:0 14px}.p-alto .elegir{width:100%;order:3}.elegir{font-size:16px}.p-alto .elegir button{flex:1;padding:8px 2px;text-align:center}
   .p-t{display:contents}.p-t p{margin-top:-10px}
-  .claves{display:grid;gap:0;padding:12px 14px 0;min-height:0}.clave strong{font-size:44px}.clave span{font-size:16px}.n1 .claves{grid-template-columns:1fr auto;align-items:center}.n1 .sumar{margin:0}
+  .claves{display:grid;gap:0;padding:12px 14px 0;min-height:0}.clave strong{font-size:41px}.clave span{font-size:16px}.n1 .claves{grid-template-columns:1fr auto;align-items:center}.n1 .sumar{margin:0;padding:10px 15px}
   .n2 .clave,.n3 .clave{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 0;box-shadow:0 1px 0 #2b3032}.n2 .clave strong,.n3 .clave strong{font-size:23px;font-weight:560;letter-spacing:-.01em;margin:0;text-align:right}.n2 .clave b,.n3 .clave b{line-height:1.2}.n2 .clave b:before,.n3 .clave b:before{width:18px;margin-right:8px}.clave button{grid-column:2;grid-row:2;text-align:right;margin:0;padding:3px 0 5px;font-size:16px}
   .sumar{margin:12px 0 0;justify-self:start;padding:10px 18px;font-size:16px}.veredicto{padding:12px 14px 0;font-size:17px;line-height:1.35}.lienzo{margin-top:8px}
   .mirando{grid-template-columns:1fr;padding:24px var(--m) 44px}.quien p{margin:4px 0 16px}.camino ol{gap:3px}.camino b{font-size:16px}.camino span{font-size:14.5px}.camino li{padding-right:4px}
