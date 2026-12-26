@@ -3,7 +3,7 @@ import { useAncho } from "../lib/datos";
 import { useVisto } from "../lib/motor";
 import { fecha, num, usd } from "../lib/fmt";
 import { Elegir } from "./piezas";
-import { cortes, cortoUsd, esc } from "./Linea";
+import { cortes, cortoUsd, esc } from "../lib/ejes";
 
 const MAX = 120;
 // Un intento con los cierres de cada día: sube el límite cuando sube la cuenta, como en las reglas de la firma

@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { pedir, useDatos } from "../lib/datos";
+import { pedir } from "../lib/datos";
 import { GRUPOS, grupoDe } from "../lib/etapas";
-import { duracion, horaLima, mercado, partesNombre, textoDiag, usd } from "../lib/fmt";
+import { horaLima, mercado, partesNombre, textoDiag } from "../lib/fmt";
 import { titular } from "../lib/lee";
 import { quieto } from "../lib/motor";
 import { Copiar } from "../ui/Pine";
 import { Curvas, altoPantalla } from "./Curvas";
-import { Grabada, Pasos } from "./piezas";
+import { Lista, Pasos } from "./piezas";
 
-const corto = (x) => (x.g === "demo" ? `demo: ${duracion(x.px)}` : x.ops ? `${usd(x.pap, { signo: true })} en papel` : "sin operar aún");
 const baja = (n) => pedir(`e/${n}.json`).catch(() => {});
 
 export default function Hoy({ base }) {
-  const [M] = useDatos("meses.json");
   const grupos = useMemo(() => GRUPOS.filter((g) => !["guardada", "retirada"].includes(g.k)).map((g) => ({ ...g, xs: base.lista.filter((x) => x.g === g.k).sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)) })).filter((g) => g.xs.length), [base]);
   const [sel, setSel] = useState(grupos[0].xs[0]);
   useEffect(() => { grupos[0].xs.concat(grupos[1]?.xs.slice(0, 2) || []).forEach((x) => baja(x.n)); }, [grupos]);
@@ -30,7 +28,7 @@ export default function Hoy({ base }) {
       <div className="todas">
         {grupos.map((g) => (
           <section key={g.k}><h2>{g.t}</h2>
-            <ul>{g.xs.map((x) => { const q = partesNombre(x.n), doble = g.xs.filter((e) => partesNombre(e.n).titulo === q.titulo).length > 1; return <li key={x.n}><button aria-pressed={x === sel} onPointerEnter={() => baja(x.n)} onClick={() => elige(x)}>{M?.e[x.n] ? <Grabada v={M.e[x.n]} /> : <svg width="100" height="46" />}<span><b>{q.titulo}</b><small>{doble ? `${q.detalle}, ` : ""}{corto(x)}</small></span></button></li>; })}</ul>
+            <Lista xs={g.xs} sel={sel} elige={elige} />
           </section>))}
       </div>
       <footer>

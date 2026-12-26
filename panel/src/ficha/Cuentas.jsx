@@ -11,13 +11,13 @@ export default function Cuentas({ s, b }) {
   const r = s?.prop?.dinero_real, u = b?.usos?.real;
   return (
     <>
-      <Bloque t="Con tu propio dinero" d="Tamaño para que la caída de un año malo no pase del 20 % del capital.">
+      <Bloque t="¿Cuánto capital pide?" d="Tamaño para que la caída de un año malo no pase del 20 % del capital.">
         {r ? (
           <><p className="grito">Con {usd(r.capital)} {r.micros_sugeridos > 0 ? `puedes llevar ${r.micros_sugeridos} ${r.micros_sugeridos === 1 ? "micro" : "micros"}` : "no alcanza para 1 micro"}</p>
             <Pares filas={[["Capital que pide cada micro", usd(r.capital_para_1_micro)], ["Ganancia esperada al año, por micro", usd(r.anual_por_micro)], ["Caída en un año malo, por micro", `−${usd(r.dd95_por_micro)}`]]} /></>
         ) : u && <Pares filas={[["Capital que pide cada micro", usd(u.capital_por_micro)], ["Ganó al año desde 2024, por micro", usd(u.anual_por_micro_ciego)], ["Peor caída desde 2024, por micro", usd(u.dd_ciego_por_micro)]]} />}
       </Bloque>
-      <Bloque t="En cuentas de 50K" d="Con las reglas de cada firma. Cifras de 2024 en adelante; el tamaño se eligió con los años anteriores.">
+      <Bloque t="¿Qué firma le conviene?" d="Con las reglas de cada firma. Cifras de 2024 en adelante; el tamaño se eligió con los años anteriores.">
         {hayCalma && hayPrisa && <Elegir etiqueta="Ritmo" valor={ritmo} onChange={setRitmo} opciones={[["calma", "Con calma: pasa más"], ["prisa", "Rápido: tarda menos"]]} />}
         {ritmo === "calma" ? <Calma prop={s.prop} /> : <Prisa firmas={b.usos.firmas} />}
       </Bloque>
@@ -77,7 +77,7 @@ function Mitad({ e }) {
   const [k, setK] = useState(0);
   const fs = e[per].mitad.filter((q) => q.original != null), q = fs[Math.min(k, fs.length - 1)];
   return (
-    <Bloque t="Cerrar la mitad por el camino" d="La misma estrategia, asegurando la mitad cuando ya ganó 1.5 veces lo arriesgado. Es una regla fija, igual para todas.">
+    <Bloque t="¿Ayuda cerrar la mitad antes?" d="La misma estrategia, asegurando la mitad cuando ya ganó 1.5 veces lo arriesgado. Es una regla fija, igual para todas.">
       <div className="mandos-l"><Elegir etiqueta="Años" valor={per} onChange={setPer} opciones={[["2017-23", "2017 a 2023"], ["2024+", "Desde 2024"]]} />
         {fs.length > 1 && <Elegir etiqueta="Tamaño" valor={Math.min(k, fs.length - 1)} onChange={setK} opciones={fs.map((x, i) => [i, `${x.micros} micros`])} />}</div>
       {!q ? <p className="nada">En estos años no hay tamaños comparables a la misma velocidad.</p> : (

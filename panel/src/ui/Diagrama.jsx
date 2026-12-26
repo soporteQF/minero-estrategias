@@ -4,7 +4,7 @@ import { anima, useVisto } from "../lib/motor";
 import { num } from "../lib/fmt";
 import { opera } from "../lib/opera";
 import { Elegir } from "./piezas";
-import { esc } from "./Linea";
+import { esc } from "../lib/ejes";
 
 // Velas inventadas para explicar la regla. 0 es la entrada y −1 el stop; cada una abre donde cerró la anterior.
 const ANTES = {

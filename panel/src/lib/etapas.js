@@ -17,6 +17,4 @@ export const SELLOS = [
   { k: "de", t: "Tu demo", d: "Tus operaciones en demo cuadran con las del minero.", falta: "Falta tu demo: 10 sesiones y 5 operaciones que cuadren con el minero." },
 ];
 
-export const COLOR = { NQ: "var(--ocre)", ES: "var(--pizarra)", ETH: "var(--oliva)", YM: "var(--ciruela)", BTC: "var(--ciruela)", USDJPY: "var(--arcilla)", EURUSD: "var(--arcilla)", GBPUSD: "var(--arcilla)" };
-export const colorDe = (s) => COLOR[s] || "var(--gris)";
 export const MERCADO = { NQ: "Nasdaq", ES: "S&P 500", YM: "Dow", ETH: "Ether", BTC: "Bitcoin", USDJPY: "Dólar yen", EURUSD: "Euro dólar", GBPUSD: "Libra dólar" };

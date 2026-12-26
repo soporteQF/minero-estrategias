@@ -36,23 +36,24 @@ export function Palabra({ k, children }) {
 }
 
 /* Elegir una de varias opciones */
-export function Elegir({ valor, onChange, opciones, etiqueta, ancho = false }) {
+export function Elegir({ valor, onChange, opciones, etiqueta }) {
   return (
-    <div className={`elegir ${ancho ? "lleno" : ""}`} role="group" aria-label={etiqueta}>
+    <div className="elegir" role="group" aria-label={etiqueta}>
       {opciones.map(([v, t]) => <button key={v} type="button" aria-pressed={valor === v} className={valor === v ? "on" : ""} onClick={() => onChange(v)}>{t}</button>)}
     </div>
   );
 }
 
 /* Las partes de una ficha o sección; la elegida siempre queda a la vista */
-export function Partes({ lista, k, ir, etiqueta }) {
+export function Partes({ lista, k, a, etiqueta }) {
   const on = useRef(null);
   useEffect(() => { const b = on.current, c = b?.parentElement; if (c) c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); }, [k]);
-  return <nav className="partes" aria-label={etiqueta}><div>{lista.map(([q, t]) => <button key={q} ref={q === k ? on : null} className={q === k ? "on" : ""} aria-current={q === k ? "true" : undefined} onClick={() => ir(q)}>{t}</button>)}</div></nav>;
+  return <nav className="partes" aria-label={etiqueta}><div className="elegir">{lista.map(([q, t]) => <a key={q} href={a(q)} ref={q === k ? on : null} className={q === k ? "on" : ""} aria-current={q === k ? "true" : undefined}>{t}</a>)}</div></nav>;
 }
 
+/* Una pregunta y su respuesta: en computadora van lado a lado, en el celular una bajo la otra */
 export function Bloque({ t, d, children, className = "" }) {
-  return <section className={`bloque ${className}`}>{t && <h2>{t}</h2>}{d && <p className="sub">{d}</p>}{children}</section>;
+  return <section className={`bloque ${className}`}><div className="pregunta"><h2>{t}</h2>{d && <p>{d}</p>}</div><div className="respuesta">{children}</div></section>;
 }
 
 /* Datos en pares: nombre a la izquierda, valor a la derecha */
