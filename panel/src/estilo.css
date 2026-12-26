@@ -37,6 +37,7 @@ h3{font-size:16px;font-weight:680;margin:20px 0 8px}
 .bloque p,.entrada{max-width:68ch}.bloque>p+p,.bloque>div+p,.bloque>table+p{margin-top:10px}
 .sub{color:var(--gris);font-size:14.5px}
 .grito{font-size:19px;font-weight:650;font-stretch:90%;line-height:1.2}
+.parte>.grito{padding-top:20px}
 .nada,.fallo{padding:26px 0;color:var(--gris)}.fallo{color:var(--siena)}
 #root>.fallo{padding:40px 18px}
 .espera{height:60vh}.espera.corta{height:120px}

@@ -67,6 +67,8 @@ function Texto({ md }) {
 }
 
 const EVENTO = { alta: "empieza en papel", pine: "script de TradingView al día", viva: "ya tiene operaciones en papel", confirmada: "lista para 1 micro", incubando: "vuelve a incubar", retirada: "retirada" };
+// "búsqueda busqueda_2026…; papel desde 20261225; estado incubando" -> solo de dónde vino: lo demás ya lo dice la línea
+const detalle = (e) => conNombres((e.detalle || "").replace(/;\s*papel desde \d+/, "").replace(/;\s*estado \w+/, "").replace(/^búsqueda busqueda_\w+/, "la encontró una búsqueda")).replace(/^./, (c) => c.toUpperCase());
 const ORIGEN = { respaldo: "por el respaldo", manual: "a mano" };
 
 function Corridas({ m, base, ir }) {
@@ -88,7 +90,7 @@ function Corridas({ m, base, ir }) {
         </Bloque>
         <Bloque t="Qué cambió" d="Altas, ascensos y retiros.">
           <ul className="eventos">{evs.slice(0, nev).map((e, i) => (
-            <li key={i}><small>{fechaHora(e.fecha)}</small>{existe.has(e.estrategia) ? <button className="enlace" onClick={() => ir(`estrategias/${e.estrategia}`)}>{nombreBonito(e.estrategia)}</button> : <b>{nombreBonito(e.estrategia || "minero")}</b>}: {EVENTO[e.tipo] || e.tipo}.{e.tipo !== "pine" && <p>{conNombres(e.detalle || "")}</p>}</li>
+            <li key={i}><small>{fechaHora(e.fecha)}</small>{existe.has(e.estrategia) ? <button className="enlace" onClick={() => ir(`estrategias/${e.estrategia}`)}>{nombreBonito(e.estrategia)}</button> : <b>{nombreBonito(e.estrategia || "minero")}</b>}: {EVENTO[e.tipo] || e.tipo}.{e.tipo !== "pine" && <p>{detalle(e)}</p>}</li>
           ))}</ul>
           <Mas total={evs.length} visibles={nev} paso={20} ver={setNev} />
           <label className="casilla"><input type="checkbox" checked={pine} onChange={(z) => setPine(z.target.checked)} />Ver también los scripts de TradingView</label>
