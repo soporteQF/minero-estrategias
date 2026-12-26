@@ -189,8 +189,8 @@ FUENTES_BARS = {"NQ": "NQ_1min_continuous.csv.gz", "ES": "ES_1min_2025-06-20_202
 FUENTES_TV3 = {"ES": "ES_3min_2024-01-01_2025-12-19_tradingview.csv"}
 
 # Código de fuente en la columna 'seg' y minutos por vela de cada una. Orden de preferencia: mejor primero.
-SEG = {"usidx": 0, "bars": 1, "yahoo5": 2, "yahoo1": 3, "tv3": 4, "importado": 5}
-MIN_VELA = {0: 1, 1: 1, 2: 5, 3: 1, 4: 3, 5: 1}
+SEG = {"usidx": 0, "bars": 1, "yahoo5": 2, "yahoo1": 3, "tv3": 4, "importado": 5, "limpia": 6}
+MIN_VELA = {0: 1, 1: 1, 2: 5, 3: 1, 4: 3, 5: 1, 6: 1}
 PREFERENCIA = ["usidx", "bars", "importado", "tv3"]
 MIN_VELAS_SESION = 10
 
@@ -307,6 +307,45 @@ def importados(sym):
     return d[["ts", "o", "h", "l", "c", "v", "raw_c", "tday"]], rolls
 
 
+def velas_limpias(sym):
+    """Velas de 1 minuto de tus propias exportaciones, ya reunidas por minero.data.limpias en
+    raw/privado/{SYM}_limpias.parquet (ts NY, o, h, l, c sin ajustar, v). Nunca van al repositorio. None si no están."""
+    p = RAW_DIR / "privado" / f"{sym}_limpias.parquet"
+    if not p.exists():
+        return None
+    d = pd.read_parquet(p)
+    d["tday"] = _tday(d["ts"])
+    return limpiar_sesiones(d)
+
+
+def cambiar_velas(s: pd.DataFrame, n: pd.DataFrame, cobertura=0.9, comunes=50):
+    """Cambia las velas de cada sesión por las de la fuente limpia, sin tocar niveles, rolls ni sesiones: la
+    proporción de cada sesión es la mediana entre los cierres ajustados que ya había y los de la fuente limpia.
+    Una sesión solo cambia si la limpia cubre al menos 'cobertura' de los minutos que había y comparte 'comunes'
+    velas. Devuelve (serie, sesiones cambiadas)."""
+    if n is None or n.empty:
+        return s, 0
+    j = n[["ts", "tday", "c"]].merge(s[["ts", "tday", "c"]].drop_duplicates("ts"), on=["ts", "tday"], suffixes=("", "_a"))
+    g = (j["c_a"] / j["c"]).groupby(j["tday"])
+    k = g.median()[g.size() >= comunes]
+    paso = s.groupby("tday")["seg"].max().map(MIN_VELA).fillna(1)
+    antes = s.groupby("tday").size() * paso
+    ahora = n.groupby("tday").size()
+    k = k[(ahora.reindex(k.index) >= cobertura * antes.reindex(k.index)).values]
+    if k.empty:
+        return s, 0
+    b = n[n["tday"].isin(k.index)].copy()
+    f = k.reindex(b["tday"]).values
+    b["raw_c"] = b["c"]
+    for col in ("o", "h", "l", "c"):
+        b[col] = b[col] * f
+    b["seg"] = SEG["limpia"]
+    columnas = [c for c in s.columns if c in b.columns]
+    out = pd.concat([s[~s["tday"].isin(k.index)][columnas], b[columnas]], ignore_index=True)
+    # por sesión y, dentro de ella, en el orden en que venían (la hora repetida de noviembre no se mezcla)
+    return out.sort_values("tday", kind="stable").reset_index(drop=True), int(len(k))
+
+
 def construir(sym: str):
     s1, r1 = serie_usidx(sym)
     s1["seg"] = SEG["usidx"]
@@ -331,6 +370,7 @@ def construir(sym: str):
         meta["rolls_importados"] = r5
     s, empalmes = unir(fuentes)
     meta["empalmes"] = empalmes
+    s, meta["sesiones_limpias"] = cambiar_velas(s, velas_limpias(sym))
     meta["fuentes"] = {k: int((s["seg"] == SEG[k]).groupby(s["tday"]).any().sum()) for k in fuentes}
     s["mod"] = (s["ts"].dt.hour * 60 + s["ts"].dt.minute).astype(np.int16)
     s["v"] = s["v"].fillna(0)
