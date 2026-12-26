@@ -31,7 +31,7 @@ export function Canal({ banda, papel }) {
     const N = Math.min(p50.length, Math.max(ac.length + 12, Math.round(ac.length * 1.35)));
     return { ac: ac.slice(0, N), p1: p1.slice(0, N), p5: p5.slice(0, N), p50: p50.slice(0, N), p95: p50.map((v, i) => 2 * v - p5[i]).slice(0, N), N };
   }, [banda, papel]);
-  const rec = useRef(null), lee = useRef(null), pt = useRef(null), chico = w < 640, alto = chico ? 300 : 400, m = { l: chico ? 12 : 6, r: chico ? 14 : 190, t: 20, b: 34 };
+  const rec = useRef(null), lee = useRef(null), pt = useRef(null), chico = w < 640, alto = chico ? 300 : 400, m = { l: chico ? 58 : 52, r: chico ? 14 : 190, t: 34, b: 34 };
   const lo = Math.min(...c.p1, ...c.ac), hi = Math.max(...c.p95, ...c.ac) * 1.04, X = esc(0, c.N - 1, m.l, w - m.r), Y = esc(lo, hi, alto - m.b, m.t), k = c.ac.length - 1;
   const li = (v) => v.map((q, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(q).toFixed(1)}`).join("");
   const zona = `${li(c.p95)}${[...c.p5].map((q, i) => [q, i]).reverse().map(([q, i]) => `L${X(i).toFixed(1)} ${Y(q).toFixed(1)}`).join("")}z`;
@@ -45,13 +45,13 @@ export function Canal({ banda, papel }) {
       <div ref={ref} className="lienzo" style={{ height: alto }} onPointerMove={mueve} onPointerDown={mueve} onPointerLeave={sale}>
         {w > 0 && <svg width={w} height={alto} role="img" aria-label={reposo}>
           <defs><linearGradient id="fresa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6f787a" /><stop offset="1" stopColor="#a9b2b4" /></linearGradient><clipPath id="corre"><rect ref={rec} width={0} height={alto} /></clipPath></defs>
-          {cortes(lo, hi, 4).map((v) => <g key={v}><path d={`M0 ${Y(v)}H${w}`} stroke={v ? "rgba(20,24,26,.13)" : "rgba(20,24,26,.5)"} /><text x={m.l} y={Y(v) - 6}>{cortoUsd(v)}</text></g>)}
+          {cortes(lo, hi, 4).map((v) => <g key={v}><path d={`M0 ${Y(v)}H${w}`} stroke={v ? "rgba(20,24,26,.13)" : "rgba(20,24,26,.5)"} /><text x={chico ? 12 : 0} y={Y(v) - 6}>{cortoUsd(v)}</text></g>)}
           <path d={zona} fill="url(#fresa)" /><path d={li(c.p95)} className="borde-s" /><path d={li(c.p5)} className="borde-l" />
           <path d={li(c.p50)} stroke="#1b2022" strokeWidth="1.5" strokeDasharray="2 6" strokeLinecap="round" fill="none" />
           <path d={li(c.p1)} stroke="#a30f1c" strokeWidth="1.8" fill="none" />
           <g clipPath="url(#corre)"><path d={li(c.ac)} transform="translate(0 4)" stroke="rgba(0,0,0,.35)" strokeWidth="5" fill="none" strokeLinejoin="round" /><path d={li(c.ac)} stroke="#0c0e0f" strokeWidth="4" fill="none" strokeLinejoin="round" strokeLinecap="round" /></g>
           <circle cx={X(k)} cy={Y(c.ac[k])} r="7" fill="#06c54b" stroke="#0c0e0f" strokeWidth="3" />
-          <text className="f" x={X(k) + (chico ? -12 : 14)} y={Y(c.ac[k]) + (chico ? -10 : 5)} textAnchor={chico ? "end" : "start"}>{usd(c.ac[k], { signo: true })}</text>
+          <text className="f" x={X(k)} y={Y(c.ac[k]) - 17} textAnchor="middle">{usd(c.ac[k], { signo: true })}</text>
           <text className="f" x={rot.x} y={Y(c.p95[fin]) + (chico ? 24 : 6)} textAnchor={rot.anchor}>Lo normal, hasta aquí</text>
           <text className="f" x={rot.x} y={Y(c.p50[fin]) + (chico ? -8 : 5)} textAnchor={rot.anchor}>Lo esperado</text>
           <text className="f" x={rot.x} y={Y(c.p1[fin]) + (chico ? -9 : 5)} textAnchor={rot.anchor} style={{ fill: "#8d0b17" }}>Aquí salta la alerta</text>

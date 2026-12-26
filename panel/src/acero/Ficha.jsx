@@ -16,8 +16,8 @@ export default function Ficha({ base, x }) {
     <main className="una">
       <header>
         <a className="volver" href="#hoy">← Hoy</a>
-        <h1>{p.titulo}</h1>
-        <div className="permite"><b>{grupoDe(x.g).sello}</b><Permiso g={x.g} /><p>{p.detalle ? `${p.detalle.replace(/^./, (c) => c.toUpperCase())}, ` : ""}{mercado(x)}.</p></div>
+        <h1>{p.titulo} <span>{p.detalle ? `${p.detalle}, ` : ""}{mercado(x)}</span></h1>
+        <div className="permite"><b>{grupoDe(x.g).sello}</b><Permiso g={x.g} /></div>
         <div className="hacer"><Copiar x={x} pronto /><button onClick={() => document.getElementById("tv")?.scrollIntoView({ behavior: "smooth" })}>Cómo ponerlo</button></div>
       </header>
       <Curvas base={base} x={x} alto={altoPantalla()} />
