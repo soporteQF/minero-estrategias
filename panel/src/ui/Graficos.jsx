@@ -48,7 +48,7 @@ const TRAMOS = { IS: "Diseñada", OOS: "Comprobada", CIEGO: "Nunca vista" };
 /* Dinero acumulado, con los tramos marcados y la caída debajo */
 export const Curva = memo(function Curva({ fechas, series, periodos, desde = 0, alto = 260, caida = true, papelDesde }) {
   const [ref, w] = useAncho();
-  const m = { l: 0, r: 52, t: 26, b: 22 };
+  const m = { l: 14, r: 56, t: 32, b: 24 };
   const c = useMemo(() => {
     const f = fechas.slice(desde);
     const ss = series.map((s) => { const b = desde ? s.v[desde - 1] || 0 : 0; return { ...s, v: s.v.slice(desde).map((x) => x - b) }; });
@@ -101,14 +101,14 @@ export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
   }, [banda, papel]);
   const N = c.p50.length;
   const guia = useGuia(N, m, w, (i) => `Sesión ${i}: ${c.ac[i] !== undefined ? `lleva ${usd(c.ac[i], { signo: true })}, ` : ""}lo esperado ${usd(c.p50[i], { signo: true })}, límite ${usd(c.p1[i])}`);
-  if (!w || !visto) return <div ref={(q) => { ref(q); caja(q); }} className="graf pozo" style={{ height: alto }} />;
+  if (!w || !visto) return <div ref={caja}><div ref={ref} className="graf pozo" style={{ height: alto }} /></div>;
   const lo = Math.min(...c.p1, ...c.ac), hi = Math.max(...c.p95, ...c.ac);
   const x = esc(0, N - 1, m.l, w - m.r), y = esc(lo, hi, alto - m.b, m.t);
   const linea = (v) => v.map((q, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(q).toFixed(1)}`).join("");
   const banda2 = (a, b) => `${linea(a)}${[...b].map((q, i) => [q, i]).reverse().map(([q, i]) => `L${x(i).toFixed(1)} ${y(q).toFixed(1)}`).join("")}z`;
   const k = c.ac.length - 1;
   return (
-    <div ref={ref} className="graf pozo" style={{ height: alto }} {...guia.ev}>
+    <div ref={caja}><div ref={ref} className="graf pozo" style={{ height: alto }} {...guia.ev}>
       <svg width={w} height={alto} role="img" aria-label={`En ${k} sesiones de papel lleva ${usd(c.ac[k], { signo: true })}; lo esperado era ${usd(c.p50[k])}`}>
         <path d={banda2(c.p1, c.p5)} fill="url(#perdida)" opacity=".75" />
         <path d={banda2(c.p5, c.p95)} fill="var(--roca)" /><path d={banda2(c.p25, c.p75)} fill="var(--roca2)" />
@@ -122,7 +122,7 @@ export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
           <text className="tramo tz-f" x={x(k) + 9} y={y(c.ac[k]) + 5} style={{ fill: "var(--vivo)" }}>{usd(c.ac[k], { signo: true })}</text></g>}
       </svg>
       {guia.nodos}
-    </div>
+    </div></div>
   );
 });
 

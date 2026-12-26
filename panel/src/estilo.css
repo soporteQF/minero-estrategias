@@ -174,7 +174,7 @@ details[open]>summary{margin-bottom:6px}
 .graf text{font-size:12.5px;fill:var(--gris)}.graf .fuerte{fill:var(--tinta);font-weight:650;font-size:14px}
 .eje{stroke:var(--linea);fill:none}.cero{stroke:var(--roca3);fill:none}.hito{stroke:var(--tinta);stroke-width:1.5;stroke-dasharray:3 3;fill:none}
 .guia{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gris);opacity:0;pointer-events:none;will-change:transform}
-.guia-t{position:absolute;left:0;bottom:100%;margin-bottom:-20px;border-radius:6px;background:var(--roca2);color:var(--tinta);font-size:13px;line-height:1.35;padding:4px 8px;opacity:0;pointer-events:none;max-width:100%;will-change:transform}
+.guia-t{position:absolute;left:0;top:6px;z-index:1;border-radius:6px;background:var(--roca2);color:var(--tinta);font-size:13px;line-height:1.35;padding:4px 8px;opacity:0;pointer-events:none;max-width:100%;will-change:transform}
 .horas>div{display:grid;grid-template-columns:44px 1fr 72px 62px;gap:8px;align-items:center;height:32px;font-size:14px}
 .horas i{height:20px}.horas b{display:block;height:100%;background:var(--roca3)}.horas em{text-align:right;font-weight:620}.horas small{text-align:right;font-size:12.5px}
 .meses{display:grid;grid-template-columns:32px repeat(12,1fr) 62px;gap:3px 3px;font-size:12.5px;color:var(--gris);text-align:center;align-items:center;max-width:860px}
