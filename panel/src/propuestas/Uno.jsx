@@ -81,7 +81,7 @@ export default function Uno({ base, M }) {
       pasos(0, q.alto, movil ? 3 : 4).filter((v) => v > 0).forEach((v) => ps.push([1.012, v, 0, miles(v), "d"]));
       const sal = N > 40 ? (movil ? 36 : 24) : N > 14 ? 12 : 3;
       q.m.forEach((f, j) => { if (N > 14 ? f % 100 === 1 && (j / 12) % (sal / 12) < 0.01 : j % sal === 0) ps.push([j / N, 0, 0.05, N > 14 ? String(Math.floor(f / 100)) : mes(f).slice(0, 3), "a"]); });
-      const vi = k ?? N - 1; ps.push([(vi + 0.5) / N, q.v[vi][2], 0, `${usd(q.v[vi][1])}\n${mes(q.m[vi])}`, "v"]);
+      const vi = k ?? N - 1; if (k != null || !movil) ps.push([(vi + 0.5) / N, q.v[vi][2], 0, `${usd(q.v[vi][1])}\n${mes(q.m[vi])}`, "v"]);
       while (spans.length < ps.length) { const s = document.createElement("span"); rot.current.append(s); spans.push(s); }
       spans.forEach((s, j) => { const p = ps[j]; s.hidden = !p; if (!p) return; if (s.t !== p[3]) { s.textContent = p[3]; s.t = p[3]; } if (s.k !== p[4]) { s.className = p[4]; s.k = p[4]; } const [x, y] = pr(p[0], p[1], p[2]); s.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; });
     });
