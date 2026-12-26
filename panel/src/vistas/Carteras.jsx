@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
-import { colorDe, grupoDe } from "../lib/etapas";
+import { grupoDe } from "../lib/etapas";
 import { duracion, fecha, horaLima, manejo, mercado, nombreBonito, num, partesNombre, usd } from "../lib/fmt";
 import { Mini } from "../ui/Linea";
 import { desdeAqui } from "../lib/motor";
@@ -42,8 +42,8 @@ function Combinacion({ k, C, d, por, ir }) {
     const ns = k.estrategias.filter((n) => d.curvas[n]);
     if (!ns.length) return null;
     const juntas = d.curvas[ns[0]].map((_, i) => ns.reduce((t, n) => t + (d.curvas[n][i] || 0), 0));
-    return [{ t: "Juntas", v: juntas, color: "var(--vivo)", g: 2.6 }, ...ns.map((n, i) => ({ t: partesNombre(n).titulo, v: d.curvas[n], color: colorDe(por[n]?.s), g: 1.4, d: [undefined, "6 3", "2 3", "9 3 2 3"][i % 4] }))];
-  }, [k, d, por]);
+    return [{ t: "Juntas", v: juntas, color: "var(--vivo)", g: 2.6 }, ...ns.map((n, i) => ({ t: partesNombre(n).titulo, v: d.curvas[n], color: ["var(--baja)", "var(--azul2)", "var(--ambar)", "var(--ocre2)"][i % 4], g: 1.6, d: i > 3 ? "6 3" : undefined }))];
+  }, [k, d]);
   const c = k.combinada || {}, sola = k.mejor_sola?.resultado || {}, etapa = ev?.etapa || 2;
   const falta = !ev ? null : ev.frenada_por?.length ? `En alerta: ${ev.frenada_por.map(nombreBonito).join(", ")}.` : ev.sin_papel?.length ? `${ev.sin_papel.length} de ${k.estrategias.length} todavía no operaron en papel.` : etapa >= 3 ? "Nada, se comporta como prometía." : `Llevan ${ev.ops} de ${ev.min_ops || 30} operaciones en papel entre todas.`;
   return (

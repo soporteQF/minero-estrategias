@@ -77,7 +77,7 @@ function PorEtapa({ xs, e, pon, abrir }) {
               <Sellos se={x.se} tam={24} />
               {guardada ? <span className="dato"><b>{usd(x.y3?.[2], { signo: true })}</b><small>al año desde 2024</small></span> : (
                 <>
-                  <span className="dato"><b>{x.ses ? usd(x.pap, { signo: true }) : "Sin operar"}</b><small>{num(x.ops)} {x.ops === 1 ? "operación" : "operaciones"}</small></span>
+                  <span className="dato"><b>{x.ops ? usd(x.pap, { signo: true }) : "Sin operar"}</b><small>{num(x.ops)} {x.ops === 1 ? "operación" : "operaciones"}</small></span>
                   <span className="dato solo-ancho"><b>{x.pc === null ? "Aún no se sabe" : `${num(100 * x.pc, 0)} %`}</b><small>{x.mu !== null ? `${usd(x.mu, { signo: true, decimales: 1 })} por sesión, esperado ${usd(x.me, { signo: true, decimales: 1 })}` : `espera ${usd(x.me, { signo: true, decimales: 1 })} por sesión`}</small></span>
                   <span className="dato solo-ancho"><b>{x.g === "retirada" || x.g === "escalar" ? "Ninguno" : x.px ? duracion(x.px) : "al cumplirse"}</b><small>{x.d ? `${x.d[0]} de ${x.d[1]} sesiones, ${x.d[2]} de ${x.d[3]} op. en demo` : x.g === "retirada" || x.g === "escalar" ? "" : `${x.evo} de ${x.e >= 3 ? 90 : 30} operaciones`}</small></span>
                 </>

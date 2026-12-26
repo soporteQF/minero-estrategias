@@ -75,11 +75,11 @@ export const Curva = memo(function Curva({ fechas, series, periodos, desde = 0, 
     <div ref={ref} className="graf pozo" style={{ height: alto }} {...guia.ev}>
       {dib && (
         <svg width={w} height={alto} role="img" aria-label={`Dinero acumulado de ${fecha(c.f[0])} a ${fecha(c.f[n - 1])}: ${usd(c.ss[0].v[n - 1], { signo: true })}`}>
-          {dib.tr.map(([k, i, j], q) => <g key={k}>{q % 2 === 1 && <rect x={dib.x(i)} y={m.t - 20} width={dib.x(j) - dib.x(i)} height={h - m.b - m.t + 20} fill="var(--roca)" opacity=".6" />}{dib.x(j) - dib.x(i) > 74 && <text x={dib.x(i) + 6} y={14}>{TRAMOS[k]}</text>}</g>)}
+          {dib.tr.map(([k, i, j], q) => <g key={k}>{q % 2 === 1 && <rect x={dib.x(i)} y={m.t - 20} width={dib.x(j) - dib.x(i)} height={h - m.b - m.t + 20} fill="var(--roca)" opacity=".6" />}{dib.x(j) - dib.x(i) > 74 && <text x={dib.x(i) + 6} y={22}>{TRAMOS[k]}</text>}</g>)}
           {dib.ejes.map((v) => <g key={v}><path d={`M0 ${dib.y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 6} y={dib.y(v) + 4}>{cortoUsd(v)}</text></g>)}
           {dib.anios.map(([i, a]) => <text key={a} x={dib.x(i)} y={h - 5}>{a}</text>)}
           {dib.ip > 0 && <path d={`M${dib.x(dib.ip)} ${m.t - 6}V${h - m.b}`} className="hito" />}
-          {dib.t.map((d, i) => { const s = c.ss[c.ss.length - 1 - i]; return <path key={s.t} d={d} fill="none" stroke={s.color} strokeWidth={s.g || 2} strokeLinejoin="round" strokeDasharray={s.d} />; })}
+          <g className="abre" key={`${c.f[0]}${c.ss.length}`}>{dib.t.map((d, i) => { const s = c.ss[c.ss.length - 1 - i]; return <path key={s.t} d={d} fill="none" stroke={s.color} strokeWidth={s.g || 2} strokeLinejoin="round" strokeDasharray={s.d} />; })}</g>
           {dib.cd && <><path d={dib.cd} fill="url(#perdida)" /><text x={w - m.r + 6} y={alto - 6}>{cortoUsd(dib.pd)}</text></>}
         </svg>
       )}
