@@ -81,20 +81,29 @@ export function Horas({ datos }) {
   return <ul className="horas">{datos.map(([h, v, n]) => <li key={h}><b>{h}:00</b><i className="ranura"><u className={v < 0 ? "q" : ""} style={{ transform: `scaleX(${Math.max(0.01, Math.abs(v) / max)})` }} /></i><strong>{usd(v, { signo: true })}</strong><small>{num(n)} operaciones</small></li>)}</ul>;
 }
 
-/* Cuánto llegó a ir en contra y cuánto a favor */
-export const Puntos = memo(function Puntos({ p }) {
-  const [ref, w] = useAncho(), alto = w < 640 ? 300 : 380, m = { l: 14, r: 14, t: 34, b: 34 };
-  const lx = Math.min(...p.map((q) => q[0]), -1), hy = Math.max(...p.map((q) => q[1]), 1), x = esc(lx, 0, m.l, w - m.r), y = esc(0, hy, alto - m.b, m.t);
-  const d = (f) => p.filter(f).map((q) => `M${x(q[0]).toFixed(1)} ${y(q[1]).toFixed(1)}h0`).join("");
+/* De las que llegaron a ir perdiendo tanto, cuántas terminaron ganando. Solo donde quedan 20 operaciones o más */
+export const Aguante = memo(function Aguante({ p }) {
+  const [ref, w] = useAncho(), [sel, setSel] = useState(null), alto = w < 640 ? 270 : 330, m = { l: 14, r: 20, t: 40, b: 36 };
+  const L = useMemo(() => {
+    const o = p.map((q) => [Math.max(0, -q[0]), q[2] > 0]).sort((a, b) => a[0] - b[0]), tope = o[Math.max(0, o.length - 20)][0], r = [];
+    for (let k = 0; k <= 60; k++) { const x = (tope * k) / 60, q = o.filter((z) => z[0] >= x); r.push([x, (100 * q.filter((z) => z[1]).length) / q.length, q.length]); }
+    return r;
+  }, [p]);
+  const k = sel ?? Math.max(1, L.findIndex((q) => q[2] <= p.length / 2)), hi = Math.max(...L.map((q) => q[1])) * 1.15, x = esc(0, L.at(-1)[0], m.l, w - m.r), y = esc(0, hi, alto - m.b, m.t), li = L.map((q, i) => `${i ? "L" : "M"}${x(q[0]).toFixed(1)} ${y(q[1]).toFixed(1)}`).join("");
+  const mueve = (e) => { const r = e.currentTarget.getBoundingClientRect(); setSel(Math.max(0, Math.min(60, Math.round(((e.clientX - r.left - m.l) / (w - m.l - m.r)) * 60)))); };
   return (
-    <div ref={ref} className="graf vidrio hundido" style={{ height: alto }}>
-      {w > 0 && <svg width={w} height={alto} role="img" aria-label="Cada punto es una operación: verde si ganó, rojo si perdió">
-        {cortes(0, hy, 4).map((t) => <g key={t}><path d={`M0 ${y(t)}H${w}`} className={t ? "eje" : "cero"} />{t > 0 && <text x={m.l} y={y(t) - 6}>{cortoUsd(t)}</text>}</g>)}
-        {cortes(lx, 0, w < 500 ? 3 : 5).map((t) => <text key={t} x={x(t)} y={alto - 11} textAnchor={t ? "middle" : "end"}>{cortoUsd(t)}</text>)}
-        <text className="tramo" x={m.l} y="22">↑ Lo máximo que fue ganando</text><text className="tramo" x={w - m.r} y={alto - m.b - 10} textAnchor="end">Lo peor que estuvo →</text>
-        <g strokeLinecap="round" strokeWidth={w < 640 ? 5 : 6}><path d={d((q) => q[2] < 0)} stroke={ROJO} opacity=".6" /><path d={d((q) => q[2] >= 0)} stroke={VERDE} opacity=".7" /></g>
-      </svg>}
-    </div>
+    <>
+      <p className="grito">{L[k][0] < 1 ? `De cada 100 operaciones, gana ${num(L[k][1])}` : `Cuando llegó a ir perdiendo ${usd(L[k][0])} o más, terminó ganando ${num(L[k][1])} de cada 100`}</p>
+      <div ref={ref} className="graf vidrio hundido" style={{ height: alto }} onPointerMove={mueve} onPointerDown={mueve} onPointerLeave={() => setSel(null)}>
+        {w > 0 && <svg width={w} height={alto} role="img" aria-label="Cuántas se recuperan según lo que llegaron a perder">
+          <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={VERDE} stopOpacity=".34" /><stop offset="1" stopColor={VERDE} stopOpacity="0" /></linearGradient></defs>
+          {cortes(0, hi, 3).map((t) => <g key={t}><path d={`M0 ${y(t)}H${w}`} className={t ? "eje" : "cero"} />{t > 0 && <text x={m.l} y={y(t) - 6}>{t} de 100</text>}</g>)}
+          <path d={`${li}L${x(L.at(-1)[0])} ${y(0)}L${x(0)} ${y(0)}z`} fill="url(#agua)" /><path d={li} transform="translate(0 5)" stroke="rgba(0,0,0,.6)" strokeWidth="4" fill="none" /><path d={li} fill="none" stroke={VERDE} strokeWidth="3" strokeLinejoin="round" />
+          <path d={`M${x(L[k][0])} ${m.t - 12}V${alto - m.b}`} className="nivel-l" /><circle cx={x(L[k][0])} cy={y(L[k][1])} r="7" fill="#fff" stroke="#0e1011" strokeWidth="3" />
+          {cortes(0, L.at(-1)[0], w < 500 ? 3 : 6).map((t) => <text key={t} x={x(t)} y={alto - 11} textAnchor={t ? (x(t) > w - 40 ? "end" : "middle") : "start"}>{t ? `−${usd(t)}` : "Sin ir en contra"}</text>)}
+        </svg>}
+      </div>
+    </>
   );
 });
 

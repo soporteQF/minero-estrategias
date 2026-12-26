@@ -1,4 +1,4 @@
-import { Horas, Meses, Puntos, UnAnio } from "../acero/Dibujos";
+import { Horas, Meses, Aguante, UnAnio } from "../acero/Dibujos";
 import { Bloque, Palabra, Tabla } from "../ui/piezas";
 import { fecha, num, pct, usd } from "../lib/fmt";
 
@@ -26,7 +26,7 @@ export default function Resultados({ s, b }) {
           <Bloque t="¿Qué meses ganó y cuáles perdió?" d="Con 1 micro. Verde hacia arriba, rojo hacia abajo."><Meses meses={s.meses} /></Bloque>
             <Bloque t="¿Cómo puede salir un año?" d={`${num(2000)} años armados al azar con sus propios días. Pierde en ${pct(s.mc_anual.prob_perdida, 1)} de ellos.`}><UnAnio mc={s.mc_anual} /></Bloque>
             <Bloque t="¿A qué hora le va mejor?" d="Lo ganado en total según la hora de entrada, en Nueva York."><Horas datos={s.por_hora} /></Bloque>
-          <Bloque t="¿Cuánto hay que aguantar?" d="Cada punto es una operación: más a la izquierda, más llegó a ir en contra; más arriba, más llegó a ir a favor. Verde ganó, rojo perdió."><Puntos p={s.dispersion} /></Bloque>
+          <Bloque t="¿Se recupera cuando va perdiendo?" d={`Hecho con sus últimas ${num(s.dispersion.length)} operaciones: mientras más en contra llegó a ir, menos se recuperan. Desliza para ver cada punto.`}><Aguante p={s.dispersion} /></Bloque>
         </>
       )}
     </>

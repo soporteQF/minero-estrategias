@@ -91,7 +91,7 @@ function Velas({ t }) {
   return (
     <Bloque t="¿Funciona con otras velas?" d="La misma idea mirando las mismas horas. Si solo funcionara en una, sería ruido.">
       <Tabla clave={(f) => f.tf} filas={t.filas} destacar={(f) => f.original} cols={[
-        ["tf", "Velas", (f) => <>{velas(f.tf)}{f.original && <small>la suya</small>}</>], ["a", "¿Aguanta?", (f) => (f.aplica === false ? "No aplica" : f.aguanta ? "Sí" : "No")],
+        ["tf", "Velas", (f) => <>{velas(f.tf).replace(" ", "\u00a0")}{f.original && <small>la suya</small>}</>], ["a", "¿Aguanta?", (f) => (f.aplica === false ? "No aplica" : f.aguanta ? "Sí" : "No")],
         ["pf", "Por cada $1, 2017 a 2023", (f) => num(f.pf, 2)], ["neto", "Ganado", (f) => usd(f.neto, { signo: true })], ["ret_dd", "Ganancia entre su peor caída", (f) => num(f.ret_dd, 1)], ["ops", "Operaciones", (f) => num(f.ops)],
         ["ciego_pf", "Por cada $1, desde 2024", (f) => num(f.ciego_pf, 2)], ["ciego_neto", "Ganado desde 2024", (f) => usd(f.ciego_neto, { signo: true })],
       ]} />

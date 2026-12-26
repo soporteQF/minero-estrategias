@@ -26,6 +26,8 @@ export default function Cuentas({ s, b }) {
   );
 }
 
+const De100 = ({ v }) => <span className="con-r"><i className="ranura"><u style={{ transform: `scaleX(${(v || 0) / 100})` }} /></i>{num(v, 0)}</span>;
+
 function Calma({ prop }) {
   const [ab, setAb] = useState(null);
   const cs = prop.cuentas, m = cs[0], mc = m.ciego || m.entreno || {};
@@ -40,7 +42,7 @@ function Calma({ prop }) {
       <p className="sub">Con {manejo(m.eval)}. Toca una firma para ver sus detalles.</p>
       <Tabla clave={(f) => f.regla} filas={cs} alTocar={(f) => () => setAb(ab === f.regla ? null : f.regla)} destacar={(f) => ab === f.regla} cols={[
         ["firma", "Firma", (f) => <>{f.firma} <span>{programa(f)}{f.mercado === "cfd" ? " (CFD)" : ""}</span>{f.no_verificado?.length > 0 && <small>{f.no_verificado.length} {f.no_verificado.length === 1 ? "dato sin verificar" : "datos sin verificar"}</small>}{ab === f.regla && <Detalle f={f} />}</>],
-        ["pasa", "Pasa de cada 100", (f) => num(c(f).pasa_pct, 0)], ["ses", "Sesiones", (f) => num(c(f).ses_pasar_med, 0)],
+        ["pasa", "Pasa de cada 100", (f) => <De100 v={c(f).pasa_pct} />], ["ses", "Sesiones", (f) => num(c(f).ses_pasar_med, 0)],
         ["cob", "Cobra si pasa", (f) => (c(f).cobra_si_pasa_pct == null ? "—" : pct(c(f).cobra_si_pasa_pct, 0))],
         ["pag", "Cobrado por cuenta", (f) => usd(c(f).pagado_medio)], ["precio", "Precio", (f) => precio(f.precio)],
         ["ve", "Le queda", (f) => <b>{c(f).valor_esperado == null ? "—" : usd(c(f).valor_esperado, { signo: true })}</b>],
@@ -64,7 +66,7 @@ function Prisa({ firmas }) {
     <>
       <Tabla clave={(f) => f.regla} filas={fs} cols={[
         ["firma", "Firma", (f) => <>{f.firma} <span>{programa(f)}{f.mercado === "cfd" ? " (CFD)" : ""}{f.no_verificado > 0 ? " *" : ""}</span><small>{manejo(f.evaluacion?.manejo)}</small></>],
-        ["p", "Pasa de cada 100", (f) => num(f.evaluacion?.pasa_pct, 0)], ["s", "Sesiones", (f) => num(f.evaluacion?.ses, 0)],
+        ["p", "Pasa de cada 100", (f) => <De100 v={f.evaluacion?.pasa_pct} />], ["s", "Sesiones", (f) => num(f.evaluacion?.ses, 0)],
         ["c", "Cobrado ya fondeada", (f) => (f.fondeada ? usd(f.fondeada.cobrado) : "—")], ["q", "Fondeadas que quema, de 100", (f) => (f.fondeada ? num(f.fondeada.quema_pct, 0) : "—")],
       ]} />
       <p className="sub">Tamaño buscado para pasar en unas 20 sesiones. * La regla tiene datos que no se pudieron verificar en la web de la firma.</p>
