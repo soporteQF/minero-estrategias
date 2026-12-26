@@ -2,9 +2,6 @@ import { createRoot } from "react-dom/client";
 import { pedir } from "./lib/datos";
 import { conTildes, ponerTitulos } from "./lib/fmt";
 import Acero from "./acero/Acero";
-import { letra } from "./letras"; // temporal
-
-letra();
 
 const raiz = createRoot(document.getElementById("root"));
 pedir("base.json").then((base) => {
