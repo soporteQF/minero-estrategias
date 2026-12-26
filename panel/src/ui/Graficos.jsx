@@ -79,7 +79,7 @@ export const Curva = memo(function Curva({ fechas, series, periodos, desde = 0, 
           {dib.ejes.map((v) => <g key={v}><path d={`M0 ${dib.y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 6} y={dib.y(v) + 4}>{cortoUsd(v)}</text></g>)}
           {dib.anios.map(([i, a]) => <text key={a} x={dib.x(i)} y={h - 5}>{a}</text>)}
           {dib.ip > 0 && <path d={`M${dib.x(dib.ip)} ${m.t - 6}V${h - m.b}`} className="hito" />}
-          <g className="abre" key={`${c.f[0]}${c.ss.length}`}>{dib.t.map((d, i) => { const s = c.ss[c.ss.length - 1 - i]; return <path key={s.t} d={d} fill="none" stroke={s.color} strokeWidth={s.g || 2} strokeLinejoin="round" strokeDasharray={s.d} />; })}</g>
+          <g className="traza-a" key={`${c.f[0]}${c.ss.length}`}>{dib.t.map((d, i) => { const s = c.ss[c.ss.length - 1 - i]; return <path key={s.t} d={d} fill="none" stroke={s.color} strokeWidth={s.g || 2} strokeLinejoin="round" strokeDasharray={s.d} />; })}</g>
           {dib.cd && <><path d={dib.cd} fill="url(#perdida)" /><text x={w - m.r + 6} y={alto - 6}>{cortoUsd(dib.pd)}</text></>}
         </svg>
       )}
