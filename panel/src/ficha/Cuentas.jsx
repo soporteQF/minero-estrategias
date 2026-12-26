@@ -11,13 +11,13 @@ export default function Cuentas({ s, b }) {
   const r = s?.prop?.dinero_real, u = b?.usos?.real;
   return (
     <>
-      <Bloque t="Con tu propio dinero" d="Tamaño para que la caída de un año malo no pase del 20 % del capital.">
+      <Bloque t="¿Cuánto capital pide?" d="Tamaño para que la caída de un año malo no pase del 20 % del capital.">
         {r ? (
           <><p className="grito">Con {usd(r.capital)} {r.micros_sugeridos > 0 ? `puedes llevar ${r.micros_sugeridos} ${r.micros_sugeridos === 1 ? "micro" : "micros"}` : "no alcanza para 1 micro"}</p>
             <Pares filas={[["Capital que pide cada micro", usd(r.capital_para_1_micro)], ["Ganancia esperada al año, por micro", usd(r.anual_por_micro)], ["Caída en un año malo, por micro", `−${usd(r.dd95_por_micro)}`]]} /></>
         ) : u && <Pares filas={[["Capital que pide cada micro", usd(u.capital_por_micro)], ["Ganó al año desde 2024, por micro", usd(u.anual_por_micro_ciego)], ["Peor caída desde 2024, por micro", usd(u.dd_ciego_por_micro)]]} />}
       </Bloque>
-      <Bloque t="En cuentas de 50K" d="Con las reglas de cada firma. Cifras de 2024 en adelante; el tamaño se eligió con los años anteriores.">
+      <Bloque t="¿Qué firma le conviene?" d="Con las reglas de cada firma. Cifras de 2024 en adelante; el tamaño se eligió con los años anteriores.">
         {hayCalma && hayPrisa && <Elegir etiqueta="Ritmo" valor={ritmo} onChange={setRitmo} opciones={[["calma", "Con calma: pasa más"], ["prisa", "Rápido: tarda menos"]]} />}
         {ritmo === "calma" ? <Calma prop={s.prop} /> : <Prisa firmas={b.usos.firmas} />}
       </Bloque>
@@ -25,6 +25,8 @@ export default function Cuentas({ s, b }) {
     </>
   );
 }
+
+const De100 = ({ v }) => <span className="con-r"><i className="ranura"><u style={{ transform: `scaleX(${(v || 0) / 100})` }} /></i>{num(v, 0)}</span>;
 
 function Calma({ prop }) {
   const [ab, setAb] = useState(null);
@@ -40,7 +42,7 @@ function Calma({ prop }) {
       <p className="sub">Con {manejo(m.eval)}. Toca una firma para ver sus detalles.</p>
       <Tabla clave={(f) => f.regla} filas={cs} alTocar={(f) => () => setAb(ab === f.regla ? null : f.regla)} destacar={(f) => ab === f.regla} cols={[
         ["firma", "Firma", (f) => <>{f.firma} <span>{programa(f)}{f.mercado === "cfd" ? " (CFD)" : ""}</span>{f.no_verificado?.length > 0 && <small>{f.no_verificado.length} {f.no_verificado.length === 1 ? "dato sin verificar" : "datos sin verificar"}</small>}{ab === f.regla && <Detalle f={f} />}</>],
-        ["pasa", "Pasa de cada 100", (f) => num(c(f).pasa_pct, 0)], ["ses", "Sesiones", (f) => num(c(f).ses_pasar_med, 0)],
+        ["pasa", "Pasa de cada 100", (f) => <De100 v={c(f).pasa_pct} />], ["ses", "Sesiones", (f) => num(c(f).ses_pasar_med, 0)],
         ["cob", "Cobra si pasa", (f) => (c(f).cobra_si_pasa_pct == null ? "—" : pct(c(f).cobra_si_pasa_pct, 0))],
         ["pag", "Cobrado por cuenta", (f) => usd(c(f).pagado_medio)], ["precio", "Precio", (f) => precio(f.precio)],
         ["ve", "Le queda", (f) => <b>{c(f).valor_esperado == null ? "—" : usd(c(f).valor_esperado, { signo: true })}</b>],
@@ -64,7 +66,7 @@ function Prisa({ firmas }) {
     <>
       <Tabla clave={(f) => f.regla} filas={fs} cols={[
         ["firma", "Firma", (f) => <>{f.firma} <span>{programa(f)}{f.mercado === "cfd" ? " (CFD)" : ""}{f.no_verificado > 0 ? " *" : ""}</span><small>{manejo(f.evaluacion?.manejo)}</small></>],
-        ["p", "Pasa de cada 100", (f) => num(f.evaluacion?.pasa_pct, 0)], ["s", "Sesiones", (f) => num(f.evaluacion?.ses, 0)],
+        ["p", "Pasa de cada 100", (f) => <De100 v={f.evaluacion?.pasa_pct} />], ["s", "Sesiones", (f) => num(f.evaluacion?.ses, 0)],
         ["c", "Cobrado ya fondeada", (f) => (f.fondeada ? usd(f.fondeada.cobrado) : "—")], ["q", "Fondeadas que quema, de 100", (f) => (f.fondeada ? num(f.fondeada.quema_pct, 0) : "—")],
       ]} />
       <p className="sub">Tamaño buscado para pasar en unas 20 sesiones. * La regla tiene datos que no se pudieron verificar en la web de la firma.</p>
@@ -77,7 +79,7 @@ function Mitad({ e }) {
   const [k, setK] = useState(0);
   const fs = e[per].mitad.filter((q) => q.original != null), q = fs[Math.min(k, fs.length - 1)];
   return (
-    <Bloque t="Cerrar la mitad por el camino" d="La misma estrategia, asegurando la mitad cuando ya ganó 1.5 veces lo arriesgado. Es una regla fija, igual para todas.">
+    <Bloque t="¿Ayuda cerrar la mitad antes?" d="La misma estrategia, asegurando la mitad cuando ya ganó 1.5 veces lo arriesgado. Es una regla fija, igual para todas.">
       <div className="mandos-l"><Elegir etiqueta="Años" valor={per} onChange={setPer} opciones={[["2017-23", "2017 a 2023"], ["2024+", "Desde 2024"]]} />
         {fs.length > 1 && <Elegir etiqueta="Tamaño" valor={Math.min(k, fs.length - 1)} onChange={setK} opciones={fs.map((x, i) => [i, `${x.micros} micros`])} />}</div>
       {!q ? <p className="nada">En estos años no hay tamaños comparables a la misma velocidad.</p> : (

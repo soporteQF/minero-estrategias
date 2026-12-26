@@ -3,7 +3,7 @@ import { useAncho } from "../lib/datos";
 import { useVisto } from "../lib/motor";
 import { fecha, num, usd } from "../lib/fmt";
 import { Elegir } from "./piezas";
-import { cortes, cortoUsd, esc } from "./Linea";
+import { cortes, cortoUsd, esc } from "../lib/ejes";
 
 const MAX = 120;
 // Un intento con los cierres de cada día: sube el límite cuando sube la cuenta, como en las reglas de la firma
@@ -25,7 +25,7 @@ function intento(dia, i0, micros, r) {
 const FIN = { pasa: ["Pasó", "var(--sube)"], quema: ["Se quemó", "var(--siena)"], tiempo: ["No llegó", "var(--gris)"], sigue: ["En curso", "var(--gris)"] };
 
 /* Qué habría pasado empezando una evaluación cada mes desde 2024 */
-export function Evaluacion({ s, fechas, reglas }) {
+export function Evaluacion({ s, fechas, reglas, alto = 330 }) {
   const [ref, w] = useAncho(), [caja, visto] = useVisto();
   const lista = useMemo(() => (s.prop?.cuentas || []).filter((c) => reglas[c.regla] && c.mercado === "futuros").sort((a, b) => (b.ciego?.pasa_pct || 0) - (a.ciego?.pasa_pct || 0)), [s, reglas]);
   const [id, setId] = useState(lista[0]?.regla), [mic, setMic] = useState(1), [sel, setSel] = useState(null);
@@ -37,12 +37,13 @@ export function Evaluacion({ s, fechas, reglas }) {
     return o;
   }, [s, fechas, r, mic]);
   if (!c || !xs.length) return null;
-  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 330, m = { l: 14, r: 58, t: 34, b: 46 };
+  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), m = { l: 14, r: 58, t: 34, b: 46 };
   let k = sel ?? xs.findLastIndex((q) => q.fin !== "sigue");
   k = Math.max(0, Math.min(xs.length - 1, k));
   const q = xs[k], lo = Math.min(-r.dd, ...xs.flatMap((z) => z.v)) * 1.04, x = esc(0, MAX, m.l, w - m.r), y = esc(lo, r.obj * 1.12, alto - m.b, m.t);
   const li = (v) => v.map((z, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(Math.min(z, r.obj * 1.12)).toFixed(1)}`).join("");
   const P = q.v.length - 1;
+  const toca = (e) => { const b = e.currentTarget.getBoundingClientRect(); setSel(Math.max(0, Math.min(xs.length - 1, Math.floor(((e.clientX - b.left) / b.width) * xs.length)))); };
   return (
     <div className="evalua" ref={caja}>
       <p className="dice"><b className="sube-t">{n("pasa")} pasaron</b>, <b className="pierde-t">{n("quema")} se {n("quema") === 1 ? "quemó" : "quemaron"}</b> y {n("tiempo")} no {n("tiempo") === 1 ? "llegó" : "llegaron"} en {MAX} sesiones, de {cerr} intentos ya cerrados.</p>
@@ -55,7 +56,7 @@ export function Evaluacion({ s, fechas, reglas }) {
           <svg width={w} height={alto} role="img" aria-label={`Intento que empezó el ${fecha(q.f)}: ${FIN[q.fin][0]} en ${P} sesiones`}>
             {cortes(lo, r.obj, 5).filter((v) => v !== r.obj).map((v) => <g key={v}><path d={`M0 ${y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 8} y={y(v) + 4}>{cortoUsd(v)}</text></g>)}
             <path d={`M0 ${y(r.obj)}H${w - m.r}`} stroke="var(--sube)" strokeWidth="2" /><text x={w - m.r} y={y(r.obj) - 9} textAnchor="end" className="tramo" style={{ fill: "var(--sube)" }}>Meta {usd(r.obj, { signo: true })}</text>
-            {xs.map((z, i) => i !== k && <path key={z.f} d={li(z.v)} fill="none" stroke={FIN[z.fin][1]} strokeWidth="1.2" opacity={w < 500 ? 0.18 : 0.3} />)}
+            {xs.map((z, i) => i !== k && <path key={z.f} d={li(z.v)} fill="none" stroke={FIN[z.fin][1]} strokeWidth="1.2" opacity={w < 500 ? 0.14 : 0.17} />)}
             <g key={`${id}${mic}${k}`} className="traza"><path d={li(q.lim)} fill="none" stroke="var(--siena)" strokeWidth="2" strokeDasharray="5 4" /><text x={m.l} y={y(-r.dd) + 17} className="tramo" style={{ fill: "var(--siena)" }}>Límite de pérdida</text>
             <path pathLength="1" className="tz" d={li(q.v)} fill="none" stroke="var(--tinta)" strokeWidth="2.6" strokeLinejoin="round" />
             <circle cx={x(P)} cy={y(Math.min(q.v[P], r.obj * 1.12))} r="6" fill={FIN[q.fin][1]} stroke="var(--papel)" strokeWidth="2" className="tz-f" /></g>
@@ -63,12 +64,15 @@ export function Evaluacion({ s, fechas, reglas }) {
           </svg>
         )}
       </div>
+      <div className="tira-m" aria-hidden="true" onPointerDown={toca} onPointerMove={(e) => e.buttons && toca(e)}>
+        {xs.map((z, i) => <i key={z.f} className={`f-${z.fin} ${i === k ? "on" : ""}`}>{Math.floor(z.f / 100) % 100 === 1 && <small>{Math.floor(z.f / 10000)}</small>}</i>)}
+      </div>
       <div className="paso-a">
         <button className="boton sec" aria-label="Intento anterior" disabled={k === 0} onClick={() => setSel(k - 1)}>←</button>
         <p aria-live="polite"><b>{FIN[q.fin][0]}{q.fin === "pasa" || q.fin === "quema" ? ` en ${P} sesiones` : ""}</b><small>Empezando el {fecha(q.f)}: {usd(q.v[P], { signo: true })}</small></p>
         <button className="boton sec" aria-label="Intento siguiente" disabled={k === xs.length - 1} onClick={() => setSel(k + 1)}>→</button>
       </div>
-      <p className="sub">Cada línea empieza un mes distinto y usa el cierre de cada día.{c.ciego && <> Con {c.eval.micros} {c.eval.micros === 1 ? "micro" : "micros"}{c.eval.meta_dia ? ` y parando al ganar ${usd(c.eval.meta_dia)} en el día` : ""}, el minero calcula que pasa {num(c.ciego.pasa_pct, 0)} de cada 100, en unas {num(c.ciego.ses_pasar_med, 0)} sesiones.</>}</p>
+      <p className="sub">Cada barra es un mes en el que habrías empezado: verde pasó, roja se quemó, gris no llegó. Tócala para ver su camino, hecho con el cierre de cada día.{c.ciego && <> Con {c.eval.micros} {c.eval.micros === 1 ? "micro" : "micros"}{c.eval.meta_dia ? ` y parando al ganar ${usd(c.eval.meta_dia)} en el día` : ""}, el minero calcula que pasa {num(c.ciego.pasa_pct, 0)} de cada 100, en unas {num(c.ciego.ses_pasar_med, 0)} sesiones.</>}</p>
     </div>
   );
 }

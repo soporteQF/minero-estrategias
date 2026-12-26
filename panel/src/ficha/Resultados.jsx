@@ -1,32 +1,15 @@
-import { useMemo, useState } from "react";
-import { Curva, Horas, Meses, Puntos, UnAnio } from "../ui/Graficos";
-import { Bloque, Elegir, Palabra, Tabla } from "../ui/piezas";
-import { colorDe } from "../lib/etapas";
+import { Horas, Meses, Aguante, UnAnio } from "../acero/Dibujos";
+import { Bloque, Palabra, Tabla } from "../ui/piezas";
 import { fecha, num, pct, usd } from "../lib/fmt";
 
 const TRAMOS = [["IS", "2017 a 2021", "con estos años se diseñó"], ["OOS", "2022 y 2023", "con estos se comprobó"], ["CIEGO", "2024 en adelante", "nunca usados para elegir"]];
-export const RANGOS = [["todo", "Todo"], ["3a", "3 años"], ["1a", "1 año"], ["papel", "Papel"]];
-export function desdeDe(rango, fechas, alta) {
-  if (rango === "todo") return 0;
-  if (rango === "papel") return Math.max(0, fechas.findIndex((t) => t >= alta) - 20);
-  return Math.max(0, fechas.findIndex((t) => t >= fechas.at(-1) - (rango === "3a" ? 3 : 1) * 10000));
-}
-
-export default function Resultados({ x, s, b, fechas, periodos }) {
-  const [rango, setRango] = useState("todo");
+export default function Resultados({ s, b }) {
   const V = s ? s.validacion || {} : b.resumen;
-  const series = useMemo(() => s && [{ t: s.titulo, v: s.equity, color: colorDe(x.s), g: 2.4 }], [s, x.s]);
   const filas = TRAMOS.filter(([k]) => V[k]).map(([k, t, d]) => ({ k, t, d, ...V[k] }));
   if (s) filas.push({ k: "PAPEL", t: "Papel", d: `desde el ${fecha(s.alta, false)}`, ...s.papel_stats, ops: s.papel.reduce((a, p) => a + p.ops, 0) });
   return (
     <>
-      {s && (
-        <Bloque t="Dinero acumulado" d="Con 1 micro y costos. Debajo, cuánto llegó a estar por debajo de su mejor momento.">
-          <Elegir etiqueta="Periodo" valor={rango} onChange={setRango} opciones={RANGOS} />
-          <Curva fechas={fechas} series={series} periodos={rango === "papel" ? null : periodos} papelDesde={s.alta} desde={desdeDe(rango, fechas, s.alta)} alto={300} />
-        </Bloque>
-      )}
-      <Bloque t="Por tramos" d="La misma estrategia medida en años distintos. Si solo ganara en los años con que se diseñó, no serviría.">
+      <Bloque t="¿Gana también en años que no vio?" d="La misma, medida en años distintos. Si solo ganara en los años con que se diseñó, no serviría.">
         <Tabla clave={(f) => f.k} filas={filas} cols={[
           ["t", "Tramo", (f) => <>{f.t}<small>{f.d}</small></>],
           ["neto", "Ganado", (f) => usd(f.neto, { signo: true })],
@@ -40,12 +23,10 @@ export default function Resultados({ x, s, b, fechas, periodos }) {
       </Bloque>
       {s && (
         <>
-          <Bloque t="Mes a mes"><Meses meses={s.meses} /></Bloque>
-          <div className="par">
-            <Bloque t="Un año cualquiera" d={`${num(2000)} años armados al azar con sus propios días. Pierde en ${pct(s.mc_anual.prob_perdida, 1)} de ellos.`}><UnAnio mc={s.mc_anual} /></Bloque>
-            <Bloque t="A qué hora entra" d="Resultado total por hora de Nueva York."><Horas datos={s.por_hora} /></Bloque>
-          </div>
-          <Bloque t="Cuánto aguanta cada operación" d="Cada punto es una operación: a la izquierda lo peor que estuvo, arriba lo mejor. Negro si ganó, rojo si perdió."><Puntos p={s.dispersion} /></Bloque>
+          <Bloque t="¿Qué meses ganó y cuáles perdió?" d="Con 1 micro. Verde hacia arriba, rojo hacia abajo."><Meses meses={s.meses} /></Bloque>
+            <Bloque t="¿Cómo puede salir un año?" d={`${num(2000)} años armados al azar con sus propios días. Pierde en ${pct(s.mc_anual.prob_perdida, 1)} de ellos.`}><UnAnio mc={s.mc_anual} /></Bloque>
+            <Bloque t="¿A qué hora le va mejor?" d="Lo ganado en total según la hora de entrada, en Nueva York."><Horas datos={s.por_hora} /></Bloque>
+          <Bloque t="¿Se recupera cuando va perdiendo?" d={`Hecho con sus últimas ${num(s.dispersion.length)} operaciones: mientras más en contra llegó a ir, menos se recuperan. Desliza para ver cada punto.`}><Aguante p={s.dispersion} /></Bloque>
         </>
       )}
     </>

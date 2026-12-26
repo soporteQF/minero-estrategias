@@ -4,7 +4,7 @@ import { anima, useVisto } from "../lib/motor";
 import { num } from "../lib/fmt";
 import { opera } from "../lib/opera";
 import { Elegir } from "./piezas";
-import { esc } from "./Linea";
+import { esc } from "../lib/ejes";
 
 // Velas inventadas para explicar la regla. 0 es la entrada y −1 el stop; cada una abre donde cerró la anterior.
 const ANTES = {
@@ -26,12 +26,12 @@ function dibuja(f, caso, meta) {
 export const hayDiagrama = (s) => !!opera(s);
 
 /* Cómo opera, dibujado con sus reglas. La operación se arma vela por vela. */
-export function Diagrama({ s, irReglas }) {
+export function Diagrama({ s, irReglas, alto = 320 }) {
   const [ref, w] = useAncho(), [caja, visto] = useVisto();
   const [k, setK] = useState("bien"), [vez, setVez] = useState(0);
   const O = useMemo(() => opera(s), [s]), bien = k === "bien";
   const meta = Math.min(3.2, Math.max(1.2, O.r || 2.4)), V = useMemo(() => dibuja(O.f, k, meta), [O, k, meta]);
-  const e = ANTES[O.f][1].length - 1, sale = bien ? V.length - 1 : O.vuelve ? e + 1 : e + 2, alto = 320, m = { l: 12, r: 14, t: 34, b: 30 };
+  const e = ANTES[O.f][1].length - 1, sale = bien ? V.length - 1 : O.vuelve ? e + 1 : e + 2, m = { l: 12, r: 14, t: 34, b: 30 };
   const x = esc(-0.6, V.length - 0.4, m.l, w - m.r), y = esc(-2.05, Math.max(2.4, meta) + 0.15, alto - m.b, m.t), an = Math.max(6, (x(1) - x(0)) * 0.62);
   const ps = bien ? meta : O.vuelve ? V[sale][3] : -1, seg = (i) => i * 0.085, dib = useRef(null);
   const li = (g, a = 0, b = V.length - 1) => { let d = ""; for (let i = a; i <= b; i++) d += `${i === a ? "M" : "L"}${x(i).toFixed(1)} ${y(g(i)).toFixed(1)}`; return d; };
@@ -74,7 +74,7 @@ export function Diagrama({ s, irReglas }) {
             {V.map((q, i) => { const sube = q[3] >= q[0], ya = y(Math.max(q[0], q[3])); return (
               <g key={i} opacity={i > sale ? 0.3 : 1}><g className="vela" data-t={seg(i)} data-d=".24" data-y={y(q[0]).toFixed(1)}>
                 <path d={`M${x(i)} ${y(q[1])}V${y(q[2])}`} stroke="var(--mecha)" strokeWidth="1.4" /><rect x={x(i) - an / 2} y={ya} width={an} height={Math.max(2, Math.abs(y(q[0]) - y(q[3])))} fill={sube ? "var(--sube)" : "var(--baja)"} stroke="var(--mecha)" strokeWidth=".6" /></g></g>); })}
-            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e)} y={y(V[e][2]) + 42} textAnchor="middle" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
+            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e) - 13} y={y(V[e][2]) + 25} textAnchor="end" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
             <g className="sale-v" data-t={seg(sale + 1)} data-d=".22"><Flecha x={x(sale)} y={y(V[sale][1]) - 9} c="var(--siena)" abajo /><text x={x(sale) - 13} y={y(V[sale][1]) - 13} textAnchor="end" className="tramo" style={{ fill: "var(--siena)" }}>Sale</text></g>
             <text x={O.f === "zona" ? x(-0.35) : x(V.length - 1) + 4} y={yn} textAnchor={O.f === "zona" ? "start" : "end"} style={{ fill: "var(--ambar)" }}>{O.nivel}</text>
             <text x={x(e)} y={alto - 9} textAnchor="middle">{O.desde} a {O.hasta}</text><text x={w - m.r} y={alto - 9} textAnchor="end">{O.cierre}</text>

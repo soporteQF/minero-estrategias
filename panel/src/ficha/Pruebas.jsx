@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Vecinos } from "../ui/Graficos";
+import { Vecinos } from "../acero/Dibujos";
 import { Bloque, Cifra, Elegir, Palabra, Pares, Tabla } from "../ui/piezas";
-import { num, pct, usd, velas } from "../lib/fmt";
+import { duracion, num, pct, usd, velas } from "../lib/fmt";
+import { pendientes } from "../lib/lee";
 
 // los nombres técnicos del examen, dichos en llano; uno nuevo sale tal cual
 const EXAMEN = {
@@ -29,7 +30,7 @@ const CONF = { alto: "alta", medio: "media", bajo: "baja" };
 function Nivel({ t, v, min, d, sin = "—" }) {
   return (
     <div className="nivel"><span>{t}</span><b>{v == null ? sin : `${num(v, 0)} %`}</b>
-      <i>{v != null && <u className={v < min ? "corta" : ""} style={{ width: `${Math.max(1, Math.min(100, v))}%` }} />}<s style={{ left: `${min}%` }} /></i><small>{d}</small></div>
+      <i className="ranura">{v != null && <u className={v < min ? "q" : ""} style={{ transform: `scaleX(${Math.max(0.01, Math.min(1, v / 100))})` }} />}<s style={{ left: `${min}%` }} /></i><small>{d}</small></div>
   );
 }
 
@@ -47,34 +48,33 @@ export default function Pruebas({ x, s, b }) {
   if (!s) {
     return (
       <>
-        <Bloque t="Examen"><p className="grito">Pasó {b.resumen.pruebas.replace("/", " de ")} pruebas</p>{b.resumen.sharpe_deflactado != null && <Pares filas={[[<Palabra key="s" k="suerte" />, `${num(100 * b.resumen.sharpe_deflactado, 0)} %`]]} />}</Bloque>
-        <Bloque t="Años que nadie usó"><Limpia v={b.validacion_limpia} clase={x.c} /></Bloque>
+        <Bloque t="¿Pasó el examen?"><p className="grito">Pasó {b.resumen.pruebas.replace("/", " de ")} pruebas</p>{b.resumen.sharpe_deflactado != null && <Pares filas={[[<Palabra key="s" k="suerte" />, `${num(100 * b.resumen.sharpe_deflactado, 0)} %`]]} />}</Bloque>
+        <Bloque t="¿Funcionó en años que nadie usó?"><Limpia v={b.validacion_limpia} clase={x.c} /></Bloque>
       </>
     );
   }
   const v = s.validacion || {}, ev = s.evidencia || {}, ps = v.pruebas || [], obl = ps.filter((p) => !p.informativa), pasan = obl.filter((p) => p.pasa).length;
   const r = s.rachas, sens = s.ajuste?.sensibilidad || [], malas = sens.filter((d) => d.forma === "pico" || d.forma === "fragil").length, t = v.temporalidades;
-  const c = (n) => num(n, Math.abs(n) < 20 && !Number.isInteger(n) ? 2 : 0);
+  const f = pendientes(s), c = (n) => num(n, Math.abs(n) < 20 && !Number.isInteger(n) ? 2 : 0);
   return (
     <>
-      <Bloque t="Cuánto fiarse">
+      {f && <Bloque t={f.t === "Para subir el tamaño" ? "¿Qué falta para subir el tamaño?" : "¿Qué falta para ir con 1 micro?"} d={f.ses ? `A su ritmo, ${duracion(f.ses)}.` : null}><ul className="faltan">{f.L.map(([ok, x]) => <li key={x} className={ok ? "ok" : ""}>{x}</li>)}</ul></Bloque>}
+      <Bloque t="¿Cuánto fiarse?">
         <div className="niveles">
           <Nivel t="Que tenga ventaja de verdad" v={ev.p_positiva != null ? 100 * ev.p_positiva : null} min={100 * (ev.liston_etapa3 || 0.95)} d="Con su historial desde 2022 y lo que lleva en papel." />
           <Nivel t={<Palabra k="suerte" />} v={v.sharpe_deflactado != null ? 100 * v.sharpe_deflactado : null} min={95} d={v.pruebas_contadas > 1 ? `Descontando ${num(v.pruebas_contadas)} estrategias probadas. Solo informa.` : "No salió de la búsqueda masiva. Solo informa."} />
-          <Nivel t={<Palabra k="parecida" />} v={ev.sesiones ? 100 * ev.p_consistencia : null} sin="aún no se sabe" min={5} d="La raya es el límite de alerta." />
+          <Nivel t={<Palabra k="parecida" />} v={ev.sesiones ? 100 * ev.p_consistencia : null} sin="aún no se sabe" min={5} d="La marca es el límite de alerta." />
         </div>
       </Bloque>
-      <div className="par">
-        <Bloque t="Años que nadie usó"><Limpia v={s.validacion_limpia} clase={s.clase} /></Bloque>
-        <Bloque t="Pérdidas seguidas que esperar">
+        <Bloque t="¿Funcionó en años que nadie usó?"><Limpia v={s.validacion_limpia} clase={s.clase} /></Bloque>
+        <Bloque t="¿Cuántas pérdidas seguidas esperar?">
           {r ? <>
             <div className="cifras"><Cifra v={`${r.tipica} seguidas`} t="en un año normal" s={usd(r.usd_tipica)} /><Cifra v={`${r.mala} seguidas`} t="en un año malo, 1 de cada 20" s={usd(r.usd_mala)} /></div>
             <p>Gana {num(r.acierto, 0)} de cada 100 operaciones, unas {num(r.ops_anio)} al año. Con esos números, {r.tipica} pérdidas seguidas no significan que esté rota. La racha más larga de su historial fue de {r.vista}.</p>
           </> : <p>Todavía no hay operaciones suficientes para medirlo.</p>}
         </Bloque>
-      </div>
-      <Bloque t={`Examen: ${pasan} de ${obl.length}`} d={`Lo que se le pidió para entrar.${ps.length > obl.length ? " Las que solo informan no cuentan." : ""}`}>
-        <Tabla clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{EXAMEN[p.prueba] || p.prueba}{p.informativa && <small>solo informa</small>}</>], ["pasa", "¿Pasa?", (p) => (p.pasa ? "Sí" : <b className="pierde-t">No</b>)], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
+      <Bloque t={`¿Pasó el examen? ${pasan} de ${obl.length}`} d={`Lo que se le pidió para entrar.${ps.length > obl.length ? " Las que solo informan no cuentan." : ""}`}>
+        <Tabla corta clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{EXAMEN[p.prueba] || p.prueba}{!p.pasa && <small className="pierde-t">No la pasó</small>}{p.informativa && <small>solo informa</small>}</>], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
       </Bloque>
       {t?.filas && <Velas t={t} />}
       {sens.length > 0 && <Bloque t="¿Aguanta si muevo sus números?" d={`Ganancia por riesgo de 2017 a 2023 al mover cada número poco a poco. ${malas ? `${malas} ${malas === 1 ? "número es delicado" : "números son delicados"}.` : "Ningún número es delicado."}`}><div className="rejilla">{sens.map((d, i) => <Vecinos key={d.que + i} d={d} />)}</div></Bloque>}
@@ -89,9 +89,9 @@ function Velas({ t }) {
   l += t.mejor_tf !== t.original ? `De 2017 a 2023 rindió algo mejor en ${velas(t.mejor_tf)}, pero se queda en la suya: cambiarla sería elegir mirando atrás.` : "Su tamaño de vela es también el que mejor rindió.";
   if (vec.length && vec.every((f) => (f.ciego_pf || 0) < 1.15) && (orig?.ciego_pf || 0) >= 1.15) l += " Desde 2024 las vecinas apenas empatan, así que la ventaja reciente depende más de su tamaño de vela.";
   return (
-    <Bloque t="Con velas más cortas y más largas" d="La misma idea mirando las mismas horas. Si solo funcionara en una, sería ruido.">
+    <Bloque t="¿Funciona con otras velas?" d="La misma idea mirando las mismas horas. Si solo funcionara en una, sería ruido.">
       <Tabla clave={(f) => f.tf} filas={t.filas} destacar={(f) => f.original} cols={[
-        ["tf", "Velas", (f) => <>{velas(f.tf)}{f.original && <small>la suya</small>}</>], ["a", "¿Aguanta?", (f) => (f.aplica === false ? "No aplica" : f.aguanta ? "Sí" : "No")],
+        ["tf", "Velas", (f) => <>{velas(f.tf).replace(" ", "\u00a0")}{f.original && <small>la suya</small>}</>], ["a", "¿Aguanta?", (f) => (f.aplica === false ? "No aplica" : f.aguanta ? "Sí" : "No")],
         ["pf", "Por cada $1, 2017 a 2023", (f) => num(f.pf, 2)], ["neto", "Ganado", (f) => usd(f.neto, { signo: true })], ["ret_dd", "Ganancia entre su peor caída", (f) => num(f.ret_dd, 1)], ["ops", "Operaciones", (f) => num(f.ops)],
         ["ciego_pf", "Por cada $1, desde 2024", (f) => num(f.ciego_pf, 2)], ["ciego_neto", "Ganado desde 2024", (f) => usd(f.ciego_neto, { signo: true })],
       ]} />
@@ -113,11 +113,11 @@ const VEREDICTOS = {
 function Ajuste({ a }) {
   const [cual, setCual] = useState(a?.elegida ? "elegida" : "tranquila");
   const [per, setPer] = useState("2024+");
-  if (!a) return <Bloque t="Antes y después de ajustarla"><p>El ajuste todavía no pasó por esta estrategia. Va por turnos, primero las que están en papel.</p></Bloque>;
+  if (!a) return <Bloque t="¿Mejora si se ajusta?"><p>El ajuste todavía no pasó por esta estrategia. Va por turnos, primero las que están en papel.</p></Bloque>;
   const [t, d] = VEREDICTOS[a.veredicto] || VEREDICTOS.original, alt = a[cual], o = a.original?.[per], n = alt?.ficha?.[per], D = a.decision;
   const ops = [a.elegida && ["elegida", "La mejor"], a.tranquila && ["tranquila", "Racha más corta"]].filter(Boolean);
   return (
-    <Bloque t="Antes y después de ajustarla" d="Cierres parciales, protección, objetivos, pausas, filtros, horarios y velas, probados sobre esta estrategia.">
+    <Bloque t="¿Mejora si se ajusta?" d="Cierres parciales, protección, objetivos, pausas, filtros, horarios y velas, probados sobre esta estrategia.">
       <p className="grito">{t}</p><p>{d}</p>
       {alt && (
         <>

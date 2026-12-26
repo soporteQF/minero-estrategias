@@ -121,6 +121,15 @@ nombres.forEach((n) => {
   guardar(`e/${n}.json`, { nombre: n, activa: s || null, guardada: b || null, fechas: s ? D.fechas : null, periodos: D.periodos, reglas: s ? reglasEval : undefined });
 });
 
+// propuestas de diseño: la curva de cada una por meses [cierre, máximo, mínimo]
+const cortes = []; let am = 0;
+D.fechas.forEach((f, i) => { const q = Math.floor(f / 100); if (q !== am) { cortes.push([q, i]); am = q; } });
+guardar("meses.json", {
+  m: cortes.map(([q]) => q), ciego: cortes.findIndex(([q]) => q >= Math.floor(D.periodos.CIEGO[0] / 100)),
+  e: Object.fromEntries(D.estrategias.map((s) => [s.nombre, cortes.map(([, a], i) => { const z = s.equity.slice(Math.max(0, a - 1), cortes[i + 1]?.[1] ?? s.equity.length); return [Math.round(z.at(-1)), Math.round(Math.max(...z)), Math.round(Math.min(...z))]; })])),
+  dd: Object.fromEntries(D.estrategias.map((s) => { let t = 0, d = 0; s.equity.forEach((v) => { t = Math.max(t, v); d = Math.max(d, t - v); }); return [s.nombre, Math.round(d)]; })),
+});
+
 const enCarteras = new Set((D.carteras?.carteras || []).flatMap((k) => k.estrategias));
 guardar("carteras.json", {
   carteras: D.carteras, cartera: D.cartera, correlacion: D.correlacion, fechas: D.fechas, periodos: D.periodos,

@@ -8,7 +8,7 @@ export function usd(n, { signo = false, decimales = 0 } = {}) {
   if (n === null || n === undefined || Number.isNaN(n)) return "—";
   const a = Math.abs(n);
   const s = decimales ? nf2.format(a) : nf0.format(Math.round(a));
-  const pre = n < 0 ? "−" : signo && n > 0 ? "+" : "";
+  const pre = n < 0 ? "−\u2060" : signo && n > 0 ? "+" : ""; // el signo no se separa de la cifra al cambiar de renglón
   return `${pre}$${s}`;
 }
 

@@ -185,7 +185,7 @@ Un panel privado para ver el minero desde el navegador: https://minero-panel.ver
 - **Vistas:** Hoy (qué puedes operar, qué espera tu demo y qué va mal), Estrategias (todas en una lista, por etapa o por uso; cada una abre su ficha con el script de TradingView, las reglas, los resultados, las cuentas, las pruebas y las operaciones), Carteras (combinaciones por uso y cuáles se parecen demasiado) y Minero (corridas, búsquedas, qué aprende, afinado, datos y ajustes).
 - **En tu PC:** `cd panel`, `npm install` y `npm run dev` (necesita Node 20 o más). Abre http://localhost:5173.
 - Hecho con React y Vite. El panel no calcula nada de trading: solo dibuja lo que exporta el minero.
-- **Colores:** verde, blanco y rojo son de los gráficos y el dinero. Lo demás usa un color por etapa: celeste con 1 micro, azul para la demo, naranja en papel, lila guardada. Se cambian al principio de `panel/src/estilo.css`.
+- **Diseño:** acero por fuera y vidrio negro en los gráficos. Verde, blanco, azul y rojo son solo de los gráficos y el dinero. Todo está en `panel/src/acero/`; los colores, al principio de `acero.css` y de `Curvas.jsx`.
 - **Datos por partes:** al construir, `panel/scripts/copiar-datos.mjs` reparte `datos.json` en trozos y cada pantalla baja solo el suyo. `npm run comprobar` confirma que los trozos dicen lo mismo que `datos.json`.
 
 ## Datos (gratis, de repositorios públicos de GitHub)
