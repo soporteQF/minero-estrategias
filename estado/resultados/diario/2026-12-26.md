@@ -4,8 +4,8 @@
 - NQ: 23587 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
 - ES: 11523 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
 - YM: 11363 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
-- BTC: 0 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
-- ETH: 0 barras nuevas, hasta 2026-12-24 18:59:00 (binance)
+- BTC: 1440 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
+- ETH: 1440 barras nuevas, hasta 2026-12-25 18:59:00 (binance)
 - EURUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - GBPUSD: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
 - USDJPY: 0 barras nuevas, hasta 2026-11-13 16:58:00 (histdata)
@@ -33,7 +33,7 @@
 | VWAP_Dual_M15 | incubando | 0 | 0 | 0 |
 | Maximo_nocturno_DIX_M30 | incubando | 0 | 0 | 0 |
 | VWAP_Wave_retesteo_M15 | incubando | 0 | 0 | 0 |
-| gen_5cf29deb04 | incubando | 0 | 0 | 0 |
+| gen_5cf29deb04 | incubando | 1 | 0 | 0 |
 | EMA_VWAP_cruce_M15 | incubando | 0 | 0 | 0 |
 | Barrido_H1_cierre_dentro_M30 | incubando | 0 | 0 | 0 |
 | Rango_1h_y_VWAP_M15 | incubando | 0 | 0 | 0 |
@@ -61,7 +61,7 @@
 - VWAP_Dual_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 31 sesiones para 30 operaciones
 - Maximo_nocturno_DIX_M30: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 20 sesiones para 30 operaciones. lista para demo (10 sesiones y 5 operaciones)
 - VWAP_Wave_retesteo_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 77 sesiones para 30 operaciones
-- gen_5cf29deb04: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 232 sesiones para 30 operaciones
+- gen_5cf29deb04: 1 sesiones en papel: acumulado 0 USD (esperado 0, malo -47); caída 0 (límite -47) | 0 operaciones en 1 sesiones, consistencia 49 %; faltan unas 232 sesiones para 30 operaciones
 - EMA_VWAP_cruce_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 13 sesiones para 30 operaciones. lista para demo (10 sesiones y 5 operaciones)
 - Barrido_H1_cierre_dentro_M30: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 22 sesiones para 30 operaciones. lista para demo (10 sesiones y 5 operaciones)
 - Rango_1h_y_VWAP_M15: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 53 sesiones para 30 operaciones
