@@ -42,22 +42,27 @@ export function fechaHora(s) {
   return `${d} ${MESES[m - 1]} ${y}${h ? " · " + h.slice(0, 5) : ""}`;
 }
 
-export function signoClase(n) {
-  if (n > 0) return "up";
-  if (n < 0) return "down";
-  return "muted";
+// el minero guarda sus horas en UTC; aquí se leen en hora de Lima, que no cambia en verano
+export function horaLima(s) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(s || "");
+  if (!m) return fechaHora(s);
+  const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5]));
+  return fechaHora(d.toISOString().slice(0, 16).replace("T", " "));
 }
+
+// solo al mostrar: los nombres guardados no llevan tilde
+export const conTildes = (t) => (t || "").replace(/\b([Mm])aximo\b/g, "$1áximo").replace(/\b([Cc])ontinuacion\b/g, "$1ontinuación");
 
 let TITULOS = {};
 export function ponerTitulos(t) {
-  TITULOS = t || {};
+  TITULOS = { ...TITULOS, ...t };
 }
 
 // nombre en español para mostrar; el id interno queda como dato secundario
 export function nombreBonito(n) {
-  if (n && TITULOS[n]) return TITULOS[n];
+  if (n && TITULOS[n]) return conTildes(TITULOS[n]);
   if (n && n.startsWith("gen_")) return "Candidata descartada";
-  return (n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  return conTildes((n || "").replace(/_afinada$/, " (afinada)").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()));
 }
 
 // "Zona de ruido M5 · compras de mediodía" -> { titulo: "Zona de ruido M5", detalle: "compras de mediodía" }
@@ -68,30 +73,6 @@ export function partesNombre(n) {
   return { titulo: t.slice(0, i), detalle: t.slice(i + 3) };
 }
 
-export const ETAPAS = [
-  { n: 1, t: "Examen y ciego", s: "16 pruebas y 2024 en adelante" },
-  { n: 2, t: "Papel o demo", s: "demo corta, o 30 operaciones en papel" },
-  { n: 3, t: "1 micro o evaluación barata", s: "la demo cuadra, o el papel la confirma" },
-  { n: 4, t: "Escalar tamaño", s: "90 operaciones y sigue igual" },
-];
-
-export function etapaDe(s) {
-  if (s.estado === "retirada") return 0;
-  return s.evidencia?.etapa || 2;
-}
-
-// camino corto: pasó los años que nadie usó y le toca (o ya hizo) la demo
-export const enDemo = (s) => s.estado !== "retirada" && s.evidencia?.ruta === "corta" && etapaDe(s) === 2;
-
-export function demoTexto(d) {
-  if (!d) return "";
-  if (d.estado === "por_empezar") return "por empezar";
-  if (d.estado === "cumple") return "cuadra con el minero";
-  if (d.estado === "no_cuadra") return "no cuadra todavía";
-  if (d.estado === "en_alerta") return "espera a salir de alerta";
-  return "en curso";
-}
-
 export function duracion(ses) {
   if (ses === null || ses === undefined) return "—";
   if (ses <= 0) return "ya";
@@ -100,19 +81,6 @@ export function duracion(ses) {
   const meses = ses / 21;
   if (meses < 18) return `${Math.round(meses)} meses`;
   return `${num(ses / 252, 1)} años`;
-}
-
-export function idDe(n) {
-  return n && n.startsWith("gen_") ? n.slice(4) : null;
-}
-
-export function estadoDe(s) {
-  if (s.estado === "retirada") return { clase: "retirada", texto: "Retirada", punto: "down" };
-  if (s.diagnostico === "alerta") return { clase: "alerta", texto: "En alerta", punto: "warn" };
-  if (s.estado === "confirmada") return { clase: "confirmada", texto: (s.evidencia?.etapa || 3) >= 4 ? "Escalar" : "Consistente", punto: "up" };
-  if (enDemo(s)) return { clase: "viva", texto: s.evidencia.demo?.estado === "por_empezar" ? "Lista para demo" : "En demo", punto: "up" };
-  if (s.estado === "viva") return { clase: "viva", texto: "Viva", punto: "up" };
-  return { clase: "incubando", texto: "Incubando", punto: "up" };
 }
 
 export function hace(iso) {
@@ -134,4 +102,22 @@ export function textoDiag(s) {
   if (s.diagnostico === "retirada")
     return `Retirada: llevaba ${a} en ${d.sesiones} sesiones (esperado ${e}) y su caída llegó a ${usd(d.caida)}.`;
   return `Lleva ${a} en ${d.sesiones} sesiones, frente a ${e} esperado. Su caída de ${usd(d.caida)} está dentro de lo normal (alerta en ${usd(d.caida_alerta)}).`;
+}
+
+export const mercado = (x) => `${x.s || x.simbolo} · ${velas(x.tf)}`;
+export const velas = (tf) => (tf === "H1" ? "1 hora" : `${(tf || "").replace("M", "")} min`);
+
+// "FTMO FTMO Challenge 2-Step 50K (CFD)" -> "Challenge 2-Step 50K"; "Combine 50K -> Express Funded" -> "Combine 50K"
+export function programa(f) {
+  let p = (f.programa || "").replace(/\s*->.*$/, "").replace(/\s*\([^)]*\)/g, "").trim();
+  if (p.toLowerCase().startsWith((f.firma || "").toLowerCase())) p = p.slice(f.firma.length).trim();
+  return p;
+}
+
+export function manejo(m) {
+  if (!m) return "—";
+  const p = [`${m.micros} ${m.micros === 1 ? "micro" : "micros"}`];
+  if (m.stop_dia) p.push(`para si pierde ${usd(m.stop_dia)} en el día`);
+  if (m.meta_dia) p.push(`para si gana ${usd(m.meta_dia)}`);
+  return p.join(", ");
 }
