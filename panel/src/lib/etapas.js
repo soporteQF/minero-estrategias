@@ -10,7 +10,7 @@ export const GRUPOS = [
   { k: "guardada", t: "Guardadas", corto: "Guardadas", d: "Aprobaron el examen, sin papel ni demo. Son para mirarlas en el gráfico, no para operarlas.", sello: "Guardada, solo aprobó el examen" },
 ];
 // lo que sirve o está por servir. Una en alerta solo sale aquí si ya la podrías estar operando
-export const aLaVista = (x) => ["escalar", "micro", "demo", "cerca"].includes(x.g) || (x.g === "alerta" && ((x.e || 0) >= 3 || x.evo > 0));
+export const aLaVista = (x) => ["escalar", "micro", "demo", "cerca"].includes(x.g) || (x.g === "alerta" && ((x.e || 0) >= 3 || x.d?.[2] > 0));
 export const grupoDe = (k) => GRUPOS.find((g) => g.k === k);
 
 export const SELLOS = [

@@ -43,18 +43,18 @@ export default function Estrategias({ base, archivo }) {
   }, [xs, U, e.modo, e.regla, e.rep, e.arch, todas]);
   // solo las que sigue el minero tienen la curva de cada día
   const tres = useMemo(() => filas.filter((r) => r.x.g !== "guardada" && r.x.g !== "retirada").slice(0, 3).map((r) => r.x.n), [filas]);
-  const [t, d] = DICE[e.modo], ver = e.ver[e.modo] || 12;
+  const [t, d] = DICE[e.modo], ver = e.ver[e.modo] || 15;
   return (
     <main className="lugar">
       <header><h1>{t}</h1><Elegir etiqueta="Para qué la quieres" valor={e.modo} onChange={cambia} opciones={MODOS} /></header>
-      {!todas && tres.length > 1 && <Curvas base={base} juntas={tres} alto={altoPantalla(true)} titulo={`¿Cómo han ganado las ${tres.length} mejores que sigue el minero?`} />}
+      {!todas && tres.length > 1 && <Curvas base={base} juntas={tres} alto={altoPantalla(true)} titulo={`¿Cómo han ganado las ${tres.length} mejores?`} />}
       <section className="ranking">
         <p className="resumen">{d}{!todas && " Con datos de 2024 en adelante, que nunca se usaron para elegir."}</p>
         <div className="mandos">
           <input type="search" placeholder="Buscar en todas" aria-label="Buscar por nombre" value={e.q} onChange={(ev) => pon({ q: ev.target.value })} />
           <select aria-label="Mercado" value={e.mk} onChange={(ev) => pon({ mk: ev.target.value })}>
             <option value="todos">Todos los mercados</option>
-            {mercados.map((m) => <option key={m} value={m}>{MERCADO[m] || m} ({vistas.filter((x) => x.s === m).length})</option>)}
+            {mercados.filter((m) => m === e.mk || vistas.some((x) => x.s === m)).map((m) => <option key={m} value={m}>{MERCADO[m] || m} ({vistas.filter((x) => x.s === m).length})</option>)}
           </select>
           {U && (e.modo === "evaluacion" || e.modo === "fondeada") && (
             <select aria-label="Firma" value={e.regla} onChange={(ev) => pon({ regla: ev.target.value })}>
