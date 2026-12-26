@@ -1460,3 +1460,43 @@
 [2026-12-26 02:05:49] pine: 116 de 116 aprobadas con script e indicador; 116 hechos ahora
 [2026-12-26 02:05:59] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (2853 KB) en 10 s
 [2026-12-26 02:05:59] == fin del ciclo ==
+[2026-12-26 03:50:47] == ciclo del trabajador (nocturno) ==
+[2026-12-26 03:50:51] datos NQ: +23587 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 03:50:53] datos ES: +11523 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 03:50:55] datos YM: +11363 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 03:50:56]   BTC: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-26 03:51:06]   BTC: 4.913.119 velas de 1 minuto. 2017-08-17 a 2026-12-25 18:59
+[2026-12-26 03:51:06] datos BTC: +1440 barras, hasta 2026-12-25 18:59:00
+[2026-12-26 03:51:07]   ETH: 1 archivos nuevos de Binance (0 todavía no publicados)
+[2026-12-26 03:51:17]   ETH: 4.913.118 velas de 1 minuto. 2017-08-17 a 2026-12-25 18:59
+[2026-12-26 03:51:17] datos ETH: +1440 barras, hasta 2026-12-25 18:59:00
+[2026-12-26 03:51:20]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 03:51:33]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 03:51:33] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 03:51:37]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 03:51:50]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 03:51:50] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 03:51:54]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 03:52:07]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 03:52:07] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 03:52:07]   DIX importado: 0 días nuevos, historia 2011-05-02 a 2026-12-24 (3937 días)
+[2026-12-26 03:52:08]   Cboe: VIX hasta 2026-12-24, VIX9D hasta 2026-12-24, VIX3M hasta 2026-12-24, VIX6M hasta 2026-12-24, VVIX hasta 2026-12-24, SKEW hasta 2026-12-24, VIX1D hasta 2026-12-24, VXN hasta 2026-12-24
+[2026-12-26 03:52:09] opciones: DIX del 20261224 en el percentil 51% del año (gamma 46%)
+[2026-12-26 03:52:15]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159)
+[2026-12-26 03:52:31] reglas de fondeo
+[2026-12-26 03:52:31] prop: 0 estrategias recalculadas
+[2026-12-26 03:52:31] biblioteca
+[2026-12-26 03:52:31] biblioteca: 115 estrategias, familias sin cambios
+[2026-12-26 03:52:31] biblioteca: 115 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2026-12-26 03:52:31] carteras
+[2026-12-26 03:52:31]   cartera capital propio: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, Barrido_H1_cierre_dentro_M30, VWAP_Wave_retesteo_M15
+[2026-12-26 03:53:51]   cartera evaluacion: Maximo_nocturno_DIX_M30, VWAP_Dual_M5, zona_de_ruido_A en ftmo_2step_50k
+[2026-12-26 03:55:11]   cartera fondeada: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, gen_b834892497 en ftmo_2step_50k
+[2026-12-26 03:55:11]   cartera real: 0 operaciones en papel, etapa 2
+[2026-12-26 03:55:11]   cartera evaluacion: 47 operaciones en papel, etapa 2
+[2026-12-26 03:55:11]   cartera fondeada: 0 operaciones en papel, etapa 2
+[2026-12-26 03:55:11] pine script
+[2026-12-26 03:56:54] pine Maximo_nocturno_DIX_M30: generado 100.0
+[2026-12-26 03:56:54] pine: 116 de 116 aprobadas con script e indicador; 1 hechos ahora
+[2026-12-26 03:57:05] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (2902 KB) en 10 s
+[2026-12-26 03:57:05] == fin del ciclo ==
