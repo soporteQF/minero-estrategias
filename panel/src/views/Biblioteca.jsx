@@ -6,6 +6,9 @@ import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/bas
 import { usd, num, nombreBonito, fechaHora, enDemo, etapaDe } from "../lib/fmt";
 import { NombreEst } from "../ui/etapas";
 import { BotonPine, EtapaPine, AvisosPine } from "../ui/Pine";
+import { Limpia } from "./Ficha";
+
+const ANIOS = { pasa: ["viva", "2014-16: pasa"], duda: ["neutra", "2014-16: en duda"], no_pasa: ["alerta", "2014-16: no pasa"] };
 
 const USOS = [
   { v: "real", t: "Capital propio", i: Wallet },
@@ -250,6 +253,7 @@ export default function Biblioteca({ datos }) {
                               <span className="chip-fam" style={{ "--fam": col }}>{x.familia}</span>
                               <NombreEst n={x.nombre} />
                               {x.estado !== "en biblioteca" && <Insignia clase={x.estado}>{x.estado === "viva" ? "en papel" : x.estado}</Insignia>}
+                              {ANIOS[x.validacion_limpia?.veredicto] && <Insignia clase={ANIOS[x.validacion_limpia.veredicto][0]}>{ANIOS[x.validacion_limpia.veredicto][1]}</Insignia>}
                               {(x.estadisticos || []).map((t) => <span key={t} className="chip-est">{t}</span>)}
                             </div>
                             <div className="dim" style={{ fontSize: 11, marginTop: 2, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -332,6 +336,7 @@ function Detalle({ x, est }) {
         </div>
       )}
       <div>
+        {["NQ", "ES"].includes(x.simbolo) && <div style={{ marginBottom: 14 }}><Limpia v={x.validacion_limpia} clase="indices" /></div>}
         <div className="dim bib-det-tit">Cómo opera</div>
         <ul className="bib-reglas">
           {(reglas.entrada || []).concat(reglas.salida || []).slice(0, 7).map((t, i) => <li key={i}>{t}</li>)}

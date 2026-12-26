@@ -668,6 +668,7 @@ def exportar(c=None, log=print):
             x["titulo"] = titulos.get(x["nombre"], x["nombre"])
             x["ops_semana"] = round(bib.ops_semana(x), 2)
             x["pine"] = _pine(x["nombre"], breve=True)
+            x["validacion_limpia"] = _validacion_limpia(x["nombre"])
             x.pop("spec", None)
         out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
     except Exception as ex:

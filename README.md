@@ -84,6 +84,10 @@ Trabajador nocturno, eligiendo el modo.
   (tomar el 80 % y que los precios reales no se coman más de la mitad de la ganancia esperada). Las que quedaron en
   duda, o sin esa prueba, siguen el camino largo. Escalar y retirar no cambian. Las operaciones se anotan en
   `estado/demo/operaciones.csv` con `python -m minero.demo anotar | importar | al_dia | ver` (sin número de cuenta).
+- **Examen de los años guardados** (`minero/examen_limpio.py`): una sola vez por estrategia, para las aprobadas de NQ y ES,
+  en enero de 2014 a julio de 2016. Los precios de esos años no están en el repositorio: se corre donde estén los archivos, con
+  `MINERO_EXAMEN=carpeta python -m minero.examen_limpio`, y aquí solo quedan los resultados. `--ver` dice cuántas faltan.
+  Cuantas más lo dan, menos vale cada aprobado; las muy parecidas entre sí cuentan casi como una sola prueba.
 - **Lo que tarda:** depende de cuántas opera. Con 1 por día, 30 operaciones son unas 6 semanas; con 1 cada 4 o 5
   días, entre 5 y 9 meses. Lo que la prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se
   nota recién con el tiempo, por eso el tamaño sube por etapas.

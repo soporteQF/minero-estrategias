@@ -1,0 +1,20 @@
+{
+ "estado": "no_pasa",
+ "veredicto": "duda",
+ "periodo": "ene 2014 a jul 2016",
+ "texto": "En duda, no es un fallo: 82 operaciones entre ene 2014 y jul 2016, factor de beneficio 1,19. Confianza de todas las pruebas: medio.",
+ "ops": 82.0,
+ "pf": 1.193,
+ "neto": 1312.0,
+ "dd": -1657.0,
+ "confianza": "medio",
+ "extras": {
+  "mercado_hermano": true,
+  "entrada_tarde": true,
+  "reloj_corrido": true,
+  "ruido": true
+ },
+ "p_gana": 0.751,
+ "sharpe": 0.41,
+ "sharpe_2022": 0.66
+}

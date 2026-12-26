@@ -1,0 +1,681 @@
+{
+ "nota": "Cada estrategia da este examen una sola vez. Cuantas más lo dan, menos vale cada aprobado.",
+ "dadas": [
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30",
+   "huella": "457df4cba3",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Barrido_H1_cierre_dentro_M30_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5",
+   "huella": "f3e254c7f2",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Caja_previa_apertura_M5_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Caja_previa_suma_a_favor",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5",
+   "huella": "2bd924c2c0",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Continuacion_apertura_M5_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15",
+   "huella": "1075a1f4f6",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30",
+   "huella": "08692dd693",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Maximo_nocturno_DIX_M30_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15",
+   "huella": "63b10234e0",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "Rango_1h_y_VWAP_M15_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Dual_M15",
+   "huella": "085e6a8374",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Dual_M15_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Dual_M5",
+   "huella": "f0318424fb",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Dual_M5_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15",
+   "huella": "eefda8bc8c",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "VWAP_Wave_retesteo_M15_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_03bdda1a93",
+   "huella": "03bdda1a93",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_03bdda1a93_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_1d04c2bfed",
+   "huella": "1d04c2bfed",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_33492ca588",
+   "huella": "33492ca588",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_33492ca588_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_342cbc3720",
+   "huella": "342cbc3720",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_342cbc3720_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_3cc5a2093c",
+   "huella": "3cc5a2093c",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_3ef2e1e389",
+   "huella": "3ef2e1e389",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_423527d082",
+   "huella": "423527d082",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_423fdf74ae",
+   "huella": "423fdf74ae",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_44351388a3",
+   "huella": "44351388a3",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_44351388a3_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_49a0153e69",
+   "huella": "49a0153e69",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_4dfa6856be",
+   "huella": "4dfa6856be",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_4dfa6856be_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_6601edd69c",
+   "huella": "6601edd69c",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_6601edd69c_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_68e258765c",
+   "huella": "68e258765c",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_68e258765c_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_71ada7a440",
+   "huella": "71ada7a440",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_71c8316412",
+   "huella": "71c8316412",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_7902e53c78",
+   "huella": "7902e53c78",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_7902e53c78_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed",
+   "huella": "7c9cb6aeed",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_7c9cb6aeed_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_908272755e",
+   "huella": "908272755e",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_a0dca348b4",
+   "huella": "a0dca348b4",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_a0dca348b4_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_ac3c95019c",
+   "huella": "ac3c95019c",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_b07b389597",
+   "huella": "b07b389597",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_b834892497",
+   "huella": "b834892497",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_b834892497_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_e463d7b7b4",
+   "huella": "e463d7b7b4",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_e463d7b7b4_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4",
+   "huella": "ff8e8f18c4",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_ff8e8f18c4_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "ruptura_gap_ruido_M15",
+   "huella": "4d41ab37f0",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "ruptura_gap_ruido_M15_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30",
+   "huella": "57a8bc1694",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "tendencia_tras_gap_M30_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "zona_de_ruido_A",
+   "huella": "0ce51cd769",
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "zona_de_ruido_A_mitad",
+   "huella": null,
+   "fecha": "2026-12-25"
+  },
+  {
+   "nombre": "gen_070fee9006",
+   "huella": "070fee9006",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_30d1a08a20",
+   "huella": "30d1a08a20",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_11aca756a7",
+   "huella": "11aca756a7",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_5170194f77",
+   "huella": "5170194f77",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a2ee262f61",
+   "huella": "a2ee262f61",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_9df76ca4d4",
+   "huella": "9df76ca4d4",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a5f1b6680a",
+   "huella": "a5f1b6680a",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_bd16162a10",
+   "huella": "bd16162a10",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_cdd91a91cc",
+   "huella": "cdd91a91cc",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_d08baa187e",
+   "huella": "d08baa187e",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_dabe95a32f",
+   "huella": "dabe95a32f",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_e18eac76bd",
+   "huella": "e18eac76bd",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_f512f91407",
+   "huella": "f512f91407",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_1ebbb9203b",
+   "huella": "1ebbb9203b",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_044ab9489d",
+   "huella": "044ab9489d",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_2b1c19d036",
+   "huella": "2b1c19d036",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_20522835a7",
+   "huella": "20522835a7",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_220c7307f4",
+   "huella": "220c7307f4",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_569b3360df",
+   "huella": "569b3360df",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_6e0093dc31",
+   "huella": "6e0093dc31",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_87badcb7b9",
+   "huella": "87badcb7b9",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a4d7a23512",
+   "huella": "a4d7a23512",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_8f664cc1d1",
+   "huella": "8f664cc1d1",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_b167dd8c9a",
+   "huella": "b167dd8c9a",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_f06100b4b6",
+   "huella": "f06100b4b6",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_e77b7d48bf",
+   "huella": "e77b7d48bf",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_fb56540461",
+   "huella": "fb56540461",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_01a9b75d60",
+   "huella": "01a9b75d60",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_0acc774978",
+   "huella": "0acc774978",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_10c7927526",
+   "huella": "10c7927526",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_0d1f0b38b4",
+   "huella": "0d1f0b38b4",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_2ea973c571",
+   "huella": "2ea973c571",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_35198e1aa8",
+   "huella": "35198e1aa8",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_357a9b1f87",
+   "huella": "357a9b1f87",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_43b29a881b",
+   "huella": "43b29a881b",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_51e958882f",
+   "huella": "51e958882f",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_63ab31c3f1",
+   "huella": "63ab31c3f1",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_55c3bd40a1",
+   "huella": "55c3bd40a1",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_6ec7a939fc",
+   "huella": "6ec7a939fc",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_70cc7ae255",
+   "huella": "70cc7ae255",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_739330b9e9",
+   "huella": "739330b9e9",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_777ff399ed",
+   "huella": "777ff399ed",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_873a75027a",
+   "huella": "873a75027a",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_898f79da14",
+   "huella": "898f79da14",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a2abeb43b6",
+   "huella": "a2abeb43b6",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a23f841178",
+   "huella": "a23f841178",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_a6abe4405c",
+   "huella": "a6abe4405c",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_bea4da7927",
+   "huella": "bea4da7927",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_c13b92aa2d",
+   "huella": "c13b92aa2d",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_c395d29c99",
+   "huella": "c395d29c99",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_d6c810c8f7",
+   "huella": "d6c810c8f7",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_c677c3c309",
+   "huella": "c677c3c309",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_dc6459c43b",
+   "huella": "dc6459c43b",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_dcfdcc94c9",
+   "huella": "dcfdcc94c9",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_ef1b113b78",
+   "huella": "ef1b113b78",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_f5cafd0541",
+   "huella": "f5cafd0541",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_e64b4ea5a2",
+   "huella": "e64b4ea5a2",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_d71167678a",
+   "huella": "d71167678a",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_fdbab33403",
+   "huella": "fdbab33403",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_bc97a7b137",
+   "huella": "bc97a7b137",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_0f4ece9e00",
+   "huella": "0f4ece9e00",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_19f9858b42",
+   "huella": "19f9858b42",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_63f125819f",
+   "huella": "63f125819f",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_7c1ee71d1a",
+   "huella": "7c1ee71d1a",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_bdd8fe0099",
+   "huella": "bdd8fe0099",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_151235a6fc",
+   "huella": "151235a6fc",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_552eef5e6e",
+   "huella": "552eef5e6e",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_29e36305b8",
+   "huella": "29e36305b8",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_66501d2d22",
+   "huella": "66501d2d22",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_93ade1c5ab",
+   "huella": "93ade1c5ab",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_9da76926b7",
+   "huella": "9da76926b7",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_b86111f976",
+   "huella": "b86111f976",
+   "fecha": "2026-12-26"
+  },
+  {
+   "nombre": "gen_c25973c22c",
+   "huella": "c25973c22c",
+   "fecha": "2026-12-26"
+  }
+ ],
+ "total": 135
+}
