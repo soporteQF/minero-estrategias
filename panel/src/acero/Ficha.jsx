@@ -5,7 +5,7 @@ import { diceCurva, dicePapel } from "../lib/lee";
 import { Diagrama, hayDiagrama } from "../ui/Diagrama";
 import { Evaluacion } from "../ui/Evaluacion";
 import { Copiar, PasosTV, Permiso } from "../ui/Pine";
-import { Curvas } from "./Curvas";
+import { Curvas, altoPantalla } from "./Curvas";
 import { Canal, Pasos } from "./piezas";
 
 const MAS = [["reglas", "Todas sus reglas"], ["resultados", "Resultados por año y por hora"], ["cuentas", "Qué cuenta le conviene"], ["pruebas", "Las pruebas que pasó"], ["operaciones", "Sus últimas operaciones"]];
@@ -20,7 +20,7 @@ export default function Ficha({ base, x }) {
         <div className="permite"><b>{grupoDe(x.g).sello}</b><Permiso g={x.g} /><p>{p.detalle ? `${p.detalle.replace(/^./, (c) => c.toUpperCase())}, ` : ""}{mercado(x)}.</p></div>
         <div className="hacer"><Copiar x={x} pronto /><button onClick={() => document.getElementById("tv")?.scrollIntoView({ behavior: "smooth" })}>Cómo ponerlo</button></div>
       </header>
-      <Curvas base={base} x={x} alto={chico ? 330 : 470} />
+      <Curvas base={base} x={x} alto={altoPantalla()} />
       {mal && <p className="veredicto">No se pudo cargar esta estrategia. Recarga la página en un momento.</p>}
       {s && (
         <>

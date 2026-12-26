@@ -12,6 +12,9 @@ const RANGOS = [["todo", "Todo", 0], ["3a", "3 años", 756], ["1a", "1 año", 25
 const nom = (n) => partesNombre(n).titulo;
 const entre = (a, b, k) => a + (b - a) * k;
 
+// que la curva y sus caídas quepan en la primera pantalla
+export const altoPantalla = () => (innerWidth < 640 ? 320 : Math.max(360, Math.min(560, innerHeight - 440)));
+
 /* El mínimo y el máximo de cada tramo de pantalla: se ve igual que con los 2.486 días y pesa mucho menos */
 function camino(cx, v, i0, i1, X, Y) {
   const n = i1 - i0 + 1, caben = Math.max(2, Math.ceil(Math.abs(X(i1) - X(i0)) / 1.6));
@@ -89,9 +92,10 @@ export function Curvas({ base, x, alto, titulo }) {
 }
 function diceCual(c) {
   const m = [...c.S].sort((a, b) => b.fin - a.fin)[0], q = [...c.S].sort((a, b) => b.dd[b.pi] - a.dd[a.pi])[0];
-  const t = m === q ? `${nom(m.n)}, y además es la que menos cae.` : `${nom(m.n)}. La que menos cae es ${nom(q.n)}.`;
+  const t = m === q ? `Gana más ${nom(m.n)}, y además es la que menos cae.` : `Gana más ${nom(m.n)} y la que menos cae es ${nom(q.n)}.`;
   if (c.S.length > 2) return t;
-  return `${t} ${correl(c.S[0].v, c.S[1].v, c.a) > 0.5 ? "Suelen ganar y perder los mismos días, así que juntas reparten poco el riesgo." : "Ganan y pierden en días distintos, así que juntas reparten el riesgo."}`;
+  const r = correl(c.S[0].v, c.S[1].v, c.a);
+  return `${t} ${r > 0.6 ? "Suelen ganar y perder los mismos días: juntas reparten poco el riesgo." : r > 0.2 ? "Coinciden solo algunos días: juntas reparten algo el riesgo." : "Ganan y pierden en días distintos: juntas reparten el riesgo."}`;
 }
 
 function Lienzo({ c, alto, cifras, cuando, reposo, clave }) {

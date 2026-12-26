@@ -5,7 +5,7 @@ import { duracion, horaLima, mercado, partesNombre, textoDiag, usd } from "../li
 import { titular } from "../lib/lee";
 import { quieto } from "../lib/motor";
 import { Copiar } from "../ui/Pine";
-import { Curvas } from "./Curvas";
+import { Curvas, altoPantalla } from "./Curvas";
 import { Grabada, Pasos } from "./piezas";
 
 const corto = (x) => (x.g === "demo" ? `demo: ${duracion(x.px)}` : x.ops ? `${usd(x.pap, { signo: true })} en papel` : "sin operar aún");
@@ -21,7 +21,7 @@ export default function Hoy({ base }) {
   return (
     <main className="hoy">
       <header><h1>{titular({ escalar: por("escalar"), micro: por("micro"), demo: por("demo") }).replace(/1 micro/, "1\u00a0micro").replace(/tu demo/, "tu\u00a0demo").replaceAll(". ", ".\n")}</h1></header>
-      <Curvas base={base} x={sel} alto={innerWidth < 640 ? 330 : 470} />
+      <Curvas base={base} x={sel} alto={altoPantalla()} />
       <section className="mirando">
         <div className="quien"><h2>{p.titulo}</h2><p>{grupoDe(sel.g).sello}. {p.detalle ? `${p.detalle.replace(/^./, (c) => c.toUpperCase())}, ` : ""}{mercado(sel)}.</p><div className="hacer"><Copiar x={sel} pronto /><a href={`#estrategias/${sel.n}`}>Ver cómo opera</a></div></div>
         <Pasos x={sel} />
@@ -29,7 +29,7 @@ export default function Hoy({ base }) {
       <div className="todas">
         {grupos.map((g) => (
           <section key={g.k}><h2>{g.t}</h2>
-            <ul>{g.xs.map((x) => { const q = partesNombre(x.n); return <li key={x.n}><button aria-pressed={x === sel} onPointerEnter={() => baja(x.n)} onClick={() => elige(x)}>{M?.e[x.n] ? <Grabada v={M.e[x.n]} /> : <svg width="100" height="46" />}<span><b>{q.titulo}</b><small>{corto(x)}</small></span></button></li>; })}</ul>
+            <ul>{g.xs.map((x) => { const q = partesNombre(x.n), doble = g.xs.filter((e) => partesNombre(e.n).titulo === q.titulo).length > 1; return <li key={x.n}><button aria-pressed={x === sel} onPointerEnter={() => baja(x.n)} onClick={() => elige(x)}>{M?.e[x.n] ? <Grabada v={M.e[x.n]} /> : <svg width="100" height="46" />}<span><b>{q.titulo}</b><small>{doble ? `${q.detalle}, ` : ""}{corto(x)}</small></span></button></li>; })}</ul>
           </section>))}
       </div>
       <footer>

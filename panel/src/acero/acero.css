@@ -4,10 +4,10 @@ html{-webkit-text-size-adjust:100%;background:#a7aeb0;scrollbar-gutter:stable}
 body{--tx:#14181a;--tx2:#3f474a;--m:max(18px,5vw);color:var(--tx);font:450 19px/1.4 Acero,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:linear-gradient(112deg,#c6cccd,#a9b0b2 34%,#bcc4c5 58%,#99a1a3)}
 button,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:inherit}a{color:inherit}ul,ol{list-style:none}i{font-style:normal}svg,canvas{display:block}small{display:block}
 button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}:focus-visible{outline:3px solid #2962ff;outline-offset:3px}
-h1{font-weight:330;font-size:clamp(34px,4.3vw,70px);line-height:1.04;letter-spacing:-.022em;text-wrap:balance;white-space:pre-line}
+h1{font-weight:330;font-size:clamp(34px,3.7vw,62px);line-height:1.04;letter-spacing:-.022em;text-wrap:balance;white-space:pre-line}
 h2{font-weight:380;font-size:clamp(25px,2.4vw,38px);line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
 .nav{display:flex;gap:34px;padding:20px var(--m) 0}.nav a{padding:8px 0;text-decoration:none;color:var(--tx2)}.nav [aria-current]{color:#000;font-weight:700;box-shadow:0 2px 0 -0px #14181a}
-header{padding:4vw var(--m) 2.6vw}
+header{padding:2.4vw var(--m) 2vw}
 main{animation:llega .3s ease-out}@keyframes llega{from{opacity:0}}
 
 /* mandos: pastilla negra sobre acero, y su par claro sobre el vidrio */
@@ -23,11 +23,11 @@ main{animation:llega .3s ease-out}@keyframes llega{from{opacity:0}}
 .pantalla{margin:0 calc(var(--m) - 26px);border-radius:26px;padding:28px 0 12px;border:11px solid transparent;background:radial-gradient(130% 120% at 24% 0,#30373a,#15181a 42%,#0b0d0e 78%) padding-box,linear-gradient(157deg,#6c7577,#8d9698 20%,#eef2f2 46%,#a8b1b3 62%,#fff 88%,#c5cccd) border-box;box-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.28),0 22px 34px -22px rgba(0,0,0,.5)}
 .pantalla:after{content:"";position:absolute;inset:0;border-radius:15px;pointer-events:none;box-shadow:inset 0 14px 24px -4px #000,inset 9px 0 18px -9px #000,inset 0 -1.5px 1px rgba(255,255,255,.22)}
 .p-alto{display:flex;justify-content:space-between;align-items:start;gap:14px 30px;padding:0 26px}.p-t p{color:#aeb8ba;margin-top:5px;font-variant-numeric:tabular-nums}
-.claves{display:flex;flex-wrap:wrap;gap:12px 54px;padding:16px 26px 0;align-items:end;min-height:112px}
+.claves{display:flex;flex-wrap:wrap;gap:12px 54px;padding:16px 26px 0;align-items:start;min-height:112px}
 .clave{position:relative;animation:llega .3s ease-out}.clave b{display:none;font-weight:640}.clave strong{display:block;font-weight:300;font-size:clamp(46px,5.4vw,84px);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums lining-nums}.clave span{color:#aeb8ba}
 .n2 .clave b,.n3 .clave b{display:block}.n2 .clave b:before,.n3 .clave b:before{content:"";display:inline-block;width:26px;height:5px;border-radius:3px;background:var(--c);margin-right:10px;vertical-align:4px}.n2 .clave strong,.n3 .clave strong{font-size:clamp(34px,3.3vw,52px);font-weight:340;margin:3px 0 2px}
 .clave button{margin-left:14px;color:#dfe5e6;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
-.sumar{position:relative;margin-left:auto;padding:12px 22px;border-radius:99px;font-weight:600;color:#eef1f1;background:linear-gradient(#343b3d,#1a1e20);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 12px -4px #000}.sumar select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#111}.sumar:focus-within{outline:3px solid #7ea0ff;outline-offset:3px}
+.sumar{position:relative;margin-left:auto;align-self:end;padding:12px 22px;border-radius:99px;font-weight:600;color:#eef1f1;background:linear-gradient(#343b3d,#1a1e20);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 12px -4px #000}.sumar select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#111}.sumar:focus-within{outline:3px solid #7ea0ff;outline-offset:3px}
 .veredicto{padding:12px 26px 0;font-size:20px;max-width:60em;text-wrap:pretty}
 .lienzo{position:relative;margin-top:14px;touch-action:pan-y;cursor:crosshair;overflow:hidden}.lienzo:focus-visible{outline-offset:-4px}
 .raya{position:absolute;left:0;top:0;width:1px;background:#dfe5e6;opacity:0;pointer-events:none;will-change:transform}

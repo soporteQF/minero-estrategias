@@ -7,19 +7,22 @@ async function cuadros(w, ms, cada) {
   g.sort((x, y) => x - y); return `${Math.round(1000 * g.length / (a - t0))} (peor ${Math.round(g.at(-1))} ms)`;
 }
 (async () => {
-  di(`${W}x${H}\nversión | contenido ms | entrar | mover dedo o cursor | deslizar | cambiar periodo | cambiar estrategia | botón copiar termina en | ancho desborda | errores`);
-  for (const v of [1, 2, 3]) {
-    const f = document.createElement("iframe"); f.width = W; f.height = H; const t0 = performance.now(); f.src = `/?b=${v}${Date.now()}#v${v}`; M.replaceChildren(f);
-    let w, d, err = ""; for (;;) { await dormir(15); w = f.contentWindow; d = w.document; if (d.querySelector("canvas") && d.querySelector(".lista")) break; if (performance.now() - t0 > 20000) { di(`v${v} no cargó`); break; } }
-    const listo = Math.round(performance.now() - t0); w.addEventListener("error", (e) => { err += e.message.slice(0, 80); });
-    const entra = await cuadros(w, 1500); await dormir(400);
-    const z = d.querySelector(".relieve,.reloj,.billete"), b = z.getBoundingClientRect(), tipo = W > 800 ? "mouse" : "touch";
-    const mv = await cuadros(w, 2000, (i) => { const a = i / 18; z.dispatchEvent(new w.PointerEvent("pointermove", { bubbles: true, pointerType: tipo, clientX: b.left + b.width / 2 + Math.cos(a) * b.width * 0.36, clientY: b.top + b.height / 2 + Math.sin(a) * b.width * 0.36 * (v === 2 ? 1 : 0.4) })); });
-    const bot = Math.round(d.querySelector(".boton").getBoundingClientRect().bottom), des = d.documentElement.scrollWidth - w.innerWidth;
-    const sc = await cuadros(w, 2000, () => w.scrollBy(0, 12)); w.scrollTo(0, 0); await dormir(300);
-    d.querySelectorAll(".periodo button")[2].click(); const pe = await cuadros(w, 1400);
-    d.querySelectorAll(".lista button")[7].click(); const es = await cuadros(w, 1800);
-    di(`v${v} | ${listo} | ${entra} | ${mv} | ${sc} | ${pe} | ${es} | ${bot} de ${H} | ${des} | ${err}`);
+  di(`${W}x${H}`);
+  const f = document.createElement("iframe"); f.width = W; f.height = H; let err = "";
+  for (const r of ["hoy", "estrategias/zona_de_ruido_A"]) {
+    const t0 = performance.now(); f.src = `/?b=${Date.now()}#${r}`; M.replaceChildren(f); let w, d;
+    for (;;) { await dormir(15); w = f.contentWindow; d = w.document; if (d.querySelector(".pantalla canvas") && d.querySelector(".clave")) break; if (performance.now() - t0 > 20000) { di("no cargó"); return; } }
+    di(`\n${r}: curva lista en ${Math.round(performance.now() - t0)} ms`); w.addEventListener("error", (e) => { err += e.message.slice(0, 90); });
+    di(`entrar ${await cuadros(w, 1500)}`); await dormir(300);
+    const z = d.querySelector(".lienzo"), b = z.getBoundingClientRect();
+    di(`mover ${await cuadros(w, 2000, (i) => z.dispatchEvent(new w.PointerEvent("pointermove", { bubbles: true, clientX: b.left + b.width * (0.5 + 0.45 * Math.sin(i / 20)), clientY: b.top + 90 })))} lee: ${d.querySelector(".p-t p").textContent}`);
+    z.dispatchEvent(new w.PointerEvent("pointerout", { bubbles: true, relatedTarget: d.body }));
+    di(`copiar termina en ${Math.round(d.querySelector(".boton").getBoundingClientRect().bottom)} de ${H}; desborda ${d.documentElement.scrollWidth - w.innerWidth}`);
+    for (const k of [2, 0]) { d.querySelectorAll(".pantalla .elegir button")[k].click(); di(`periodo ${await cuadros(w, 900)}`); }
+    for (const n of ["VWAP_Dual_M5", "Continuacion_apertura_M5"]) { const s = d.querySelector(".sumar select"); Object.getOwnPropertyDescriptor(w.HTMLSelectElement.prototype, "value").set.call(s, n); s.dispatchEvent(new w.Event("change", { bubbles: true })); di(`comparar ${await cuadros(w, 1300)}`); }
+    di(`curvas ${d.querySelectorAll(".clave").length}; deslizar ${await cuadros(w, 4000, () => w.scrollBy(0, 14))}`);
+    if (r === "hoy") { w.scrollTo(0, 0); await dormir(400); d.querySelectorAll(".todas button")[5].click(); di(`otra estrategia ${await cuadros(w, 1800)}`); }
+    di(`errores: ${err || "ninguno"}; desborda ${d.documentElement.scrollWidth - w.innerWidth}`);
   }
-  M.replaceChildren(); di("FIN");
+  if (!q.has("deja")) M.replaceChildren(); di("FIN");
 })();
