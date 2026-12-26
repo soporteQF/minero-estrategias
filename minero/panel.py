@@ -468,13 +468,14 @@ def _ajuste(spec, original=None):
 
 def _validacion_limpia(nombre):
     """La prueba en años que nadie usó para diseñar (la hace otro proceso, una sola pasada). El archivo es
-    estado/validacion_limpia/<nombre>.json con estado "pasa" o "no_pasa", periodo, y los números. Si no existe, el panel
-    dice "pendiente": aquí nunca se inventa un resultado."""
+    estado/validacion_limpia/<nombre>.json con veredicto "pasa", "duda" o "no_pasa" (si falta, vale "estado"), periodo y
+    los números. Si no existe, el panel dice "pendiente": aquí nunca se inventa un resultado."""
     from .config import ESTADO_DIR
     p = ESTADO_DIR / "validacion_limpia" / f"{nombre}.json"
     try:
         v = json.loads(p.read_text(encoding="utf-8"))
-        return v if v.get("estado") in ("pasa", "no_pasa") else None
+        v["veredicto"] = v.get("veredicto") or v.get("estado")
+        return v if v["veredicto"] in ("pasa", "duda", "no_pasa") else None
     except (OSError, ValueError):
         return None
 

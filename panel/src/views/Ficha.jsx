@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Check, X, Hourglass, ArrowRight, Info } from "lucide-react";
+import { Check, Minus, X, Hourglass, ArrowRight, Info } from "lucide-react";
 import { scaleLinear } from "d3-scale";
 import { line, area, curveMonotoneX } from "d3-shape";
 import { useEnVista } from "../lib/vista";
@@ -57,6 +57,43 @@ function Nivel({ t, v, minimo, falta, detalle, i }) {
   );
 }
 
+const LIMPIA = {
+  pasa: { t: "Validación en años que nadie usó: pasa", I: Check },
+  duda: { t: "Validación en años que nadie usó: en duda", I: Minus, x: "No es un fallo: esos años no bastan para confirmarla ni para descartarla." },
+  no_pasa: { t: "Validación en años que nadie usó: no pasa", I: X, x: "En esos años no se sostuvo." },
+};
+const CONF = { alto: "alta", medio: "media", bajo: "baja" };
+
+function Limpia({ v, clase }) {
+  if (!v) {
+    const sin = clase !== "indices";
+    return (
+      <div className="limpia pendiente">
+        <div className="limpia-ic"><Hourglass size={15} /></div>
+        <div><b>Validación en años que nadie usó: {sin ? "no disponible" : "pendiente"}</b>
+          <span>{sin ? "No hay datos guardados de esos años para este mercado." : "Una sola prueba con datos guardados aparte. Aparecerá aquí cuando se haga."}</span></div>
+      </div>
+    );
+  }
+  const k = LIMPIA[v.veredicto] || LIMPIA.duda;
+  return (
+    <div className={`limpia ${v.veredicto}`}>
+      <div className="limpia-ic"><k.I size={15} strokeWidth={2.6} /></div>
+      <div className="limpia-cuerpo">
+        <b>{k.t}</b>
+        {k.x && <span>{k.x}</span>}
+        <dl className="limpia-datos">
+          <div><dt>Periodo</dt><dd>{v.periodo}</dd></div>
+          <div><dt>Operaciones</dt><dd className="num">{num(v.ops)}</dd></div>
+          <div><dt>Factor de beneficio</dt><dd className={`num ${v.pf >= 1 ? "" : "down"}`}>{num(v.pf, 2)}</dd></div>
+          <div><dt>Confianza total</dt><dd>{CONF[v.confianza] || "sin nota"}</dd></div>
+        </dl>
+        {!CONF[v.confianza] && <span>Es una versión de otra estrategia: se comparó con ella y no recibe nota propia.</span>}
+      </div>
+    </div>
+  );
+}
+
 function Confianza({ s }) {
   const v = s.validacion || {}, ev = s.evidencia || {};
   const obl = (v.pruebas || []).filter((p) => !p.informativa);
@@ -72,13 +109,7 @@ function Confianza({ s }) {
       <Nivel i={0} t="Que tenga ventaja de verdad" v={ev.p_positiva != null ? 100 * ev.p_positiva : null} minimo={100 * (ev.liston_etapa3 || 0.95)} detalle="Con su historial desde 2022 y lo que lleva en papel." />
       <Nivel i={1} t="Que no sea suerte de tanto buscar" v={v.sharpe_deflactado != null ? 100 * v.sharpe_deflactado : null} minimo={95} detalle={v.pruebas_contadas > 1 ? `Descontando ${num(v.pruebas_contadas)} estrategias probadas. Solo informa.` : "No salió de la búsqueda masiva. Solo informa."} />
       <Nivel i={2} t="Que el papel se parezca a su historial" v={ev.sesiones ? 100 * ev.p_consistencia : null} falta="sin papel aún" minimo={5} detalle="Por debajo de 5 % entra en alerta; por debajo de 1 % se retira." />
-      <div className={`limpia ${vl ? vl.estado : "pendiente"}`}>
-        <div className="limpia-ic">{!vl ? <Hourglass size={15} /> : vl.estado === "pasa" ? <Check size={15} strokeWidth={2.6} /> : <X size={15} strokeWidth={2.6} />}</div>
-        <div>
-          <b>Validación en años que nadie usó{vl ? (vl.estado === "pasa" ? ": pasa" : ": no pasa") : ": pendiente"}</b>
-          <span>{vl ? vl.texto || vl.periodo : "Una sola prueba con datos guardados aparte. Aparecerá aquí cuando se haga."}</span>
-        </div>
-      </div>
+      <Limpia v={vl} clase={s.clase} />
     </div>
   );
 }

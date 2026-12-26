@@ -124,3 +124,15 @@ def test_evaluacion_compara_a_la_misma_velocidad():
             if "original" in q:
                 assert min(v["pasa"] for v in x) <= q["original"] <= max(v["pasa"] for v in x)
     assert A.evaluacion(dict(ZONA, simbolo="BTC")) is None
+
+
+def test_validacion_limpia_distingue_duda_de_no_pasa(tmp_path, monkeypatch):
+    from minero import config, panel
+    monkeypatch.setattr(config, "ESTADO_DIR", tmp_path)
+    d = tmp_path / "validacion_limpia"; d.mkdir()
+    (d / "a.json").write_text('{"estado": "no_pasa", "veredicto": "duda"}', encoding="utf-8")
+    (d / "b.json").write_text('{"estado": "no_pasa"}', encoding="utf-8")
+    (d / "c.json").write_text('{"estado": "otra cosa"}', encoding="utf-8")
+    assert panel._validacion_limpia("a")["veredicto"] == "duda"
+    assert panel._validacion_limpia("b")["veredicto"] == "no_pasa"
+    assert panel._validacion_limpia("c") is None and panel._validacion_limpia("zz") is None
