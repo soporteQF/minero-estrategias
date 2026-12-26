@@ -48,7 +48,7 @@ function Caratula({ h, i, setI }) {
   const N = c.v.length, vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
     if (!tam) return;
-    const T = Math.min(tam.w, tam.h), d = Math.min(2, devicePixelRatio); lienzo.current.width = lienzo.current.height = Math.round(T * d);
+    const T = Math.min(tam.w, tam.h), d = Math.min(cel() ? 2 : 1.5, devicePixelRatio); lienzo.current.width = lienzo.current.height = Math.round(T * d);
     const cx = lienzo.current.getContext("2d"), pinta = (t) => { cx.setTransform(d, 0, 0, d, 0, 0); esfera(cx, T, c, t); };
     let para, vivo = true;
     document.fonts.load("500 16px Dos").finally(() => { if (!vivo) return; if (quieto()) pinta(1); else para = anima(1200, pinta); });

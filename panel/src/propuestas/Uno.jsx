@@ -17,7 +17,7 @@ function motor3d(lienzo, etiquetas) {
     filas(lista, sel) {
       const antes = S.filas; let k = 0;
       S.filas = lista.map(({ n, c }) => {
-        const es = n === sel, z1 = es ? 0 : -(0.18 + k++ * 0.05), N = c.v.length, cada = es ? 1 : Math.max(1, Math.round(N / 40)), v = [];
+        const es = n === sel, z1 = es ? 0 : -(0.18 + k++ * 0.05), N = c.v.length, cada = es ? 1 : Math.max(1, Math.round(N / 30)), v = [];
         for (let i = cada - 1; i < N; i += cada) v.push(c.v[i][1]);
         return { n, c, es, v, z1, z: antes.find((f) => f.n === n)?.z ?? z1 };
       }).sort((a, b) => a.z1 - b.z1);
@@ -43,6 +43,8 @@ function motor3d(lienzo, etiquetas) {
         const g = cx.createLinearGradient(0, frente[n - 1][1], 0, oy); g.addColorStop(0, css(col, 0.92)); g.addColorStop(1, css(mezcla(col, FONDO, 0.7))); cx.fillStyle = g; cx.fill();
         cx.beginPath(); cara(...frente, ...techo.reverse()); cx.fillStyle = css(col, 1.55); cx.fill();
       }
+      // las del fondo se pierden hacia arriba, para que el titular se lea
+      const velo = cx.createLinearGradient(0, 0, 0, H * 0.34); velo.addColorStop(0, "#000"); velo.addColorStop(1, "rgba(0,0,0,0)"); cx.globalCompositeOperation = "destination-out"; cx.fillStyle = velo; cx.fillRect(0, 0, W, H * 0.34); cx.globalCompositeOperation = "source-over";
       const s = S.filas.find((f) => f.es); if (!s) return vivo;
       const { v, ciego } = s.c, N = v.length, w = 1 / N, za = s.z - G, zb = s.z, gr = (i) => { const q = Math.max(0, Math.min(1, S.crece * 1.7 - (i / N) * 0.7)); return 1 - (1 - q) ** 3; };
       // sombra que la fila echa sobre el piso, hacia atrás
