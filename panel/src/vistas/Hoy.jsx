@@ -6,28 +6,8 @@ import { Bloque } from "../ui/piezas";
 import { GRUPOS } from "../lib/etapas";
 import { pedir, useDatos } from "../lib/datos";
 import { acento, desdeAqui, soltarOrigen, transicion } from "../lib/motor";
+import { leFalta, titular } from "../lib/lee";
 import { duracion, mercado, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
-
-const CIFRAS = ["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve"];
-const cuantas = (n) => CIFRAS[n] || String(n);
-export function titular(g) {
-  const p = [];
-  if (g.escalar.length) p.push(`${cuantas(g.escalar.length)} ${g.escalar.length === 1 ? "puede" : "pueden"} subir de tamaño.`);
-  p.push(g.micro.length ? `${cuantas(g.micro.length)} ${g.micro.length === 1 ? "puede" : "pueden"} ir con 1 micro.` : "Ninguna está lista para dinero real.");
-  if (g.demo.length) p.push(`${g.demo.length} ${g.demo.length === 1 ? "espera" : "esperan"} tu demo.`);
-  return p.join(" ");
-}
-
-/* Una línea: lo que le falta a esta estrategia para el paso siguiente */
-export function leFalta(x) {
-  if (x.g === "micro") return `Para subir el tamaño: ${Math.max(0, 90 - x.evo)} operaciones más en papel${x.px ? `, unos ${duracion(x.px)}` : ""}.`;
-  if (x.g === "demo") return `Le faltan ${Math.max(0, x.d[1] - x.d[0])} sesiones y ${Math.max(0, x.d[3] - x.d[2])} operaciones en tu demo${x.px ? `, unas ${duracion(x.px)}` : ""}.`;
-  if (x.g === "alerta") return `Lleva ${usd(x.dn.diagnostico_num?.acumulado, { signo: true })} y se esperaban ${usd(x.dn.diagnostico_num?.esperado, { signo: true })}.`;
-  if (x.g === "papel") return `Le faltan ${Math.max(0, 30 - x.evo)} operaciones en papel${x.px ? `, ${duracion(x.px)} a su ritmo` : ""}.`;
-  if (x.g === "escalar") return "Ya tiene todo lo que se le pedía.";
-  if (x.g === "retirada") return "Ya no se sigue.";
-  return "Sin papel ni demo todavía.";
-}
 
 /* Todas las que sigue el minero, por etapa: al tocar una cambia la curva */
 function Vigilar({ grupos, sel, setSel }) {

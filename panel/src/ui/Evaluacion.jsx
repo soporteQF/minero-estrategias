@@ -25,7 +25,7 @@ function intento(dia, i0, micros, r) {
 const FIN = { pasa: ["Pasó", "var(--sube)"], quema: ["Se quemó", "var(--siena)"], tiempo: ["No llegó", "var(--gris)"], sigue: ["En curso", "var(--gris)"] };
 
 /* Qué habría pasado empezando una evaluación cada mes desde 2024 */
-export function Evaluacion({ s, fechas, reglas }) {
+export function Evaluacion({ s, fechas, reglas, alto = 330 }) {
   const [ref, w] = useAncho(), [caja, visto] = useVisto();
   const lista = useMemo(() => (s.prop?.cuentas || []).filter((c) => reglas[c.regla] && c.mercado === "futuros").sort((a, b) => (b.ciego?.pasa_pct || 0) - (a.ciego?.pasa_pct || 0)), [s, reglas]);
   const [id, setId] = useState(lista[0]?.regla), [mic, setMic] = useState(1), [sel, setSel] = useState(null);
@@ -37,7 +37,7 @@ export function Evaluacion({ s, fechas, reglas }) {
     return o;
   }, [s, fechas, r, mic]);
   if (!c || !xs.length) return null;
-  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 330, m = { l: 14, r: 58, t: 34, b: 46 };
+  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), m = { l: 14, r: 58, t: 34, b: 46 };
   let k = sel ?? xs.findLastIndex((q) => q.fin !== "sigue");
   k = Math.max(0, Math.min(xs.length - 1, k));
   const q = xs[k], lo = Math.min(-r.dd, ...xs.flatMap((z) => z.v)) * 1.04, x = esc(0, MAX, m.l, w - m.r), y = esc(lo, r.obj * 1.12, alto - m.b, m.t);

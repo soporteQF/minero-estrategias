@@ -26,12 +26,12 @@ function dibuja(f, caso, meta) {
 export const hayDiagrama = (s) => !!opera(s);
 
 /* Cómo opera, dibujado con sus reglas. La operación se arma vela por vela. */
-export function Diagrama({ s, irReglas }) {
+export function Diagrama({ s, irReglas, alto = 320 }) {
   const [ref, w] = useAncho(), [caja, visto] = useVisto();
   const [k, setK] = useState("bien"), [vez, setVez] = useState(0);
   const O = useMemo(() => opera(s), [s]), bien = k === "bien";
   const meta = Math.min(3.2, Math.max(1.2, O.r || 2.4)), V = useMemo(() => dibuja(O.f, k, meta), [O, k, meta]);
-  const e = ANTES[O.f][1].length - 1, sale = bien ? V.length - 1 : O.vuelve ? e + 1 : e + 2, alto = 320, m = { l: 12, r: 14, t: 34, b: 30 };
+  const e = ANTES[O.f][1].length - 1, sale = bien ? V.length - 1 : O.vuelve ? e + 1 : e + 2, m = { l: 12, r: 14, t: 34, b: 30 };
   const x = esc(-0.6, V.length - 0.4, m.l, w - m.r), y = esc(-2.05, Math.max(2.4, meta) + 0.15, alto - m.b, m.t), an = Math.max(6, (x(1) - x(0)) * 0.62);
   const ps = bien ? meta : O.vuelve ? V[sale][3] : -1, seg = (i) => i * 0.085, dib = useRef(null);
   const li = (g, a = 0, b = V.length - 1) => { let d = ""; for (let i = a; i <= b; i++) d += `${i === a ? "M" : "L"}${x(i).toFixed(1)} ${y(g(i)).toFixed(1)}`; return d; };
