@@ -1,17 +1,13 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fecha, hace } from "./lib/fmt";
 import { pedir } from "./lib/datos";
 import { Trama } from "./ui/Testigo";
 import { Explica } from "./ui/piezas";
 import Hoy from "./vistas/Hoy";
-
-const cargas = {
-  estrategias: () => import("./vistas/Estrategias"),
-  ficha: () => import("./vistas/Ficha"),
-  carteras: () => import("./vistas/Carteras"),
-  minero: () => import("./vistas/Minero"),
-};
-const Estrategias = lazy(cargas.estrategias), Ficha = lazy(cargas.ficha), Carteras = lazy(cargas.carteras), Minero = lazy(cargas.minero);
+import Estrategias from "./vistas/Estrategias";
+import Ficha from "./vistas/Ficha";
+import Carteras from "./vistas/Carteras";
+import Minero from "./vistas/Minero";
 
 const PESTANAS = [["hoy", "Hoy"], ["estrategias", "Estrategias"], ["carteras", "Carteras"], ["minero", "Minero"]];
 // las direcciones del panel anterior siguen llevando a donde está ahora cada cosa
@@ -43,7 +39,7 @@ export default function App({ base }) {
     addEventListener("hashchange", f);
     // lo demás se baja cuando el navegador queda libre
     const libre = window.requestIdleCallback || ((g) => setTimeout(g, 600));
-    libre(() => { Object.values(cargas).forEach((c) => c()); ["usos.json", "carteras.json", "minero.json"].forEach((x) => pedir(x).catch(() => {})); });
+    libre(() => ["usos.json", "carteras.json", "minero.json"].forEach((x) => pedir(x).catch(() => {})));
     return () => removeEventListener("hashchange", f);
   }, []);
 
@@ -72,13 +68,11 @@ export default function App({ base }) {
       </nav>
       <main key={clave} className="ancho">
         <Red>
-          <Suspense fallback={<div className="espera" />}>
             {r.v === "hoy" && <Hoy base={base} ir={ir} />}
             {r.v === "estrategias" && !ficha && <Estrategias base={base} ir={ir} />}
             {ficha && <Ficha base={base} nombre={r.a} parte={r.b} ir={ir} />}
             {r.v === "carteras" && <Carteras base={base} ir={ir} />}
             {r.v === "minero" && <Minero base={base} parte={r.a} ir={ir} />}
-          </Suspense>
         </Red>
       </main>
       <footer className="ancho cierre">Todos los resultados son simulados, con 1 micro y costos. No son operaciones reales ni una promesa.</footer>
