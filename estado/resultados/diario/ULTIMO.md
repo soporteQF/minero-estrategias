@@ -71,9 +71,5 @@
 - Continuacion_apertura_M5: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 20 sesiones para 30 operaciones. lista para demo (10 sesiones y 5 operaciones)
 - zona_de_ruido_A_mitad: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 36 sesiones para 30 operaciones
 
-## Búsqueda
-- Evaluadas 453, aprobadas 0, PBO del lote 0.8714285714285714
-- Nuevas en incubación: ninguna
-
 ## Biblioteca
 - 115 estrategias guardadas, 0 nuevas hoy, 0 puntuadas por uso

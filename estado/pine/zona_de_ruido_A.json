@@ -1,9 +1,9 @@
 {
  "nombre": "zona_de_ruido_A",
  "titulo": "Zona de ruido A",
- "huella": "935d79da40a6",
- "ref": 27868.25,
- "generado": "2026-12-22 22:34 UTC",
+ "huella": "3a1c4e2d2971",
+ "ref": 28276.5,
+ "generado": "2026-12-26 01:55 UTC",
  "faltantes": [],
  "avisos": [],
  "simbolo_tv": "NQ1!",
@@ -11,6 +11,19 @@
  "tf": "M30",
  "sintaxis": "ok",
  "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 11785,
+  "senales": 784,
+  "ops_minero": 209,
+  "distintas": 0,
+  "ops_tradingview": 209,
+  "pct_entradas": 100.0,
+  "pct_salidas": 93.8,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 93.8,
+  "ok": true
+ },
  "control": [
   {
    "fecha": "2026-11-19",
@@ -102,10 +115,10 @@
    "salida": "15:59",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27289.5,
+   "px_ent": 27286.75,
    "px_sal": 27697.25,
    "razon": "cierre de sesión",
-   "pnl": 843.49,
+   "pnl": 849.28,
    "velas_5m": false
   },
   {
@@ -114,8 +127,8 @@
    "salida": "12:55",
    "fecha_salida": "2026-12-18",
    "dir": "compra",
-   "px_ent": 28028.5,
-   "px_sal": 27953.91,
+   "px_ent": 28028.75,
+   "px_sal": 27954.16,
    "razon": "stop",
    "pnl": -152.0,
    "velas_5m": false
@@ -126,22 +139,12 @@
    "salida": "12:45",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27582.75,
-   "px_sal": 27656.16,
+   "px_ent": 27583.75,
+   "px_sal": 27657.16,
    "razon": "stop",
    "pnl": -152.01,
    "velas_5m": false
   }
  ],
- "concordancia": {
-  "desde": "2024-01-01",
-  "control_iguales": 10,
-  "control_total": 10,
-  "ops_minero": 607,
-  "ops_tradingview": 606,
-  "entradas_iguales": 606,
-  "pct_entradas": 99.8,
-  "pct_salidas": 99.3
- },
  "control_al": "2026-12-26"
 }

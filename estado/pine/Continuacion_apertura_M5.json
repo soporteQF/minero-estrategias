@@ -1,16 +1,31 @@
 {
  "nombre": "Continuacion_apertura_M5",
  "titulo": "Continuacion apertura M5",
- "huella": "3f30b544789d",
+ "huella": "8a7e63cdedd4",
  "ref": 28276.5,
- "generado": "2026-12-26 00:56 UTC",
- "faltantes": [
-  "indicador sin traducción: aper"
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 12:00 cae dentro de una vela de 5 min: TradingView cierra 1 min antes, en el borde de vela más cercano."
  ],
- "avisos": [],
  "simbolo_tv": "NQ1!",
  "micro_tv": "MNQ1!",
  "tf": "M5",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 70603,
+  "senales": 163,
+  "ops_minero": 74,
+  "distintas": 0,
+  "ops_tradingview": 74,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ },
  "control": [
   {
    "fecha": "2026-10-29",
@@ -126,22 +141,12 @@
    "salida": "11:12",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27174.0,
-   "px_sal": 27418.58,
+   "px_ent": 27174.75,
+   "px_sal": 27419.32,
    "razon": "objetivo",
-   "pnl": 507.51,
+   "pnl": 507.48,
    "velas_5m": false
   }
  ],
- "concordancia": {
-  "desde": "2024-01-01",
-  "control_iguales": 10,
-  "control_total": 10,
-  "ops_minero": 200,
-  "ops_tradingview": 200,
-  "entradas_iguales": 200,
-  "pct_entradas": 100.0,
-  "pct_salidas": 100.0
- },
  "control_al": "2026-12-26"
 }

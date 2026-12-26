@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_51e958882f",
+ "titulo": "Rango nocturno M15 · compras y ventas de media mañana, al cierre",
+ "huella": "5d98e4193069",
+ "ref": 28276.5,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M15",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 23561,
+  "senales": 3659,
+  "ops_minero": 133,
+  "distintas": 0,
+  "ops_tradingview": 133,
+  "pct_entradas": 100.0,
+  "pct_salidas": 82.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 82.0,
+  "ok": true
+ }
+}

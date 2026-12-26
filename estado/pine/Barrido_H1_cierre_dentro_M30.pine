@@ -1,0 +1,325 @@
+//@version=6
+// ============================================================================================
+// Barrido H1 cierre dentro M30 · minero
+// Generado por el minero de estrategias a partir de la estrategia 'Barrido_H1_cierre_dentro_M30'. No editar a mano:
+// el minero lo vuelve a generar si la estrategia cambia.
+//
+// Gráfico: NQ1! en velas de 30 minutos, CON horario extendido (ETH) activado. NQ1! reproduce mejor el
+// VWAP del minero (mismo volumen); MNQ1! da el resultado en dinero de 1 micro. Las señales son las mismas.
+// El ATR y los niveles nocturnos usan las 24 horas. Las horas se calculan en hora de Nueva York.
+// Lados: compras y ventas (las ventas son el espejo). 1 contrato micro, comisión 1.50 USD ida y vuelta cada uno, 1 tick de deslizamiento.
+// Para que stop y objetivo se revisen como en el minero (minuto a minuto), activa 'Bar Magnifier'
+// en Propiedades si tu plan lo permite.
+// Que exista este script no significa que la estrategia esté lista para dinero real: mira su etapa en el panel.
+// ============================================================================================
+
+strategy("Barrido H1 cierre dentro M30 · minero", overlay = true, pyramiding = 0, initial_capital = 25000,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.75,
+     slippage = 1, backtest_fill_limits_assumption = 1, process_orders_on_close = false,
+     max_bars_back = 5000)
+
+const int TF = 30
+const float PRECIO_REF = 28276.5   // precio de NQ cuando se generó: escala las distancias en puntos
+const int REL_INI = 960
+const int REL_ULT = 1080
+const int REL_CIERRE = 1319
+const int MAX_OPS = 1
+const int MAX_BARRAS = 0
+const int VALIDEZ = 1
+string NY = "America/New_York"
+
+// Hora de Nueva York de la vela: inicio y minuto en que se conoce (último minuto de la vela)
+int mIni = hour(time, NY) * 60 + minute(time, NY)
+int mFin = (mIni + TF - 1) % 1440
+int relFin = (mFin - 1080 + 1440) % 1440
+int diaSem = (dayofweek(time, NY) + 5) % 7      // lunes = 0 ... domingo = 6, como el minero
+int diaSes = time_tradingday
+int diaNum = year(diaSes, "UTC") * 10000 + month(diaSes, "UTC") * 100 + dayofmonth(diaSes, "UTC")
+bool nuevoDia = bar_index == 0 or diaSes != diaSes[1]
+
+// Avisos en el gráfico: no detienen el script, solo te dicen si algo no cuadra con el minero
+var bool hayEth = false
+if mIni < 570 or mIni >= 960
+    hayEth := true
+bool tfMal = timeframe.in_seconds() != TF * 60
+var table aviso = table.new(position.top_right, 1, 1)
+if barstate.islast and (tfMal or (not hayEth and bar_index > 50))
+    string txtAviso = tfMal ? "Esta estrategia es de velas de 30 min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH), el minero usa las 24 horas."
+    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)
+
+// Media exponencial sembrada con el primer valor, igual que el motor
+fEma(float x, int n) =>
+    var float s = na
+    float a = 2.0 / (n + 1)
+    s := na(x) ? s : na(s) ? x : a * x + (1 - a) * s
+    s
+
+// ---------------------------------------------------------------- indicadores
+// ATR(14) de Wilder, igual que el motor
+float atrTr = math.max(high - low, math.max(math.abs(high - nz(close[1], close)), math.abs(low - nz(close[1], close))))
+float atr_n14 = fEma(atrTr, 27)
+
+// Barrido de la vela de 60 minutos y vuelta adentro (Fractal + CISD), al cierre de la vela
+int cib1c1Rel = (mIni - 1080 + 1440) % 1440
+int cib1c1Blq = int(cib1c1Rel / 60)
+bool cib1c1Fin = cib1c1Rel + TF >= (cib1c1Blq + 1) * 60
+var int cib1c1LBlo = -1
+var float cib1c1LPh = na
+var float cib1c1LPl = na
+var float cib1c1LQh = na
+var float cib1c1LQl = na
+var float cib1c1LQo = na
+var bool cib1c1LBarrio = false
+var bool cib1c1LHecho = false
+var bool cib1c1LUsado = false
+var float cib1c1LExt = na
+var float cib1c1LLinea = na
+var float cib1c1LOrig = na
+var int cib1c1LAct = 0
+var float cib1c1LAx = na
+var float cib1c1LAl = na
+var float cib1c1LAo = na
+var float cib1c1LAm = na
+int cib1c1LS = 0
+float cib1c1LSx = na
+float cib1c1LSo = na
+if nuevoDia
+    cib1c1LBlo := -1
+    cib1c1LAct := 0
+if cib1c1Blq != cib1c1LBlo
+    if cib1c1LBlo >= 0 and cib1c1Blq == cib1c1LBlo + 1
+        cib1c1LPh := cib1c1LQh
+        cib1c1LPl := cib1c1LQl
+    else
+        cib1c1LPh := na
+        cib1c1LPl := na
+        cib1c1LAct := 0
+    if cib1c1LAct > 0 and cib1c1LBlo >= 0
+        cib1c1LAct -= 1
+    cib1c1LBlo := cib1c1Blq
+    cib1c1LQo := open
+    cib1c1LQh := high
+    cib1c1LQl := low
+    cib1c1LBarrio := false
+    cib1c1LHecho := false
+    cib1c1LUsado := false
+else
+    cib1c1LQh := math.max(cib1c1LQh, high)
+    cib1c1LQl := math.min(cib1c1LQl, low)
+if cib1c1LAct > 0
+    cib1c1LAm := math.max(cib1c1LAm, high)
+    if (low - cib1c1LAx) < 0
+        cib1c1LAct := 0
+if not na(cib1c1LPl)
+    if (low - cib1c1LPl) < 0 and (not cib1c1LBarrio or (low - cib1c1LExt) < 0)
+        cib1c1LBarrio := true
+        cib1c1LExt := low
+        cib1c1LHecho := false
+        int cib1c1LJ = close >= open and bar_index > 0 ? 1 : 0
+        if (close[cib1c1LJ] - open[cib1c1LJ]) < 0
+            while bar_index > cib1c1LJ and cib1c1LJ < 4000
+                if diaSes[cib1c1LJ + 1] != diaSes or not ((close[cib1c1LJ + 1] - open[cib1c1LJ + 1]) < 0)
+                    break
+                cib1c1LJ += 1
+        else
+            cib1c1LJ := 0
+        cib1c1LLinea := open[cib1c1LJ]
+        cib1c1LOrig := high
+        if cib1c1LJ > 0
+            for q = 1 to cib1c1LJ
+                cib1c1LOrig := math.max(cib1c1LOrig, high[q])
+    bool cib1c1LDoble = false
+    if cib1c1LBarrio
+        if not cib1c1LHecho and (close - cib1c1LLinea) > 0
+            cib1c1LHecho := true
+        if cib1c1Fin and not cib1c1LDoble
+            bool cib1c1LDentro = (close - cib1c1LPl) > 0 and (cib1c1LPh - close) > 0
+            if cib1c1LDentro
+                cib1c1LDentro := math.min(cib1c1LQo, close) - cib1c1LExt >= 0.2 * (cib1c1LQh - cib1c1LQl)
+            cib1c1LHecho := true
+            if cib1c1LDentro and cib1c1LHecho
+                cib1c1LS := 1
+                cib1c1LSx := cib1c1LExt
+                cib1c1LSo := cib1c1LOrig
+var int cib1c1CBlo = -1
+var float cib1c1CPh = na
+var float cib1c1CPl = na
+var float cib1c1CQh = na
+var float cib1c1CQl = na
+var float cib1c1CQo = na
+var bool cib1c1CBarrio = false
+var bool cib1c1CHecho = false
+var bool cib1c1CUsado = false
+var float cib1c1CExt = na
+var float cib1c1CLinea = na
+var float cib1c1COrig = na
+var int cib1c1CAct = 0
+var float cib1c1CAx = na
+var float cib1c1CAl = na
+var float cib1c1CAo = na
+var float cib1c1CAm = na
+int cib1c1CS = 0
+float cib1c1CSx = na
+float cib1c1CSo = na
+if nuevoDia
+    cib1c1CBlo := -1
+    cib1c1CAct := 0
+if cib1c1Blq != cib1c1CBlo
+    if cib1c1CBlo >= 0 and cib1c1Blq == cib1c1CBlo + 1
+        cib1c1CPh := cib1c1CQh
+        cib1c1CPl := cib1c1CQl
+    else
+        cib1c1CPh := na
+        cib1c1CPl := na
+        cib1c1CAct := 0
+    if cib1c1CAct > 0 and cib1c1CBlo >= 0
+        cib1c1CAct -= 1
+    cib1c1CBlo := cib1c1Blq
+    cib1c1CQo := open
+    cib1c1CQh := high
+    cib1c1CQl := low
+    cib1c1CBarrio := false
+    cib1c1CHecho := false
+    cib1c1CUsado := false
+else
+    cib1c1CQh := math.max(cib1c1CQh, high)
+    cib1c1CQl := math.min(cib1c1CQl, low)
+if cib1c1CAct > 0
+    cib1c1CAm := math.min(cib1c1CAm, low)
+    if (high - cib1c1CAx) > 0
+        cib1c1CAct := 0
+if not na(cib1c1CPh)
+    if (high - cib1c1CPh) > 0 and (not cib1c1CBarrio or (high - cib1c1CExt) > 0)
+        cib1c1CBarrio := true
+        cib1c1CExt := high
+        cib1c1CHecho := false
+        int cib1c1CJ = close <= open and bar_index > 0 ? 1 : 0
+        if (close[cib1c1CJ] - open[cib1c1CJ]) > 0
+            while bar_index > cib1c1CJ and cib1c1CJ < 4000
+                if diaSes[cib1c1CJ + 1] != diaSes or not ((close[cib1c1CJ + 1] - open[cib1c1CJ + 1]) > 0)
+                    break
+                cib1c1CJ += 1
+        else
+            cib1c1CJ := 0
+        cib1c1CLinea := open[cib1c1CJ]
+        cib1c1COrig := low
+        if cib1c1CJ > 0
+            for q = 1 to cib1c1CJ
+                cib1c1COrig := math.min(cib1c1COrig, low[q])
+    bool cib1c1CDoble = false
+    if cib1c1CBarrio
+        if not cib1c1CHecho and (close - cib1c1CLinea) < 0
+            cib1c1CHecho := true
+        if cib1c1Fin and not cib1c1CDoble
+            bool cib1c1CDentro = (close - cib1c1CPh) < 0 and (cib1c1CPl - close) < 0
+            if cib1c1CDentro
+                cib1c1CDentro := cib1c1CExt - math.max(cib1c1CQo, close) >= 0.2 * (cib1c1CQh - cib1c1CQl)
+            cib1c1CHecho := true
+            if cib1c1CDentro and cib1c1CHecho
+                cib1c1CS := -1
+                cib1c1CSx := cib1c1CExt
+                cib1c1CSo := cib1c1COrig
+float cib1c1TamL = math.abs(cib1c1LSo - cib1c1LSx)
+float cib1c1TamC = math.abs(cib1c1CSo - cib1c1CSx)
+bool cib1c1OkL = cib1c1LS != 0 and cib1c1TamL >= 1.0 * atr_n14 and cib1c1TamL <= 4.0 * atr_n14
+bool cib1c1OkC = cib1c1CS != 0 and cib1c1TamC >= 1.0 * atr_n14 and cib1c1TamC <= 4.0 * atr_n14
+int cib1c1Sig = cib1c1OkL and cib1c1OkC ? 0 : cib1c1OkL ? cib1c1LS : cib1c1OkC ? cib1c1CS : 0
+float cib1c1St = cib1c1Sig == 0 ? na : cib1c1OkL ? cib1c1LSx : cib1c1CSx
+float cib1c1Og = cib1c1Sig == 0 ? na : cib1c1OkL ? cib1c1LSo : cib1c1CSo
+
+float ema_n200 = fEma(close, 200)
+
+// VWAP de la sesión regular (9:30 a 16:00)
+var float vwap_rthPv = 0.0
+var float vwap_rthV = 0.0
+if nuevoDia
+    vwap_rthPv := 0.0
+    vwap_rthV := 0.0
+float vwap_rth = na
+if mIni >= 570 and mIni < 960
+    float vwap_rthW = volume > 0 ? volume : 1.0
+    vwap_rthPv += hlc3 * vwap_rthW
+    vwap_rthV += vwap_rthW
+    vwap_rth := vwap_rthPv / vwap_rthV
+
+// ---------------------------------------------------------------- reglas
+bool senalLarga = ((not na(cib1c1Sig) and (cib1c1Sig) > (0.5)) and (not na(close) and not na(ema_n200) and (close) > (ema_n200)))
+bool senalCorta = ((not na(cib1c1Sig) and (cib1c1Sig) < (-0.5)) and (not na(close) and not na(ema_n200) and (close) < (ema_n200)))
+bool salidaLarga = (not na(close) and not na(vwap_rth) and (close) < (vwap_rth))
+bool salidaCorta = (not na(close) and not na(vwap_rth) and (close) > (vwap_rth))
+if senalLarga and senalCorta
+    senalLarga := false
+    senalCorta := false
+float nivelLarga = na
+float nivelCorta = na
+float refL = close
+float refC = close
+float sdSig = senalLarga ? (refL - cib1c1St) : senalCorta ? (cib1c1St - refC) : na
+float tdSig = senalLarga ? ((cib1c1Og + 1.0 * (cib1c1Og - cib1c1St)) - refL) : senalCorta ? (refC - (cib1c1Og + 1.0 * (cib1c1Og - cib1c1St))) : na
+// objetivo en un nivel: si ya quedó atrás o demasiado cerca, no hay operación
+if na(tdSig) or na(sdSig) or tdSig <= 0 or tdSig < 0.0 * sdSig
+    senalLarga := false
+    senalCorta := false
+float taSig = 2.0 * atr_n14
+float tdistSig = 2.0 * atr_n14
+
+// ---------------------------------------------------------------- ejecución
+int pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
+int totalOps = strategy.closedtrades + strategy.opentrades
+var int baseDia = 0
+if nuevoDia
+    baseDia := totalOps
+int opsHoy = totalOps - baseDia
+var int barraOrden = -1
+var float ordSd = na      // distancia del stop de la última orden
+
+// cierre obligatorio de la sesión: al cierre de la vela que contiene la hora de cierre
+bool horaCierre = relFin >= REL_CIERRE
+if horaCierre
+    strategy.cancel("L")
+    strategy.cancel("C")
+    if pos != 0
+        strategy.close_all(comment = "cierre", immediately = true)
+else
+    // nuevas entradas: dentro del horario, con stop válido y sin pasar el máximo de operaciones del día
+    bool ventana = relFin >= REL_INI and relFin <= REL_ULT and opsHoy < MAX_OPS and sdSig > 0
+    bool nivelOk = true
+    bool entraL = ventana and nivelOk and senalLarga and pos <= 0
+    bool entraC = ventana and nivelOk and senalCorta and pos >= 0
+    // salidas por regla y por tiempo: a mercado en la apertura de la vela siguiente
+    // (si en la misma vela hay señal contraria a mercado, la entrada misma da vuelta la posición)
+    if pos > 0 and not entraC and (salidaLarga or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("L", comment = "salida")
+    if pos < 0 and not entraL and (salidaCorta or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("C", comment = "salida")
+    // órdenes de entrada pendientes que vencieron
+    if false and barraOrden >= 0 and bar_index - barraOrden >= VALIDEZ
+        strategy.cancel("L")
+        strategy.cancel("C")
+        barraOrden := -1
+    float lossTk = sdSig / syminfo.mintick
+    float profitTk = na(tdSig) ? na : tdSig / syminfo.mintick
+    float trPtsTk = na(taSig) ? na : taSig / syminfo.mintick
+    float trOffTk = na(tdistSig) ? na : tdistSig / syminfo.mintick
+    if entraL or entraC
+        ordSd := sdSig
+    if entraL
+        strategy.entry("L", strategy.long, comment = "compra")
+        strategy.exit("XL", "L", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+    if entraC
+        strategy.entry("C", strategy.short, comment = "venta")
+        strategy.exit("XC", "C", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+
+// ---------------------------------------------------------------- alertas
+// Crea una alerta con 'Cualquier llamada a alert()' o con los eventos de la estrategia.
+if pos[1] == 0 and pos > 0
+    alert("Barrido H1 cierre dentro M30 · minero: COMPRA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price - ordSd), alert.freq_once_per_bar_close)
+if pos[1] == 0 and pos < 0
+    alert("Barrido H1 cierre dentro M30 · minero: VENTA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price + ordSd), alert.freq_once_per_bar_close)
+if pos[1] != 0 and pos == 0
+    alert("Barrido H1 cierre dentro M30 · minero: posición cerrada", alert.freq_once_per_bar_close)
+
+plot(strategy.position_size != 0 ? strategy.position_avg_price : na, "Entrada", color.new(color.gray, 0), style = plot.style_linebr)

@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_1ebbb9203b",
+ "titulo": "Gap y zona de ruido M15 · compras de media mañana, salida en VWAP III",
+ "huella": "3839dffefc50",
+ "ref": 28276.5,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M15",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 23561,
+  "senales": 691,
+  "ops_minero": 65,
+  "distintas": 0,
+  "ops_tradingview": 65,
+  "pct_entradas": 100.0,
+  "pct_salidas": 93.8,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 93.8,
+  "ok": true
+ }
+}

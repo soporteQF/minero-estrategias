@@ -1,0 +1,152 @@
+{
+ "nombre": "gen_5cf29deb04",
+ "titulo": "Ruptura de canal ETH M30 · compras de Londres",
+ "huella": "41c72ce43ee0",
+ "ref": 1560.9,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "BINANCE:ETHUSDT",
+ "micro_tv": "BINANCE:ETHUSDT",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2026-04-09",
+  "velas": 12436,
+  "senales": 94,
+  "ops_minero": 48,
+  "distintas": 0,
+  "ops_tradingview": 48,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ },
+ "control": [
+  {
+   "fecha": "2026-11-03",
+   "entrada": "07:30",
+   "salida": "15:58",
+   "fecha_salida": "2026-11-03",
+   "dir": "compra",
+   "px_ent": 2283.6,
+   "px_sal": 2291.86,
+   "razon": "cierre de sesión",
+   "pnl": 28.04,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-04",
+   "entrada": "10:00",
+   "salida": "10:08",
+   "fecha_salida": "2026-11-04",
+   "dir": "compra",
+   "px_ent": 2379.4,
+   "px_sal": 2342.71,
+   "razon": "stop",
+   "pnl": -162.0,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-11",
+   "entrada": "11:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-11-11",
+   "dir": "compra",
+   "px_ent": 2075.6,
+   "px_sal": 2082.13,
+   "razon": "cierre de sesión",
+   "pnl": 23.41,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-16",
+   "entrada": "10:00",
+   "salida": "10:12",
+   "fecha_salida": "2026-11-16",
+   "dir": "compra",
+   "px_ent": 1846.8,
+   "px_sal": 1810.96,
+   "razon": "stop",
+   "pnl": -201.83,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-21",
+   "entrada": "09:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-11-21",
+   "dir": "compra",
+   "px_ent": 1702.1,
+   "px_sal": 1686.29,
+   "razon": "cierre de sesión",
+   "pnl": -100.65,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-22",
+   "entrada": "05:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-11-22",
+   "dir": "compra",
+   "px_ent": 1717.6,
+   "px_sal": 1720.61,
+   "razon": "cierre de sesión",
+   "pnl": 9.41,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-11-23",
+   "entrada": "09:00",
+   "salida": "09:51",
+   "fecha_salida": "2026-11-23",
+   "dir": "compra",
+   "px_ent": 1810.4,
+   "px_sal": 1776.03,
+   "razon": "stop",
+   "pnl": -198.13,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "entrada": "08:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-12-09",
+   "dir": "compra",
+   "px_ent": 1472.8,
+   "px_sal": 1502.85,
+   "razon": "cierre de sesión",
+   "pnl": 196.24,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-17",
+   "entrada": "10:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-12-17",
+   "dir": "compra",
+   "px_ent": 1480.1,
+   "px_sal": 1489.96,
+   "razon": "cierre de sesión",
+   "pnl": 58.69,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-20",
+   "entrada": "08:30",
+   "salida": "09:00",
+   "fecha_salida": "2026-12-20",
+   "dir": "compra",
+   "px_ent": 1571.9,
+   "px_sal": 1551.51,
+   "razon": "stop",
+   "pnl": -137.55,
+   "velas_5m": false
+  }
+ ],
+ "control_al": "2026-12-26"
+}

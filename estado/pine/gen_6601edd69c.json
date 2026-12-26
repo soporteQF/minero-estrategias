@@ -1,19 +1,32 @@
 {
  "nombre": "gen_6601edd69c",
  "titulo": "Máximo de ayer M15 · compras de media mañana",
- "huella": "38eaa1178cc7",
+ "huella": "1b30ac9b89da",
  "ref": 28276.5,
- "generado": "2026-12-26 00:55 UTC",
+ "generado": "2026-12-26 01:55 UTC",
  "faltantes": [],
  "avisos": [
   "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano.",
-  "El trailing de TradingView se mueve dentro de la vela; el motor lo hace minuto a minuto.",
-  "El indicador visual por ahora solo cubre entradas a mercado; esta usa órdenes stop. Usa el script de estrategia."
+  "El trailing de TradingView se mueve dentro de la vela; el motor lo hace minuto a minuto."
  ],
  "simbolo_tv": "NQ1!",
  "micro_tv": "MNQ1!",
  "tf": "M15",
  "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 23561,
+  "senales": 1369,
+  "ops_minero": 71,
+  "distintas": 0,
+  "ops_tradingview": 71,
+  "pct_entradas": 100.0,
+  "pct_salidas": 95.8,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 95.8,
+  "ok": true
+ },
  "control": [
   {
    "fecha": "2026-11-09",
@@ -105,10 +118,10 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27351.75,
+   "px_ent": 27351.25,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 696.32,
+   "pnl": 697.37,
    "velas_5m": false
   },
   {
@@ -118,9 +131,9 @@
    "fecha_salida": "2026-12-18",
    "dir": "compra",
    "px_ent": 27812.25,
-   "px_sal": 28114.25,
+   "px_sal": 28113.25,
    "razon": "cierre de sesión",
-   "pnl": 612.58,
+   "pnl": 610.55,
    "velas_5m": false
   },
   {
@@ -136,6 +149,5 @@
    "velas_5m": false
   }
  ],
- "concordancia": null,
  "control_al": "2026-12-26"
 }

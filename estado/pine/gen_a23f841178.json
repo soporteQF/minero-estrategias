@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_a23f841178",
+ "titulo": "Zona de ruido M5 · compras de media mañana, salida en VWAP",
+ "huella": "cc66f0ac2380",
+ "ref": 28276.5,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 5 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M5",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 70603,
+  "senales": 4085,
+  "ops_minero": 75,
+  "distintas": 0,
+  "ops_tradingview": 75,
+  "pct_entradas": 100.0,
+  "pct_salidas": 97.3,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 97.3,
+  "ok": true
+ }
+}

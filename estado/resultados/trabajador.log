@@ -1305,3 +1305,158 @@
 [2026-12-26 00:56:24] pine Continuacion_apertura_M5: sin traducción fiel (indicador sin traducción: aper)
 [2026-12-26 00:56:28] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (2902 KB) en 4 s
 [2026-12-26 00:56:28] == fin del ciclo ==
+[2026-12-26 01:51:00] == ciclo del trabajador (nocturno) ==
+[2026-12-26 01:51:04] datos NQ: +23587 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 01:51:06] datos ES: +11523 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 01:51:07] datos YM: +11363 barras, hasta 2026-12-24 13:00:00
+[2026-12-26 01:51:07]   BTC: 0 archivos nuevos de Binance (1 todavía no publicados)
+[2026-12-26 01:51:18]   BTC: 4.911.679 velas de 1 minuto. 2017-08-17 a 2026-12-24 18:59
+[2026-12-26 01:51:18] datos BTC: +0 barras, hasta 2026-12-24 18:59:00
+[2026-12-26 01:51:18]   ETH: 0 archivos nuevos de Binance (1 todavía no publicados)
+[2026-12-26 01:51:28]   ETH: 4.911.678 velas de 1 minuto. 2017-08-17 a 2026-12-24 18:59
+[2026-12-26 01:51:28] datos ETH: +0 barras, hasta 2026-12-24 18:59:00
+[2026-12-26 01:51:30]   EURUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 01:51:44]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 01:51:44] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 01:51:47]   GBPUSD: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 01:51:59]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 01:51:59] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 01:52:02]   USDJPY: 1 archivos nuevos de HistData (sin archivo todavía: 2026-12)
+[2026-12-26 01:52:14]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2026-12-26 01:52:14] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2026-12-26 01:52:14]   DIX importado: 0 días nuevos, historia 2011-05-02 a 2026-12-24 (3937 días)
+[2026-12-26 01:52:15]   Cboe: VIX hasta 2026-12-24, VIX9D hasta 2026-12-24, VIX3M hasta 2026-12-24, VIX6M hasta 2026-12-24, VVIX hasta 2026-12-24, SKEW hasta 2026-12-24, VIX1D hasta 2026-12-24, VXN hasta 2026-12-24
+[2026-12-26 01:52:16] opciones: DIX del 20261224 en el percentil 51% del año (gamma 46%)
+[2026-12-26 01:52:21]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159)
+[2026-12-26 01:52:36] reglas de fondeo
+[2026-12-26 01:52:37] prop: 0 estrategias recalculadas
+[2026-12-26 01:52:37] biblioteca
+[2026-12-26 01:52:37] biblioteca: 115 estrategias, familias sin cambios
+[2026-12-26 01:52:37] biblioteca: 115 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2026-12-26 01:52:37] carteras
+[2026-12-26 01:52:37]   cartera capital propio: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, Barrido_H1_cierre_dentro_M30, VWAP_Wave_retesteo_M15
+[2026-12-26 01:53:56]   cartera evaluacion: Maximo_nocturno_DIX_M30, VWAP_Dual_M5, zona_de_ruido_A en ftmo_2step_50k
+[2026-12-26 01:55:15]   cartera fondeada: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, gen_b834892497 en ftmo_2step_50k
+[2026-12-26 01:55:15]   cartera real: 0 operaciones en papel, etapa 2
+[2026-12-26 01:55:15]   cartera evaluacion: 47 operaciones en papel, etapa 2
+[2026-12-26 01:55:15]   cartera fondeada: 0 operaciones en papel, etapa 2
+[2026-12-26 01:55:15] pine script
+[2026-12-26 02:05:49] pine ruptura_gap_ruido_M15: generado 100.0
+[2026-12-26 02:05:49] pine tendencia_tras_gap_M30: generado 100.0
+[2026-12-26 02:05:49] pine zona_de_ruido_A: generado 100.0
+[2026-12-26 02:05:49] pine gen_03bdda1a93: generado 98.1
+[2026-12-26 02:05:49] pine gen_7c9cb6aeed: generado 100.0
+[2026-12-26 02:05:49] pine gen_6601edd69c: generado 100.0
+[2026-12-26 02:05:49] pine gen_b834892497: generado 100.0
+[2026-12-26 02:05:49] pine gen_33492ca588: generado 100.0
+[2026-12-26 02:05:49] pine gen_a0dca348b4: generado 98.8
+[2026-12-26 02:05:49] pine gen_e463d7b7b4: generado 100.0
+[2026-12-26 02:05:49] pine gen_68e258765c: generado 100.0
+[2026-12-26 02:05:49] pine gen_44351388a3: generado 100.0
+[2026-12-26 02:05:49] pine gen_ff8e8f18c4: generado 100.0
+[2026-12-26 02:05:49] pine gen_4dfa6856be: generado 100.0
+[2026-12-26 02:05:49] pine VWAP_Dual_M5: generado 100.0
+[2026-12-26 02:05:49] pine VWAP_Dual_M15: generado 100.0
+[2026-12-26 02:05:49] pine Maximo_nocturno_DIX_M30: generado 100.0
+[2026-12-26 02:05:49] pine VWAP_Wave_retesteo_M15: generado 100.0
+[2026-12-26 02:05:49] pine gen_5cf29deb04: generado 100.0
+[2026-12-26 02:05:49] pine EMA_VWAP_cruce_M15: generado 100.0
+[2026-12-26 02:05:49] pine Barrido_H1_cierre_dentro_M30: generado 100.0
+[2026-12-26 02:05:49] pine Rango_1h_y_VWAP_M15: generado 100.0
+[2026-12-26 02:05:49] pine gen_342cbc3720: generado 100.0
+[2026-12-26 02:05:49] pine gen_7902e53c78: generado 100.0
+[2026-12-26 02:05:49] pine Caja_previa_apertura_M5: generado 98.4
+[2026-12-26 02:05:49] pine Continuacion_apertura_M5: generado 100.0
+[2026-12-26 02:05:49] pine zona_de_ruido_A_mitad: generado 100.0
+[2026-12-26 02:05:49] pine gen_070fee9006: generado 100.0
+[2026-12-26 02:05:49] pine gen_11aca756a7: generado 98.1
+[2026-12-26 02:05:49] pine gen_30d1a08a20: generado 100.0
+[2026-12-26 02:05:49] pine gen_3ef2e1e389: generado 100.0
+[2026-12-26 02:05:49] pine gen_49a0153e69: generado 100.0
+[2026-12-26 02:05:49] pine gen_5170194f77: generado 100.0
+[2026-12-26 02:05:49] pine gen_9df76ca4d4: generado 100.0
+[2026-12-26 02:05:49] pine gen_a2ee262f61: generado 100.0
+[2026-12-26 02:05:49] pine gen_a5f1b6680a: generado 100.0
+[2026-12-26 02:05:49] pine gen_bd16162a10: generado 100.0
+[2026-12-26 02:05:49] pine gen_cdd91a91cc: generado 100.0
+[2026-12-26 02:05:49] pine gen_d08baa187e: generado 100.0
+[2026-12-26 02:05:49] pine gen_dabe95a32f: generado 100.0
+[2026-12-26 02:05:49] pine gen_e18eac76bd: generado 100.0
+[2026-12-26 02:05:49] pine gen_f512f91407: generado 98.1
+[2026-12-26 02:05:49] pine gen_044ab9489d: generado 100.0
+[2026-12-26 02:05:49] pine gen_1ebbb9203b: generado 100.0
+[2026-12-26 02:05:49] pine gen_20522835a7: generado 97.1
+[2026-12-26 02:05:49] pine gen_220c7307f4: generado 98.3
+[2026-12-26 02:05:49] pine gen_2b1c19d036: generado 100.0
+[2026-12-26 02:05:49] pine gen_423fdf74ae: generado 100.0
+[2026-12-26 02:05:49] pine gen_569b3360df: generado 98.3
+[2026-12-26 02:05:49] pine gen_6e0093dc31: generado 96.9
+[2026-12-26 02:05:49] pine gen_87badcb7b9: generado 98.3
+[2026-12-26 02:05:49] pine gen_8f664cc1d1: generado 100.0
+[2026-12-26 02:05:49] pine gen_a4d7a23512: generado 100.0
+[2026-12-26 02:05:49] pine gen_b167dd8c9a: generado 100.0
+[2026-12-26 02:05:49] pine gen_e77b7d48bf: generado 100.0
+[2026-12-26 02:05:49] pine gen_f06100b4b6: generado 100.0
+[2026-12-26 02:05:49] pine gen_fb56540461: generado 100.0
+[2026-12-26 02:05:49] pine gen_01a9b75d60: generado 100.0
+[2026-12-26 02:05:49] pine gen_0acc774978: generado 100.0
+[2026-12-26 02:05:49] pine gen_10c7927526: generado 100.0
+[2026-12-26 02:05:49] pine gen_2ea973c571: generado 100.0
+[2026-12-26 02:05:49] pine gen_35198e1aa8: generado 100.0
+[2026-12-26 02:05:49] pine gen_357a9b1f87: generado 100.0
+[2026-12-26 02:05:49] pine gen_43b29a881b: generado 100.0
+[2026-12-26 02:05:49] pine gen_55c3bd40a1: generado 100.0
+[2026-12-26 02:05:49] pine gen_63ab31c3f1: generado 100.0
+[2026-12-26 02:05:49] pine gen_70cc7ae255: generado 100.0
+[2026-12-26 02:05:49] pine gen_739330b9e9: generado 100.0
+[2026-12-26 02:05:49] pine gen_777ff399ed: generado 100.0
+[2026-12-26 02:05:49] pine gen_898f79da14: generado 100.0
+[2026-12-26 02:05:49] pine gen_a2abeb43b6: generado 100.0
+[2026-12-26 02:05:49] pine gen_a6abe4405c: generado 100.0
+[2026-12-26 02:05:49] pine gen_b07b389597: generado 100.0
+[2026-12-26 02:05:49] pine gen_bea4da7927: generado 100.0
+[2026-12-26 02:05:49] pine gen_c13b92aa2d: generado 100.0
+[2026-12-26 02:05:49] pine gen_c395d29c99: generado 100.0
+[2026-12-26 02:05:49] pine gen_c677c3c309: generado 100.0
+[2026-12-26 02:05:49] pine gen_d6c810c8f7: generado 100.0
+[2026-12-26 02:05:49] pine gen_dc6459c43b: generado 100.0
+[2026-12-26 02:05:49] pine gen_dcfdcc94c9: generado 100.0
+[2026-12-26 02:05:49] pine gen_ef1b113b78: generado 100.0
+[2026-12-26 02:05:49] pine gen_0d1f0b38b4: generado 98.1
+[2026-12-26 02:05:49] pine gen_1d04c2bfed: generado 98.1
+[2026-12-26 02:05:49] pine gen_3cc5a2093c: generado 100.0
+[2026-12-26 02:05:49] pine gen_51e958882f: generado 100.0
+[2026-12-26 02:05:49] pine gen_6ec7a939fc: generado 100.0
+[2026-12-26 02:05:49] pine gen_873a75027a: generado 99.0
+[2026-12-26 02:05:49] pine gen_908272755e: generado 100.0
+[2026-12-26 02:05:49] pine gen_a23f841178: generado 100.0
+[2026-12-26 02:05:49] pine gen_ac3c95019c: generado 100.0
+[2026-12-26 02:05:49] pine gen_e64b4ea5a2: generado 98.1
+[2026-12-26 02:05:49] pine gen_f5cafd0541: generado 96.9
+[2026-12-26 02:05:49] pine gen_fdbab33403: generado 100.0
+[2026-12-26 02:05:49] pine gen_d71167678a: generado 100.0
+[2026-12-26 02:05:49] pine gen_71ada7a440: generado 100.0
+[2026-12-26 02:05:49] pine gen_bc97a7b137: generado 100.0
+[2026-12-26 02:05:49] pine gen_423527d082: generado 100.0
+[2026-12-26 02:05:49] pine gen_7c1ee71d1a: generado 100.0
+[2026-12-26 02:05:49] pine gen_19f9858b42: generado 100.0
+[2026-12-26 02:05:49] pine gen_71c8316412: generado 100.0
+[2026-12-26 02:05:49] pine gen_bdd8fe0099: generado 100.0
+[2026-12-26 02:05:49] pine gen_63f125819f: generado 100.0
+[2026-12-26 02:05:49] pine gen_0f4ece9e00: generado 100.0
+[2026-12-26 02:05:49] pine gen_d8f90e7af8: generado 100.0
+[2026-12-26 02:05:49] pine gen_d751d26a57: generado 100.0
+[2026-12-26 02:05:49] pine gen_552eef5e6e: generado 100.0
+[2026-12-26 02:05:49] pine gen_151235a6fc: generado 100.0
+[2026-12-26 02:05:49] pine gen_9da76926b7: generado 100.0
+[2026-12-26 02:05:49] pine gen_b86111f976: generado 100.0
+[2026-12-26 02:05:49] pine gen_29e36305b8: generado 100.0
+[2026-12-26 02:05:49] pine gen_66501d2d22: generado 100.0
+[2026-12-26 02:05:49] pine gen_93ade1c5ab: generado 100.0
+[2026-12-26 02:05:49] pine gen_c25973c22c: generado 100.0
+[2026-12-26 02:05:49] pine gen_afc2b0f95e: generado 100.0
+[2026-12-26 02:05:49] pine gen_6011201613: generado 100.0
+[2026-12-26 02:05:49] pine gen_19ea64808f: generado 100.0
+[2026-12-26 02:05:49] pine: 116 de 116 aprobadas con script e indicador; 116 hechos ahora
+[2026-12-26 02:05:59] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (2853 KB) en 10 s
+[2026-12-26 02:05:59] == fin del ciclo ==

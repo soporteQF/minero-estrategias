@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_6011201613",
+ "titulo": "Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R",
+ "huella": "b3c114966536",
+ "ref": 159.697,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 11:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "FX:USDJPY",
+ "micro_tv": "FX:USDJPY",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-10",
+  "velas": 11528,
+  "senales": 455,
+  "ops_minero": 34,
+  "distintas": 0,
+  "ops_tradingview": 34,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ }
+}

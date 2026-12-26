@@ -1,0 +1,202 @@
+//@version=6
+// ============================================================================================
+// Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R II · minero
+// Generado por el minero de estrategias a partir de la estrategia 'gen_19ea64808f'. No editar a mano:
+// el minero lo vuelve a generar si la estrategia cambia.
+//
+// Gráfico: FX:USDJPY en velas de 30 minutos. Las horas se calculan en hora de Nueva York y el día empieza a las 18:00.
+// Lados: compras y ventas (las ventas son el espejo). Posición de 10.000 USD, comisión 0.70 USD ida y vuelta, 3 ticks de deslizamiento.
+// Para que stop y objetivo se revisen como en el minero (minuto a minuto), activa 'Bar Magnifier'
+// en Propiedades si tu plan lo permite.
+// Que exista este script no significa que la estrategia esté lista para dinero real: mira su etapa en el panel.
+// ============================================================================================
+
+strategy("Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R II · minero", overlay = true, pyramiding = 0, initial_capital = 25000,
+     currency = currency.USD, default_qty_type = strategy.cash, default_qty_value = 10000,
+     commission_type = strategy.commission.percent, commission_value = 0.0035,
+     slippage = 3, backtest_fill_limits_assumption = 1, process_orders_on_close = false,
+     max_bars_back = 5000)
+
+const int TF = 30
+const float PRECIO_REF = 159.697   // precio de USDJPY cuando se generó: escala las distancias en puntos
+const int REL_INI = 930
+const int REL_ULT = 960
+const int REL_CIERRE = 1079
+const int MAX_OPS = 1
+const int MAX_BARRAS = 0
+const int VALIDEZ = 2
+string NY = "America/New_York"
+
+// Hora de Nueva York de la vela: inicio y minuto en que se conoce (último minuto de la vela)
+int mIni = hour(time, NY) * 60 + minute(time, NY)
+int mFin = (mIni + TF - 1) % 1440
+int relFin = (mFin - 1080 + 1440) % 1440
+int diaSem = (dayofweek(time, NY) + 5) % 7      // lunes = 0 ... domingo = 6, como el minero
+int hora18 = time + 21600000      // con 6 horas más, las 18:00 pasan a ser el comienzo del día siguiente
+int diaNum = year(hora18, NY) * 10000 + month(hora18, NY) * 100 + dayofmonth(hora18, NY)
+int diaSes = diaNum
+bool nuevoDia = bar_index == 0 or diaSes != diaSes[1]
+
+// Avisos en el gráfico: no detienen el script, solo te dicen si algo no cuadra con el minero
+var bool hayEth = false
+if mIni < 570 or mIni >= 960
+    hayEth := true
+bool tfMal = timeframe.in_seconds() != TF * 60
+var table aviso = table.new(position.top_right, 1, 1)
+if barstate.islast and (tfMal or (not hayEth and bar_index > 50))
+    string txtAviso = tfMal ? "Esta estrategia es de velas de 30 min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH), el minero usa las 24 horas."
+    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)
+
+// Media exponencial sembrada con el primer valor, igual que el motor
+fEma(float x, int n) =>
+    var float s = na
+    float a = 2.0 / (n + 1)
+    s := na(x) ? s : na(s) ? x : a * x + (1 - a) * s
+    s
+
+// ---------------------------------------------------------------- indicadores
+float ta624fe = ta.sma(close, 21) + 1.82 * ta.stdev(close, 21, true)
+
+float ta01f1d = ta.sma(close, 200)
+
+float ta691b7 = ta.sma(close, 21) - 1.82 * ta.stdev(close, 21, true)
+
+// ATR(14) de Wilder, igual que el motor
+float atrTr = math.max(high - low, math.max(math.abs(high - nz(close[1], close)), math.abs(low - nz(close[1], close))))
+float atr_n14 = fEma(atrTr, 27)
+
+// Niveles del día: apertura 9:30, sesión regular previa, rango de apertura (12 min) y nocturno
+var float sHoyH_12 = na
+var float sHoyL_12 = na
+var float sHoyC_12 = na
+var float sAntH_12 = na
+var float sAntL_12 = na
+var float sAntC_12 = na
+var float sAp_12 = na
+var float sOh_12 = na
+var float sOl_12 = na
+var float sNh_12 = na
+var float sNl_12 = na
+var bool sOrOk_12 = false
+if nuevoDia
+    if not na(sHoyH_12)
+        sAntH_12 := sHoyH_12
+        sAntL_12 := sHoyL_12
+        sAntC_12 := sHoyC_12
+    sHoyH_12 := na
+    sHoyL_12 := na
+    sHoyC_12 := na
+    sAp_12 := na
+    sOh_12 := na
+    sOl_12 := na
+    sNh_12 := na
+    sNl_12 := na
+    sOrOk_12 := false
+if mIni >= 570 and mIni < 960
+    if na(sAp_12)
+        sAp_12 := open
+    sHoyH_12 := na(sHoyH_12) ? high : math.max(sHoyH_12, high)
+    sHoyL_12 := na(sHoyL_12) ? low : math.min(sHoyL_12, low)
+    sHoyC_12 := close
+    if mIni < 570 + 12
+        sOh_12 := na(sOh_12) ? high : math.max(sOh_12, high)
+        sOl_12 := na(sOl_12) ? low : math.min(sOl_12, low)
+        if mIni + TF >= 570 + 12
+            sOrOk_12 := true
+else if mIni >= 1080 or mIni < 570
+    sNh_12 := na(sNh_12) ? high : math.max(sNh_12, high)
+    sNl_12 := na(sNl_12) ? low : math.min(sNl_12, low)
+float rth_open_12 = sAp_12
+float pdh_12 = sAntH_12
+float pdl_12 = sAntL_12
+float pdc_12 = sAntC_12
+float or_high_12 = sOrOk_12 ? sOh_12 : na
+float or_low_12 = sOrOk_12 ? sOl_12 : na
+float onh_12 = mIni >= 570 ? sNh_12 : na
+float onl_12 = mIni >= 570 ? sNl_12 : na
+
+// ---------------------------------------------------------------- reglas
+bool senalLarga = ((not na(close) and not na(ta624fe) and (close) > (ta624fe)) and (not na(close) and not na(ta01f1d) and (close) > (ta01f1d)))
+bool senalCorta = ((not na(close) and not na(ta691b7) and (close) < (ta691b7)) and (not na(close) and not na(ta01f1d) and (close) < (ta01f1d)))
+bool salidaLarga = false
+bool salidaCorta = false
+if senalLarga and senalCorta
+    senalLarga := false
+    senalCorta := false
+float nivelLarga = or_high_12 + 0.07 * atr_n14
+float nivelCorta = or_low_12 - 0.07 * atr_n14
+float refL = close
+float refC = close
+float sdSig = 1.84 * atr_n14
+float tdSig = 2.65 * sdSig
+float taSig = na
+float tdistSig = na
+
+// ---------------------------------------------------------------- ejecución
+int pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
+int totalOps = strategy.closedtrades + strategy.opentrades
+var int baseDia = 0
+if nuevoDia
+    baseDia := totalOps
+int opsHoy = totalOps - baseDia
+var int barraOrden = -1
+var float ordSd = na      // distancia del stop de la última orden
+
+// cierre obligatorio de la sesión: al cierre de la vela que contiene la hora de cierre
+bool horaCierre = relFin >= REL_CIERRE
+if horaCierre
+    strategy.cancel("L")
+    strategy.cancel("C")
+    if pos != 0
+        strategy.close_all(comment = "cierre", immediately = true)
+else
+    // nuevas entradas: dentro del horario, con stop válido y sin pasar el máximo de operaciones del día
+    bool ventana = relFin >= REL_INI and relFin <= REL_ULT and opsHoy < MAX_OPS and sdSig > 0
+    bool nivelOk = not na(senalLarga ? nivelLarga : nivelCorta)
+    bool entraL = ventana and nivelOk and senalLarga and pos <= 0
+    bool entraC = ventana and nivelOk and senalCorta and pos >= 0
+    // salidas por regla y por tiempo: a mercado en la apertura de la vela siguiente
+    // (si en la misma vela hay señal contraria, la entrada misma da vuelta la posición)
+    if pos > 0 and (salidaLarga or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("L", comment = "salida")
+    if pos < 0 and (salidaCorta or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("C", comment = "salida")
+    // órdenes de entrada pendientes que vencieron
+    if true and barraOrden >= 0 and bar_index - barraOrden >= VALIDEZ
+        strategy.cancel("L")
+        strategy.cancel("C")
+        barraOrden := -1
+    float lossTk = sdSig / syminfo.mintick
+    float profitTk = na(tdSig) ? na : tdSig / syminfo.mintick
+    float trPtsTk = na(taSig) ? na : taSig / syminfo.mintick
+    float trOffTk = na(tdistSig) ? na : tdistSig / syminfo.mintick
+    // con órdenes pendientes, una señal contraria cierra lo abierto a mercado y deja la orden nueva
+    if entraL
+        strategy.cancel("C")
+        if pos < 0
+            strategy.close("C", comment = "giro")
+    if entraC
+        strategy.cancel("L")
+        if pos > 0
+            strategy.close("L", comment = "giro")
+    if entraL or entraC
+        ordSd := sdSig
+    if entraL
+        strategy.entry("L", strategy.long, stop = nivelLarga, comment = "compra")
+        strategy.exit("XL", "L", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+    if entraC
+        strategy.entry("C", strategy.short, stop = nivelCorta, comment = "venta")
+        strategy.exit("XC", "C", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+
+// ---------------------------------------------------------------- alertas
+// Crea una alerta con 'Cualquier llamada a alert()' o con los eventos de la estrategia.
+if pos[1] == 0 and pos > 0
+    alert("Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R II · minero: COMPRA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price - ordSd), alert.freq_once_per_bar_close)
+if pos[1] == 0 and pos < 0
+    alert("Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R II · minero: VENTA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price + ordSd), alert.freq_once_per_bar_close)
+if pos[1] != 0 and pos == 0
+    alert("Bandas de Bollinger USDJPY M30 · compras y ventas de apertura, objetivo 2,6R II · minero: posición cerrada", alert.freq_once_per_bar_close)
+
+plot(strategy.position_size != 0 ? strategy.position_avg_price : na, "Entrada", color.new(color.gray, 0), style = plot.style_linebr)

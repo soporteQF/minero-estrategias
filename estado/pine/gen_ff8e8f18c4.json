@@ -1,9 +1,9 @@
 {
  "nombre": "gen_ff8e8f18c4",
  "titulo": "Rango nocturno ES M15 · compras de media mañana",
- "huella": "5d6d8b772674",
- "ref": 7495.25,
- "generado": "2026-12-26 00:56 UTC",
+ "huella": "505b712fe286",
+ "ref": 7495.0,
+ "generado": "2026-12-26 01:55 UTC",
  "faltantes": [],
  "avisos": [
   "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano."
@@ -13,6 +13,19 @@
  "tf": "M15",
  "sintaxis": "ok",
  "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-10-21",
+  "velas": 23695,
+  "senales": 121,
+  "ops_minero": 88,
+  "distintas": 0,
+  "ops_tradingview": 88,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ },
  "control": [
   {
    "fecha": "2026-08-28",
@@ -71,7 +84,7 @@
    "px_ent": 7788.5,
    "px_sal": 7835.25,
    "razon": "cierre de sesión",
-   "pnl": 223.45,
+   "pnl": 223.44,
    "velas_5m": false
   },
   {
@@ -119,7 +132,7 @@
    "px_ent": 7155.75,
    "px_sal": 7237.75,
    "razon": "salida por regla",
-   "pnl": 427.95,
+   "pnl": 427.94,
    "velas_5m": false
   },
   {
@@ -128,22 +141,12 @@
    "salida": "11:45",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 7481.0,
-   "px_sal": 7487.75,
+   "px_ent": 7480.75,
+   "px_sal": 7487.5,
    "razon": "salida por regla",
    "pnl": 32.31,
    "velas_5m": false
   }
  ],
- "concordancia": {
-  "desde": "2024-01-01",
-  "control_iguales": 10,
-  "control_total": 10,
-  "ops_minero": 243,
-  "ops_tradingview": 243,
-  "entradas_iguales": 243,
-  "pct_entradas": 100.0,
-  "pct_salidas": 99.6
- },
  "control_al": "2026-12-26"
 }

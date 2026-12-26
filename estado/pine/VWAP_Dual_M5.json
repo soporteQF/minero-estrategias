@@ -1,16 +1,29 @@
 {
  "nombre": "VWAP_Dual_M5",
  "titulo": "VWAP Dual M5",
- "huella": "7061f337d928",
+ "huella": "fb35dc399a47",
  "ref": 28276.5,
- "generado": "2026-12-26 00:56 UTC",
- "faltantes": [
-  "indicador sin traducción: dual"
- ],
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
  "avisos": [],
  "simbolo_tv": "NQ1!",
  "micro_tv": "MNQ1!",
  "tf": "M5",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 70603,
+  "senales": 205,
+  "ops_minero": 205,
+  "distintas": 0,
+  "ops_tradingview": 205,
+  "pct_entradas": 100.0,
+  "pct_salidas": 97.1,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 97.1,
+  "ok": true
+ },
  "control": [
   {
    "fecha": "2026-12-01",
@@ -138,10 +151,10 @@
    "salida": "15:59",
    "fecha_salida": "2026-12-17",
    "dir": "compra",
-   "px_ent": 27153.75,
+   "px_ent": 27153.0,
    "px_sal": 27697.25,
    "razon": "cierre de sesión",
-   "pnl": 1130.45,
+   "pnl": 1132.04,
    "velas_5m": false
   },
   {
@@ -162,10 +175,10 @@
    "salida": "12:38",
    "fecha_salida": "2026-12-21",
    "dir": "venta",
-   "px_ent": 28085.75,
-   "px_sal": 28135.66,
+   "px_ent": 28086.25,
+   "px_sal": 28136.16,
    "razon": "stop",
-   "pnl": -102.01,
+   "pnl": -102.0,
    "velas_5m": false
   },
   {
@@ -174,8 +187,8 @@
    "salida": "10:21",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27760.25,
-   "px_sal": 27809.59,
+   "px_ent": 27760.0,
+   "px_sal": 27809.34,
    "razon": "stop",
    "pnl": -102.01,
    "velas_5m": false
@@ -186,10 +199,10 @@
    "salida": "15:59",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27891.0,
-   "px_sal": 28142.25,
+   "px_ent": 27892.25,
+   "px_sal": 28143.25,
    "razon": "cierre de sesión",
-   "pnl": 507.95,
+   "pnl": 507.42,
    "velas_5m": false
   },
   {
@@ -198,22 +211,12 @@
    "salida": "12:40",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28293.0,
-   "px_sal": 28279.5,
+   "px_ent": 28292.25,
+   "px_sal": 28279.75,
    "razon": "salida por regla",
-   "pnl": -28.48,
+   "pnl": -26.49,
    "velas_5m": false
   }
  ],
- "concordancia": {
-  "desde": "2024-01-01",
-  "control_iguales": 10,
-  "control_total": 10,
-  "ops_minero": 587,
-  "ops_tradingview": 587,
-  "entradas_iguales": 587,
-  "pct_entradas": 100.0,
-  "pct_salidas": 99.0
- },
  "control_al": "2026-12-26"
 }
