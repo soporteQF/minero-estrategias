@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-26 00:01:02",
+ "calculado": "2026-12-26 00:51:58",
  "confirmadas": 1,
  "candidatas": 26,
  "nota": "con las que están en papel, mientras se confirman",
@@ -72,8 +72,8 @@
      },
      "ciego": {
       "sharpe": 0.79,
-      "anual": 1895.0,
-      "dd": -2488.0
+      "anual": 1896.0,
+      "dd": -2487.0
      }
     }
    ],

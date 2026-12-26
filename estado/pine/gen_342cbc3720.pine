@@ -1,0 +1,228 @@
+//@version=6
+// ============================================================================================
+// Zona de ruido ES M15 · compras de mediodía · minero
+// Generado por el minero de estrategias a partir de la estrategia 'gen_342cbc3720'. No editar a mano:
+// el minero lo vuelve a generar si la estrategia cambia.
+//
+// Gráfico: ES1! en velas de 15 minutos, CON horario extendido (ETH) activado. ES1! reproduce mejor el
+// VWAP del minero (mismo volumen); MES1! da el resultado en dinero de 1 micro. Las señales son las mismas.
+// El ATR y los niveles nocturnos usan las 24 horas. Las horas se calculan en hora de Nueva York.
+// Lados: solo compras. 1 contrato micro, comisión 1.50 USD ida y vuelta, 1 tick de deslizamiento.
+// Para que stop y objetivo se revisen como en el minero (minuto a minuto), activa 'Bar Magnifier'
+// en Propiedades si tu plan lo permite.
+// ============================================================================================
+
+strategy("Zona de ruido ES M15 · compras de mediodía · minero", overlay = true, pyramiding = 0, initial_capital = 25000,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.75,
+     slippage = 1, backtest_fill_limits_assumption = 1, process_orders_on_close = false,
+     max_bars_back = 5000)
+
+const int TF = 15
+const float PRECIO_REF = 7495.25   // precio de ES cuando se generó: escala las distancias en puntos
+const int REL_INI = 1020
+const int REL_ULT = 1260
+const int REL_CIERRE = 1319
+const int MAX_OPS = 1
+const int MAX_BARRAS = 0
+const int VALIDEZ = 1
+string NY = "America/New_York"
+
+// Hora de Nueva York de la vela: inicio y minuto en que se conoce (último minuto de la vela)
+int mIni = hour(time, NY) * 60 + minute(time, NY)
+int mFin = (mIni + TF - 1) % 1440
+int relFin = (mFin - 1080 + 1440) % 1440
+int diaSem = (dayofweek(time, NY) + 5) % 7      // lunes = 0 ... domingo = 6, como el minero
+bool nuevoDia = bar_index == 0 or time_tradingday != time_tradingday[1]
+
+// Avisos en el gráfico: no detienen el script, solo te dicen si algo no cuadra con el minero
+var bool hayEth = false
+if mIni < 570 or mIni >= 960
+    hayEth := true
+bool tfMal = timeframe.in_seconds() != TF * 60
+var table aviso = table.new(position.top_right, 1, 1)
+if barstate.islast and (tfMal or (not hayEth and bar_index > 50))
+    string txtAviso = tfMal ? "Esta estrategia es de velas de 15 min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH), el minero usa las 24 horas."
+    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)
+
+// Media exponencial sembrada con el primer valor, igual que el motor
+fEma(float x, int n) =>
+    var float s = na
+    float a = 2.0 / (n + 1)
+    s := na(x) ? s : na(s) ? x : a * x + (1 - a) * s
+    s
+
+// ---------------------------------------------------------------- indicadores
+// VWAP de la sesión regular (9:30 a 16:00)
+var float vwap_rthPv = 0.0
+var float vwap_rthV = 0.0
+if nuevoDia
+    vwap_rthPv := 0.0
+    vwap_rthV := 0.0
+float vwap_rth = na
+if mIni >= 570 and mIni < 960
+    float vwap_rthW = volume > 0 ? volume : 1.0
+    vwap_rthPv += hlc3 * vwap_rthW
+    vwap_rthV += vwap_rthW
+    vwap_rth := vwap_rthPv / vwap_rthV
+
+// Niveles del día: apertura 9:30, sesión regular previa, rango de apertura (15 min) y nocturno
+var float sHoyH_15 = na
+var float sHoyL_15 = na
+var float sHoyC_15 = na
+var float sAntH_15 = na
+var float sAntL_15 = na
+var float sAntC_15 = na
+var float sAp_15 = na
+var float sOh_15 = na
+var float sOl_15 = na
+var float sNh_15 = na
+var float sNl_15 = na
+var bool sOrOk_15 = false
+if nuevoDia
+    if not na(sHoyH_15)
+        sAntH_15 := sHoyH_15
+        sAntL_15 := sHoyL_15
+        sAntC_15 := sHoyC_15
+    sHoyH_15 := na
+    sHoyL_15 := na
+    sHoyC_15 := na
+    sAp_15 := na
+    sOh_15 := na
+    sOl_15 := na
+    sNh_15 := na
+    sNl_15 := na
+    sOrOk_15 := false
+if mIni >= 570 and mIni < 960
+    if na(sAp_15)
+        sAp_15 := open
+    sHoyH_15 := na(sHoyH_15) ? high : math.max(sHoyH_15, high)
+    sHoyL_15 := na(sHoyL_15) ? low : math.min(sHoyL_15, low)
+    sHoyC_15 := close
+    if mIni < 570 + 15
+        sOh_15 := na(sOh_15) ? high : math.max(sOh_15, high)
+        sOl_15 := na(sOl_15) ? low : math.min(sOl_15, low)
+        if mIni + TF >= 570 + 15
+            sOrOk_15 := true
+else if mIni >= 1080 or mIni < 570
+    sNh_15 := na(sNh_15) ? high : math.max(sNh_15, high)
+    sNl_15 := na(sNl_15) ? low : math.min(sNl_15, low)
+float rth_open_15 = sAp_15
+float pdh_15 = sAntH_15
+float pdl_15 = sAntL_15
+float pdc_15 = sAntC_15
+float or_high_15 = sOrOk_15 ? sOh_15 : na
+float or_low_15 = sOrOk_15 ? sOl_15 : na
+float onh_15 = mIni >= 570 ? sNh_15 : na
+float onl_15 = mIni >= 570 ? sNl_15 : na
+
+// Zona de ruido (Zarattini, Aziz y Barbon): k=1.0, 20 días
+var matrix<float> nz_k1p0_look20Hist = matrix.new<float>(20, 27, na)
+var array<float> nz_k1p0_look20Hoy = array.new<float>(27, na)
+var int nz_k1p0_look20Pos = 0
+var int nz_k1p0_look20Lleno = 0
+if nuevoDia and bar_index > 0
+    bool nz_k1p0_look20Algo = false
+    for j = 0 to 26
+        if not na(array.get(nz_k1p0_look20Hoy, j))
+            nz_k1p0_look20Algo := true
+    if nz_k1p0_look20Algo
+        int nz_k1p0_look20Fila = nz_k1p0_look20Pos % 20
+        for j = 0 to 26
+            matrix.set(nz_k1p0_look20Hist, nz_k1p0_look20Fila, j, array.get(nz_k1p0_look20Hoy, j))
+        nz_k1p0_look20Pos += 1
+        nz_k1p0_look20Lleno := math.min(nz_k1p0_look20Lleno + 1, 20)
+    array.fill(nz_k1p0_look20Hoy, na)
+float nz_k1p0_look20Up = na
+float nz_k1p0_look20Dn = na
+if mIni >= 570 and mIni < 960 and not na(rth_open_15)
+    int nz_k1p0_look20S = int((mIni - 570) / TF)
+    array.set(nz_k1p0_look20Hoy, nz_k1p0_look20S, math.abs(close / rth_open_15 - 1.0))
+    if nz_k1p0_look20Lleno >= 20 and not na(pdc_15)
+        float nz_k1p0_look20Tot = 0.0
+        int nz_k1p0_look20Cnt = 0
+        for j = 0 to 19
+            float nz_k1p0_look20V = matrix.get(nz_k1p0_look20Hist, j, nz_k1p0_look20S)
+            if not na(nz_k1p0_look20V)
+                nz_k1p0_look20Tot += nz_k1p0_look20V
+                nz_k1p0_look20Cnt += 1
+        if nz_k1p0_look20Cnt > 10
+            float nz_k1p0_look20Sg = nz_k1p0_look20Tot / nz_k1p0_look20Cnt
+            nz_k1p0_look20Up := math.max(rth_open_15, pdc_15) * (1 + 1.0 * nz_k1p0_look20Sg)
+            nz_k1p0_look20Dn := math.min(rth_open_15, pdc_15) * (1 - 1.0 * nz_k1p0_look20Sg)
+
+// ATR(14) de Wilder, igual que el motor
+float atrTr = math.max(high - low, math.max(math.abs(high - nz(close[1], close)), math.abs(low - nz(close[1], close))))
+float atr_n14 = fEma(atrTr, 27)
+
+// ---------------------------------------------------------------- reglas
+bool senalLarga = ((not na(close) and not na(vwap_rth) and (close) > (vwap_rth)) and (not na(close) and not na(nz_k1p0_look20Up) and (close) > (nz_k1p0_look20Up)))
+bool senalCorta = false
+bool salidaLarga = false
+bool salidaCorta = false
+if senalLarga and senalCorta
+    senalLarga := false
+    senalCorta := false
+float sdSig = 1.96 * atr_n14
+float tdSig = 1.04 * sdSig
+float taSig = na
+float tdistSig = na
+float nivelLarga = na
+float nivelCorta = na
+
+// ---------------------------------------------------------------- ejecución
+int pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
+int totalOps = strategy.closedtrades + strategy.opentrades
+var int baseDia = 0
+if nuevoDia
+    baseDia := totalOps
+int opsHoy = totalOps - baseDia
+var int barraOrden = -1
+
+// cierre obligatorio de la sesión: al cierre de la vela que contiene la hora de cierre
+bool horaCierre = relFin >= REL_CIERRE
+if horaCierre
+    strategy.cancel("L")
+    strategy.cancel("C")
+    if pos != 0
+        strategy.close_all(comment = "cierre", immediately = true)
+else
+    // nuevas entradas: dentro del horario, con stop válido y sin pasar el máximo de operaciones del día
+    bool ventana = relFin >= REL_INI and relFin <= REL_ULT and opsHoy < MAX_OPS and sdSig > 0
+    bool nivelOk = true
+    bool entraL = ventana and nivelOk and senalLarga and pos <= 0
+    bool entraC = ventana and nivelOk and senalCorta and pos >= 0
+    // salidas por regla y por tiempo: a mercado en la apertura de la vela siguiente
+    // (si en la misma vela hay señal contraria a mercado, la entrada misma da vuelta la posición)
+    if pos > 0 and not entraC and (salidaLarga or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("L", comment = "salida")
+    if pos < 0 and not entraL and (salidaCorta or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("C", comment = "salida")
+    // órdenes de entrada pendientes que vencieron
+    if false and barraOrden >= 0 and bar_index - barraOrden >= VALIDEZ
+        strategy.cancel("L")
+        strategy.cancel("C")
+        barraOrden := -1
+    float lossTk = sdSig / syminfo.mintick
+    float profitTk = na(tdSig) ? na : tdSig / syminfo.mintick
+    float trPtsTk = na(taSig) ? na : taSig / syminfo.mintick
+    float trOffTk = na(tdistSig) ? na : tdistSig / syminfo.mintick
+    if entraL
+        strategy.entry("L", strategy.long, comment = "compra")
+        strategy.exit("XL", "L", loss = lossTk, profit = profitTk, trail_points = trPtsTk, trail_offset = trOffTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing")
+        barraOrden := bar_index
+    if entraC
+        strategy.entry("C", strategy.short, comment = "venta")
+        strategy.exit("XC", "C", loss = lossTk, profit = profitTk, trail_points = trPtsTk, trail_offset = trOffTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing")
+        barraOrden := bar_index
+
+// ---------------------------------------------------------------- alertas
+// Crea una alerta con 'Cualquier llamada a alert()' o con los eventos de la estrategia.
+if pos[1] == 0 and pos > 0
+    alert("Zona de ruido ES M15 · compras de mediodía · minero: COMPRA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price - sdSig[1]), alert.freq_once_per_bar_close)
+if pos[1] == 0 and pos < 0
+    alert("Zona de ruido ES M15 · compras de mediodía · minero: VENTA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price + sdSig[1]), alert.freq_once_per_bar_close)
+if pos[1] != 0 and pos == 0
+    alert("Zona de ruido ES M15 · compras de mediodía · minero: posición cerrada", alert.freq_once_per_bar_close)
+
+plot(strategy.position_size != 0 ? strategy.position_avg_price : na, "Entrada", color.new(color.gray, 0), style = plot.style_linebr)

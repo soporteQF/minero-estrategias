@@ -1,0 +1,149 @@
+{
+ "nombre": "gen_b834892497",
+ "titulo": "Rango de apertura M30 · compras de media mañana",
+ "huella": "655106d72e0f",
+ "ref": 28276.5,
+ "generado": "2026-12-26 00:56 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "control": [
+  {
+   "fecha": "2026-10-19",
+   "entrada": "11:00",
+   "salida": "13:00",
+   "fecha_salida": "2026-10-19",
+   "dir": "compra",
+   "px_ent": 29842.0,
+   "px_sal": 29792.25,
+   "razon": "salida por regla",
+   "pnl": -95.78,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-10-21",
+   "entrada": "11:00",
+   "salida": "12:40",
+   "fecha_salida": "2026-10-21",
+   "dir": "compra",
+   "px_ent": 29926.25,
+   "px_sal": 30095.02,
+   "razon": "objetivo",
+   "pnl": 317.43,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-10-26",
+   "entrada": "11:00",
+   "salida": "12:45",
+   "fecha_salida": "2026-10-26",
+   "dir": "compra",
+   "px_ent": 29522.5,
+   "px_sal": 29407.2,
+   "razon": "stop",
+   "pnl": -222.37,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-10-27",
+   "entrada": "11:00",
+   "salida": "16:00",
+   "fecha_salida": "2026-10-27",
+   "dir": "compra",
+   "px_ent": 29709.25,
+   "px_sal": 29834.75,
+   "razon": "cierre de sesión",
+   "pnl": 237.4,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-11-03",
+   "entrada": "11:00",
+   "salida": "11:20",
+   "fecha_salida": "2026-11-03",
+   "dir": "compra",
+   "px_ent": 28418.5,
+   "px_sal": 28322.99,
+   "razon": "stop",
+   "pnl": -191.57,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-11-09",
+   "entrada": "11:00",
+   "salida": "11:25",
+   "fecha_salida": "2026-11-09",
+   "dir": "compra",
+   "px_ent": 27991.25,
+   "px_sal": 27838.93,
+   "razon": "stop",
+   "pnl": -309.24,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-11-11",
+   "entrada": "11:00",
+   "salida": "15:50",
+   "fecha_salida": "2026-11-11",
+   "dir": "compra",
+   "px_ent": 28549.25,
+   "px_sal": 28457.07,
+   "razon": "stop",
+   "pnl": -184.11,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-12-01",
+   "entrada": "11:00",
+   "salida": "16:00",
+   "fecha_salida": "2026-12-01",
+   "dir": "compra",
+   "px_ent": 27446.0,
+   "px_sal": 27577.0,
+   "razon": "cierre de sesión",
+   "pnl": 268.43,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-12-11",
+   "entrada": "11:00",
+   "salida": "15:30",
+   "fecha_salida": "2026-12-11",
+   "dir": "compra",
+   "px_ent": 26315.0,
+   "px_sal": 26267.0,
+   "razon": "salida por regla",
+   "pnl": -104.66,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-17",
+   "entrada": "11:00",
+   "salida": "11:54",
+   "fecha_salida": "2026-12-17",
+   "dir": "compra",
+   "px_ent": 27355.25,
+   "px_sal": 27553.4,
+   "razon": "objetivo",
+   "pnl": 408.15,
+   "velas_5m": false
+  }
+ ],
+ "concordancia": {
+  "desde": "2024-01-01",
+  "control_iguales": 10,
+  "control_total": 10,
+  "ops_minero": 123,
+  "ops_tradingview": 123,
+  "entradas_iguales": 123,
+  "pct_entradas": 100.0,
+  "pct_salidas": 98.4
+ },
+ "control_al": "2026-12-26"
+}
