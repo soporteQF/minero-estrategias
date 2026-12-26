@@ -68,9 +68,10 @@ export default function App({ base }) {
   useLayoutEffect(() => {
     if (r.v !== "hoy" && !(r.v === "estrategias" && r.a)) acento(r.v);
     const pon = () => { const b = aqui.current?.parentElement.querySelector(".on"); if (b) aqui.current.style.cssText = `width:${b.offsetWidth}px;transform:translateX(${b.offsetLeft}px)`; };
-    pon(); document.fonts?.ready.then(pon);
-    addEventListener("resize", pon);
-    return () => removeEventListener("resize", pon);
+    pon();
+    // cuando llega la letra o cambia el ancho, los botones miden otra cosa
+    const o = new ResizeObserver(pon); aqui.current.parentElement.querySelectorAll("button").forEach((b) => o.observe(b));
+    return () => o.disconnect();
   }, [r.v, r.a]);
 
   const ficha = r.v === "estrategias" && r.a;
