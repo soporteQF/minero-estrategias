@@ -75,7 +75,7 @@ Factor = factor de beneficio, con 1 micro a precio de hoy. "x" = no pasa esa pru
 ## Papel solo y papel en grupo (simulado con los días de 2022 en adelante)
 | | Escalera de hoy, en 1 año | Años nuevos + control corto |
 |---|---|---|
-| Suben, si conservan su ventaja | 43 de 100 | 65 de 100 |
+| Suben, si conservan su ventaja | 43 de 100 | 66 de 100 |
 | Suben, si conservan la mitad | 24 de 100 | 32 de 100 |
 | Suben, si no tienen ventaja | 11 de 100 | 7 de 100 |
 | Sesiones hasta subir (mediana) | 140 | 20 |
