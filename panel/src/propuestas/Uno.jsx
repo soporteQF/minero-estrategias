@@ -17,7 +17,7 @@ function motor3d(lienzo, etiquetas) {
     filas(lista, sel) {
       const antes = S.filas; let k = 0;
       S.filas = lista.map(({ n, c }) => {
-        const es = n === sel, z1 = es ? 0 : -(0.17 + k++ * 0.062), N = c.v.length, cada = es ? 1 : Math.max(1, Math.round(N / 40)), v = [];
+        const es = n === sel, z1 = es ? 0 : -(0.18 + k++ * 0.05), N = c.v.length, cada = es ? 1 : Math.max(1, Math.round(N / 40)), v = [];
         for (let i = cada - 1; i < N; i += cada) v.push(c.v[i][1]);
         return { n, c, es, v, z1, z: antes.find((f) => f.n === n)?.z ?? z1 };
       }).sort((a, b) => a.z1 - b.z1);
@@ -27,21 +27,21 @@ function motor3d(lienzo, etiquetas) {
       let vivo = false;
       for (const f of S.filas) { const d = f.z1 - f.z; if (Math.abs(d) > 0.0008) { f.z += d * 0.16; vivo = true; } else f.z = f.z1; }
       const { W, H } = S, movil = W < 820, fr = S.frente, k = 1 - fr;
-      const yaw = (movil ? 0.4 : 0.46) * k - S.px * 0.24 * (0.3 + 0.7 * k), alza = 0.36 * k + 0.03 + S.sy * 0.3, D = movil ? 2.3 : 2.5;
+      const yaw = (movil ? 0.4 : 0.46) * k - S.px * 0.24 * (0.3 + 0.7 * k), alza = (movil ? 0.3 : 0.27) * k + 0.03 + S.sy * 0.3, D = movil ? 2.3 : 2.5;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), ca = Math.cos(alza), sa = Math.sin(alza);
-      const ex = W * (movil ? 0.86 : 0.76) * D, ox = W * (movil ? 0.455 : 0.485), oy = H * (movil ? 0.83 : 0.84), alto = (H * (movil ? 0.6 : 0.56) * D) / ex / S.esc;
+      const ex = W * (movil ? 0.86 : 0.76) * D, ox = W * (movil ? 0.455 : 0.485), oy = H * (movil ? 0.81 : 0.77), alto = (H * (movil ? 0.6 : 0.56) * D) / ex / S.esc;
       const P = (x, y, z) => { const a = x - 0.5, X = a * cy + z * sy, Z = -a * sy + z * cy, Y = y * alto, q = ex / (D - (Y * sa + Z * ca)); return [ox + X * q, oy - (Y * ca - Z * sa) * q]; };
       const cara = (...p) => { cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) cx.lineTo(p[i][0], p[i][1]); cx.closePath(); };
       cx.setTransform(S.d, 0, 0, S.d, 0, 0); cx.clearRect(0, 0, W, H);
       const lado = sy > 0; // qué costado de las columnas queda a la vista
       for (const f of S.filas) {
         if (f.es) continue;
-        const lej = Math.min(0.93, 0.34 + (-f.z / 1.8) * 0.7), n = f.v.length, z0 = f.z - G * 0.7, z1 = f.z;
+        const lej = Math.min(0.93, 0.34 + (-f.z / 1.5) * 0.62), n = f.v.length, z0 = f.z - G * 0.7, z1 = f.z;
         const col = mezcla([30, 104, 122], FONDO, lej), frente = [], techo = [];
-        for (let i = 0; i < n; i++) { const y = Math.max(0, f.v[i]); frente.push(P(i / n, y, z1), P((i + 1) / n, y, z1)); techo.push(P(i / n, y, z0), P((i + 1) / n, y, z0)); }
+        for (let i = 0; i < n; i++) { const y = Math.max(0, f.v[i]), x = i / (n - 1); frente.push(P(x, y, z1)); techo.push(P(x, y, z0)); }
         cx.beginPath(); cara(P(0, 0, z1), ...frente, P(1, 0, z1));
-        const g = cx.createLinearGradient(0, frente[2 * n - 1][1], 0, oy); g.addColorStop(0, css(col, 1.12)); g.addColorStop(1, css(mezcla(col, FONDO, 0.55))); cx.fillStyle = g; cx.fill();
-        cx.beginPath(); for (let i = 0; i < n; i++) cara(frente[2 * i], frente[2 * i + 1], techo[2 * i + 1], techo[2 * i]); cx.fillStyle = css(col, 1.75); cx.fill();
+        const g = cx.createLinearGradient(0, frente[n - 1][1], 0, oy); g.addColorStop(0, css(col, 0.92)); g.addColorStop(1, css(mezcla(col, FONDO, 0.7))); cx.fillStyle = g; cx.fill();
+        cx.beginPath(); cara(...frente, ...techo.reverse()); cx.fillStyle = css(col, 1.55); cx.fill();
       }
       const s = S.filas.find((f) => f.es); if (!s) return vivo;
       const { v, ciego } = s.c, N = v.length, w = 1 / N, za = s.z - G, zb = s.z, gr = (i) => { const q = Math.max(0, Math.min(1, S.crece * 1.7 - (i / N) * 0.7)); return 1 - (1 - q) ** 3; };
@@ -116,10 +116,9 @@ export default function Uno({ base, M }) {
         <div className="rot" ref={rot} aria-hidden="true" />
       </div>
       <div className="mando"><Periodo h={h} /><button className="ver" onClick={() => setFrente(!frente)}>{frente ? "Ver en relieve" : "Ver de frente"}</button></div>
+      <div className="acto"><Nombre x={sel} /><Hacer x={sel} /></div>
       <section className="elegida">
-        <Nombre x={sel} />
         <p className="cifra"><strong>{usd(c.fin, { signo: true })}</strong> {desde(ran, c)}</p>
-        <Hacer x={sel} />
         <p className="cuenta">Cada columna es un mes. Verde si sumó, blanca si restó; las más claras son de 2024 en adelante, meses que el minero no usó para crearla. Su peor caída fue de {usd(caida)}. {sel.ops ? `En papel lleva ${usd(sel.pap, { signo: true })} en ${sel.ops} operaciones. ` : ""}{leFalta(sel)}</p>
       </section>
       <h2 className="tras">Las que van detrás en el relieve</h2>

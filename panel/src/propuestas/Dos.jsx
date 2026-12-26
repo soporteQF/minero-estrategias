@@ -34,8 +34,8 @@ function esfera(cx, T, c, t) {
     const m = (a0 + a1) / 2, luz = 0.5 + 0.5 * Math.cos(m + 2.2);
     cuna(R0 - 0.005, r1); const g = cx.createRadialGradient(k, k, R0 * k, k, k, R1 * k), b = Math.round((nunca ? 62 : 36) + luz * (nunca ? 40 : 26));
     g.addColorStop(0, "#0b0d0e"); g.addColorStop(1, `rgb(${b},${b + 5},${b + 6})`); cx.fillStyle = g; cx.fill();
-    cuna(r1, Math.max(r2, r1 + 0.008)); cx.fillStyle = z >= a ? LUZ : ACERO; cx.fill();
-    cx.beginPath(); cx.arc(k, k, Math.max(r2, r1 + 0.008) * k, a0, a1); cx.lineWidth = T * 0.0016; cx.strokeStyle = "rgba(255,255,255,.65)"; cx.stroke();
+    cuna(r1, Math.max(r2, r1 + 0.015)); cx.fillStyle = z >= a ? LUZ : ACERO; cx.fill();
+    cx.beginPath(); cx.arc(k, k, Math.max(r2, r1 + 0.015) * k, a0, a1); cx.lineWidth = T * 0.0016; cx.strokeStyle = "rgba(255,255,255,.65)"; cx.stroke();
   }
   // cifras del dinero, al pie de la abertura
   cx.fillStyle = "#c5cccd"; cx.textAlign = "right";
