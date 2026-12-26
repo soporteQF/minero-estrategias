@@ -13,7 +13,7 @@ const nom = (n) => partesNombre(n).titulo;
 const entre = (a, b, k) => a + (b - a) * k;
 
 // que la curva y sus caídas quepan en la primera pantalla
-export const altoPantalla = () => (innerWidth < 640 ? 284 : Math.max(360, Math.min(560, innerHeight - 440)));
+export const altoPantalla = () => (innerWidth < 640 ? 284 : Math.max(340, Math.min(560, innerHeight - 490)));
 
 /* El mínimo y el máximo de cada tramo de pantalla: se ve igual que con los 2.486 días y pesa mucho menos */
 function camino(cx, v, i0, i1, X, Y, grano = 1.6) {
@@ -208,7 +208,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
     pt.forEach(({ s }, k) => {
       if (q.s[s.n].k < 0.98) return;
       let t = nom(s.n); cx.font = `650 ${letra}px Acero`; const cabe = chico ? 150 : q.r - 22; while (cx.measureText(t).width > cabe && t.length > 4) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
-      if (chico) texto(t, x1 - 10, ys[k] - 9, CLARO[s.j], "right", 650); else texto(t, x1 + 16, ys[k] + 5, CLARO[s.j], "left", 650);
+      if (chico) texto(t, x1 - 10, ys[k] + (k ? 24 : -10), CLARO[s.j], "right", 650); else texto(t, x1 + 16, ys[k] + 5, CLARO[s.j], "left", 650);
     });
   }
   return { X, I, Y };
