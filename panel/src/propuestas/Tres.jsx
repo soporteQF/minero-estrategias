@@ -34,7 +34,7 @@ function graba(cx, W, H, c, t, luz) {
 }
 function Billete({ h, i, setI }) {
   const { c, sel } = h, caja = useRef(), lienzo = useRef(), tam = useTam(caja), L = useRef({ x: -0.7, y: 0.5, tx: -0.7, t: 0 }), rj = useRef();
-  const N = c.v.length, q = tam && cotas(tam.w, tam.h, c), vi = i ?? N - 1;
+  const N = c.v.length, q = tam && cotas(tam.w, tam.h, c), vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
     if (!tam) return;
     const d = Math.min(cel() ? 2 : 1.6, devicePixelRatio), cx = lienzo.current.getContext("2d"), s = L.current; lienzo.current.width = tam.w * d; lienzo.current.height = tam.h * d;

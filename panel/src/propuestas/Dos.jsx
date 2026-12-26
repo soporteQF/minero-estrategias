@@ -44,7 +44,7 @@ function esfera(cx, T, c, t) {
 
 function Caratula({ h, i, setI }) {
   const { c, sel } = h, caja = useRef(), lienzo = useRef(), aguja = useRef(), capa = useRef(), tam = useTam(caja), st = useRef({ x: 0, y: 0, tx: 0, ty: 0, a: null }), rj = useRef();
-  const N = c.v.length, vi = i ?? N - 1;
+  const N = c.v.length, vi = Math.min(i ?? N - 1, N - 1);
   useEffect(() => {
     if (!tam) return;
     const T = Math.min(tam.w, tam.h), d = Math.min(2, devicePixelRatio); lienzo.current.width = lienzo.current.height = Math.round(T * d);

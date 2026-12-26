@@ -10,8 +10,8 @@ async function cuadros(w, ms, cada) {
   di(`${W}x${H}\nversión | contenido ms | entrar | mover dedo o cursor | deslizar | cambiar periodo | cambiar estrategia | botón copiar termina en | ancho desborda | errores`);
   for (const v of [1, 2, 3]) {
     const f = document.createElement("iframe"); f.width = W; f.height = H; const t0 = performance.now(); f.src = `/?b=${v}${Date.now()}#v${v}`; M.replaceChildren(f);
-    let w, d, err = 0; for (;;) { await dormir(15); w = f.contentWindow; d = w.document; if (d.querySelector("canvas") && d.querySelector(".lista")) break; if (performance.now() - t0 > 20000) { di(`v${v} no cargó`); break; } }
-    const listo = Math.round(performance.now() - t0); w.addEventListener("error", () => err++);
+    let w, d, err = ""; for (;;) { await dormir(15); w = f.contentWindow; d = w.document; if (d.querySelector("canvas") && d.querySelector(".lista")) break; if (performance.now() - t0 > 20000) { di(`v${v} no cargó`); break; } }
+    const listo = Math.round(performance.now() - t0); w.addEventListener("error", (e) => { err += e.message.slice(0, 80); });
     const entra = await cuadros(w, 1500); await dormir(400);
     const z = d.querySelector(".relieve,.reloj,.billete"), b = z.getBoundingClientRect(), tipo = W > 800 ? "mouse" : "touch";
     const mv = await cuadros(w, 2000, (i) => { const a = i / 18; z.dispatchEvent(new w.PointerEvent("pointermove", { bubbles: true, pointerType: tipo, clientX: b.left + b.width / 2 + Math.cos(a) * b.width * 0.36, clientY: b.top + b.height / 2 + Math.sin(a) * b.width * 0.36 * (v === 2 ? 1 : 0.4) })); });
