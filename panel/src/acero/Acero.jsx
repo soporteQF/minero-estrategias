@@ -30,17 +30,17 @@ export default function Acero({ base }) {
   }, []);
   // una lista vuelve a la altura en que la dejaste; una ficha empieza arriba
   useLayoutEffect(() => {
-    scrollTo(0, r.v === "estrategias" && !r.a ? alturas.current[clave] || 0 : 0);
+    scrollTo(0, r.v === "estrategias" && (!r.a || r.a === "archivo") ? alturas.current[clave] || 0 : 0);
     const g = () => { alturas.current[clave] = scrollY; }; addEventListener("scroll", g, { passive: true });
     return () => removeEventListener("scroll", g);
   }, [clave]); // eslint-disable-line
-  const x = r.v === "estrategias" && r.a && base.lista.find((e) => e.n === r.a);
+  const x = r.v === "estrategias" && r.a && r.a !== "archivo" && base.lista.find((e) => e.n === r.a);
   return (
     <Explica>
       <nav className="nav" aria-label="Secciones">{LUGARES.map(([k, t]) => <a key={k} href={`#${k}`} aria-current={r.v === k ? "page" : undefined}>{t}</a>)}</nav>
       <Red key={clave}>
-        {x ? <Ficha base={base} x={x} parte={r.b} /> : r.v === "estrategias" && r.a ? <main className="nada"><p>Esa estrategia ya no está en el minero.</p><a href="#estrategias">Ver todas</a></main>
-          : r.v === "hoy" ? <Hoy base={base} /> : r.v === "estrategias" ? <Estrategias base={base} /> : r.v === "carteras" ? <Carteras base={base} /> : <Minero base={base} parte={r.a} />}
+        {x ? <Ficha base={base} x={x} parte={r.b} /> : r.v === "estrategias" && r.a && r.a !== "archivo" ? <main className="nada"><p>Esa estrategia ya no está en el minero.</p><a href="#estrategias">Ver todas</a></main>
+          : r.v === "hoy" ? <Hoy base={base} /> : r.v === "estrategias" ? <Estrategias base={base} archivo={r.a === "archivo"} /> : r.v === "carteras" ? <Carteras base={base} /> : <Minero base={base} parte={r.a} />}
       </Red>
       {r.v !== "hoy" && <footer className="cierre"><p>Todos los resultados son simulados, con 1 micro y costos. No son operaciones reales ni una promesa.</p></footer>}
     </Explica>

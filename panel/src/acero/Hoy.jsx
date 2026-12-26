@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { pedir } from "../lib/datos";
-import { GRUPOS, grupoDe } from "../lib/etapas";
+import { GRUPOS, aLaVista, grupoDe } from "../lib/etapas";
 import { horaLima, mercado, partesNombre, textoDiag } from "../lib/fmt";
 import { titular } from "../lib/lee";
 import { quieto } from "../lib/motor";
@@ -11,10 +11,11 @@ import { Lista, Pasos } from "./piezas";
 const baja = (n) => pedir(`e/${n}.json`).catch(() => {});
 
 export default function Hoy({ base }) {
-  const grupos = useMemo(() => GRUPOS.filter((g) => !["guardada", "retirada"].includes(g.k)).map((g) => ({ ...g, xs: base.lista.filter((x) => x.g === g.k).sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)) })).filter((g) => g.xs.length), [base]);
+  const vista = useMemo(() => { const v = base.lista.filter(aLaVista); return v.length ? v : base.lista.filter((x) => x.g === "papel"); }, [base]); // sin ninguna cerca, se ven las que están en pruebas
+  const grupos = useMemo(() => GRUPOS.map((g) => ({ ...g, xs: vista.filter((x) => x.g === g.k).sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)) })).filter((g) => g.xs.length), [vista]);
   const [sel, setSel] = useState(grupos[0].xs[0]);
   useEffect(() => { grupos[0].xs.concat(grupos[1]?.xs.slice(0, 2) || []).forEach((x) => baja(x.n)); }, [grupos]);
-  const por = (k) => grupos.find((g) => g.k === k)?.xs || [], p = partesNombre(sel.n), demo = por("demo")[0];
+  const por = (k) => grupos.find((g) => g.k === k)?.xs || [], p = partesNombre(sel.n), demo = por("demo")[0], otras = base.lista.length - vista.length;
   const chico = innerWidth < 820, acciones = <div className="hacer"><Copiar x={sel} pronto /><a href={`#estrategias/${sel.n}`}>Ver cómo opera</a></div>;
   const elige = (x) => { setSel(x); scrollTo({ top: 0, behavior: quieto() ? "auto" : "smooth" }); };
   return (
@@ -30,6 +31,7 @@ export default function Hoy({ base }) {
           <section key={g.k}><h2>{g.t}</h2>
             <Lista xs={g.xs} sel={sel} elige={elige} />
           </section>))}
+        {otras > 0 && <p className="al-archivo">Las otras {otras} siguen en pruebas o no convencen todavía. <a href="#estrategias/archivo">Ver el archivo</a></p>}
       </div>
       <footer>
         {por("alerta").map((x) => <section key={x.n} className="no"><h2>No operes {partesNombre(x.n).titulo}</h2><p>{textoDiag(x.dn)}</p><a href={`#estrategias/${x.n}`}>Ver qué pasó</a></section>)}

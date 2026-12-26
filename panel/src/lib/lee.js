@@ -16,7 +16,7 @@ export function leFalta(x) {
   if (x.g === "micro") return `Para subir el tamaño: ${Math.max(0, 90 - x.evo)} operaciones más en papel${x.px ? `, unos ${duracion(x.px)}` : ""}.`;
   if (x.g === "demo") return `Le faltan ${Math.max(0, x.d[1] - x.d[0])} sesiones y ${Math.max(0, x.d[3] - x.d[2])} operaciones en tu demo${x.px ? `, unas ${duracion(x.px)}` : ""}.`;
   if (x.g === "alerta") return `Lleva ${usd(x.dn.diagnostico_num?.acumulado, { signo: true })} y se esperaban ${usd(x.dn.diagnostico_num?.esperado, { signo: true })}.`;
-  if (x.g === "papel") return `Le faltan ${Math.max(0, 30 - x.evo)} operaciones en papel${x.px ? `, ${duracion(x.px)} a su ritmo` : ""}.`;
+  if (x.g === "papel" || x.g === "cerca") return `Le faltan ${Math.max(0, 30 - x.evo)} operaciones en papel${x.px ? `, ${duracion(x.px)} a su ritmo` : ""}.`;
   if (x.g === "escalar") return "Ya tiene todo lo que se le pedía.";
   if (x.g === "retirada") return "Ya no se sigue.";
   return "Sin papel ni demo todavía.";

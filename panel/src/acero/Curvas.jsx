@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { pedir, useAncho } from "../lib/datos";
-import { GRUPOS } from "../lib/etapas";
+import { GRUPOS, aLaVista } from "../lib/etapas";
 import { fecha, partesNombre, usd } from "../lib/fmt";
 import { anima } from "../lib/motor";
 import { cortes, cortoUsd } from "../lib/ejes";
@@ -89,7 +89,7 @@ export function Curvas({ base, x, alto, titulo, juntas, dice = diceCual }) {
     Promise.all(ns.map((n) => pedir(`e/${n}.json`))).then((ds) => vivo && setListas({ f: ds[0].fechas, s: ds.map((d, k) => ({ n: ns[k], t: nom(ns[k]), v: d.activa.equity, alta: d.activa.alta })) }), () => vivo && setMal(true));
     return () => { vivo = false; };
   }, [pide]);
-  const libres = juntas ? [] : GRUPOS.map((g) => [g, base.lista.filter((e) => e.g === g.k && e.g !== "guardada" && e.g !== "retirada" && e.n !== x.n && !otras.includes(e.n))]).filter(([, xs]) => xs.length);
+  const libres = juntas ? [] : GRUPOS.map((g) => [g, base.lista.filter((e) => aLaVista(e) && e.g === g.k && e.g !== "guardada" && e.g !== "retirada" && e.n !== x.n && !otras.includes(e.n))]).filter(([, xs]) => xs.length);
   const sumar = !juntas && otras.length < 2 && (
     <label className="sumar"><span>{otras.length ? "Sumar otra" : "Comparar con otra"}</span>
       <select value="" onChange={(e) => { const n = e.target.value; if (n) setOtras((o) => [...o, n]); }}>
