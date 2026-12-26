@@ -50,7 +50,7 @@ function Combinacion({ k, C, d, por, ir }) {
     <Bloque>
       <p className="sub">{EXPLICA[k.uso]}{k.firma ? ` En ${k.firma.replace(/^(\S+) \1 /, "$1 ")}.` : ""}</p>
       <div className="juntas">{es.map((x) => (
-        <button key={x.n} onClick={(z) => { desdeAqui(z.currentTarget); ir(`estrategias/${x.n}`); }}><Mini x={x} w={132} h={64} /><b>{partesNombre(x.n).titulo}</b><small>{mercado(x)} · {grupoDe(x.g).corto.toLowerCase()}</small></button>
+        <button key={x.n} className={`g-${x.g}`} onClick={(z) => { desdeAqui(z.currentTarget); ir(`estrategias/${x.n}`); }}><Mini x={x} w={132} h={64} /><b>{partesNombre(x.n).titulo}</b><small>{mercado(x)} · {grupoDe(x.g).corto.toLowerCase()}</small></button>
       ))}</div>
       <div className="cifras">
         {k.uso === "real" && <>

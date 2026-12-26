@@ -91,5 +91,5 @@ const PERMISO = {
   retirada: "Dejó de comportarse como en su historial. No la operes.",
   guardada: "Solo aprobó el examen. Para mirarla en el gráfico, no con dinero real.",
 };
-export const Estado = ({ g }) => <span className={`estado ${g}`}>{grupoDe(g).sello}</span>;
+export const Estado = ({ g }) => <span className={`estado g-${g}`}>{grupoDe(g).sello}</span>;
 export const Permiso = ({ g }) => <p className="permiso">{PERMISO[g]}</p>;

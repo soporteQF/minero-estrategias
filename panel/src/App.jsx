@@ -1,7 +1,7 @@
 import { Component, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fecha, hace } from "./lib/fmt";
 import { pedir } from "./lib/datos";
-import { soltarOrigen, transicion } from "./lib/motor";
+import { acento, soltarOrigen, transicion } from "./lib/motor";
 import { Trama } from "./ui/Anios";
 import { Explica } from "./ui/piezas";
 import Hoy from "./vistas/Hoy";
@@ -63,6 +63,16 @@ export default function App({ base }) {
     return () => removeEventListener("scroll", g);
   }, [clave]);
 
+  // la marca de la pestaña se desliza hasta la elegida
+  const aqui = useRef(null);
+  useLayoutEffect(() => {
+    if (r.v !== "hoy" && !(r.v === "estrategias" && r.a)) acento(r.v);
+    const pon = () => { const b = aqui.current?.parentElement.querySelector(".on"); if (b) aqui.current.style.cssText = `width:${b.offsetWidth}px;transform:translateX(${b.offsetLeft}px)`; };
+    pon(); document.fonts?.ready.then(pon);
+    addEventListener("resize", pon);
+    return () => removeEventListener("resize", pon);
+  }, [r.v, r.a]);
+
   const ficha = r.v === "estrategias" && r.a;
   return (
     <Explica>
@@ -75,7 +85,7 @@ export default function App({ base }) {
       </header>
       <nav className="pie-nav" aria-label="Secciones">
         <div>{PESTANAS.map(([k, t]) => <button key={k} className={r.v === k ? "on" : ""} aria-current={r.v === k ? "page" : undefined}
-          onClick={() => { if (location.hash === `#${k}`) scrollTo(0, 0); else ir(k); }}>{t}{r.v === k && <i className="aqui" />}</button>)}</div>
+          onClick={() => { if (location.hash === `#${k}`) scrollTo(0, 0); else ir(k); }}>{t}</button>)}<i className="aqui" ref={aqui} /></div>
       </nav>
       <main key={clave} className="ancho">
         <Red>

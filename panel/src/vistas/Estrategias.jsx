@@ -65,7 +65,7 @@ function PorEtapa({ xs, e, pon, abrir }) {
   return grupos.map((g) => {
     const guardada = g.k === "guardada", ver = e.ver[g.k] || (guardada ? 8 : 50);
     return (
-      <section key={g.k} className={`bloque grupo-l ${g.k}`}>
+      <section key={g.k} className={`bloque grupo-l g-${g.k}`}>
         <h2>{g.t} <i>{g.xs.length}</i></h2>
         <p className="sub">{g.d}</p>
         <div className={`filas ${guardada ? "corta" : "larga"} ${g.k === "demo" ? "ritmo" : ""}`}>
@@ -119,7 +119,7 @@ function PorUso({ xs, U, e, pon, abrir }) {
       <div className="filas uso">
         <div className="titulos" aria-hidden="true"><span>{filas.length} estrategias</span><span>Sellos</span>{real ? <><span>Al año</span><span>Por micro</span></> : <><span>{ev ? "Pasa" : "Cobra"}</span><span>Dónde y cómo</span></>}</div>
         {filas.slice(0, ver).map((r, i) => (
-          <button key={r.x.n} className="fila abre" onClick={(z) => { desdeAqui(z.currentTarget); abrir(`${r.x.n}/cuentas`); }}>
+          <button key={r.x.n} className={`fila abre g-${r.x.g}`} onClick={(z) => { desdeAqui(z.currentTarget); abrir(`${r.x.n}/cuentas`); }}>
             <Mini x={r.x} w={64} h={34} />
             <Nombre x={r.x} i={i} />
             <Sellos se={r.x.se} tam={24} />

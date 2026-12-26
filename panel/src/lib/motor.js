@@ -27,19 +27,19 @@ export function useVisto() {
   return [setNodo, v];
 }
 
-let enCurso = null;
+let enCurso = null, origen = null;
 /* Cambia la vista con una transición del navegador; donde no existe, cambia directo */
 export function transicion(cambio, tipo = "") {
-  if (!document.startViewTransition || quieto() || document.hidden) { flushSync(cambio); return; }
-  enCurso?.skipTransition?.();
   document.documentElement.dataset.paso = tipo;
+  // el navegador solo fotografía cuando hay una minicurva que crecer: fotografiar páginas largas tiraba cuadros
+  if (!origen || !document.startViewTransition || quieto() || document.hidden) { flushSync(cambio); return; }
+  enCurso?.skipTransition?.();
   const t = document.startViewTransition(() => flushSync(cambio));
   enCurso = t;
   t.ready.catch(() => {});
-  t.finished.catch(() => {}).finally(() => { if (enCurso === t) { enCurso = null; delete document.documentElement.dataset.paso; } });
+  t.finished.catch(() => {}).finally(() => { if (enCurso === t) enCurso = null; });
 }
 
-let origen = null;
 /* La minicurva que se tocó crece hasta ser la curva grande de la vista que viene */
 export function desdeAqui(boton) {
   const m = boton?.querySelector(".mini");
@@ -53,3 +53,6 @@ export function soltarOrigen() {
   origen.style.viewTransitionName = ""; origen = null;
   document.querySelectorAll(".viva .graf").forEach((g) => { g.style.viewTransitionName = ""; });
 }
+
+/* El color de la vista: el de su sección o el de la etapa de la estrategia que se mira */
+export const acento = (k) => { document.documentElement.dataset.ac = k; };

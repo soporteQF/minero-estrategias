@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CurvaViva, Mini } from "../ui/Linea";
 import { Sellos } from "../ui/Sellos";
 import { Copiar, Estado } from "../ui/Pine";
 import { Bloque } from "../ui/piezas";
 import { GRUPOS } from "../lib/etapas";
 import { pedir, useDatos } from "../lib/datos";
-import { desdeAqui, soltarOrigen, transicion } from "../lib/motor";
+import { acento, desdeAqui, soltarOrigen, transicion } from "../lib/motor";
 import { duracion, mercado, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
 
 const CIFRAS = ["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve"];
@@ -45,7 +45,7 @@ function Vigilar({ grupos, sel, setSel }) {
   return (
     <div className="vigilar" ref={caja}><div className="vigilar-l">
       {grupos.map((g) => (
-        <section key={g.k} className={`v-${g.k}`}><h3>{g.corto} <b>{g.xs.length}</b></h3>
+        <section key={g.k} className={`g-${g.k}`}><h3>{g.corto} <b>{g.xs.length}</b></h3>
           <div>{g.xs.map((x) => { const p = partesNombre(x.n); return (
             <button key={x.n} className={x.n === sel.n ? "on" : ""} aria-pressed={x.n === sel.n} onPointerEnter={() => pedir(`e/${x.n}.json`).catch(() => {})} onClick={(e) => elegir(x, e.currentTarget)}>
               <span><b>{p.titulo}</b><small>{pasoCorto(x)}</small></span><Mini x={x} />
@@ -85,6 +85,7 @@ export default function Hoy({ base, ir }) {
   }, [base]);
   const grupos = useMemo(() => GRUPOS.filter((x) => x.k !== "guardada" && x.k !== "retirada" && g[x.k].length).map((x) => ({ ...x, xs: g[x.k] })), [g]);
   const [sel, setSel] = useState(() => grupos[0]?.xs[0]);
+  useLayoutEffect(() => { acento(sel?.g || "micro"); }, [sel]);
   const c = base.corrida;
   return (
     <>

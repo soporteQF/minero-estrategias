@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { useDatos } from "../lib/datos";
+import { acento } from "../lib/motor";
 import { duracion, fecha, fechaHora, horaLima, mercado, num, partesNombre, usd, textoDiag, velas } from "../lib/fmt";
 import { MERCADO } from "../lib/etapas";
 import { PorAnio } from "../ui/Anios";
@@ -19,6 +20,7 @@ const PARTES = [["decidir", "Decidir"], ["reglas", "Reglas"], ["resultados", "Re
 export default function Ficha({ base, nombre, parte = "decidir", ir }) {
   const x = base.lista.find((e) => e.n === nombre);
   const [d, mal] = useDatos(x ? `e/${nombre}.json` : null);
+  useLayoutEffect(() => { acento(x?.g || "estrategias"); }, [x]);
   if (!x || mal) return <><p className="fallo">{x ? "No se pudo cargar esta estrategia." : "Esa estrategia ya no está en el minero."}</p><button className="boton sec" onClick={() => ir("estrategias")}>Ver todas</button></>;
   const p = partesNombre(nombre), s = d?.activa, b = d?.guardada;
   const partes = PARTES.filter(([k]) => x.g !== "guardada" || k !== "operaciones");
