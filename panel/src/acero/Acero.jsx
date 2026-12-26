@@ -7,7 +7,7 @@ const donde = () => decodeURIComponent(location.hash.slice(1)).split("/")[1] || 
 export default function Acero({ base }) {
   const [n, setN] = useState(donde);
   useEffect(() => { const f = () => setN(donde()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
-  useLayoutEffect(() => scrollTo(0, 0), [n]);
+  useLayoutEffect(() => { scrollTo(0, 0); }, [n]); // con llaves: scrollTo ya devuelve algo en navegadores nuevos
   const x = base.lista.find((e) => e.n === n);
   return (
     <>
