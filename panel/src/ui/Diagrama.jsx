@@ -32,19 +32,19 @@ export function Diagrama({ s, irReglas }) {
   const O = useMemo(() => opera(s), [s]), bien = k === "bien";
   const meta = Math.min(3.2, Math.max(1.2, O.r || 2.4)), V = useMemo(() => dibuja(O.f, k, meta), [O, k, meta]);
   const e = ANTES[O.f][1].length - 1, sale = bien ? V.length - 1 : O.vuelve ? e + 1 : e + 2, alto = 320, m = { l: 12, r: 14, t: 34, b: 30 };
-  const x = esc(-0.6, V.length - 0.4, m.l, w - m.r), y = esc(-1.95, Math.max(2.4, meta) + 0.15, alto - m.b, m.t), an = Math.max(6, (x(1) - x(0)) * 0.62);
+  const x = esc(-0.6, V.length - 0.4, m.l, w - m.r), y = esc(-2.05, Math.max(2.4, meta) + 0.15, alto - m.b, m.t), an = Math.max(6, (x(1) - x(0)) * 0.62);
   const ps = bien ? meta : O.vuelve ? V[sale][3] : -1, seg = (i) => `${(i * 0.085).toFixed(3)}s`;
   const li = (g, a = 0, b = V.length - 1) => { let d = ""; for (let i = a; i <= b; i++) d += `${i === a ? "M" : "L"}${x(i).toFixed(1)} ${y(g(i)).toFixed(1)}`; return d; };
   // la línea contra la que se mide la entrada
-  const ref0 = { zona: (i) => -0.62 + 0.42 * Math.sqrt((i + 1) / 4), ruptura: () => -0.34, retesteo: (i) => -0.72 + 0.1 * i, cruce: (i) => -0.62 + 0.035 * i, barrido: () => -0.6 }[O.f];
+  const ref0 = { zona: (i) => -0.62 + 0.42 * Math.sqrt((i + 1) / 4), ruptura: () => -0.34, retesteo: (i) => -0.6 + 0.06 * i, cruce: (i) => -0.62 + 0.035 * i, barrido: () => -0.6 }[O.f];
   let em = V[0][3] - 0.25;
   const ema = O.f === "cruce" ? V.map((q) => (em += (q[3] - em) * 0.42)) : null;
-  const yn = Math.min(alto - m.b - 8, y(ref0(O.f === "zona" ? 0 : V.length - 1)) + 17);
+  const yn = O.f === "zona" ? alto - m.b - 9 : Math.min(alto - m.b - 8, y(ref0(V.length - 1)) + 17);
   const ac = s.rachas?.acierto, veces = ac && s.stats ? (s.stats.pf * (100 - ac)) / ac : null;
   const cambia = (q) => { setK(q); setVez((v) => v + 1); };
   return (
     <div className="diagrama" ref={caja}>
-      <div className="mandos-l"><Elegir etiqueta="Ejemplo" valor={k} onChange={cambia} opciones={[["bien", "Cuando sale bien"], ["mal", "Cuando sale mal"]]} />
+      <div className="mandos-l"><Elegir etiqueta="Ejemplo" valor={k} onChange={cambia} opciones={[["bien", "Sale bien"], ["mal", "Sale mal"]]} />
         <button className="boton sec corto" onClick={() => setVez((v) => v + 1)}>Repetir</button></div>
       <div ref={ref} className="graf pozo quieto" style={{ height: alto }}>
         {w > 0 && (
@@ -62,7 +62,7 @@ export function Diagrama({ s, irReglas }) {
             {V.map((q, i) => { const sube = q[3] >= q[0], ya = y(Math.max(q[0], q[3])); return (
               <g key={i} opacity={i > sale ? 0.3 : 1}><g className="vela" style={{ animationDelay: seg(i), transformOrigin: `${x(i).toFixed(1)}px ${y(q[0]).toFixed(1)}px` }}>
                 <path d={`M${x(i)} ${y(q[1])}V${y(q[2])}`} stroke="var(--mecha)" strokeWidth="1.4" /><rect x={x(i) - an / 2} y={ya} width={an} height={Math.max(2, Math.abs(y(q[0]) - y(q[3])))} fill={sube ? "var(--sube)" : "var(--baja)"} stroke="var(--mecha)" strokeWidth=".6" /></g></g>); })}
-            <g className="sale-v" style={{ animationDelay: seg(e + 1) }}><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e) - 13} y={y(V[e][2]) + 25} textAnchor="end" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
+            <g className="sale-v" style={{ animationDelay: seg(e + 1) }}><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e)} y={y(V[e][2]) + 42} textAnchor="middle" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
             <g className="sale-v" style={{ animationDelay: seg(sale + 1) }}><Flecha x={x(sale)} y={y(V[sale][1]) - 9} c="var(--siena)" abajo /><text x={x(sale) - 13} y={y(V[sale][1]) - 13} textAnchor="end" className="tramo" style={{ fill: "var(--siena)" }}>Sale</text></g>
             <text x={O.f === "zona" ? x(-0.35) : x(V.length - 1) + 4} y={yn} textAnchor={O.f === "zona" ? "start" : "end"} style={{ fill: "var(--ambar)" }}>{O.nivel}</text>
             <text x={x(e)} y={alto - 9} textAnchor="middle">{O.desde} a {O.hasta}</text><text x={w - m.r} y={alto - 9} textAnchor="end">{O.cierre}</text>
