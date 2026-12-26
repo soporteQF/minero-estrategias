@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
-body{background:var(--papel);color:var(--tinta);font:400 16px/1.45 Archivo,system-ui,sans-serif;font-stretch:94%;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
+body{background:var(--papel);color:var(--tinta);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.45;font-stretch:94%;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;font-stretch:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ocre);outline-offset:2px}

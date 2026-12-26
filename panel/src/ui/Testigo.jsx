@@ -24,7 +24,7 @@ export const Testigo = memo(function Testigo({ x, max, w = 44, h = 17, hueco = 1
     else mal.push([l, y, a]);
   });
   return (
-    <svg className="testigo" width={w} height={h * 10} viewBox={`0 0 ${w} ${h * 10}`} aria-hidden="true">
+    <svg className="testigo" width={w} height={h * 10} viewBox={`0 0 ${w} ${h * 10}`} preserveAspectRatio="none" aria-hidden="true">
       <path d={bien} fill={colorDe(x.s)} />
       {mal.map(([l, y, a]) => <rect key={y} x="0" y={y} width={l} height={a - hueco} fill={h > 6 ? "url(#perdida)" : "var(--siena)"} />)}
     </svg>
