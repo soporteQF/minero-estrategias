@@ -96,7 +96,7 @@ jobs:
 
       - name: Recuperar datos crudos guardados
         if: steps.vig2.outputs.correr == 'true'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.minero_datos/raw
           key: datos-crudos-v1
@@ -109,7 +109,7 @@ jobs:
       # una entrada de caché por día (antes una por corrida, que se acumulaban hasta el límite)
       - name: Recuperar velas de cripto y forex
         if: steps.vig2.outputs.correr == 'true'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ${{ github.workspace }}/.minero_datos/raw/binance
