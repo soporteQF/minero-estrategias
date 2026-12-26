@@ -1,0 +1,16 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "USDJPY",
+ "evaluadas": 468,
+ "pruebas_acumuladas": 95967,
+ "positivas_is": 69,
+ "examinadas": 7,
+ "robustas": 7,
+ "aprobadas": 3,
+ "pbo": 0.37142857142857144,
+ "nombres_aprobadas": [
+  "gen_afc2b0f95e",
+  "gen_6011201613",
+  "gen_19ea64808f"
+ ]
+}

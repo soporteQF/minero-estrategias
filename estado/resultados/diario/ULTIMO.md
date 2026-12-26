@@ -1,4 +1,4 @@
-# Resumen del minero, 2026-12-25
+# Resumen del minero, 2026-12-26
 
 ## Datos
 - NQ: 23587 barras nuevas, hasta 2026-12-24 13:00:00 (extra)
@@ -41,6 +41,7 @@
 | gen_7902e53c78 | incubando | 0 | 0 | 0 |
 | Caja_previa_apertura_M5 | incubando | 0 | 0 | 0 |
 | Continuacion_apertura_M5 | incubando | 0 | 0 | 0 |
+| zona_de_ruido_A_mitad | incubando | 0 | 0 | 0 |
 
 - ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 52 sesiones en papel: acumulado -1013 USD (esperado 692, malo -624); caída -1550 (límite -1159) | 12 operaciones en 52 sesiones, consistencia 4 %; faltan unas 102 sesiones para 30 operaciones
 - tendencia_tras_gap_M30: incubación superada: 52 sesiones en papel: acumulado 607 USD (esperado 570, malo -599); caída -375 (límite -1034) | 12 operaciones en 52 sesiones, consistencia 63 %; faltan unas 71 sesiones para 30 operaciones
@@ -68,6 +69,11 @@
 - gen_7902e53c78: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 168 sesiones para 30 operaciones
 - Caja_previa_apertura_M5: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 60 sesiones para 30 operaciones
 - Continuacion_apertura_M5: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 115 sesiones para 30 operaciones
+- zona_de_ruido_A_mitad: sin sesiones en papel todavía | 0 operaciones en 0 sesiones, consistencia 50 %; faltan unas 36 sesiones para 30 operaciones
+
+## Búsqueda
+- Evaluadas 468, aprobadas 3, PBO del lote 0.37142857142857144
+- Nuevas en incubación: ninguna
 
 ## Biblioteca
-- 112 estrategias guardadas, 0 nuevas hoy, 1 puntuadas por uso
+- 115 estrategias guardadas, 0 nuevas hoy, 3 puntuadas por uso
