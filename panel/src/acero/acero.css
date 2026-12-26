@@ -10,7 +10,7 @@
 @font-face{font-family:Cifras;src:url(/f/cifras-700.woff2) format("woff2");font-weight:700;size-adjust:88%;unicode-range:U+30-39;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%;background:#a7aeb0;scrollbar-gutter:stable}
-body{--tx:#14181a;--tx2:#3f474a;--m:max(18px,5vw);color:var(--tx);font:450 19px/1.4 Acero,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:linear-gradient(112deg,#c6cccd,#a9b0b2 34%,#bcc4c5 58%,#99a1a3)}
+body{word-spacing:.07em;--tx:#14181a;--tx2:#3f474a;--m:max(18px,5vw);color:var(--tx);font:450 19px/1.4 Acero,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:linear-gradient(112deg,#c6cccd,#a9b0b2 34%,#bcc4c5 58%,#99a1a3)}
 button,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:inherit}a{color:inherit}ul,ol{list-style:none}i{font-style:normal}svg,canvas{display:block}small{display:block}
 button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}:focus-visible{outline:3px solid #2962ff;outline-offset:3px}
 h1{font-weight:330;font-size:clamp(34px,3.7vw,62px);line-height:1.04;letter-spacing:-.012em;text-wrap:balance;white-space:pre-line}
