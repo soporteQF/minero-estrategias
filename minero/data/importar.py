@@ -20,8 +20,8 @@ calendario de CME (se cambia 8 días antes del vencimiento) y se mide la proporc
 que ambos contratos comparten. Una serie continua sin ajustar (NQ1! de TradingView): los rolls se detectan
 por el salto. No exportes series ajustadas (back-adjust): el minero ajusta por proporción.
 
-Resultado: estado/datos/importados/{SIMBOLO}_{desde}_{hasta}.parquet (va al repo con git push, así GitHub
-Actions también lo usa) y un informe de calidad. La próxima vez que se armen los datos (build.py) esas
+Resultado: MINERO_PRIVADO/importados/{SIMBOLO}_{desde}_{hasta}.parquet (se cierra con minero.data.candado_velas
+y así GitHub Actions también lo usa) y un informe de calidad. La próxima vez que se armen los datos (build.py) esas
 velas rellenan los huecos y reemplazan a las de 3 minutos.
 """
 import argparse
@@ -32,14 +32,14 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from ..config import EXTRA_DIR, STORE_DIR
+from ..config import PRIVADO_DIR, STORE_DIR
 from .build import _tday, _tercer_viernes, ajustar_rolls, limpiar_sesiones
 
 NY = "America/New_York"
 ZONAS = [NY, "America/Chicago", "UTC", "America/Lima", "Europe/London", "Europe/Madrid", "America/Los_Angeles",
          "Asia/Tokyo", "Australia/Sydney"] + [f"Etc/GMT{h:+d}" for h in range(-12, 13) if h not in (0, 5)]
 MESES = {"F": 1, "G": 2, "H": 3, "J": 4, "K": 5, "M": 6, "N": 7, "Q": 8, "U": 9, "V": 10, "X": 11, "Z": 12}
-CARPETA = EXTRA_DIR / "importados"
+CARPETA = PRIVADO_DIR / "importados"
 
 
 # ---------------------------------------------------------------- lectura
@@ -385,7 +385,7 @@ def main(argv=None):
     d, inf = importar(a.archivos, a.simbolo, a.zona, a.marca, guardar=not a.probar, tramos=tramos)
     print(json.dumps({k: v for k, v in inf.items() if k != "archivos"}, indent=1, ensure_ascii=False))
     if not a.probar:
-        print("Listo. Ahora: python -m minero.data.build", a.simbolo, " (y git add estado/datos/importados + git push)")
+        print("Listo. Ahora: python -m minero.data.build", a.simbolo, " y ciérralas para subirlas: python -m minero.data.candado_velas cerrar CARPETA_PRIVADA")
 
 
 if __name__ == "__main__":

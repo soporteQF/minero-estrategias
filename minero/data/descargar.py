@@ -10,6 +10,7 @@ vuelve a bajar.
 import hashlib
 import os
 import subprocess
+import time
 import urllib.request
 from ..config import RAW_DIR
 
@@ -39,7 +40,13 @@ def bajar_verificado(url, destino, esperado):
     if destino.exists() and sha256(destino) == esperado:
         return False
     parte = destino.with_name(destino.name + ".part")
-    urllib.request.urlretrieve(url, parte)
+    for intento in range(4):          # la fuente a veces responde 503 un momento: sin esto se perdía la corrida
+        try:
+            urllib.request.urlretrieve(url, parte); break
+        except OSError:
+            if intento == 3:
+                raise
+            time.sleep(10 * 3 ** intento)
     real = sha256(parte)
     if real != esperado:
         parte.unlink(missing_ok=True)

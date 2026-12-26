@@ -37,7 +37,7 @@ def test_sesion_incompleta_no_reemplaza():
 
 
 def test_sin_archivo_no_cambia_nada(monkeypatch, tmp_path):
-    monkeypatch.setattr(build, "RAW_DIR", tmp_path); monkeypatch.setattr("minero.config.EXTRA_DIR", tmp_path)
+    monkeypatch.setattr(build, "PRIVADO_DIR", tmp_path)
     s = _almacen()
     x, k = build.cambiar_velas(s, build.velas_limpias("NQ"))
     assert k == 0 and x is s
@@ -45,7 +45,7 @@ def test_sin_archivo_no_cambia_nada(monkeypatch, tmp_path):
 
 def test_los_anios_del_examen_no_entran(tmp_path, monkeypatch):
     from minero.data import limpias
-    monkeypatch.setattr(limpias, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(limpias, "PRIVADO_DIR", tmp_path)
     d = pd.concat([_velas("2015-03-02", 3), _velas("2019-03-04", 3)])
     p = pd.DataFrame({"Date": d["ts"].dt.strftime("%Y-%m-%d"), "Time": d["ts"].dt.strftime("%H:%M:%S"), "Open": d["o"],
                       "High": d["h"], "Low": d["l"], "Close": d["c"], "Volume": d["v"]})
@@ -54,19 +54,8 @@ def test_los_anios_del_examen_no_entran(tmp_path, monkeypatch):
     assert x["tday"].min() == 20190304 and x["tday"].nunique() == 3
 
 
-def test_solo_van_al_repositorio_si_es_privado(monkeypatch, tmp_path):
-    import importlib.util
-    from pathlib import Path
-    e = importlib.util.spec_from_file_location("velas_al_repo", Path(__file__).resolve().parents[1] / "scripts" / "velas_al_repo.py")
-    m = importlib.util.module_from_spec(e); e.loader.exec_module(m)
-    for visto in ("public", "internal", None):
-        monkeypatch.setattr(m, "visibilidad", lambda v=visto: v)
-        with pytest.raises(SystemExit):
-            m.main([str(tmp_path)])
-    n = _limpia().drop(columns="tday")
-    n["ts"] = n["ts"] - pd.Timedelta(days=3650)            # 2014: los años del examen no entran ni en privado
-    n.to_parquet(tmp_path / "NQ_limpias.parquet")
-    monkeypatch.setattr(m, "visibilidad", lambda: "private"); monkeypatch.setattr(m, "DESTINO", tmp_path / "destino")
-    with pytest.raises(SystemExit):
-        m.main([str(tmp_path)])
-    assert not (tmp_path / "destino").exists()
+def test_el_almacen_rechaza_anios_del_examen(tmp_path, monkeypatch):
+    monkeypatch.setattr(build, "PRIVADO_DIR", tmp_path); (tmp_path / "busqueda").mkdir()
+    _velas("2015-03-02", 3).drop(columns="tday").to_parquet(tmp_path / "busqueda" / "NQ_limpias.parquet")
+    with pytest.raises(ValueError, match="reserva"):
+        build.velas_limpias("NQ")

@@ -6,6 +6,8 @@ from pathlib import Path
 DATA_DIR = Path(os.environ.get("MINERO_DATA", "/mnt/project-files/minero"))
 RAW_DIR = DATA_DIR / "raw"
 STORE_DIR = DATA_DIR / "store"
+# Velas propias ya abiertas (minero/data/candado_velas.py). Fuera de raw/, que en GitHub queda en una caché pública, y del repo.
+PRIVADO_DIR = Path(os.environ.get("MINERO_PRIVADO", DATA_DIR / "privado"))
 # Estado compartido entre GitHub Actions y tu PC: registro, datos nuevos y resúmenes. Vive en el repo (carpeta estado/).
 ESTADO_DIR = Path(os.environ.get("MINERO_ESTADO", Path(__file__).resolve().parent.parent / "estado"))
 RESULTS_DIR = ESTADO_DIR / "resultados"

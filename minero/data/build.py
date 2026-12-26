@@ -24,7 +24,7 @@ import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from ..config import RAW_DIR, STORE_DIR
+from ..config import RAW_DIR, STORE_DIR, PRIVADO_DIR
 
 MES = {"H": 3, "M": 6, "U": 9, "Z": 12}
 NY = "America/New_York"
@@ -290,8 +290,7 @@ def unir(fuentes: dict):
 def importados(sym):
     """Lo que el usuario importó con minero.data.importar (estado/datos/importados/{SYM}_*.parquet)."""
     from ..config import EXTRA_DIR
-    carpeta = EXTRA_DIR / "importados"
-    partes = [pd.read_parquet(p) for p in sorted(carpeta.glob(f"{sym}_*.parquet"))] if carpeta.exists() else []
+    partes = [pd.read_parquet(p) for c in (PRIVADO_DIR, EXTRA_DIR) for p in sorted((c / "importados").glob(f"{sym}_*.parquet"))]
     if not partes:
         return None, []
     d = pd.concat(partes, ignore_index=True).drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
@@ -307,17 +306,19 @@ def importados(sym):
     return d[["ts", "o", "h", "l", "c", "v", "raw_c", "tday"]], rolls
 
 
+INICIO_BUSQUEDA = 20160801     # antes de eso son los años del examen y la reserva: nunca entran al almacén
+
+
 def velas_limpias(sym):
-    """Velas de 1 minuto de tus propias exportaciones, ya reunidas por minero.data.limpias en
-    raw/privado/{SYM}_limpias.parquet, o en estado/datos/limpias/ si el repositorio es privado (scripts/velas_al_repo.py).
-    Columnas: ts NY, o, h, l, c sin ajustar, v. None si no están."""
-    from ..config import EXTRA_DIR
-    p = next((x for x in (RAW_DIR / "privado" / f"{sym}_limpias.parquet", EXTRA_DIR / "limpias" / f"{sym}_limpias.parquet") if x.exists()),
-             RAW_DIR / "privado" / f"{sym}_limpias.parquet")
+    """Tus velas de 1 minuto ya abiertas: MINERO_PRIVADO/busqueda/{SYM}_limpias.parquet (ts NY, o, h, l, c sin ajustar, v).
+    None si no están (sin clave, el almacén se arma solo con las fuentes públicas)."""
+    p = PRIVADO_DIR / "busqueda" / f"{sym}_limpias.parquet"
     if not p.exists():
         return None
     d = pd.read_parquet(p)
     d["tday"] = _tday(d["ts"])
+    if int(d["tday"].min()) < INICIO_BUSQUEDA:
+        raise ValueError(f"{p.name} trae años del examen o de la reserva (antes de {INICIO_BUSQUEDA}): no se usa")
     return limpiar_sesiones(d)
 
 

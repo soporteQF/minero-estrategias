@@ -9,8 +9,8 @@ midieron las de papel el 25-dic-2026 y no se ajusta nada con su resultado:
 Confianza alta = pasa eso y las cuatro extra: mercado hermano en esos años y, desde 2022, entrar 2 minutos tarde, velas que
 empiezan corridas y ruido en los precios. Con confianza alta la estrategia puede tomar el camino corto (minero/demo.py).
 
-Los precios de esos años NO están en este repositorio ni se pueden subir: el examen se corre donde estén los archivos
-{SYM}_examen.parquet (carpeta MINERO_EXAMEN) y aquí solo quedan los resultados, en estado/validacion_limpia/<nombre>.json,
+Los precios de esos años van en el repositorio con candado (minero/data/candado_velas.py). El trabajador los abre en cada
+corrida y las aprobadas nuevas lo dan solas. Abiertos solo quedan los resultados, en estado/validacion_limpia/<nombre>.json,
 y la cuenta de quién lo dio en estado/examen_limpio.json: cuantas más pasan por ahí, menos vale cada aprobado.
 Los años 2011 a 2013 son la última reserva: los archivos empiezan en sep-2013 y solo para calentar indicadores.
 
@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 from . import archivos, profiles
-from .config import ESTADO_DIR, SPECS
+from .config import PRIVADO_DIR, ESTADO_DIR, SPECS
 from .metrics import diario, stats
 
 DESDE, HASTA = 20140102, 20160729
@@ -45,7 +45,7 @@ COLS = ["ts", "o", "h", "l", "c", "v", "tday", "mod", "dow"]
 
 
 def carpeta_examen():
-    return Path(os.environ.get("MINERO_EXAMEN") or "examen")
+    return Path(os.environ.get("MINERO_EXAMEN") or PRIVADO_DIR / "examen")
 
 
 def _actual(sym):
@@ -242,14 +242,26 @@ def guardar(nombre, h, r):
     archivos.texto(ESTADO_DIR / "examen_limpio.json", json.dumps(k, ensure_ascii=False, indent=1))
 
 
-def main(argv=None):
+def paso_examen(c, conf, log=print):
+    """En la corrida del trabajador: las aprobadas nuevas lo dan solas, si los precios están abiertos."""
+    faltan = pendientes(c)
+    if not faltan or not all((carpeta_examen() / f"{s}_examen.parquet").exists() for s in HERMANO):
+        if faltan:
+            log(f"examen de 2014 a 2016: {len(faltan)} esperan (los precios de esos años no están abiertos en esta corrida)")
+        return 0
+    log(f"examen de 2014 a 2016: lo dan {len(faltan)} por única vez")
+    main(["--procesos", str(conf.get("busqueda", {}).get("procesos", 2))], c)
+    return len(faltan)
+
+
+def main(argv=None, c=None):
     from multiprocessing import get_context
     from . import registro as reg
     ap = argparse.ArgumentParser(description="Examen de enero de 2014 a julio de 2016, una vez por estrategia")
     ap.add_argument("--procesos", type=int, default=2); ap.add_argument("--max", type=int, default=0)
     ap.add_argument("--ver", action="store_true")
     a = ap.parse_args(argv)
-    c = reg.conectar(); faltan = pendientes(c)
+    c = c or reg.conectar(); faltan = pendientes(c)
     print(f"ya lo dieron {len(cuenta()['dadas'])}; faltan {len(faltan)}: {', '.join(n for n, _, _ in faltan) or 'ninguna'}", flush=True)
     if a.ver or not faltan:
         return 0

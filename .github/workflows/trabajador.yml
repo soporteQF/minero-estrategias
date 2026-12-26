@@ -42,6 +42,7 @@ jobs:
     env:
       MINERO_DATA: ${{ github.workspace }}/.minero_datos
       MINERO_PROCESOS: "2"
+      MINERO_PRIVADO: /tmp/minero_privado     # velas abiertas: fuera del repo y de las cachés
       PYTHONUTF8: "1"
       DUENO: actions ${{ github.run_id }}
       GIT_AUTHOR_NAME: minero-bot
@@ -120,6 +121,13 @@ jobs:
         if: steps.vig2.outputs.correr == 'true'
         run: python -m minero.data.descargar
 
+      # único paso que recibe la clave; si falta, avisa y se sigue solo con las fuentes públicas
+      - name: Abrir las velas propias
+        if: steps.vig2.outputs.correr == 'true'
+        env:
+          VELAS_CLAVE: ${{ secrets.VELAS_CLAVE }}
+        run: python -m minero.data.candado_velas abrir
+
       - name: Armar las series de 1 minuto
         if: steps.vig2.outputs.correr == 'true'
         run: python -m minero.data.build NQ ES YM
@@ -148,6 +156,7 @@ jobs:
         run: |
           if [ "$MODO" = "mediodia" ]; then M="mediodía"; else M="ciclo"; fi
           if [ "$ORIGEN" = "respaldo" ]; then M="$M (respaldo)"; fi
+          VISIBILIDAD="${{ github.event.repository.visibility }}" python -m minero.data.candado_velas revisar
           python3 scripts/candado.py guardar --dueno "$DUENO" --mensaje "Trabajador: $M del $(date -u +%Y-%m-%d)"
 
       - name: Soltar el candado si algo falló

@@ -41,13 +41,15 @@ La zona horaria de NinjaTrader no importa: el importador la detecta sola.
 ```
 python -m minero.data.importar "C:\exportes\NQ 03-24.Last.txt" "C:\exportes\NQ 06-24.Last.txt" "C:\exportes\NQ 09-24.Last.txt" --simbolo NQ
 python -m minero.data.build NQ
-git add estado/datos/importados && git commit -m "Datos importados NQ 2024" && git push
+python -m minero.data.candado_velas cerrar CARPETA_PRIVADA
+git add -f estado/velas && git commit -m "Datos importados NQ 2024" && git push
 ```
 
 Con `--probar` solo revisa los archivos y muestra el informe de calidad, sin guardar.
 El informe dice cuántas sesiones completas hay y, donde se solapa con lo que ya tenemos, cuánto coinciden
 las variaciones vela a vela (lo normal es una correlación de 0,99 o más).
 
-Lo importado queda en `estado/datos/importados/` y entra al repo: GitHub Actions lo usa en cada corrida.
+Lo importado queda en `importados/` dentro de la carpeta privada (`MINERO_PRIVADO`) y entra al repo solo con candado, en
+`estado/velas/`: GitHub Actions lo abre en cada corrida con la clave guardada (ver `docs/velas-limpias.md`).
 Para cada sesión el minero usa la mejor fuente que la tenga: los contratos 2017-2024 y la serie de 2024-2026
 primero, después lo importado, y al final las velas de 3 minutos de TradingView.

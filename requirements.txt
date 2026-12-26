@@ -6,3 +6,4 @@ pyarrow>=15
 deap>=1.4
 optuna>=4.0
 pynescript==0.3.0   # revisión de sintaxis del Pine Script generado
+pynacl>=1.5         # candado de las velas propias (minero/data/candado_velas.py)

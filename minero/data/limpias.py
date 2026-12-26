@@ -1,8 +1,9 @@
-"""Reúne tus exportaciones privadas en un solo archivo limpio por mercado. No se sube a ningún repositorio.
+"""Reúne tus exportaciones privadas en un solo archivo limpio por mercado. Al repositorio solo va con candado
+(minero.data.candado_velas).
 
     python -m minero.data.limpias NQ --ninjatrader "C:\\exportes\\nt" --parquet "C:\\exportes\\raw_15y"
 
-Escribe raw/privado/{SYM}_limpias.parquet dentro de MINERO_DATA. La próxima vez que se arme el almacén
+Escribe busqueda/{SYM}_limpias.parquet en MINERO_PRIVADO (por defecto, MINERO_DATA/privado). La próxima vez que se arme el almacén
 (python -m minero.data.build), esas velas reemplazan a las públicas sesión por sesión, sin mover niveles ni
 cambios de contrato. Sin el archivo, todo sigue como antes.
 
@@ -12,7 +13,7 @@ años 2011 a jul-2016 son el examen limpio y no deben entrar al almacén de bús
 import argparse
 from pathlib import Path
 import pandas as pd
-from ..config import RAW_DIR
+from ..config import PRIVADO_DIR
 from . import importar as imp
 from .build import _tday, limpiar_sesiones
 
@@ -59,7 +60,7 @@ def reunir(sym, ninjatrader=None, parquet=None, desde="2016-09-01", zona=None):
         out = d.sort_values(["tday", "ts"]).reset_index(drop=True)
     if out is None:
         raise ValueError(f"no encontré archivos de {sym}")
-    ruta = RAW_DIR / "privado" / f"{sym}_limpias.parquet"
+    ruta = PRIVADO_DIR / "busqueda" / f"{sym}_limpias.parquet"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     out[["ts", "o", "h", "l", "c", "v"]].to_parquet(ruta, index=False)
     return ruta, out

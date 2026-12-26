@@ -312,9 +312,12 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         with open(log_p, "a", encoding="utf-8") as f:
             f.write(linea + "\n")
     log(f"== ciclo del trabajador ({modo}) ==")
+    from .data.candado_velas import aviso as velas_aviso
     from .data.actualizar import actualizar
     datos = []
     errores = []   # lo que falló en esta corrida (sin tumbarla); queda en el resumen y en el registro
+    if velas_aviso():
+        log(f"velas: {velas_aviso()}"); errores.append(f"velas: {velas_aviso()}")
     datos_nq_ok = True
     from .config import clase_de
     from .data import mercados
@@ -380,6 +383,11 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
         bib = paso_biblioteca(c, conf_b, log=log)
     except Exception as e:
         log(f"biblioteca: error {e}"); errores.append(f"biblioteca: {e}")
+    try:                                     # las aprobadas nuevas dan, una sola vez, el examen de 2014 a jul-2016
+        from .examen_limpio import paso_examen
+        paso_examen(c, conf, log)
+    except Exception as e:
+        log(f"examen de 2014 a 2016: error {e}"); errores.append(f"examen de 2014 a 2016: {e}")
     nuevas_sin_evidencia = any(not e["evidencia"] for e in reg.activas(c))
     if modo == "nocturno" and ((bib and bib.get("al_papel")) or nuevas_sin_evidencia):
         # las candidatas que acaban de entrar quedan con su expectativa, su evidencia y sus cuentas de fondeo hoy mismo
