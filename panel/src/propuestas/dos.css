@@ -5,7 +5,7 @@
 .dos h1{font-weight:330;font-size:clamp(30px,3.5vw,58px);line-height:1.06;letter-spacing:-.02em;margin-bottom:46px;text-wrap:balance}.dos .nombre h2{font-size:28px;font-weight:700;line-height:1.1}.dos .nombre p{color:var(--s)}
 .dos .hacer{display:flex;align-items:center;gap:24px;margin:20px 0 26px}.dos .boton{padding:14px 28px;border-radius:99px;font-weight:700;color:#f2f4f4;background:linear-gradient(#34393b,#0d0f10);box-shadow:0 1px 0 rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.28),0 10px 16px -6px rgba(0,0,0,.55);transition:transform .12s,box-shadow .12s}.dos .boton:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.7),inset 0 3px 6px #000}
 .dos .ficha,.dos .avisos a{font-weight:600;border-bottom:2px solid currentColor}.dos .cuenta{color:#2b3234;font-size:18px;max-width:27em}
-.pieza{position:relative;justify-self:center}.reloj{position:relative;width:min(58vw,86vh,820px);aspect-ratio:1;perspective:1300px;touch-action:pan-y;cursor:crosshair}
+.pieza{position:relative;justify-self:center}.reloj{position:relative;width:min(56vw,80vh,820px);aspect-ratio:1;perspective:1300px;touch-action:pan-y;cursor:crosshair}
 .capa{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}.capa>*{position:absolute;border-radius:50%}
 .cajon{inset:-3.4%;background:conic-gradient(from 210deg,#f8fafa,#8a9294 12%,#dfe3e4 24%,#6d7577 40%,#c9cfd0 55%,#fff 68%,#7d8587 82%,#f8fafa);box-shadow:0 60px 70px -28px rgba(0,0,0,.6),0 14px 20px rgba(0,0,0,.28),inset 0 0 0 2px rgba(255,255,255,.35);transform:translateZ(-26px)}
 .disco{inset:0;background:radial-gradient(circle at 36% 26%,#33393b,#181b1c 46%,#0b0c0d 78%);box-shadow:inset 0 14px 26px #000,inset 0 -2px 3px rgba(255,255,255,.18)}

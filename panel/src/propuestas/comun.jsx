@@ -16,7 +16,7 @@ export function useHoy(base, M) {
   const [ran, setRan] = useState("todo");
   const c = useMemo(() => serie(M, sel.n, ran), [M, sel, ran]);
   const por = (k) => grupos.find((g) => g.k === k)?.xs || [];
-  const titulo = titular({ escalar: por("escalar"), micro: por("micro"), demo: por("demo") });
+  const titulo = titular({ escalar: por("escalar"), micro: por("micro"), demo: por("demo") }).replace(/1 micro/, "1\u00a0micro").replace(/tu demo/, "tu\u00a0demo").replaceAll(". ", ".\n");
   return { grupos, sel, setSel, ran, setRan, c, titulo, alertas: por("alerta"), demo: por("demo"), base, M };
 }
 /* velas mensuales de la curva: [abre, cierra, máximo, mínimo], desde cero al inicio del periodo */

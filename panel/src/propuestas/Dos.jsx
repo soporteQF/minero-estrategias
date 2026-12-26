@@ -22,7 +22,7 @@ function esfera(cx, T, c, t) {
   c.m.forEach((q, i) => {
     const anio = N > 14 ? q % 100 === 1 : true; if (!anio) return;
     const a = ang(i / N), [x, y] = C(0.885, a), [x2, y2] = C(0.925, a);
-    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.lineWidth = T * 0.003; cx.strokeStyle = "#8d9698"; cx.stroke();
+    if (i) { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.lineWidth = T * 0.003; cx.strokeStyle = "#8d9698"; cx.stroke(); }
     const f = (i + (N > 14 ? 6 : 0.5)) / N; if (f > 1) return;
     const [tx, ty] = C(0.945, ang(f)); cx.save(); cx.translate(tx, ty); const b = ang(f), abajo = Math.sin(b) > 0.35; cx.rotate(b + (abajo ? -Math.PI / 2 : Math.PI / 2)); cx.fillStyle = "#c5cccd"; cx.fillText(N > 14 ? (N > 40 && cel() ? `’${String(Math.floor(q / 100)).slice(2)}` : Math.floor(q / 100)) : mes(q).slice(0, 3), 0, 0); cx.restore();
   });
@@ -73,14 +73,14 @@ function Caratula({ h, i, setI }) {
     if (rr < 0.3 || rr > 1.05) return; let a = Math.atan2(y, x) / G; if (a > 60) a -= 360; const f = (a - A0) / (A1 - A0);
     if (f > -0.04 && f < 1.04) setI(Math.max(0, Math.min(N - 1, Math.floor(f * N))));
   };
-  const se = sel.se, pap = Math.min(1, (sel.ops || 0) / 30);
+  const se = sel.se, meta = se[2] === 1 ? 90 : 30, pap = Math.min(1, (sel.ops || 0) / meta);
   return (
     <div className="reloj" ref={caja} onPointerMove={mueve} onPointerDown={mueve} onPointerLeave={() => setI(null)} role="img" aria-label={`Curva de capital de ${sel.t} dispuesta como la esfera de un reloj`}>
       <div className="capa" ref={capa}>
         <div className="cajon" /><div className="disco" /><canvas ref={lienzo} />
         <div className="aguja" ref={aguja}><i /></div>
         <div className="centro"><strong>{usd(c.v[vi][1], { signo: true })}</strong><span>{mes(c.m[vi])}</span></div>
-        <div className="sub"><svg viewBox="-50 -50 100 100"><circle r="40" fill="none" stroke="#000" strokeWidth="7" /><circle r="40" fill="none" stroke={LUZ} strokeWidth="5" pathLength="100" strokeDasharray={`${pap * 100} 100`} transform="rotate(-90)" /></svg><b>{sel.ops || 0}</b><span>de 30 en papel</span></div>
+        <div className="sub"><svg viewBox="-50 -50 100 100"><circle r="40" fill="none" stroke="#000" strokeWidth="7" /><circle r="40" fill="none" stroke={LUZ} strokeWidth="5" pathLength="100" strokeDasharray={`${pap * 100} 100`} transform="rotate(-90)" /></svg><b>{sel.ops || 0}</b><span>de {meta} en papel</span></div>
         <div className="vidrio" />
       </div>
       <ul className="marcas">{SELLOS.map((s, k) => <li key={s.k} className={se[k] === 1 ? "si" : se[k] === 0.5 ? "duda" : ""}><i />{s.t}<span className="oc">{se[k] === 1 ? ": hecho" : ": falta"}</span></li>)}</ul>
