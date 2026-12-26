@@ -25,7 +25,7 @@ function graba(cx, W, H, c, t, luz) {
     cx.beginPath(); cx.moveTo(x0, alto[0]); for (let j = 1; j <= P; j++) cx.lineTo(X(j / P), alto[j]); cx.lineTo(x1, H); cx.lineTo(x0, H); cx.closePath(); cx.fillStyle = "#dde6e1"; cx.fill();
     cx.beginPath();
     const g = [];
-    for (let j = 0; j <= P; j++) { const k = Math.max(0, Math.min(P, Math.round(j + Math.sin(d * 5 + j * 0.05) * d * 9))), nx = -dz[k] * 1.5, ny = pp * z[k] / hondo * 0.75, l = Math.hypot(nx, ny, 1), lam = (nx * luz[0] + ny * luz[1] + 0.55) / l; g[j] = (movil ? 0.22 : 0.25) + Math.max(0, Math.min(1, 0.7 - lam * 0.72)) * (movil ? 3.3 : 4.8) * (0.35 + 0.65 * Math.min(1, z[k] / 50)); }
+    for (let j = 0; j <= P; j++) { const k = Math.max(0, Math.min(P, Math.round(j + Math.sin(d * 5 + j * 0.05) * d * 9))), nx = -dz[k] * 1.5, ny = pp * z[k] / hondo * 0.75, l = Math.hypot(nx, ny, 1), lam = (nx * luz[0] + ny * luz[1] + 0.55) / l; g[j] = (movil ? 0.45 : 0.4) + Math.max(0, Math.min(1, 0.7 - lam * 0.72)) * (movil ? 3.3 : 4.8) * (0.35 + 0.65 * Math.min(1, z[k] / 50)); }
     cx.moveTo(x0, alto[0]); for (let j = 0; j <= P; j++) cx.lineTo(X(j / P), alto[j] - g[j] / 2); for (let j = P; j >= 0; j--) cx.lineTo(X(j / P), alto[j] + g[j] / 2); cx.closePath(); cx.fillStyle = TINTA; cx.fill();
   }
   // la cresta es el dato: verde si el mes sumó, tinta si restó
