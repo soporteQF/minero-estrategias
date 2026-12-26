@@ -82,5 +82,5 @@ export function Tabla({ cols, filas, clave, alTocar, destacar }) {
 
 export function Mas({ total, visibles, paso, ver }) {
   if (total <= visibles) return null;
-  return <button className="boton sec" onClick={() => ver(visibles + paso)}>Ver {Math.min(paso, total - visibles)} más de {total - visibles}</button>;
+  return <button className="boton sec" onClick={() => ver(visibles + paso)}>{total - visibles > paso ? `Ver ${paso} más, quedan ${total - visibles}` : `Ver ${total - visibles} más`}</button>;
 }
