@@ -1,12 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Testigo, topeDe } from "../ui/Testigo";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CurvaViva, Mini } from "../ui/Linea";
 import { Sellos } from "../ui/Sellos";
 import { Copiar, Estado } from "../ui/Pine";
 import { Bloque } from "../ui/piezas";
-import { GRUPOS, colorDe, MERCADO } from "../lib/etapas";
-import { duracion, mercado, num, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
-
-let perforado = false; // los testigos bajan solo la primera vez que abres el panel
+import { GRUPOS } from "../lib/etapas";
+import { pedir, useDatos } from "../lib/datos";
+import { duracion, mercado, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
 
 const CIFRAS = ["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve"];
 const cuantas = (n) => CIFRAS[n] || String(n);
@@ -29,68 +28,44 @@ export function leFalta(x) {
   return "Sin papel ni demo todavía.";
 }
 
-function Caja({ grupos, anios, sel, setSel }) {
-  const banda = useRef(null), rotulo = useRef(null), mas = useRef(null), selRef = useRef(sel);
-  const nuevos = !perforado;
-  useEffect(() => { perforado = true; }, []);
-  selRef.current = sel;
-  const max = useMemo(() => topeDe(grupos.flatMap((g) => g.xs)), [grupos]);
-  // el rótulo se desliza hasta la columna que señalas; al soltar vuelve a la elegida
-  const rotular = (x) => {
-    const b = banda.current, r = rotulo.current, c = b?.querySelector(`[data-n="${x.n}"]`);
-    if (!c) return;
-    r.textContent = partesNombre(x.n).titulo;
-    const cx = c.offsetLeft + c.offsetWidth / 2, rw = r.offsetWidth;
-    r.style.transform = `translateX(${Math.max(0, Math.min(b.scrollWidth - rw, cx - rw / 2))}px)`;
-  };
-  useLayoutEffect(() => { rotular(sel); }, [sel]);
-  useEffect(() => {
-    const b = banda.current;
-    let pide = 0;
-    const contar = () => {
-      pide = 0;
-      const fin = b.scrollLeft + b.clientWidth;
-      const n = [...b.querySelectorAll(".col")].filter((c) => c.offsetLeft + c.offsetWidth / 2 > fin).length;
-      mas.current.hidden = !n; mas.current.textContent = `${n} más →`;
-    };
-    const f = () => { pide ||= requestAnimationFrame(contar); };
-    contar(); b.addEventListener("scroll", f, { passive: true });
-    const ro = new ResizeObserver(() => { f(); rotular(selRef.current); }); ro.observe(b);
-    document.fonts?.ready.then(() => rotular(selRef.current));
-    return () => { b.removeEventListener("scroll", f); ro.disconnect(); cancelAnimationFrame(pide); };
-  }, []);
-  const de = (e) => { const c = e.target.closest?.(".col"); return c && grupos.flatMap((g) => g.xs).find((x) => x.n === c.dataset.n); };
-  let i = 0;
+/* Todas las que sigue el minero, por etapa: al tocar una cambia la curva */
+function Vigilar({ grupos, sel, setSel }) {
+  const caja = useRef(null);
+  useEffect(() => { grupos[0]?.xs.slice(0, 3).forEach((x) => pedir(`e/${x.n}.json`).catch(() => {})); }, [grupos]);
   return (
-    <div className="caja">
-      <div className="anios" aria-hidden="true">{anios.map((a) => <i key={a}>{a}</i>)}</div>
-      <div className="banda" ref={banda} onPointerOver={(e) => { const x = e.pointerType === "mouse" && de(e); if (x) rotular(x); }} onPointerLeave={() => rotular(sel)}
-        onClick={(e) => { const x = de(e); if (x) setSel(x); }}>
-        <div className="cols">
-          {grupos.map((g) => (
-            <div key={g.k} className="grupo"><h3>{g.corto} <b>{g.xs.length}</b></h3>
-              <div>{g.xs.map((x) => (
-                <button key={x.n} data-n={x.n} className={`col ${x.n === sel.n ? "on" : ""}`} aria-pressed={x.n === sel.n} aria-label={`${x.t}, ${g.corto}`} onFocus={() => rotular(x)}>
-                  <span className={nuevos ? "baja" : ""} style={nuevos ? { animationDelay: `${Math.min(i++, 26) * 16}ms` } : undefined}><Testigo x={x} max={max} /></span>
-                </button>))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <span className="rotulo" ref={rotulo} />
-      </div>
-      <button ref={mas} className="mas" hidden onClick={() => banda.current.scrollBy({ left: banda.current.clientWidth * 0.8, behavior: "smooth" })} />
-    </div>
+    <div className="vigilar" ref={caja}><div className="vigilar-l">
+      {grupos.map((g) => (
+        <section key={g.k} className={`v-${g.k}`}><h3>{g.corto} <b>{g.xs.length}</b></h3>
+          <div>{g.xs.map((x) => { const p = partesNombre(x.n); return (
+            <button key={x.n} className={x.n === sel.n ? "on" : ""} aria-pressed={x.n === sel.n} onPointerEnter={() => pedir(`e/${x.n}.json`).catch(() => {})} onClick={() => setSel(x)}>
+              <span><b>{p.titulo}</b><small>{pasoCorto(x)}</small></span><Mini x={x} />
+            </button>); })}
+          </div>
+        </section>))}
+    </div></div>
   );
 }
+const pasoCorto = (x) => (x.g === "demo" ? `demo: ${duracion(x.px)}` : x.ops ? `${usd(x.pap, { signo: true })} en papel` : "sin operar aún");
 
-const Leyenda = ({ mercados }) => (
-  <p className="leyenda">
-    <span>Cada columna es una estrategia y cada capa un año: más ancha, más dinero.</span>
-    {mercados.map((m) => <span key={m}><i style={{ background: colorDe(m) }} />{MERCADO[m] || m}</span>)}
-    <span><i className="pierde" />Año que perdió</span>
-  </p>
-);
+function Heroe({ x, ir }) {
+  const [d, mal] = useDatos(`e/${x.n}.json`);
+  const visto = useRef(null);
+  if (d) visto.current = d; // mientras baja la nueva se queda la anterior
+  const v = d || visto.current, s = v?.activa, p = partesNombre(x.n);
+  return (
+    <section className={`heroe ${d ? "" : "bajando"}`}>
+      {s ? <CurvaViva key={s.nombre} fechas={v.fechas} equity={s.equity} periodos={v.periodos} papel={s.papel} alta={s.alta} alto={ALTO}
+        cabeza={<div className="heroe-n"><b>{p.titulo}</b><Estado g={x.g} /><small>{p.detalle ? `${p.detalle} · ` : ""}{mercado(x)}</small></div>} />
+        : <div className="viva" style={{ minHeight: ALTO + 96 }}>{mal && <p className="fallo">No se pudo cargar esta curva.</p>}</div>}
+      <div className="heroe-p">
+        <Sellos se={x.se} tam={32} />
+        <p>{leFalta(x)}</p>
+        <div className="hacer"><Copiar x={x} pronto /><button className="boton sec" onClick={() => ir(`estrategias/${x.n}`)}>Ver ficha</button></div>
+      </div>
+    </section>
+  );
+}
+const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 300 : 400;
 
 export default function Hoy({ base, ir }) {
   const g = useMemo(() => {
@@ -101,24 +76,10 @@ export default function Hoy({ base, ir }) {
   const grupos = useMemo(() => GRUPOS.filter((x) => x.k !== "guardada" && x.k !== "retirada" && g[x.k].length).map((x) => ({ ...x, xs: g[x.k] })), [g]);
   const [sel, setSel] = useState(() => grupos[0]?.xs[0]);
   const c = base.corrida;
-  const p = sel && partesNombre(sel.n);
   return (
     <>
       <h1>{titular(g)}</h1>
-      {sel && (
-        <>
-          <Caja grupos={grupos} anios={base.anios} sel={sel} setSel={setSel} />
-          <section className="elegida" key={sel.n}>
-            <button className="quien" onClick={() => ir(`estrategias/${sel.n}`)}>
-              <Estado g={sel.g} />
-              <b>{p.titulo}</b><small>{p.detalle ? `${p.detalle} · ` : ""}{mercado(sel)}</small>
-            </button>
-            <div className="medio"><Sellos se={sel.se} tam={34} /><p>{leFalta(sel)}{sel.ops > 0 && sel.g !== "alerta" && <> En papel lleva {usd(sel.pap, { signo: true })} en {num(sel.ops)} {sel.ops === 1 ? "operación" : "operaciones"}.</>}</p></div>
-            <div className="hacer"><Copiar x={sel} pronto /><button className="boton sec" onClick={() => ir(`estrategias/${sel.n}`)}>Ver ficha</button></div>
-          </section>
-          <Leyenda mercados={[...new Set(grupos.flatMap((x) => x.xs.map((e) => e.s)))]} />
-        </>
-      )}
+      {sel && <div className="mesa"><Heroe x={sel} ir={ir} /><Vigilar grupos={grupos} sel={sel} setSel={setSel} /></div>}
 
       {g.alerta.map((x) => (
         <section key={x.n} className="alerta-hoy">
@@ -128,27 +89,9 @@ export default function Hoy({ base, ir }) {
         </section>
       ))}
 
-      {g.demo.length > 0 && (
-        <Bloque t={`Empieza la demo por ${partesNombre(g.demo[0].n).titulo}`} d="Es la más rápida. Cada una pide 10 sesiones y 5 operaciones que cuadren con el minero: manda tus operaciones por el chat y él las compara.">
-          <div className="filas dos">{g.demo.map((x) => <FilaDemo key={x.n} x={x} max={topeDe(g.demo)} ir={ir} />)}</div>
-        </Bloque>
-      )}
+      {g.demo.length > 0 && <Bloque t={`Empieza tu demo por ${partesNombre(g.demo[0].n).titulo}`} d="Es la que antes se confirma. Cada una pide 10 sesiones y 5 operaciones que cuadren con el minero: manda tus operaciones por el chat y él las compara." />}
 
       {c && <p className="ultima">Última corrida: {horaLima(c.inicio)}, {c.modo === "mediodia" ? "de mediodía" : "completa"}. <button className="enlace" onClick={() => ir("minero")}>Qué hizo</button></p>}
     </>
-  );
-}
-
-function FilaDemo({ x, max, ir }) {
-  const p = partesNombre(x.n);
-  return (
-    <div className="fila">
-      <button className="abre" onClick={() => ir(`estrategias/${x.n}`)}>
-        <Testigo x={x} max={max} w={32} h={4} hueco={0.6} />
-        <span className="nom"><b>{p.titulo}</b><small>{p.detalle ? `${p.detalle} · ` : ""}{mercado(x)}</small></span>
-        <span className="dato"><b>{x.px ? duracion(x.px) : "ya"}</b><small>{x.d[0]} de {x.d[1]} sesiones</small></span>
-      </button>
-      <Copiar x={x} corto sec />
-    </div>
   );
 }

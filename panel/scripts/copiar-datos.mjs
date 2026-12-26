@@ -57,6 +57,22 @@ const grupo = (s) => {
 };
 const hermanos = (u) => Object.entries(u?.hermanos || {}).map(([k, v]) => [k, v.aguanta ? 1 : 0]);
 
+// minicurva de las listas: los últimos 3 años en 44 puntos y desde cuál va en papel
+const minicurva = (s) => {
+  const e = s.equity.slice(-756), n = e.length, N = 44, v = Array.from({ length: N }, (_, i) => Math.round(e[Math.round((i * (n - 1)) / (N - 1))]));
+  const ip = D.fechas.slice(-756).findIndex((t) => t >= s.alta);
+  return [v, Math.max(0, Math.min(N - 2, Math.round(((ip < 0 ? n - 1 : ip) / (n - 1)) * (N - 1))))];
+};
+// reglas de las evaluaciones de una sola fase, para dibujar el camino a la meta
+const dirReglas = resolve(aqui, "../../reglas");
+const reglasEval = {};
+if (existsSync(dirReglas)) readdirSync(dirReglas).filter((f) => f.endsWith(".json")).forEach((f) => {
+  const r = JSON.parse(readFileSync(resolve(dirReglas, f), "utf8")), z = r.fases;
+  if (z?.length !== 1) return;
+  const d = z[0].drawdown, p = z[0].perdida_diaria;
+  reglasEval[r.id] = { obj: z[0].objetivo, dd: d.monto, sigue: /trailing/.test(d.tipo), lock: d.lock_ganancia ?? null, dia: p?.monto || 0, dia_quema: !!p && p.tipo !== "pausa", cons: z[0].consistencia || 0, min: z[0].dias_min || 0 };
+});
+
 const nombres = [...new Set([...D.estrategias.map((s) => s.nombre), ...guardadas.map((x) => x.nombre)])];
 const est = new Map(D.estrategias.map((s) => [s.nombre, s]));
 const lista = nombres.map((n) => {
@@ -68,7 +84,7 @@ const lista = nombres.map((n) => {
   if (s) {
     const d = ev.demo;
     Object.assign(x, {
-      y: porAnio(s.meses), a: s.alta, ops: suma(s.papel, "ops"), pap: suma(s.papel, "pnl"), ses: s.papel.length, evo: ev.ops || 0,
+      y: porAnio(s.meses), q: minicurva(s), a: s.alta, ops: suma(s.papel, "ops"), pap: suma(s.papel, "pnl"), ses: s.papel.length, evo: ev.ops || 0,
       pc: ev.sesiones ? ev.p_consistencia : null, mu: ev.mu_papel ?? null, me: ev.mu_esperado ?? null, e: ev.etapa || 2,
       px: (ev.etapa || 2) <= 2 ? ev.sesiones_para_etapa3 : ev.etapa === 3 ? ev.sesiones_para_etapa4 : null,
       d: d && ev.ruta === "corta" ? [d.sesiones || 0, d.min_sesiones, d.ops || 0, d.min_ops, d.estado] : null,
@@ -102,7 +118,7 @@ guardar("usos.json", {
 
 nombres.forEach((n) => {
   const s = est.get(n), b = bibDe.get(n);
-  guardar(`e/${n}.json`, { nombre: n, activa: s || null, guardada: b || null, fechas: s ? D.fechas : null, periodos: D.periodos });
+  guardar(`e/${n}.json`, { nombre: n, activa: s || null, guardada: b || null, fechas: s ? D.fechas : null, periodos: D.periodos, reglas: s ? reglasEval : undefined });
 });
 
 const enCarteras = new Set((D.carteras?.carteras || []).flatMap((k) => k.estrategias));

@@ -112,9 +112,13 @@ export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
         <path d={banda2(c.p1, c.p5)} fill="url(#perdida)" opacity=".75" />
         <path d={banda2(c.p5, c.p95)} fill="var(--roca)" /><path d={banda2(c.p25, c.p75)} fill="var(--roca2)" />
         {cortes(lo, hi, 4).map((v) => <g key={v}><path d={`M0 ${y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 6} y={y(v) + 4}>{cortoUsd(v)}</text></g>)}
-        {cortes(0, N - 1, w < 500 ? 4 : 8).filter((t) => t && Number.isInteger(t)).map((t) => <text key={t} x={x(t)} y={alto - 5} textAnchor="middle">{t}</text>)}
+        {cortes(0, N - 1, w < 500 ? 4 : 8).filter((t) => t && Number.isInteger(t)).map((t) => <text key={t} x={x(t)} y={alto - 5} textAnchor="middle">{t === cortes(0, N - 1, w < 500 ? 4 : 8).find((q) => q > 0) ? `sesión ${t}` : t}</text>)}
         <path d={linea(c.p50)} fill="none" stroke="var(--gris)" strokeWidth="1.5" strokeDasharray="4 4" />
-        {k > 0 && <><path d={linea(c.ac)} fill="none" stroke="var(--tinta)" strokeWidth="2.6" strokeLinejoin="round" /><rect x={x(k) - 4} y={y(c.ac[k]) - 4} width="8" height="8" fill="var(--tinta)" /></>}
+        <text x={x(N - 1) - 6} y={y(c.p50[N - 1]) - 7} textAnchor="end">Lo esperado</text>
+        <text x={x(N - 1) - 6} y={y(c.p95[N - 1]) + 18} textAnchor="end">Rango normal</text>
+        <text x={x(N - 1) - 6} y={y(c.p1[N - 1]) - 6} textAnchor="end" style={{ fill: "var(--siena)" }}>Alerta</text>
+        {k > 0 && <><path d={linea(c.ac)} fill="none" stroke="var(--vivo)" strokeWidth="2.8" strokeLinejoin="round" /><circle cx={x(k)} cy={y(c.ac[k])} r="5" fill="var(--vivo)" stroke="var(--papel)" strokeWidth="2" />
+          <text className="tramo" x={x(k) + 9} y={y(c.ac[k]) + 5} style={{ fill: "var(--vivo)" }}>{usd(c.ac[k], { signo: true })}</text></>}
       </svg>
       {guia.nodos}
     </div>

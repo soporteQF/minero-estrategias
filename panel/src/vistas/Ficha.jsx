@@ -6,6 +6,9 @@ import { TestigoGrande } from "../ui/Testigo";
 import { SellosExplicados } from "../ui/Sellos";
 import { Copiar, Estado, PasosTV, Permiso } from "../ui/Pine";
 import { Abanico } from "../ui/Graficos";
+import { CurvaViva } from "../ui/Linea";
+import { Diagrama, hayDiagrama } from "../ui/Diagrama";
+import { Evaluacion } from "../ui/Evaluacion";
 import { Bloque, Cifra, Palabra, Pares, Partes, Tabla } from "../ui/piezas";
 import Resultados from "../ficha/Resultados";
 import Cuentas from "../ficha/Cuentas";
@@ -30,7 +33,7 @@ export default function Ficha({ base, nombre, parte = "decidir", ir }) {
       </div>
       <Partes lista={partes} k={k} ir={aParte} etiqueta="Partes de la ficha" />
       <div key={k} className="parte">
-        {k === "decidir" && <Decidir x={x} s={s} b={b} base={base} aParte={aParte} />}
+        {k === "decidir" && <Decidir x={x} d={d} base={base} aParte={aParte} />}
         {k !== "decidir" && !d && <div className="espera" />}
         {d && k === "reglas" && <Reglas x={x} s={s} b={b} base={base} ir={ir} />}
         {d && k === "resultados" && <Resultados x={x} s={s} b={b} fechas={d.fechas} periodos={d.periodos} />}
@@ -64,53 +67,67 @@ function pendientes(s) {
   return { t: etapa <= 2 ? "Para llegar a 1 micro" : "Para subir el tamaño", ses: etapa <= 2 ? ev.sesiones_para_etapa3 : ev.sesiones_para_etapa4, L };
 }
 
-function Decidir({ x, s, b, base, aParte }) {
-  const v = s || b, f = s && pendientes(s), C = b?.resumen?.CIEGO, ev = s?.evidencia;
-  const pine = v?.pine;
+// el título de cada gráfico dice la conclusión, no el nombre del gráfico
+function diceCurva(x, s) {
+  const y = x.y || [], g = y.filter((v) => v > 0).length;
+  return `${g === y.length ? `Ganó los ${y.length} años` : `Ganó ${g} de ${y.length} años`}. Su peor caída fue de ${usd(Math.abs(s.stats.dd))}.`;
+}
+function dicePapel(x, s) {
+  const k = s.papel.length, b = s.banda, ac = s.papel.reduce((t, p) => t + p.pnl, 0);
+  if (!s.evidencia?.ops) return "Todavía no opera en papel.";
+  if (x.g === "alerta" || !b) return x.g === "alerta" ? "En papel va peor de lo normal." : "Cómo le va en papel";
+  const i = Math.min(k, b.p50.length) - 1, techo = 2 * b.p50[i] - b.p5[i];
+  return ac > techo ? "En papel va mejor de lo normal." : ac < b.p5[i] ? "En papel va por debajo de lo normal." : `En papel va dentro de lo normal${ac > b.p50[i] ? ", por encima de lo esperado" : ""}.`;
+}
+
+function Decidir({ x, d, base, aParte }) {
+  const s = d?.activa, b = d?.guardada, v = s || b, f = s && pendientes(s), C = b?.resumen?.CIEGO, ev = s?.evidencia, pine = v?.pine;
+  const st = s ? s.stats : C;
   return (
     <>
-      <div className="decidir">
-        <div>
-          <Permiso g={x.g} />
-          <div className="hacer"><Copiar x={x} pronto /><button className="boton sec" onClick={() => document.getElementById("tv")?.scrollIntoView({ behavior: "smooth" })}>Cómo ponerlo</button></div>
-          {f && (
-            <div className="faltan">
-              <h2>{f.t}{f.ses ? <small>{duracion(f.ses)} a su ritmo</small> : null}</h2>
-              <ul>{f.L.map(([ok, t]) => <li key={t} className={ok ? "ok" : ""}>{t}</li>)}</ul>
-            </div>
-          )}
-          <SellosExplicados se={x.se} />
-          <p className="sub">Para 1 micro hacen falta el examen y uno de estos dos caminos: 30 operaciones en papel, o los años guardados y tu demo.</p>
-        </div>
-        <TestigoGrande x={x} anios={base.anios} />
+      <div className="arriba">
+        <Permiso g={x.g} />
+        <div className="hacer"><Copiar x={x} pronto /><button className="boton sec" onClick={() => document.getElementById("tv")?.scrollIntoView({ behavior: "smooth" })}>Cómo ponerlo</button></div>
       </div>
+      {!d && <div className="espera" />}
       {s && (
-        <Bloque t="Cómo le va en papel" d={s.diagnostico_num ? textoDiag(s) : "Todavía no tiene sesiones en papel."} className={x.g === "alerta" ? "mal" : ""}>
-          {s.banda && <><Abanico banda={s.banda} papel={s.papel} />
-            <p className="leyenda"><span><i style={{ background: "var(--tinta)", height: 3 }} />Lo que lleva desde el {fecha(s.alta)}</span><span><i style={{ background: "var(--roca2)" }} />Lo normal</span><span><i className="pierde" />Zona de alerta</span></p></>}
-          {ev && <Pares filas={[
-            [<Palabra k="parecida" />, ev.sesiones ? `${num(100 * ev.p_consistencia, 0)} %` : "aún no se sabe"],
-            ["Por sesión en papel", ev.mu_papel != null ? usd(ev.mu_papel, { signo: true, decimales: 1 }) : "—", `se esperan ${usd(ev.mu_esperado, { signo: true, decimales: 1 })}${ev.rinde_pct != null ? `, rinde ${num(ev.rinde_pct, 0)} %` : ""}`],
-            ["Opera", `${num(ev.ops_por_sesion, 2)} veces por sesión`],
-            ev.sesiones_para_detectar && ["Si dejara de funcionar, se notaría en", duracion(ev.sesiones_para_detectar)],
-          ]} />}
-        </Bloque>
+        <section className="panel ancho-t">
+          <CurvaViva fechas={d.fechas} equity={s.equity} periodos={d.periodos} papel={s.papel} alta={s.alta} alto={ALTO} cabeza={<h2>{diceCurva(x, s)}</h2>} />
+        </section>
       )}
-      {(s || C) && (
-        <Bloque t="Lo que hizo en su historial" d={s ? `${num(s.ops_total)} operaciones simuladas desde 2016, con 1 micro y costos.` : `${num(C.ops)} operaciones simuladas de 2024 en adelante, con 1 micro y costos.`}>
-          <div className="cifras">
-            <Cifra v={usd((s ? s.stats : C).neto)} t="ganado en total" />
-            <Cifra v={num((s ? s.stats : C).pf, 2)} t={<Palabra k="gana1">por cada $1 que pierde</Palabra>} />
-            <Cifra v={usd((s ? s.stats : C).dd)} t={<Palabra k="caida">su peor caída</Palabra>} />
-            <Cifra v={num((s ? s.stats : C).sharpe, 2)} t={<Palabra k="riesgo">ganancia por riesgo</Palabra>} />
-          </div>
-          <button className="enlace" onClick={() => aParte("resultados")}>Ver los resultados por dentro</button>
-        </Bloque>
+      {st && (
+        <div className="cifras tira">
+          <Cifra v={num(st.pf, 2)} t={<Palabra k="gana1">ganó por cada $1 que perdió</Palabra>} />
+          <Cifra v={num(st.sharpe, 2)} t={<Palabra k="riesgo">ganancia por riesgo</Palabra>} />
+          <Cifra v={num(s ? s.ops_total : C.ops)} t={s ? "operaciones simuladas desde 2016" : "operaciones simuladas desde 2024"} />
+          {ev ? <Cifra v={ev.sesiones && ev.ops ? `${num(100 * ev.p_consistencia, 0)} %` : "—"} t={<Palabra k="parecida">se parece a su historial</Palabra>} /> : <Cifra v={usd(C.dd)} t={<Palabra k="caida">su peor caída</Palabra>} />}
+        </div>
       )}
+      <div className="duo">
+        {s && hayDiagrama(s) && <section className="panel"><h2>Así opera</h2><Diagrama s={s} /></section>}
+        {s?.banda && (
+          <section className="panel">
+            <h2>{dicePapel(x, s)}</h2>
+            <p className="sub">{s.diagnostico_num ? textoDiag(s) : "Todavía no tiene sesiones en papel."}</p>
+            <Abanico banda={s.banda} papel={s.papel} alto={300} />
+            {f && <Faltan f={f} />}
+          </section>
+        )}
+      </div>
+      {s?.prop && d.reglas && <section className="panel ancho-t"><h2>Si empezabas una evaluación cada mes desde 2024</h2><Evaluacion s={s} fechas={d.fechas} reglas={d.reglas} /></section>}
+      <div className="duo">
+        <section className="panel"><h2>Sus sellos</h2><SellosExplicados se={x.se} /><p className="sub">Para 1 micro hacen falta el examen y uno de estos dos caminos: 30 operaciones en papel, o los años guardados y tu demo.</p></section>
+        <section className="panel"><TestigoGrande x={x} anios={base.anios} /><button className="enlace" onClick={() => aParte("resultados")}>Ver los resultados por dentro</button></section>
+      </div>
       <Bloque t="Ponerla en TradingView"><span id="tv" className="ancla" />{pine ? <PasosTV x={x} pine={pine} irOps={s && (() => aParte("operaciones"))} /> : <div className="espera corta" />}</Bloque>
     </>
   );
 }
+const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 300 : 400;
+const Faltan = ({ f }) => (
+  <div className="faltan"><h3>{f.t}{f.ses ? <small>{duracion(f.ses)} a su ritmo</small> : null}</h3>
+    <ul>{f.L.map(([ok, t]) => <li key={t} className={ok ? "ok" : ""}>{t}</li>)}</ul></div>
+);
 
 function Reglas({ x, s, b, base, ir }) {
   const v = s || b, r = v.reglas, h = Object.entries(b?.usos?.hermanos || {}), origen = v.origen || "";
