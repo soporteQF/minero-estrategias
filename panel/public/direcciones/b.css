@@ -22,7 +22,7 @@ nav button{height:60px;font-weight:700;font-size:15px;text-align:center}nav .on{
 .placa{border-top:3px solid currentColor;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:13px 0}
 .placa b{font-size:19px;line-height:1.15;font-weight:700}
 .placa .q{font:700 30px/1 SofiaX,sans-serif;text-align:right;white-space:nowrap}
-.copiar{height:44px;padding:0 16px;background:#fff;color:#111;font-weight:700;white-space:nowrap}
+.copiar{height:44px;padding:0 16px;justify-self:start;text-align:center;background:#fff;color:#111;font-weight:700;white-space:nowrap}
 .grande{border-top:3px solid currentColor;margin-top:14px;padding-top:14px;display:grid;gap:14px}
 .grande .t{font:800 46px/.95 SofiaX,sans-serif}
 .tira{display:grid;grid-template-columns:repeat(2,auto);gap:4px 26px;justify-content:start}
