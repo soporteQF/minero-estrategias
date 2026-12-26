@@ -5,6 +5,7 @@ import { Copiar, Estado } from "../ui/Pine";
 import { Bloque } from "../ui/piezas";
 import { GRUPOS } from "../lib/etapas";
 import { pedir, useDatos } from "../lib/datos";
+import { desdeAqui, soltarOrigen, transicion } from "../lib/motor";
 import { duracion, mercado, partesNombre, usd, textoDiag, horaLima } from "../lib/fmt";
 
 const CIFRAS = ["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve"];
@@ -30,14 +31,23 @@ export function leFalta(x) {
 
 /* Todas las que sigue el minero, por etapa: al tocar una cambia la curva */
 function Vigilar({ grupos, sel, setSel }) {
-  const caja = useRef(null);
+  const caja = useRef(null), ultima = useRef(null);
+  // la minicurva tocada crece hasta la grande; si sus datos tardan, cambia sin esperar
+  const elegir = async (x, boton) => {
+    if (x.n === sel.n) return;
+    ultima.current = x.n;
+    await Promise.race([pedir(`e/${x.n}.json`).catch(() => {}), new Promise((r) => setTimeout(r, 350))]);
+    if (ultima.current !== x.n) return;
+    desdeAqui(boton);
+    transicion(() => { soltarOrigen(); setSel(x); }, "elige");
+  };
   useEffect(() => { grupos[0]?.xs.slice(0, 3).forEach((x) => pedir(`e/${x.n}.json`).catch(() => {})); }, [grupos]);
   return (
     <div className="vigilar" ref={caja}><div className="vigilar-l">
       {grupos.map((g) => (
         <section key={g.k} className={`v-${g.k}`}><h3>{g.corto} <b>{g.xs.length}</b></h3>
           <div>{g.xs.map((x) => { const p = partesNombre(x.n); return (
-            <button key={x.n} className={x.n === sel.n ? "on" : ""} aria-pressed={x.n === sel.n} onPointerEnter={() => pedir(`e/${x.n}.json`).catch(() => {})} onClick={() => setSel(x)}>
+            <button key={x.n} className={x.n === sel.n ? "on" : ""} aria-pressed={x.n === sel.n} onPointerEnter={() => pedir(`e/${x.n}.json`).catch(() => {})} onClick={(e) => elegir(x, e.currentTarget)}>
               <span><b>{p.titulo}</b><small>{pasoCorto(x)}</small></span><Mini x={x} />
             </button>); })}
           </div>
@@ -65,7 +75,7 @@ function Heroe({ x, ir }) {
     </section>
   );
 }
-const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 300 : 400;
+const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 262 : 420;
 
 export default function Hoy({ base, ir }) {
   const g = useMemo(() => {

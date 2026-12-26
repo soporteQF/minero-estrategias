@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useAncho } from "../lib/datos";
+import { useVisto } from "../lib/motor";
 import { fecha, num, usd } from "../lib/fmt";
 import { Elegir } from "./piezas";
 import { cortes, cortoUsd, esc } from "./Linea";
@@ -25,7 +26,7 @@ const FIN = { pasa: ["Pasó", "var(--sube)"], quema: ["Se quemó", "var(--siena)
 
 /* Qué habría pasado empezando una evaluación cada mes desde 2024 */
 export function Evaluacion({ s, fechas, reglas }) {
-  const [ref, w] = useAncho();
+  const [ref, w] = useAncho(), [caja, visto] = useVisto();
   const lista = useMemo(() => (s.prop?.cuentas || []).filter((c) => reglas[c.regla] && c.mercado === "futuros").sort((a, b) => (b.ciego?.pasa_pct || 0) - (a.ciego?.pasa_pct || 0)), [s, reglas]);
   const [id, setId] = useState(lista[0]?.regla), [mic, setMic] = useState(1), [sel, setSel] = useState(null);
   const c = lista.find((q) => q.regla === id), r = reglas[id];
@@ -36,28 +37,28 @@ export function Evaluacion({ s, fechas, reglas }) {
     return o;
   }, [s, fechas, r, mic]);
   if (!c || !xs.length) return null;
-  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 320, m = { l: 0, r: 54, t: 26, b: 44 };
+  const n = (k) => xs.filter((q) => q.fin === k).length, cerr = xs.length - n("sigue"), alto = 330, m = { l: 14, r: 58, t: 34, b: 46 };
   let k = sel ?? xs.findLastIndex((q) => q.fin !== "sigue");
   k = Math.max(0, Math.min(xs.length - 1, k));
-  const q = xs[k], lo = Math.min(-r.dd, ...xs.flatMap((z) => z.v)) * 1.04, x = esc(0, MAX, 0, w - m.r), y = esc(lo, r.obj * 1.12, alto - m.b, m.t);
+  const q = xs[k], lo = Math.min(-r.dd, ...xs.flatMap((z) => z.v)) * 1.04, x = esc(0, MAX, m.l, w - m.r), y = esc(lo, r.obj * 1.12, alto - m.b, m.t);
   const li = (v) => v.map((z, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(Math.min(z, r.obj * 1.12)).toFixed(1)}`).join("");
   const P = q.v.length - 1;
   return (
-    <div className="evalua">
+    <div className="evalua" ref={caja}>
       <p className="dice"><b className="sube-t">{n("pasa")} pasaron</b>, <b className="pierde-t">{n("quema")} se {n("quema") === 1 ? "quemó" : "quemaron"}</b> y {n("tiempo")} no {n("tiempo") === 1 ? "llegó" : "llegaron"} en {MAX} sesiones, de {cerr} intentos ya cerrados.</p>
       <div className="mandos-l">
         <select aria-label="Firma" value={id} onChange={(e) => { setId(e.target.value); setSel(null); }}>{lista.map((z) => <option key={z.regla} value={z.regla}>{z.firma} · {z.programa}</option>)}</select>
         <Elegir etiqueta="Tamaño" valor={mic} onChange={(v) => { setMic(v); setSel(null); }} opciones={[[1, "1 micro"], [2, "2"], [3, "3"]]} />
       </div>
-      <div ref={ref} className="graf quieto" style={{ height: alto }}>
-        {w > 0 && (
+      <div ref={ref} className="graf quieto pozo" style={{ height: alto }}>
+        {w > 0 && visto && (
           <svg width={w} height={alto} role="img" aria-label={`Intento que empezó el ${fecha(q.f)}: ${FIN[q.fin][0]} en ${P} sesiones`}>
             {cortes(lo, r.obj, 5).filter((v) => v !== r.obj).map((v) => <g key={v}><path d={`M0 ${y(v)}H${w - m.r}`} className={v === 0 ? "cero" : "eje"} /><text x={w - m.r + 8} y={y(v) + 4}>{cortoUsd(v)}</text></g>)}
             <path d={`M0 ${y(r.obj)}H${w - m.r}`} stroke="var(--sube)" strokeWidth="2" /><text x={w - m.r} y={y(r.obj) - 9} textAnchor="end" className="tramo" style={{ fill: "var(--sube)" }}>Meta {usd(r.obj, { signo: true })}</text>
             {xs.map((z, i) => i !== k && <path key={z.f} d={li(z.v)} fill="none" stroke={FIN[z.fin][1]} strokeWidth="1.2" opacity={w < 500 ? 0.18 : 0.3} />)}
-            <path d={li(q.lim)} fill="none" stroke="var(--siena)" strokeWidth="2" strokeDasharray="5 4" /><text x="0" y={y(-r.dd) + 17} className="tramo" style={{ fill: "var(--siena)" }}>Límite de pérdida</text>
-            <path d={li(q.v)} fill="none" stroke="var(--tinta)" strokeWidth="2.6" strokeLinejoin="round" />
-            <circle cx={x(P)} cy={y(Math.min(q.v[P], r.obj * 1.12))} r="6" fill={FIN[q.fin][1]} stroke="var(--papel)" strokeWidth="2" />
+            <g key={`${id}${mic}${k}`} className="traza"><path d={li(q.lim)} fill="none" stroke="var(--siena)" strokeWidth="2" strokeDasharray="5 4" /><text x={m.l} y={y(-r.dd) + 17} className="tramo" style={{ fill: "var(--siena)" }}>Límite de pérdida</text>
+            <path pathLength="1" className="tz" d={li(q.v)} fill="none" stroke="var(--tinta)" strokeWidth="2.6" strokeLinejoin="round" />
+            <circle cx={x(P)} cy={y(Math.min(q.v[P], r.obj * 1.12))} r="6" fill={FIN[q.fin][1]} stroke="var(--papel)" strokeWidth="2" className="tz-f" /></g>
             {[0, 20, 40, 60, 80, 100, 120].filter((t) => w > 500 || t % 40 === 0).map((t) => <text key={t} x={x(t)} y={alto - 5} textAnchor={t ? (t === 120 ? "end" : "middle") : "start"}>{t ? `${t}` : "Día 0"}</text>)}
           </svg>
         )}

@@ -1,5 +1,6 @@
 import { memo, useMemo, useRef, useState } from "react";
 import { useAncho } from "../lib/datos";
+import { useVisto } from "../lib/motor";
 import { usd, num, fecha, MESES_CORTOS } from "../lib/fmt";
 
 const esc = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0 || 1)) * (r1 - r0);
@@ -71,7 +72,7 @@ export const Curva = memo(function Curva({ fechas, series, periodos, desde = 0, 
     return { x, y, yd, pd, ejes: cortes(lo, hi, 4), anios: anios.filter((_, i) => i % salto === 0), tr, ip, t: c.ss.map((s) => trazo(s.v, x, y, w)).reverse(), cd: caida && `${trazo(c.dd, x, yd, w)}L${x(n - 1)} ${yd(0)}L${x(0)} ${yd(0)}z` };
   }, [c, w, alto]);
   return (
-    <div ref={ref} className="graf" style={{ height: alto }} {...guia.ev}>
+    <div ref={ref} className="graf pozo" style={{ height: alto }} {...guia.ev}>
       {dib && (
         <svg width={w} height={alto} role="img" aria-label={`Dinero acumulado de ${fecha(c.f[0])} a ${fecha(c.f[n - 1])}: ${usd(c.ss[0].v[n - 1], { signo: true })}`}>
           {dib.tr.map(([k, i, j], q) => <g key={k}>{q % 2 === 1 && <rect x={dib.x(i)} y={m.t - 20} width={dib.x(j) - dib.x(i)} height={h - m.b - m.t + 20} fill="var(--roca)" opacity=".6" />}{dib.x(j) - dib.x(i) > 74 && <text x={dib.x(i) + 6} y={14}>{TRAMOS[k]}</text>}</g>)}
@@ -89,8 +90,8 @@ export const Curva = memo(function Curva({ fechas, series, periodos, desde = 0, 
 
 /* Papel contra el abanico de lo esperable */
 export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
-  const [ref, w] = useAncho();
-  const m = { l: 0, r: 52, t: 10, b: 22 };
+  const [ref, w] = useAncho(), [caja, visto] = useVisto();
+  const m = { l: 14, r: 56, t: 16, b: 26 };
   const c = useMemo(() => {
     let s = 0;
     const con0 = (k) => [0, ...banda[k]];
@@ -100,14 +101,14 @@ export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
   }, [banda, papel]);
   const N = c.p50.length;
   const guia = useGuia(N, m, w, (i) => `Sesión ${i}: ${c.ac[i] !== undefined ? `lleva ${usd(c.ac[i], { signo: true })}, ` : ""}lo esperado ${usd(c.p50[i], { signo: true })}, límite ${usd(c.p1[i])}`);
-  if (!w) return <div ref={ref} style={{ height: alto }} />;
+  if (!w || !visto) return <div ref={(q) => { ref(q); caja(q); }} className="graf pozo" style={{ height: alto }} />;
   const lo = Math.min(...c.p1, ...c.ac), hi = Math.max(...c.p95, ...c.ac);
   const x = esc(0, N - 1, m.l, w - m.r), y = esc(lo, hi, alto - m.b, m.t);
   const linea = (v) => v.map((q, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(q).toFixed(1)}`).join("");
   const banda2 = (a, b) => `${linea(a)}${[...b].map((q, i) => [q, i]).reverse().map(([q, i]) => `L${x(i).toFixed(1)} ${y(q).toFixed(1)}`).join("")}z`;
   const k = c.ac.length - 1;
   return (
-    <div ref={ref} className="graf" style={{ height: alto }} {...guia.ev}>
+    <div ref={ref} className="graf pozo" style={{ height: alto }} {...guia.ev}>
       <svg width={w} height={alto} role="img" aria-label={`En ${k} sesiones de papel lleva ${usd(c.ac[k], { signo: true })}; lo esperado era ${usd(c.p50[k])}`}>
         <path d={banda2(c.p1, c.p5)} fill="url(#perdida)" opacity=".75" />
         <path d={banda2(c.p5, c.p95)} fill="var(--roca)" /><path d={banda2(c.p25, c.p75)} fill="var(--roca2)" />
@@ -117,8 +118,8 @@ export const Abanico = memo(function Abanico({ banda, papel, alto = 250 }) {
         <text x={x(N - 1) - 6} y={y(c.p50[N - 1]) - 7} textAnchor="end">Lo esperado</text>
         <text x={x(N - 1) - 6} y={y(c.p95[N - 1]) + 18} textAnchor="end">Rango normal</text>
         <text x={x(N - 1) - 6} y={y(c.p1[N - 1]) - 6} textAnchor="end" style={{ fill: "var(--siena)" }}>Alerta</text>
-        {k > 0 && <><path d={linea(c.ac)} fill="none" stroke="var(--vivo)" strokeWidth="2.8" strokeLinejoin="round" /><circle cx={x(k)} cy={y(c.ac[k])} r="5" fill="var(--vivo)" stroke="var(--papel)" strokeWidth="2" />
-          <text className="tramo" x={x(k) + 9} y={y(c.ac[k]) + 5} style={{ fill: "var(--vivo)" }}>{usd(c.ac[k], { signo: true })}</text></>}
+        {k > 0 && <g className="traza"><path pathLength="1" className="tz" d={linea(c.ac)} fill="none" stroke="var(--vivo)" strokeWidth="2.8" strokeLinejoin="round" /><circle className="tz-f" cx={x(k)} cy={y(c.ac[k])} r="5" fill="var(--vivo)" stroke="var(--papel)" strokeWidth="2" />
+          <text className="tramo tz-f" x={x(k) + 9} y={y(c.ac[k]) + 5} style={{ fill: "var(--vivo)" }}>{usd(c.ac[k], { signo: true })}</text></g>}
       </svg>
       {guia.nodos}
     </div>
@@ -174,7 +175,7 @@ export function UnAnio({ mc }) {
     if (a + paso <= 0) mal += d; else bien += d;
   });
   return (
-    <div ref={ref} className="graf" style={{ height: alto }}>
+    <div ref={ref} className="graf pozo" style={{ height: alto }}>
       {w > 0 && (
         <svg width={w} height={alto} role="img" aria-label={`Un año normal gana ${usd(mc.p50)}; uno malo ${usd(mc.p5)}; uno bueno ${usd(mc.p95)}`}>
           <path d={bien} fill="var(--roca3)" /><path d={mal} fill="url(#perdida)" />
@@ -194,7 +195,7 @@ export const Puntos = memo(function Puntos({ p }) {
   const x = esc(lx, 0, m.l, w - m.r), y = esc(0, hy, alto - m.b, m.t);
   const d = (f) => p.filter(f).map((q) => `M${x(q[0]).toFixed(1)} ${y(q[1]).toFixed(1)}h0`).join("");
   return (
-    <div ref={ref} className="graf" style={{ height: alto }}>
+    <div ref={ref} className="graf pozo" style={{ height: alto }}>
       {w > 0 && (
         <svg width={w} height={alto} role="img" aria-label="Cada punto es una operación">
           {cortes(0, hy, 4).map((t) => <g key={t}><path d={`M${m.l} ${y(t)}H${w - m.r}`} className={t ? "eje" : "cero"} /><text x={m.l - 6} y={y(t) + 4} textAnchor="end">{cortoUsd(t)}</text></g>)}

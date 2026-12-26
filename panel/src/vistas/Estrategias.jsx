@@ -2,7 +2,8 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
 import { duracion, manejo, mercado, num, partesNombre, programa, usd } from "../lib/fmt";
 import { GRUPOS, MERCADO } from "../lib/etapas";
-import { Testigo, topeDe } from "../ui/Testigo";
+import { Mini } from "../ui/Linea";
+import { desdeAqui } from "../lib/motor";
 import { Sellos } from "../ui/Sellos";
 import { Elegir, Mas } from "../ui/piezas";
 
@@ -24,7 +25,6 @@ export default function Estrategias({ base, ir }) {
   useEffect(() => { memoria = e; }, [e]);
   const [U, mal] = useDatos(e.modo === "etapa" ? null : "usos.json");
   const q = useDeferredValue(sinTildes(e.q.trim()));
-  const max = useMemo(() => topeDe(base.lista), [base]);
   const mercados = useMemo(() => [...new Set(base.lista.map((x) => x.s))], [base]);
   const xs = useMemo(() => base.lista.filter((x) => (e.mk === "todos" || x.s === e.mk) && (!q || sinTildes(`${x.t} ${x.n} ${x.s} ${x.f || ""}`).includes(q))), [base, e.mk, q]);
   const abrir = (n) => ir(`estrategias/${n}`);
@@ -47,9 +47,9 @@ export default function Estrategias({ base, ir }) {
           )}
         </div>
       </div>
-      {e.modo === "etapa" ? <PorEtapa xs={xs} max={max} e={e} pon={pon} abrir={abrir} />
+      {e.modo === "etapa" ? <PorEtapa xs={xs} e={e} pon={pon} abrir={abrir} />
         : mal ? <p className="fallo">No se pudieron cargar los puntajes. Recarga la página.</p>
-        : U ? <PorUso xs={xs} U={U} e={e} pon={pon} abrir={abrir} max={max} /> : <div className="espera" />}
+        : U ? <PorUso xs={xs} U={U} e={e} pon={pon} abrir={abrir} /> : <div className="espera" />}
     </>
   );
 }
@@ -59,7 +59,7 @@ const Nombre = ({ x, i }) => {
   return <span className="nom"><b>{i !== undefined && <i className="puesto">{i + 1}</i>}{p.titulo}</b><small>{p.detalle ? `${p.detalle} · ` : ""}{mercado(x)}</small></span>;
 };
 
-function PorEtapa({ xs, max, e, pon, abrir }) {
+function PorEtapa({ xs, e, pon, abrir }) {
   const grupos = GRUPOS.map((g) => ({ ...g, xs: xs.filter((x) => x.g === g.k).sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9) || (b.pap || 0) - (a.pap || 0)) })).filter((g) => g.xs.length);
   if (!grupos.length) return <p className="nada">No hay ninguna con esos filtros. Cuando el minero apruebe una de ese mercado, aparece aquí.</p>;
   return grupos.map((g) => {
@@ -71,8 +71,8 @@ function PorEtapa({ xs, max, e, pon, abrir }) {
         <div className={`filas ${guardada ? "corta" : "larga"} ${g.k === "demo" ? "ritmo" : ""}`}>
           <div className="titulos" aria-hidden="true"><span>Estrategia</span><span>Sellos</span>{guardada ? <span>Al año desde 2024</span> : <><span>En papel</span><span>Se parece a su historial</span><span>Paso siguiente</span></>}</div>
           {g.xs.slice(0, ver).map((x) => (
-            <button key={x.n} className="fila abre" onClick={() => abrir(x.n)}>
-              <Testigo x={x} max={max} w={32} h={4} hueco={0.6} />
+            <button key={x.n} className="fila abre" onClick={(z) => { desdeAqui(z.currentTarget); abrir(x.n); }}>
+              <Mini x={x} w={64} h={34} />
               <Nombre x={x} />
               <Sellos se={x.se} tam={24} />
               {guardada ? <span className="dato"><b>{usd(x.y3?.[2], { signo: true })}</b><small>al año desde 2024</small></span> : (
@@ -94,7 +94,7 @@ function PorEtapa({ xs, max, e, pon, abrir }) {
 // +10 % por cada mercado hermano donde también aguanta y hasta +10 % a las que operan más seguido
 const orden = (x, u, p) => p * (1 + 0.1 * x.h.filter((h) => h[1]).length) * (1 + (0.1 * Math.min(u.o || 0, 5)) / 5);
 
-function PorUso({ xs, U, e, pon, abrir, max }) {
+function PorUso({ xs, U, e, pon, abrir }) {
   const filas = useMemo(() => {
     const k = e.modo === "evaluacion" ? 1 : 2, ir = U.firmas.findIndex((f) => f.regla === e.regla);
     const o = [];
@@ -119,8 +119,8 @@ function PorUso({ xs, U, e, pon, abrir, max }) {
       <div className="filas uso">
         <div className="titulos" aria-hidden="true"><span>{filas.length} estrategias</span><span>Sellos</span>{real ? <><span>Al año</span><span>Por micro</span></> : <><span>{ev ? "Pasa" : "Cobra"}</span><span>Dónde y cómo</span></>}</div>
         {filas.slice(0, ver).map((r, i) => (
-          <button key={r.x.n} className="fila abre" onClick={() => abrir(`${r.x.n}/cuentas`)}>
-            <Testigo x={r.x} max={max} w={32} h={4} hueco={0.6} />
+          <button key={r.x.n} className="fila abre" onClick={(z) => { desdeAqui(z.currentTarget); abrir(`${r.x.n}/cuentas`); }}>
+            <Mini x={r.x} w={64} h={34} />
             <Nombre x={r.x} i={i} />
             <Sellos se={r.x.se} tam={24} />
             <span className="dato">{real ? <><b>{num(r.p, 1)} %</b><small>al año</small></> : ev ? <><b>{num(r.d[1], 0)} de 100</b><small>en {num(r.d[2], 0)} sesiones</small></> : <><b>{usd(r.d[1])}</b><small>por cuenta</small></>}</span>

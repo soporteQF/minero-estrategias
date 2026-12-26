@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
 import { colorDe, grupoDe } from "../lib/etapas";
 import { duracion, fecha, horaLima, manejo, mercado, nombreBonito, num, partesNombre, usd } from "../lib/fmt";
-import { Testigo, topeDe } from "../ui/Testigo";
+import { Mini } from "../ui/Linea";
+import { desdeAqui } from "../lib/motor";
 import { Curva, Parecidas } from "../ui/Graficos";
 import { Bloque, Cifra, Elegir, Palabra, Pares } from "../ui/piezas";
 import { RANGOS, desdeDe } from "../ficha/Resultados";
@@ -36,12 +37,12 @@ export default function Carteras({ base, ir }) {
 }
 
 function Combinacion({ k, C, d, por, ir }) {
-  const es = k.estrategias.map((n) => por[n]).filter(Boolean), max = topeDe(es), ev = k.consistencia;
+  const es = k.estrategias.map((n) => por[n]).filter(Boolean), ev = k.consistencia;
   const series = useMemo(() => {
     const ns = k.estrategias.filter((n) => d.curvas[n]);
     if (!ns.length) return null;
     const juntas = d.curvas[ns[0]].map((_, i) => ns.reduce((t, n) => t + (d.curvas[n][i] || 0), 0));
-    return [{ t: "Juntas", v: juntas, color: "var(--tinta)", g: 2.6 }, ...ns.map((n, i) => ({ t: partesNombre(n).titulo, v: d.curvas[n], color: colorDe(por[n]?.s), g: 1.4, d: [undefined, "6 3", "2 3", "9 3 2 3"][i % 4] }))];
+    return [{ t: "Juntas", v: juntas, color: "var(--vivo)", g: 2.6 }, ...ns.map((n, i) => ({ t: partesNombre(n).titulo, v: d.curvas[n], color: colorDe(por[n]?.s), g: 1.4, d: [undefined, "6 3", "2 3", "9 3 2 3"][i % 4] }))];
   }, [k, d, por]);
   const c = k.combinada || {}, sola = k.mejor_sola?.resultado || {}, etapa = ev?.etapa || 2;
   const falta = !ev ? null : ev.frenada_por?.length ? `En alerta: ${ev.frenada_por.map(nombreBonito).join(", ")}.` : ev.sin_papel?.length ? `${ev.sin_papel.length} de ${k.estrategias.length} todavía no operaron en papel.` : etapa >= 3 ? "Nada, se comporta como prometía." : `Llevan ${ev.ops} de ${ev.min_ops || 30} operaciones en papel entre todas.`;
@@ -49,7 +50,7 @@ function Combinacion({ k, C, d, por, ir }) {
     <Bloque>
       <p className="sub">{EXPLICA[k.uso]}{k.firma ? ` En ${k.firma.replace(/^(\S+) \1 /, "$1 ")}.` : ""}</p>
       <div className="juntas">{es.map((x) => (
-        <button key={x.n} onClick={() => ir(`estrategias/${x.n}`)}><Testigo x={x} max={max} w={64} h={13} /><b>{partesNombre(x.n).titulo}</b><small>{mercado(x)} · {grupoDe(x.g).corto.toLowerCase()}</small></button>
+        <button key={x.n} onClick={(z) => { desdeAqui(z.currentTarget); ir(`estrategias/${x.n}`); }}><Mini x={x} w={132} h={64} /><b>{partesNombre(x.n).titulo}</b><small>{mercado(x)} · {grupoDe(x.g).corto.toLowerCase()}</small></button>
       ))}</div>
       <div className="cifras">
         {k.uso === "real" && <>
@@ -78,7 +79,7 @@ function Todas({ d }) {
   const [rango, setRango] = useState("papel"), c = d.cartera;
   const dias = useMemo(() => c.papel.map((p) => p[0]), [c]), enPapel = rango === "papel";
   const papel = suma(c.papel.map((p) => p[1])), alta = c.papel[0]?.[0];
-  const series = useMemo(() => [{ t: "Todas", v: enPapel ? suma(c.papel.map((p) => p[1])) : c.equity, color: "var(--tinta)", g: 2.4 }], [c, enPapel]);
+  const series = useMemo(() => [{ t: "Todas", v: enPapel ? suma(c.papel.map((p) => p[1])) : c.equity, color: "var(--vivo)", g: 2.4 }], [c, enPapel]);
   let mx = 0; const caida = Math.min(0, ...papel.map((v) => { mx = Math.max(mx, v); return v - mx; }));
   return (
     <Bloque t={`Las ${c.nombres.length} juntas`} d="1 micro de cada una, todas a la vez. Sirve para ver cómo va el minero en conjunto, no como plan: nadie las opera todas.">

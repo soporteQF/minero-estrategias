@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useDatos } from "../lib/datos";
 import { duracion, fecha, fechaHora, horaLima, mercado, num, partesNombre, usd, textoDiag, velas } from "../lib/fmt";
 import { MERCADO } from "../lib/etapas";
-import { TestigoGrande } from "../ui/Testigo";
+import { PorAnio } from "../ui/Anios";
 import { SellosExplicados } from "../ui/Sellos";
 import { Copiar, Estado, PasosTV, Permiso } from "../ui/Pine";
 import { Abanico } from "../ui/Graficos";
@@ -104,7 +104,7 @@ function Decidir({ x, d, base, aParte }) {
         </div>
       )}
       <div className="duo">
-        {s && hayDiagrama(s) && <section className="panel"><h2>Así opera</h2><Diagrama s={s} /></section>}
+        {s && hayDiagrama(s) && <section className="panel"><h2>Así opera</h2><Diagrama s={s} irReglas={() => aParte("reglas")} /></section>}
         {s?.banda && (
           <section className="panel">
             <h2>{dicePapel(x, s)}</h2>
@@ -117,13 +117,13 @@ function Decidir({ x, d, base, aParte }) {
       {s?.prop && d.reglas && <section className="panel ancho-t"><h2>Si empezabas una evaluación cada mes desde 2024</h2><Evaluacion s={s} fechas={d.fechas} reglas={d.reglas} /></section>}
       <div className="duo">
         <section className="panel"><h2>Sus sellos</h2><SellosExplicados se={x.se} /><p className="sub">Para 1 micro hacen falta el examen y uno de estos dos caminos: 30 operaciones en papel, o los años guardados y tu demo.</p></section>
-        <section className="panel"><TestigoGrande x={x} anios={base.anios} /><button className="enlace" onClick={() => aParte("resultados")}>Ver los resultados por dentro</button></section>
+        <section className="panel"><PorAnio x={x} anios={base.anios} /><button className="enlace" onClick={() => aParte("resultados")}>Ver los resultados por dentro</button></section>
       </div>
       <Bloque t="Ponerla en TradingView"><span id="tv" className="ancla" />{pine ? <PasosTV x={x} pine={pine} irOps={s && (() => aParte("operaciones"))} /> : <div className="espera corta" />}</Bloque>
     </>
   );
 }
-const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 300 : 400;
+const ALTO = typeof innerWidth === "number" && innerWidth < 900 ? 290 : 420;
 const Faltan = ({ f }) => (
   <div className="faltan"><h3>{f.t}{f.ses ? <small>{duracion(f.ses)} a su ritmo</small> : null}</h3>
     <ul>{f.L.map(([ok, t]) => <li key={t} className={ok ? "ok" : ""}>{t}</li>)}</ul></div>

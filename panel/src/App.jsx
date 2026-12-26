@@ -1,7 +1,8 @@
 import { Component, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fecha, hace } from "./lib/fmt";
 import { pedir } from "./lib/datos";
-import { Trama } from "./ui/Testigo";
+import { soltarOrigen, transicion } from "./lib/motor";
+import { Trama } from "./ui/Anios";
 import { Explica } from "./ui/piezas";
 import Hoy from "./vistas/Hoy";
 import Estrategias from "./vistas/Estrategias";
@@ -28,14 +29,24 @@ class Red extends Component {
   }
 }
 
+// tres velas: la marca del panel
+const Marca = () => <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 8v15M13 3v17M21 2v14" stroke="var(--mecha)" strokeWidth="1.6" /><path className="vm" d="M2.5 12h5v8h-5z" fill="var(--sube)" /><path className="vm" d="M10.5 7h5v8h-5z" fill="var(--baja)" /><path className="vm" d="M18.5 4h5v9h-5z" fill="var(--sube)" /></svg>;
+
 export default function App({ base }) {
   const [r, setR] = useState(leer);
-  const alturas = useRef({});
+  const alturas = useRef({}), actual = useRef(r);
   const clave = `${r.v}/${r.v === "estrategias" ? r.a || "" : ""}`;
   const antes = useRef(clave);
 
   useEffect(() => {
-    const f = () => setR(leer());
+    const f = () => {
+      const n = leer(), a = actual.current;
+      if (n.v === a.v && n.a === a.a) { actual.current = n; setR(n); return; } // solo cambió la parte de la ficha
+      const lugar = (q) => PESTANAS.findIndex(([k]) => k === q.v);
+      const tipo = n.v !== a.v && !(n.v === "estrategias" && n.a) ? (lugar(n) > lugar(a) ? "sigue" : "vuelve") : n.a ? "entra" : "sale";
+      actual.current = n;
+      transicion(() => { soltarOrigen(); setR(n); }, tipo);
+    };
     addEventListener("hashchange", f);
     // lo demás se baja cuando el navegador queda libre
     const libre = window.requestIdleCallback || ((g) => setTimeout(g, 600));
@@ -58,13 +69,13 @@ export default function App({ base }) {
       <Trama />
       <header className="cabeza">
         <div className="ancho">
-          <a className="marca" href="#hoy">Minero</a>
+          <a className="marca" href="#hoy"><Marca />Minero</a>
           <span>Hasta el {fecha(base.sesion, false)}<i> · actualizado {hace(base.generado)}</i></span>
         </div>
       </header>
       <nav className="pie-nav" aria-label="Secciones">
         <div>{PESTANAS.map(([k, t]) => <button key={k} className={r.v === k ? "on" : ""} aria-current={r.v === k ? "page" : undefined}
-          onClick={() => { if (location.hash === `#${k}`) scrollTo(0, 0); else ir(k); }}>{t}</button>)}</div>
+          onClick={() => { if (location.hash === `#${k}`) scrollTo(0, 0); else ir(k); }}>{t}{r.v === k && <i className="aqui" />}</button>)}</div>
       </nav>
       <main key={clave} className="ancho">
         <Red>
