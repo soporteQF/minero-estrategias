@@ -121,7 +121,8 @@ details[open]>summary{margin-bottom:6px}
 .larga .testigo,.corta .testigo,.uso .testigo{grid-row:1/3}
 .larga .sellos,.corta .sellos,.uso .sellos{grid-row:2}
 .solo-ancho{display:none}
-@media(max-width:899px){.ritmo .dato{display:none}.ritmo .dato:last-child{display:block}.ritmo .dato small{max-width:150px}}
+@media(max-width:899px){.ritmo .dato{display:none}.ritmo .dato:last-child{display:block}.ritmo .dato small{max-width:116px}
+  .cifras{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}}
 .uso .detalle{grid-column:2/4;font-size:14px;color:var(--gris);line-height:1.35}.uso .detalle b{font-weight:600;color:var(--tinta)}
 .pie-l{margin-top:16px}
 
