@@ -55,7 +55,7 @@ h3{font-size:16px;font-weight:680;margin:20px 0 8px}
 .pierde-t{color:var(--siena)}
 
 /* botones y mandos */
-.boton{display:inline-block;background:linear-gradient(180deg,#1fdc66,#05b345);color:#04170b;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #04732e,0 14px 22px -12px rgba(6,197,75,.55);transition:transform .09s,box-shadow .09s,filter .15s;font-weight:650;height:48px;padding:0 18px;text-align:center;white-space:nowrap}
+.boton{display:inline-block;background:linear-gradient(180deg,#0fd05a,#06bb48);color:#04170b;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 3px 0 #04732e,0 14px 22px -12px rgba(6,197,75,.55);transition:transform .09s,box-shadow .09s,filter .15s;font-weight:650;height:48px;padding:0 18px;text-align:center;white-space:nowrap}
 .boton.sec{background:linear-gradient(180deg,#2d2d2d,#202020);color:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #0a0a0a,0 0 0 1px #0a0a0a}.boton.corto{height:46px;padding:0 14px;font-size:14.5px;font-weight:600}
 .boton[disabled]{opacity:.35}
 .boton:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 #000}
