@@ -78,6 +78,12 @@ Trabajador nocturno, eligiendo el modo.
   una evaluación barata (30 operaciones consistentes), 4 escalar tamaño (90 operaciones consistentes rindiendo al
   menos la mitad de lo esperado). Una estrategia en alerta por caída no sube de etapa; si deja de ser consistente,
   baja. La banda de Monte Carlo sigue retirando rápido a la que se rompe.
+- **Camino corto a la etapa 3** (`minero/demo.py`): si la estrategia pasó los años que el minero nunca usó con
+  confianza alta (`estado/validacion_limpia/`, ene 2014 a jul 2016) y no está en alerta, en vez de 30 operaciones en
+  papel se pide una **demo**: 10 sesiones y 5 operaciones hechas a mano que cuadren con las del minero esos mismos días
+  (tomar el 80 % y que los precios reales no se coman más de la mitad de la ganancia esperada). Las que quedaron en
+  duda, o sin esa prueba, siguen el camino largo. Escalar y retirar no cambian. Las operaciones se anotan en
+  `estado/demo/operaciones.csv` con `python -m minero.demo anotar | importar | al_dia | ver` (sin número de cuenta).
 - **Lo que tarda:** depende de cuántas opera. Con 1 por día, 30 operaciones son unas 6 semanas; con 1 cada 4 o 5
   días, entre 5 y 9 meses. Lo que la prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se
   nota recién con el tiempo, por eso el tamaño sube por etapas.

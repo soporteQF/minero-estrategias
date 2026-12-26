@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useEnVista } from "../lib/vista";
 import { EASE } from "./base";
-import { usd, num, partesNombre, ETAPAS, duracion, signoClase } from "../lib/fmt";
+import { usd, num, partesNombre, ETAPAS, duracion, signoClase, demoTexto } from "../lib/fmt";
 
 // Nombre en dos partes: la idea en una línea (con elipsis) y el detalle debajo
 export function NombreEst({ n, grande = false, extra = null }) {
@@ -62,23 +62,48 @@ export function Consistencia({ ev, compacta = false }) {
   );
 }
 
+// Avance de la demo: sesiones y operaciones que cuadran con el minero
+export function AvanceDemo({ d, compacta = false }) {
+  const enVista = useEnVista();
+  if (!d) return null;
+  const col = d.estado === "no_cuadra" || d.estado === "en_alerta" ? "#f5b544" : "#2ee6a6";
+  const F = [["sesiones", d.sesiones || 0, d.min_sesiones], ["operaciones", d.ops || 0, d.min_ops]];
+  return (
+    <div className={`demo-av ${compacta ? "compacta" : ""}`}>
+      {F.map(([t, v, m], i) => (
+        <div key={t} className="demo-f">
+          <span className="num">{Math.min(v, 999)}<span className="dim"> de {m} {t}</span></span>
+          <div className="demo-riel"><motion.div initial={{ width: 0 }} animate={enVista ? { width: `${Math.min(100, (100 * v) / m)}%` } : undefined}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.1 * i }} style={{ background: col, boxShadow: `0 0 10px ${col}66` }} /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Evidencia({ ev, estado }) {
   const enVista = useEnVista();
   if (!ev || ev.prueba !== "consistencia") return null;
   const etapa = estado === "retirada" ? 0 : ev.etapa || 2;
   const opsF = Math.min(1, (ev.ops || 0) / 90);
   const prox = etapa <= 2 ? ev.sesiones_para_etapa3 : etapa === 3 ? ev.sesiones_para_etapa4 : null;
+  const corta = etapa === 2 && ev.ruta === "corta";
   return (
     <div className="evid">
       <Escalera etapa={etapa} />
       <div className="evid-grid">
         <div>
+          {corta ? <>
+            <div className="etq">Tu demo · {demoTexto(ev.demo)}</div>
+            <AvanceDemo d={ev.demo} />
+          </> : <>
           <div className="etq">Operaciones en papel</div>
           <div className="num v">{ev.ops} <span className="dim">· 30 para la etapa 3, 90 para escalar</span></div>
           <div className="ops-riel">
             <motion.div className="ops-barra" initial={{ width: 0 }} animate={enVista ? { width: `${opsF * 100}%` } : undefined} transition={{ duration: 1, ease: EASE }} />
             <i style={{ left: `${(30 / 90) * 100}%` }} /><i style={{ left: "100%" }} />
           </div>
+          </>}
         </div>
         <div>
           <div className="etq">Consistencia con su historial</div>

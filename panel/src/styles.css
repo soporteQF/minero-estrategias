@@ -674,3 +674,10 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .limpia-datos dd { margin: 3px 0 0; font-size: 13px; font-weight: 520; }
 .limpia-datos + span { display: block; margin-top: 9px; }
 @media (max-width: 560px) { .limpia-datos { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+
+/* avance de la demo (camino corto a 1 micro) */
+.demo-av { display: grid; gap: 8px; margin-top: 6px; }
+.demo-av.compacta { gap: 5px; margin: 0; min-width: 118px; font-size: 11.5px; }
+.demo-riel { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); margin-top: 4px; overflow: hidden; }
+.demo-av.compacta .demo-riel { height: 3px; margin-top: 2px; }
+.demo-riel > div { height: 100%; border-radius: 4px; }
