@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { Children, createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 /* Una palabra subrayada con puntos se explica al tocarla */
 const CtxExplica = createContext(() => {});
@@ -83,4 +83,11 @@ export function Tabla({ cols, filas, clave, alTocar, destacar }) {
 export function Mas({ total, visibles, paso, ver }) {
   if (total <= visibles) return null;
   return <button className="boton sec" onClick={() => ver(visibles + paso)}>{total - visibles > paso ? `Ver ${paso} más, quedan ${total - visibles}` : `Ver ${total - visibles} más`}</button>;
+}
+
+/* Lo que queda bajo la pantalla entra una pieza por cuadro, para que el dibujo de arriba no se trabe */
+export function PorTandas({ children }) {
+  const L = Children.toArray(children), [n, setN] = useState(0);
+  useEffect(() => { if (n >= L.length) return; const r = requestAnimationFrame(() => setN(n + 1)); return () => cancelAnimationFrame(r); }, [n, L.length]);
+  return L.slice(0, n);
 }
