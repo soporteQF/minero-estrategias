@@ -13,11 +13,11 @@ const nom = (n) => partesNombre(n).titulo;
 const entre = (a, b, k) => a + (b - a) * k;
 
 // que la curva y sus caídas quepan en la primera pantalla
-export const altoPantalla = () => (innerWidth < 640 ? 292 : Math.max(360, Math.min(560, innerHeight - 440)));
+export const altoPantalla = () => (innerWidth < 640 ? 284 : Math.max(360, Math.min(560, innerHeight - 440)));
 
 /* El mínimo y el máximo de cada tramo de pantalla: se ve igual que con los 2.486 días y pesa mucho menos */
-function camino(cx, v, i0, i1, X, Y) {
-  const n = i1 - i0 + 1, caben = Math.max(2, Math.ceil(Math.abs(X(i1) - X(i0)) / 1.6));
+function camino(cx, v, i0, i1, X, Y, grano = 1.6) {
+  const n = i1 - i0 + 1, caben = Math.max(2, Math.ceil(Math.abs(X(i1) - X(i0)) / grano));
   cx.moveTo(X(i0), Y(v(i0)));
   if (n <= caben * 2) { for (let i = i0 + 1; i <= i1; i++) cx.lineTo(X(i), Y(v(i))); return; }
   for (let k = 0; k < caben; k++) {
@@ -157,8 +157,8 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   const x0 = L.l, x1 = w - q.r, N = c.N, techo = q.hi + (q.hi - q.lo) * 0.03;
   const X = (i) => x0 + ((i - q.a) / (N - 1 - q.a)) * (x1 - x0), I = (p) => q.a + ((p - x0) / (x1 - x0)) * (N - 1 - q.a);
   const Y = (v) => yb - ((v - q.lo) / (techo - q.lo)) * (yb - L.t), D = (v) => H - L.hd + 4 + (v / q.hondo) * (L.hd - 20);
-  const i0 = Math.max(0, Math.floor(q.a)), letra = chico ? 13 : 15;
-  cx.clearRect(0, 0, w, H); cx.lineJoin = cx.lineCap = "round"; cx.textBaseline = "alphabetic";
+  const i0 = Math.max(0, Math.floor(q.a)), letra = chico ? 13 : 15, grano = quieta || chico ? 1.6 : 3; // en movimiento, un trazo más liviano
+  cx.clearRect(0, 0, w, H); cx.lineJoin = quieta ? "round" : "bevel"; cx.lineCap = quieta ? "round" : "butt"; cx.textBaseline = "alphabetic";
   const texto = (t, x, y, col, al = "left", peso = 500) => { cx.font = `${peso} ${letra}px Acero`; cx.textAlign = al; cx.lineWidth = 5; cx.strokeStyle = "rgba(12,14,15,.9)"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
   // marcas de dinero, grabadas en el vidrio
   const ejes = cortes(q.lo, techo, chico ? 3 : 4).filter((v) => Y(v) > L.t + 8);
@@ -170,15 +170,16 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   const cort = (k, f) => { if (k >= 1) return f(); cx.save(); cx.beginPath(); cx.rect(0, 0, x0 + (x1 - x0) * k, H); cx.clip(); f(); cx.restore(); };
   const sola = c.S.length === 1;
   [...c.S].reverse().forEach((s) => {
-    const { b, k } = q.s[s.n], v = (i) => s.v[i] - b, trz = (dy) => { cx.beginPath(); camino(cx, v, i0, N - 1, X, (z) => Y(z) + dy); };
+    const { b, k } = q.s[s.n], v = (i) => s.v[i] - b, l = new Path2D(); // un solo trazo sirve para sombra, cuerpo y filo
+    camino(l, v, i0, N - 1, X, Y, grano);
     cort(k, () => {
-      if (sola) { trz(0); cx.lineTo(X(N - 1), yb); cx.lineTo(X(i0), yb); cx.closePath(); const g = cx.createLinearGradient(0, L.t, 0, yb); g.addColorStop(0, "rgba(6,197,75,.34)"); g.addColorStop(1, "rgba(6,197,75,0)"); cx.fillStyle = g; cx.fill(); }
-      trz(chico ? 4 : 6); cx.lineWidth = chico ? 3 : 4; cx.strokeStyle = "rgba(0,0,0,.6)"; cx.stroke();
-      trz(0); cx.lineWidth = (s.j ? 2.2 : 3) * (chico ? 0.85 : 1); cx.strokeStyle = TONO[s.j]; cx.stroke();
-      if (!s.j) { cx.lineWidth = 0.9; cx.strokeStyle = CLARO[0]; cx.stroke(); }
+      if (sola) { const f = new Path2D(l); f.lineTo(X(N - 1), yb); f.lineTo(X(i0), yb); f.closePath(); const g = cx.createLinearGradient(0, L.t, 0, yb); g.addColorStop(0, "rgba(6,197,75,.34)"); g.addColorStop(1, "rgba(6,197,75,0)"); cx.fillStyle = g; cx.fill(f); }
+      cx.translate(0, chico ? 4 : 6); cx.lineWidth = chico ? 3 : 4; cx.strokeStyle = "rgba(0,0,0,.6)"; if (quieta || sola) cx.stroke(l); cx.translate(0, chico ? -4 : -6);
+      cx.lineWidth = (s.j ? 2.2 : 3) * (chico ? 0.85 : 1); cx.strokeStyle = TONO[s.j]; cx.stroke(l);
+      if (!s.j) { cx.lineWidth = 0.9; cx.strokeStyle = CLARO[0]; cx.stroke(l); }
       // caídas: cuelgan desde su último máximo
       const a = Math.max(i0, c.a), dd = (i) => s.dd[i];
-      cx.beginPath(); camino(cx, dd, a, N - 1, X, D);
+      cx.beginPath(); camino(cx, dd, a, N - 1, X, D, grano);
       if (sola) { cx.lineWidth = 1.4; cx.strokeStyle = "#f7525f"; cx.stroke(); cx.lineTo(X(N - 1), D(0)); cx.lineTo(X(a), D(0)); cx.closePath(); cx.fillStyle = "rgba(247,82,95,.32)"; cx.fill(); }
       else { cx.lineWidth = 1.4; cx.strokeStyle = TONO[s.j]; cx.stroke(); }
     });

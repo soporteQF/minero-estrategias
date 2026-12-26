@@ -17,13 +17,14 @@ export default function Hoy({ base }) {
   const [sel, setSel] = useState(grupos[0].xs[0]);
   useEffect(() => { grupos[0].xs.concat(grupos[1]?.xs.slice(0, 2) || []).forEach((x) => baja(x.n)); }, [grupos]);
   const por = (k) => grupos.find((g) => g.k === k)?.xs || [], p = partesNombre(sel.n), demo = por("demo")[0];
+  const chico = innerWidth < 820, acciones = <div className="hacer"><Copiar x={sel} pronto /><a href={`#estrategias/${sel.n}`}>Ver cómo opera</a></div>;
   const elige = (x) => { setSel(x); scrollTo({ top: 0, behavior: quieto() ? "auto" : "smooth" }); };
   return (
     <main className="hoy">
-      <header><h1>{titular({ escalar: por("escalar"), micro: por("micro"), demo: por("demo") }).replace(/1 micro/, "1\u00a0micro").replace(/tu demo/, "tu\u00a0demo").replaceAll(". ", ".\n")}</h1></header>
+      <header><h1>{titular({ escalar: por("escalar"), micro: por("micro"), demo: por("demo") }).replace(/1 micro/, "1\u00a0micro").replace(/tu demo/, "tu\u00a0demo").replaceAll(". ", ".\n")}</h1>{!chico && acciones}</header>
       <Curvas base={base} x={sel} alto={altoPantalla()} titulo={`¿Cuánto habría ganado ${p.titulo}?`} />
       <section className="mirando">
-        <div className="quien"><h2>{grupoDe(sel.g).sello}</h2><p>{p.titulo}, {p.detalle ? `${p.detalle}, ` : ""}{mercado(sel)}</p><div className="hacer"><Copiar x={sel} pronto /><a href={`#estrategias/${sel.n}`}>Ver cómo opera</a></div></div>
+        <div className="quien"><h2>{grupoDe(sel.g).sello}</h2><p>{p.titulo}, {p.detalle ? `${p.detalle}, ` : ""}{mercado(sel)}</p>{chico && acciones}</div>
         <Pasos x={sel} />
       </section>
       <div className="todas">
