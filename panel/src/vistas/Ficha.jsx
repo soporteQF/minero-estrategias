@@ -10,7 +10,7 @@ import { Abanico } from "../ui/Graficos";
 import { CurvaViva } from "../ui/Linea";
 import { Diagrama, hayDiagrama } from "../ui/Diagrama";
 import { Evaluacion } from "../ui/Evaluacion";
-import { Bloque, Cifra, Palabra, Pares, Partes, PorTandas, Tabla } from "../ui/piezas";
+import { Bloque, Cifra, Palabra, Pares, Partes, Tabla } from "../ui/piezas";
 import Resultados from "../ficha/Resultados";
 import Cuentas from "../ficha/Cuentas";
 import Pruebas from "../ficha/Pruebas";
@@ -105,7 +105,6 @@ function Decidir({ x, d, base, aParte }) {
           {ev ? <Cifra v={ev.sesiones && ev.ops ? `${num(100 * ev.p_consistencia, 0)} %` : "—"} t={<Palabra k="parecida">se parece a su historial</Palabra>} /> : <Cifra v={usd(C.dd)} t={<Palabra k="caida">su peor caída</Palabra>} />}
         </div>
       )}
-      <PorTandas>
       <div className="duo">
         {s && hayDiagrama(s) && <section className="panel"><h2>Así opera</h2><Diagrama s={s} irReglas={() => aParte("reglas")} /></section>}
         {s?.banda && (
@@ -123,7 +122,6 @@ function Decidir({ x, d, base, aParte }) {
         <section className="panel"><PorAnio x={x} anios={base.anios} /><button className="enlace" onClick={() => aParte("resultados")}>Ver los resultados por dentro</button></section>
       </div>
       <Bloque t="Ponerla en TradingView"><span id="tv" className="ancla" />{pine ? <PasosTV x={x} pine={pine} irOps={s && (() => aParte("operaciones"))} /> : <div className="espera corta" />}</Bloque>
-      </PorTandas>
     </>
   );
 }
