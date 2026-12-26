@@ -44,7 +44,7 @@ export default function Estrategias({ base }) {
   return (
     <main className="lugar">
       <header><h1>{t}</h1><Elegir etiqueta="Para qué la quieres" valor={e.modo} onChange={(modo) => pon({ modo })} opciones={MODOS} /></header>
-      {!todas && tres.length > 1 && <Curvas base={base} juntas={tres} alto={altoPantalla()} titulo={`¿Cómo han ganado las ${tres.length} mejores en papel o demo?`} />}
+      {!todas && tres.length > 1 && <Curvas base={base} juntas={tres} alto={altoPantalla()} titulo={`¿Cómo han ganado las ${tres.length} mejores que sigue el minero?`} />}
       <section className="ranking">
         <p className="resumen">{d}{!todas && " Con datos de 2024 en adelante, que nunca se usaron para elegir."}</p>
         <div className="mandos">

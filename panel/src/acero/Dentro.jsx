@@ -1,10 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { MERCADO } from "../lib/etapas";
 import { fecha, fechaHora, horaLima, num, partesNombre, usd } from "../lib/fmt";
 import Cuentas from "../ficha/Cuentas";
 import Pruebas from "../ficha/Pruebas";
 import Resultados from "../ficha/Resultados";
-import { Bloque, Pares, Partes, Tabla } from "../ui/piezas";
+import { Bloque, Mas, Pares, Partes, Tabla } from "../ui/piezas";
 import { Lista, Reglas } from "./piezas";
 
 export const PARTES = [["reglas", "Reglas", "¿Qué reglas sigue?"], ["resultados", "Resultados", "¿Cuándo gana y cuándo pierde?"], ["cuentas", "Cuentas", "¿En qué cuenta le va mejor?"], ["pruebas", "Pruebas", "¿Se puede confiar en ella?"], ["operaciones", "Operaciones", "¿Qué operaciones hizo?"]];
@@ -43,13 +43,14 @@ function DeReglas({ x, s, b, base }) {
 }
 
 function Operaciones({ s }) {
-  const ops = useMemo(() => [...s.operaciones].reverse(), [s]);
+  const ops = useMemo(() => [...s.operaciones].reverse(), [s]), [ver, setVer] = useState(12);
   return (
     <Bloque t={`Las últimas ${ops.length}`} d={`Hora de Nueva York. ${s.pine?.codigo ? "Para comprobar el script en TradingView tienen que coincidir el día, la hora y la dirección; el precio puede variar unos ticks." : ""}`}>
-      <Tabla clave={(o, i) => o.e + i} filas={ops} cols={[
+      <Tabla clave={(o, i) => o.e + i} filas={ops.slice(0, ver)} cols={[
         ["e", "Entrada", (o) => <>{fechaHora(o.e).replace(" · ", ", ")}{o.papel && <small>en papel</small>}</>], ["pnl", "Resultado", (o) => <b className={o.pnl < 0 ? "pierde-t" : "sube-t"}>{usd(o.pnl, { signo: true })}</b>],
         ["dir", "Lado", (o) => (o.dir > 0 ? "Compra" : "Venta")], ["pe", "Entra en", (o) => num(o.pe, 2)], ["ps", "Sale en", (o) => num(o.ps, 2)], ["s", "Sale a las", (o) => fechaHora(o.s).split(" · ")[1]], ["razon", "Motivo", (o) => o.razon],
       ]} />
+      <Mas total={ops.length} visibles={ver} paso={20} ver={setVer} />
     </Bloque>
   );
 }
