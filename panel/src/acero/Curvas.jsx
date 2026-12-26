@@ -13,7 +13,7 @@ const nom = (n) => partesNombre(n).titulo;
 const entre = (a, b, k) => a + (b - a) * k;
 
 // que la curva y sus caídas quepan en la primera pantalla
-export const altoPantalla = () => (innerWidth < 640 ? 284 : Math.max(340, Math.min(560, innerHeight - 490)));
+export const altoPantalla = (varias) => (innerWidth < 640 ? 284 : Math.max(varias ? 310 : 340, Math.min(560, innerHeight - (varias ? 560 : 490))));
 
 /* El mínimo y el máximo de cada tramo de pantalla: se ve igual que con los 2.486 días y pesa mucho menos */
 function camino(cx, v, i0, i1, X, Y, grano = 1.6) {

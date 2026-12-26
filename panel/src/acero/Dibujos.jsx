@@ -93,14 +93,14 @@ export const Aguante = memo(function Aguante({ p }) {
   const mueve = (e) => { const r = e.currentTarget.getBoundingClientRect(); setSel(Math.max(0, Math.min(60, Math.round(((e.clientX - r.left - m.l) / (w - m.l - m.r)) * 60)))); };
   return (
     <>
-      <p className="grito">{L[k][0] < 1 ? `De cada 100 operaciones, gana ${num(L[k][1])}` : `Cuando llegó a ir perdiendo ${usd(L[k][0])} o más, terminó ganando ${num(L[k][1])} de cada 100`}</p>
+      <p className="grito">{L[k][0] < 1 ? `De cada 100 operaciones, gana ${num(L[k][1])}` : `De las que llegaron a perder ${usd(L[k][0])} o más, terminaron ganando ${num(L[k][1])} de cada 100`}</p>
       <div ref={ref} className="graf vidrio hundido" style={{ height: alto }} onPointerMove={mueve} onPointerDown={mueve} onPointerLeave={() => setSel(null)}>
         {w > 0 && <svg width={w} height={alto} role="img" aria-label="Cuántas se recuperan según lo que llegaron a perder">
           <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={VERDE} stopOpacity=".34" /><stop offset="1" stopColor={VERDE} stopOpacity="0" /></linearGradient></defs>
-          {cortes(0, hi, 3).map((t) => <g key={t}><path d={`M0 ${y(t)}H${w}`} className={t ? "eje" : "cero"} />{t > 0 && <text x={m.l} y={y(t) - 6}>{t} de 100</text>}</g>)}
+          {cortes(0, hi, 3).map((t) => <g key={t}><path d={`M0 ${y(t)}H${w}`} className={t ? "eje" : "cero"} />{t > 0 && <text x={w - m.r} y={y(t) - 6} textAnchor="end">{t} de 100</text>}</g>)}
           <path d={`${li}L${x(L.at(-1)[0])} ${y(0)}L${x(0)} ${y(0)}z`} fill="url(#agua)" /><path d={li} transform="translate(0 5)" stroke="rgba(0,0,0,.6)" strokeWidth="4" fill="none" /><path d={li} fill="none" stroke={VERDE} strokeWidth="3" strokeLinejoin="round" />
           <path d={`M${x(L[k][0])} ${m.t - 12}V${alto - m.b}`} className="nivel-l" /><circle cx={x(L[k][0])} cy={y(L[k][1])} r="7" fill="#fff" stroke="#0e1011" strokeWidth="3" />
-          {cortes(0, L.at(-1)[0], w < 500 ? 3 : 6).map((t) => <text key={t} x={x(t)} y={alto - 11} textAnchor={t ? (x(t) > w - 40 ? "end" : "middle") : "start"}>{t ? `−${usd(t)}` : "Sin ir en contra"}</text>)}
+          {cortes(0, L.at(-1)[0], w < 500 ? 3 : 6).map((t) => <text key={t} x={x(t)} y={alto - 11} textAnchor={t ? (x(t) > w - 40 ? "end" : "middle") : "start"}>{t ? `−${usd(t)}` : "$0"}</text>)}
         </svg>}
       </div>
     </>
