@@ -6,11 +6,12 @@ const mq = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motio
 export const quieto = () => !!mq?.matches;
 const suave = (t) => 1 - (1 - t) ** 3;
 
-/* Llama a f con 0..1 en cada cuadro; devuelve cómo pararlo */
-export function anima(ms, f, fin) {
+/* Llama a f con 0..1 en cada cuadro; devuelve cómo pararlo. «parejo» va a velocidad constante */
+export function anima(ms, f, fin, parejo) {
   if (quieto()) { f(1); fin?.(); return () => {}; }
   let id, t0;
-  const paso = (t) => { t0 ??= t; const k = Math.min(1, (t - t0) / ms); f(suave(k)); if (k < 1) id = requestAnimationFrame(paso); else fin?.(); };
+  const paso = (t) => { t0 ??= t; const k = Math.min(1, (t - t0) / ms); f(parejo ? k : suave(k)); if (k < 1) id = requestAnimationFrame(paso); else fin?.(); };
+  if (parejo) f(0);
   id = requestAnimationFrame(paso);
   return () => cancelAnimationFrame(id);
 }
