@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 /* Una palabra subrayada con puntos se explica al tocarla */
 const CtxExplica = createContext(() => {});
@@ -42,6 +42,13 @@ export function Elegir({ valor, onChange, opciones, etiqueta, ancho = false }) {
       {opciones.map(([v, t]) => <button key={v} type="button" aria-pressed={valor === v} className={valor === v ? "on" : ""} onClick={() => onChange(v)}>{t}</button>)}
     </div>
   );
+}
+
+/* Las partes de una ficha o sección; la elegida siempre queda a la vista */
+export function Partes({ lista, k, ir, etiqueta }) {
+  const on = useRef(null);
+  useEffect(() => { const b = on.current, c = b?.parentElement; if (c) c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); }, [k]);
+  return <nav className="partes" aria-label={etiqueta}><div>{lista.map(([q, t]) => <button key={q} ref={q === k ? on : null} className={q === k ? "on" : ""} aria-current={q === k ? "true" : undefined} onClick={() => ir(q)}>{t}</button>)}</div></nav>;
 }
 
 export function Bloque({ t, d, children, className = "" }) {

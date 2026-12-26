@@ -6,7 +6,7 @@ import { TestigoGrande } from "../ui/Testigo";
 import { SellosExplicados } from "../ui/Sellos";
 import { Copiar, Estado, PasosTV, Permiso } from "../ui/Pine";
 import { Abanico } from "../ui/Graficos";
-import { Bloque, Cifra, Palabra, Pares, Tabla } from "../ui/piezas";
+import { Bloque, Cifra, Palabra, Pares, Partes, Tabla } from "../ui/piezas";
 import Resultados from "../ficha/Resultados";
 import Cuentas from "../ficha/Cuentas";
 import Pruebas from "../ficha/Pruebas";
@@ -28,7 +28,7 @@ export default function Ficha({ base, nombre, parte = "decidir", ir }) {
         <div><h1>{p.titulo}</h1><p>{p.detalle ? `${p.detalle} · ` : ""}{mercado(x)}</p></div>
         <Estado g={x.g} />
       </div>
-      <nav className="partes" aria-label="Partes de la ficha"><div>{partes.map(([q, t]) => <button key={q} className={q === k ? "on" : ""} aria-current={q === k ? "true" : undefined} onClick={(e) => { aParte(q); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }}>{t}</button>)}</div></nav>
+      <Partes lista={partes} k={k} ir={aParte} etiqueta="Partes de la ficha" />
       <div key={k} className="parte">
         {k === "decidir" && <Decidir x={x} s={s} b={b} base={base} aParte={aParte} />}
         {k !== "decidir" && !d && <div className="espera" />}

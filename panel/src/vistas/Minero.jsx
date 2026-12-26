@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useDatos } from "../lib/datos";
 import { fecha, fechaHora, hace, nombreBonito, num, pct, ponerTitulos, usd } from "../lib/fmt";
 import { MERCADO } from "../lib/etapas";
-import { Bloque, Cifra, Elegir, Mas, Palabra, Pares, Tabla } from "../ui/piezas";
+import { Bloque, Cifra, Elegir, Mas, Palabra, Pares, Partes, Tabla } from "../ui/piezas";
 import { Curva } from "../ui/Graficos";
 
 const PARTES = [["corridas", "Qué hizo"], ["busquedas", "Búsquedas"], ["aprende", "Qué aprende"], ["afinar", "Afinado"], ["datos", "Datos y ajustes"]];
@@ -14,7 +14,7 @@ export default function Minero({ base, parte = "corridas", ir }) {
   return (
     <>
       <h1>El minero</h1>
-      <nav className="partes" aria-label="Partes"><div>{PARTES.map(([q, t]) => <button key={q} className={q === k ? "on" : ""} onClick={(e) => { ir(q === "corridas" ? "minero" : `minero/${q}`); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }}>{t}</button>)}</div></nav>
+      <Partes lista={PARTES} k={k} ir={(q) => ir(q === "corridas" ? "minero" : `minero/${q}`)} etiqueta="Partes" />
       <div key={k} className="parte">
         {mal ? <p className="fallo">No se pudo cargar esta parte. Recarga la página.</p> : !m ? <div className="espera" />
           : k === "corridas" ? <Corridas m={m} base={base} ir={ir} /> : k === "busquedas" ? <Busquedas m={m} ir={ir} /> : k === "aprende" ? <Aprende a={m.aprendizaje} />
