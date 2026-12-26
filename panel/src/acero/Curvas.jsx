@@ -206,16 +206,16 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   }
   if (quieta) c.S.forEach((s) => { const xp = X(s.pi), izq = xp > w * 0.55; texto(`${sola || !s.j ? "Peor caída " : ""}${usd(s.dd[s.pi])}`, xp + (izq ? -10 : 10), sola ? H - 13 : D(0, s.j) + franja - 9, sola ? "#ff9aa3" : CLARO[s.j], izq ? "right" : "left", 600); });
   // cada línea lleva su nombre en la punta
-  const pt = (chico ? c.S : [...c.T, ...c.S]).map((s) => ({ s, y: Y(s.fin + s.b - q.s[s.n].b) })).sort((a, b) => a.y - b.y);
+  const pt = [...c.T, ...c.S].map((s) => ({ s, y: Y(s.fin + s.b - q.s[s.n].b) })).sort((a, b) => a.y - b.y);
   pt.forEach(({ s, y }) => { if (q.s[s.n].k < 0.98) return; cx.beginPath(); cx.arc(X(N - 1), y, s.tenue ? 3 : chico ? 4.5 : 6, 0, 7); cx.fillStyle = s.tenue ? "#747f82" : TONO[s.j]; cx.fill(); cx.lineWidth = 2.5; cx.strokeStyle = "#0e1011"; cx.stroke(); });
-  if (!sola) {
+  if (!sola && !chico) { // en el celular los nombres ya están justo encima
     const paso = letra + 6; let y0 = -99;
     const ys = pt.map(({ y }) => (y0 = Math.max(y, y0 + paso)));
     const pasa = Math.max(0, ys.at(-1) - (yb - 4)); if (pasa) for (let k = ys.length - 1, tope = yb - 4; k >= 0; k--) { ys[k] = Math.min(ys[k], tope); tope = ys[k] - paso; }
     pt.forEach(({ s }, k) => {
       if (q.s[s.n].k < 0.98) return;
-      let t = s.t; cx.font = `650 ${letra}px Acero`; const cabe = chico ? 150 : q.r - 22; while (cx.measureText(t).width > cabe && t.length > 4) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
-      if (chico) texto(t, x1 - 10, ys[k] + (k ? 24 : -10), CLARO[s.j], "right", 650); else texto(t, x1 + 16, ys[k] + 5, s.tenue ? "#aeb8ba" : CLARO[s.j], "left", s.tenue ? 500 : 650);
+      let t = s.t; cx.font = `650 ${letra}px Acero`; const cabe = q.r - 22; while (cx.measureText(t).width > cabe && t.length > 4) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
+      texto(t, x1 + 16, ys[k] + 5, s.tenue ? "#aeb8ba" : CLARO[s.j], "left", s.tenue ? 500 : 650);
     });
   }
   return { X, I, Y };

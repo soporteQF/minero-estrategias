@@ -73,7 +73,7 @@ export default function Estrategias({ base }) {
 
 function Puesto({ r, i, modo, tope }) {
   const { x, u, d, f } = r, p = partesNombre(x.n), h = x.h.filter((q) => q[1]).map((q) => MERCADO[q[0]] || q[0]).join(" y ");
-  const [v, t, ancho, dice] = modo === "real" ? [`${num(r.p, 1)} %`, "al año", r.p / tope, `Pide ${usd(u.r.capital_por_micro)} y gana ${usd(u.r.anual_por_micro_ciego)} al año. Su peor caída, ${usd(u.r.dd_ciego_por_micro)}.`]
+  const [v, t, ancho, dice] = modo === "real" ? [`${num(r.p, 1)} %`, "al año", r.p / tope, <>Pide {usd(u.r.capital_por_micro)} y gana {usd(u.r.anual_por_micro_ciego)} al año. Su peor caída, <span className="nb">{usd(u.r.dd_ciego_por_micro)}.</span></>]
     : modo === "evaluacion" ? [`${num(d[1], 0)} de 100`, `en ${num(d[2], 0)} sesiones`, d[1] / 100, `En ${f.firma} ${programa(f)}${f.mercado === "cfd" ? " (CFD)" : ""}, con ${manejo(d[4])}. Quema ${num(d[3], 0)}.`]
     : [usd(d[1]), "por cuenta", d[1] / tope, `En ${f.firma} ${programa(f)}${f.mercado === "cfd" ? " (CFD)" : ""}, con ${manejo(d[4])}. Cobran ${num(d[2], 0)} de 100 y se queman ${num(d[3], 0)}.`];
   return (
