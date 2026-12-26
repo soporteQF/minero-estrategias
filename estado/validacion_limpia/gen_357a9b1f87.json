@@ -1,0 +1,20 @@
+{
+ "estado": "pasa",
+ "veredicto": "pasa",
+ "periodo": "ene 2014 a jul 2016",
+ "texto": "Pasa: 162 operaciones entre ene 2014 y jul 2016, factor de beneficio 1,35. Confianza de todas las pruebas: alto.",
+ "ops": 162.0,
+ "pf": 1.348,
+ "neto": 2538.0,
+ "dd": -1491.0,
+ "confianza": "alto",
+ "extras": {
+  "mercado_hermano": true,
+  "entrada_tarde": true,
+  "reloj_corrido": true,
+  "ruido": true
+ },
+ "p_gana": 0.923,
+ "sharpe": 0.92,
+ "sharpe_2022": 1.13
+}

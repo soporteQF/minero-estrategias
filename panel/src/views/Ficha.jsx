@@ -64,7 +64,7 @@ const LIMPIA = {
 };
 const CONF = { alto: "alta", medio: "media", bajo: "baja" };
 
-function Limpia({ v, clase }) {
+export function Limpia({ v, clase }) {
   if (!v) {
     const sin = clase !== "indices";
     return (
