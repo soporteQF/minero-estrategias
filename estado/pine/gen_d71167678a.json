@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_d71167678a",
+ "titulo": "Máximo de ayer ES M15 · compras de apertura, salida en VWAP",
+ "huella": "05633802cd50",
+ "ref": 7495.0,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "ES1!",
+ "micro_tv": "MES1!",
+ "tf": "M15",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-10-21",
+  "velas": 23695,
+  "senales": 5007,
+  "ops_minero": 41,
+  "distintas": 0,
+  "ops_tradingview": 41,
+  "pct_entradas": 100.0,
+  "pct_salidas": 97.6,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 97.6,
+  "ok": true
+ }
+}

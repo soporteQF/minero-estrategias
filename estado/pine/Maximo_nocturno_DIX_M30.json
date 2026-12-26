@@ -1,0 +1,157 @@
+{
+ "nombre": "Maximo_nocturno_DIX_M30",
+ "titulo": "Maximo nocturno DIX M30",
+ "huella": "cca48692509b",
+ "ref": 28276.5,
+ "generado": "2026-12-26 01:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El DIX no existe en TradingView. El script trae anotadas las sesiones a favor hasta el 28/12/2026. Después de esa fecha no da señales hasta que copies el script de nuevo o añadas la sesión en sus ajustes; el panel dice cada noche si toca.",
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-23",
+  "velas": 11785,
+  "senales": 237,
+  "ops_minero": 30,
+  "distintas": 0,
+  "ops_tradingview": 30,
+  "pct_entradas": 100.0,
+  "pct_salidas": 96.7,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 96.7,
+  "ok": true
+ },
+ "regimen": {
+  "hasta": 20261228,
+  "a_favor": true
+ },
+ "control": [
+  {
+   "fecha": "2026-09-22",
+   "entrada": "14:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-09-22",
+   "dir": "compra",
+   "px_ent": 30977.5,
+   "px_sal": 31015.75,
+   "razon": "cierre de sesión",
+   "pnl": 68.33,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-09-30",
+   "entrada": "11:00",
+   "salida": "13:26",
+   "fecha_salida": "2026-09-30",
+   "dir": "compra",
+   "px_ent": 30844.0,
+   "px_sal": 30772.38,
+   "razon": "stop",
+   "pnl": -132.82,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-09-30",
+   "entrada": "14:00",
+   "salida": "15:50",
+   "fecha_salida": "2026-09-30",
+   "dir": "compra",
+   "px_ent": 30856.75,
+   "px_sal": 30786.9,
+   "razon": "stop",
+   "pnl": -129.53,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-10-05",
+   "entrada": "13:30",
+   "salida": "15:58",
+   "fecha_salida": "2026-10-05",
+   "dir": "compra",
+   "px_ent": 31276.0,
+   "px_sal": 31316.25,
+   "razon": "cierre de sesión",
+   "pnl": 71.28,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-10-06",
+   "entrada": "11:30",
+   "salida": "12:08",
+   "fecha_salida": "2026-10-06",
+   "dir": "compra",
+   "px_ent": 31591.75,
+   "px_sal": 31541.95,
+   "razon": "stop",
+   "pnl": -90.64,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-10-21",
+   "entrada": "13:30",
+   "salida": "14:50",
+   "fecha_salida": "2026-10-21",
+   "dir": "compra",
+   "px_ent": 30087.0,
+   "px_sal": 30011.44,
+   "razon": "stop",
+   "pnl": -143.53,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-10-26",
+   "entrada": "11:00",
+   "salida": "12:45",
+   "fecha_salida": "2026-10-26",
+   "dir": "compra",
+   "px_ent": 29522.5,
+   "px_sal": 29417.25,
+   "razon": "stop",
+   "pnl": -203.12,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-10-26",
+   "entrada": "13:00",
+   "salida": "16:00",
+   "fecha_salida": "2026-10-26",
+   "dir": "compra",
+   "px_ent": 29478.25,
+   "px_sal": 29445.5,
+   "razon": "cierre de sesión",
+   "pnl": -64.33,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-12-03",
+   "entrada": "12:30",
+   "salida": "13:35",
+   "fecha_salida": "2026-12-03",
+   "dir": "compra",
+   "px_ent": 27712.25,
+   "px_sal": 27602.69,
+   "razon": "stop",
+   "pnl": -225.07,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-12-11",
+   "entrada": "11:00",
+   "salida": "15:58",
+   "fecha_salida": "2026-12-11",
+   "dir": "compra",
+   "px_ent": 26315.0,
+   "px_sal": 26351.75,
+   "razon": "cierre de sesión",
+   "pnl": 77.48,
+   "velas_5m": false
+  }
+ ],
+ "control_al": "2026-12-26"
+}

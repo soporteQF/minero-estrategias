@@ -5,7 +5,7 @@ import { Check, X, LogIn, LogOut, Clock, AlertTriangle, ShieldCheck, Sparkles } 
 import Equity from "../charts/Equity";
 import { Abanico, Barras, Histograma, MapaMeses, Dispersion, Anillo, Sparkline } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, pct, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, signoClase, textoDiag } from "../lib/fmt";
+import { usd, num, pct, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, signoClase, textoDiag, enDemo, etapaDe } from "../lib/fmt";
 import { acumular } from "./Resumen";
 import { NombreEst, Evidencia } from "../ui/etapas";
 import Temporalidades from "./Temporalidades";
@@ -156,7 +156,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
                         <NombreEst n={x.nombre} />
                         <span className="tarjeta-pie num">
                           <span>{x.simbolo} · {x.tf}</span>
-                          {x.pine?.codigo && <span className="chip-pine" title="Tiene Pine Script para TradingView">PINE</span>}
+                          {x.pine?.codigo && <span className="chip-pine" title="Tiene indicador y script para TradingView">TV</span>}
                           <span className={signoClase(tot)}>{usd(tot, { signo: true })}</span>
                           <span className="tarjeta-spark"><Sparkline valores={[0, ...ac]} color={colores[x.nombre]} alto={18} relleno={false} /></span>
                         </span>
@@ -204,7 +204,7 @@ export default function Estrategias({ datos, colores, elegida, setElegida }) {
 
       <Ficha s={s} />
 
-      <PanelPine pine={s.pine} />
+      <PanelPine pine={s.pine} etapa={enDemo(s) ? "demo" : etapaDe(s)} />
 
       <div className="rejilla g-kpi">
         {[

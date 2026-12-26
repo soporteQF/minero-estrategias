@@ -3,3 +3,4 @@ dist
 src/datos.json
 public/datos.json
 .vercel
+public/pine

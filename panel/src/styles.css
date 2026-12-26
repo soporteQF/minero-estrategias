@@ -567,6 +567,14 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .boton-pine.compacto { padding: 6px 12px; font-size: 12px; }
 .pine-acciones { display: flex; gap: 10px; align-items: center; flex: none; }
 .pine-acciones .boton-sec { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.pine-etapa { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; padding: 10px 13px; border-radius: 11px; font-size: 12.5px; line-height: 1.5; color: var(--muted); border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+.pine-etapa svg { flex: none; margin-top: 2px; }
+.pine-etapa b { color: var(--text); font-weight: 560; }
+.pine-etapa.e-biblioteca svg, .pine-etapa.e-2 svg { color: var(--warn); }
+.pine-etapa.e-demo svg { color: var(--accent2); }
+.pine-etapa.e-3 svg, .pine-etapa.e-4 svg { color: #2ee6a6; }
+.bib-pine { grid-column: 1 / -1; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.bib-pine-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .pine-pasos { margin: 14px 0 4px; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .pine-pasos b { color: var(--text); font-weight: 550; }
 .pine-pasos a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid rgba(70,212,255,0.35); }
@@ -674,3 +682,10 @@ svg text { font-family: var(--mono); font-size: 10.5px; fill: var(--dim); }
 .limpia-datos dd { margin: 3px 0 0; font-size: 13px; font-weight: 520; }
 .limpia-datos + span { display: block; margin-top: 9px; }
 @media (max-width: 560px) { .limpia-datos { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+
+/* avance de la demo (camino corto a 1 micro) */
+.demo-av { display: grid; gap: 8px; margin-top: 6px; }
+.demo-av.compacta { gap: 5px; margin: 0; min-width: 118px; font-size: 11.5px; }
+.demo-riel { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); margin-top: 4px; overflow: hidden; }
+.demo-av.compacta .demo-riel { height: 3px; margin-top: 2px; }
+.demo-riel > div { height: 100%; border-radius: 4px; }

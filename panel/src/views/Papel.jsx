@@ -3,9 +3,9 @@ import { motion } from "motion/react";
 import { FlaskConical, BadgeCheck, TrendingUp, Ban, Sigma } from "lucide-react";
 import { useEnVista } from "../lib/vista";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, fecha, estadoDe, signoClase, etapaDe, duracion, ETAPAS } from "../lib/fmt";
+import { usd, num, fecha, estadoDe, signoClase, etapaDe, duracion, ETAPAS, enDemo, demoTexto } from "../lib/fmt";
 import { Sparkline } from "../charts/Graficos";
-import { NombreEst, Escalera, Consistencia } from "../ui/etapas";
+import { NombreEst, Escalera, Consistencia, AvanceDemo } from "../ui/etapas";
 import { Hermanos } from "./Biblioteca";
 import { acumular } from "./Resumen";
 
@@ -43,15 +43,16 @@ export default function Papel({ datos, colores, abrir }) {
     .filter((s) => (filtro === "todas" ? true : filtro === "activas" ? s.estado !== "retirada" : s.estado === filtro))
     .slice()
     .sort((a, b) => etapaDe(b) - etapaDe(a) || (a.diagnostico === "alerta") - (b.diagnostico === "alerta") || papelDe(b) - papelDe(a));
-  const grupos = [4, 3, 2, 0].map((e) => ({ e, xs: lista.filter((s) => etapaDe(s) === e) })).filter((g) => g.xs.length);
-  const nombreGrupo = { 4: "Escalar tamaño", 3: "Listas para 1 micro o evaluación barata", 2: "En papel", 0: "Retiradas" };
+  const claveDe = (s) => (enDemo(s) ? "demo" : etapaDe(s));
+  const grupos = [4, 3, "demo", 2, 0].map((e) => ({ e, xs: lista.filter((s) => claveDe(s) === e) })).filter((g) => g.xs.length);
+  const nombreGrupo = { 4: "Escalar tamaño", 3: "Listas para 1 micro o evaluación barata", demo: "Listas para tu demo", 2: "En papel, camino largo", 0: "Retiradas" };
 
   return (
     <>
       <Cabecera
         ojo="Papel · escalera de confianza"
         titulo={<span className="grad">Cada estrategia, en su etapa</span>}
-        texto="El examen y el periodo ciego ya dijeron que la estrategia gana. El papel responde otra pregunta, que sí se contesta en semanas: ¿se sigue comportando como su historial de 2022 en adelante, o se rompió? El riesgo sube solo cuando sube la evidencia."
+        texto="Hay dos caminos a 1 micro. El corto es para las que pasaron los años que el minero nunca usó: 10 sesiones y 5 operaciones en tu cuenta demo que cuadren con el minero. El largo, para el resto: 30 operaciones en papel que se comporten como su historial."
       />
 
       <Panel style={{ marginBottom: 16 }}>
@@ -83,7 +84,7 @@ export default function Papel({ datos, colores, abrir }) {
             </thead>
             {grupos.map((g) => (
               <tbody key={g.e}>
-                <tr className="fila-grupo"><td colSpan={7}><span className="num">{g.e || "—"}</span>{nombreGrupo[g.e]}<span className="cnt num">{g.xs.length}</span></td></tr>
+                <tr className="fila-grupo"><td colSpan={7}><span className="num">{g.e === "demo" ? 2 : g.e || "—"}</span>{nombreGrupo[g.e]}<span className="cnt num">{g.xs.length}</span></td></tr>
                 {g.xs.map((s, i) => {
                   const e = estadoDe(s);
                   const ev = s.evidencia || {};
@@ -110,7 +111,7 @@ export default function Papel({ datos, colores, abrir }) {
                         <Consistencia ev={ev} compacta />
                         <div className="num dim" style={{ fontSize: 10.5, marginTop: 5 }}>{ev.sesiones ? `${num(100 * ev.p_consistencia, 0)} %` : "sin operaciones todavía"}</div>
                       </td>
-                      <td className="der num">{ev.ops ?? 0}<span className="dim"> / {(ev.ops || 0) >= 30 ? 90 : 30}</span></td>
+                      <td className="der num">{enDemo(s) ? <AvanceDemo d={ev.demo} compacta /> : <>{ev.ops ?? 0}<span className="dim"> / {(ev.ops || 0) >= 30 ? 90 : 30}</span></>}</td>
                       <td className={`der num ${signoClase(tot)}`}>{usd(tot, { signo: true })}</td>
                       <td className="der num">
                         <span className={signoClase(ev.mu_papel)}>{ev.mu_papel != null ? usd(ev.mu_papel, { signo: true, decimales: 1 }) : "—"}</span>
@@ -118,7 +119,7 @@ export default function Papel({ datos, colores, abrir }) {
                       </td>
                       <td className="der num">
                         {et === 0 ? <span className="dim">—</span> : et >= 4 ? <span className="up">la más alta</span> : prox ? <span>{duracion(prox)}</span> : <span className="dim">al cumplirse</span>}
-                        <div className="dim" style={{ fontSize: 10.5 }}>{et > 0 && et < 4 ? ETAPAS[et].t : ""}</div>
+                        <div className="dim" style={{ fontSize: 10.5 }}>{enDemo(s) ? `demo: ${demoTexto(ev.demo)}` : et > 0 && et < 4 ? ETAPAS[et].t : ""}</div>
                       </td>
                       <td className="col-spark"><Sparkline valores={[0, ...ac]} color={colores[s.nombre]} alto={22} relleno={false} /></td>
                     </motion.tr>
@@ -129,7 +130,7 @@ export default function Papel({ datos, colores, abrir }) {
           </table>
         </div>
         <div className="dim nota-pie">
-          "Próxima etapa" es el tiempo que tarda en juntar las operaciones que faltan al ritmo de su historial. La consistencia compara lo que hace en papel con lo que hizo de 2022 en adelante: si cae bajo el 1 %, se retira. Lo que esta prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se nota recién con el tiempo, por eso el tamaño sube por etapas.
+          "Próxima etapa" es el tiempo que tarda en juntar las operaciones que faltan al ritmo de su historial. La demo se compara con lo que el minero habría hecho esos mismos días: tomar al menos el 80 % de sus operaciones y que entrar y salir a precios reales no se coma más de la mitad de la ganancia esperada. La consistencia compara lo que hace en papel con lo que hizo de 2022 en adelante: si cae bajo el 1 %, se retira. Lo que esta prueba no da es certeza: una estrategia que perdió la ventaja sin romperse se nota recién con el tiempo, por eso el tamaño sube por etapas.
         </div>
       </Panel>
     </>

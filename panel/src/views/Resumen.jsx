@@ -5,7 +5,7 @@ import { AlertTriangle, Activity, Layers, FlaskConical, TrendingDown, Wallet, Ar
 import Equity from "../charts/Equity";
 import { Sparkline, Embudo, Correlacion } from "../charts/Graficos";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, Cifra, EASE } from "../ui/base";
-import { usd, num, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, etapaDe, signoClase, textoDiag } from "../lib/fmt";
+import { usd, num, fecha, fechaHora, nombreBonito, partesNombre, estadoDe, etapaDe, enDemo, signoClase, textoDiag } from "../lib/fmt";
 import { NombreEst } from "../ui/etapas";
 import { CARTERA } from "../lib/colores";
 
@@ -107,7 +107,7 @@ export default function Resumen({ datos, colores, abrir }) {
     { i: Wallet, t: "En papel desde " + fecha(papelDesde, false), v: papelTot, tipo: "usd", signo: true, clase: signoClase(papelTot), spark: [0, ...papelCart], pie: `${cart?.nombres?.length ?? activas.length} estrategias, 1 MNQ cada una` },
     { i: Activity, t: "Cartera en 10 años (simulada)", v: cart?.stats.neto, tipo: "usd", spark: muestreo(cart?.equity, 90), pie: `PF ${num(cart?.stats.pf, 2)} · Sharpe ${num(cart?.stats.sharpe, 2)}` },
     { i: TrendingDown, t: "Peor caída de la cartera", v: cart?.stats.dd, tipo: "usd", clase: "down", pie: "desde un máximo, en dinero" },
-    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <span className="up">{listas} {listas === 1 ? "lista" : "listas"} para 1 micro</span> },
+    { i: Layers, t: "Estrategias activas", v: activas.length, tipo: "num", pie: <span className="up">{listas} {listas === 1 ? "lista" : "listas"} para 1 micro · {activas.filter(enDemo).length} para demo</span> },
   ];
 
   return (

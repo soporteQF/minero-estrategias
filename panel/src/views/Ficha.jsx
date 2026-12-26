@@ -293,11 +293,31 @@ function Curva({ d }) {
 }
 
 /* ---------------- lo que falta para la siguiente etapa ---------------- */
+function FaltaDemo({ ev }) {
+  const d = ev.demo || {};
+  const hay = d.estado !== "por_empezar" && d.ops > 0;
+  const L = [
+    { ok: true, t: "Pasó los años que nadie usó, con confianza alta" },
+    { ok: d.sesiones >= d.min_sesiones, t: `${d.sesiones || 0} de ${d.min_sesiones} sesiones en tu cuenta demo` },
+    { ok: d.ops >= d.min_ops, t: `${d.ops || 0} de ${d.min_ops} operaciones tuyas que coinciden con las del minero` },
+    { ok: hay && d.tomadas_pct >= 80, t: hay ? `Tomaste el ${num(d.tomadas_pct, 0)} % de sus operaciones, y pide 80 %` : "Tomar al menos el 80 % de sus operaciones" },
+    { ok: hay && d.sobrecosto <= d.sobrecosto_max, t: hay ? `Entrar y salir te costó ${usd(d.sobrecosto)} más por operación, y el máximo es ${usd(d.sobrecosto_max)}` : "Que entrar y salir a precios reales no se coma más de la mitad de la ganancia esperada" },
+  ];
+  const t = ev.sesiones_para_etapa3;
+  return (
+    <div className="falta">
+      <div className="ojo">Para llegar a 1 micro o evaluación barata, camino corto{t ? <span className="falta-t"> · a su ritmo, {duracion(t)}</span> : null}</div>
+      {L.map((x) => <div key={x.t} className="falta-f"><span className={`check ${x.ok ? "ok" : "esp"}`}>{x.ok ? <Check size={12} strokeWidth={2.8} /> : <Hourglass size={11} />}</span>{x.t}</div>)}
+    </div>
+  );
+}
+
 export function LoQueFalta({ s }) {
   const ev = s.evidencia;
   if (!ev || s.estado === "retirada") return null;
   const etapa = ev.etapa || 2;
   if (etapa >= 4) return null;
+  if (etapa <= 2 && ev.ruta === "corta") return <FaltaDemo ev={ev} />;
   const meta = etapa <= 2 ? ev.min_ops || 30 : 90;
   const L = [];
   const f = Math.max(0, meta - (ev.ops || 0));

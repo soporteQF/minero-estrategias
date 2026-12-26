@@ -68,6 +68,14 @@
     "previo_sesiones_max": 60,
     "p_papel_min": 0.9,
     "liston_etapa3": 0.95,
+    "ruta_corta": {
+      "activo": true,
+      "min_sesiones": 10,
+      "min_ops": 5,
+      "tomadas_min": 0.8,
+      "sobrecosto_max": 0.5,
+      "nota": "Camino corto a la etapa 3 (desde el 2026-12-25): pasar los años que nadie usó con confianza alta, no estar en alerta y una demo de 'min_sesiones' y 'min_ops' que cuadre con el minero (minero/demo.py). Las demás siguen el camino largo. Escalar y retirar no cambian."
+    },
     "nota_previo": "El historial 2022+ ya se usó para elegir: como previo pesa a lo sumo 'previo_sesiones_max' sesiones. Confirmar pide además que el papel solo tenga media positiva con probabilidad 'p_papel_min'. 'liston_etapa3' es la seguridad pedida para la etapa 3 (1 micro): 95 % por decisión de Miguel el 2026-12-23; vacío = 1 - alfa/candidatas. La etapa 4 (escalar) siempre usa el listón estricto 1 - alfa/candidatas."
   },
   "max_activas": 25,

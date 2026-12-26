@@ -435,10 +435,10 @@ def _diag_num(pdias, b):
                 retiro=round(b["p1"][k]), caida=round(dd), caida_alerta=round(b["dd_p95"][k]), caida_retiro=round(b["dd_p99"][k]))
 
 
-def _pine(nombre):
+def _pine(nombre, breve=False):
     try:
         from .pine import para_panel
-        return para_panel(nombre)
+        return para_panel(nombre, breve)
     except Exception:
         return None
 
@@ -667,6 +667,7 @@ def exportar(c=None, log=print):
             x["estadisticos"] = bloques_estadisticos(x["spec"])
             x["titulo"] = titulos.get(x["nombre"], x["nombre"])
             x["ops_semana"] = round(bib.ops_semana(x), 2)
+            x["pine"] = _pine(x["nombre"], breve=True)
             x.pop("spec", None)
         out["biblioteca"] = dict(items=items, rankings=bib.rankings(items))
     except Exception as ex:

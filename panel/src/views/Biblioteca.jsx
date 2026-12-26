@@ -3,8 +3,9 @@ import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import { Library, Layers, Wallet, Target, Banknote, ChevronDown, Crown, Sparkles } from "lucide-react";
 import { useEnVista } from "../lib/vista";
 import { Panel, Contador, Insignia, Segmentado, Cabecera, EASE } from "../ui/base";
-import { usd, num, nombreBonito, fechaHora } from "../lib/fmt";
+import { usd, num, nombreBonito, fechaHora, enDemo, etapaDe } from "../lib/fmt";
 import { NombreEst } from "../ui/etapas";
+import { BotonPine, EtapaPine, AvisosPine } from "../ui/Pine";
 
 const USOS = [
   { v: "real", t: "Capital propio", i: Wallet },
@@ -290,7 +291,7 @@ export default function Biblioteca({ datos }) {
                             <tr className="bib-detalle">
                               <td colSpan={9}>
                                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} style={{ overflow: "hidden" }}>
-                                  <Detalle x={x} />
+                                  <Detalle x={x} est={(datos.estrategias || []).find((e) => e.nombre === x.nombre)} />
                                 </motion.div>
                               </td>
                             </tr>
@@ -312,13 +313,24 @@ export default function Biblioteca({ datos }) {
   );
 }
 
-function Detalle({ x }) {
+function Detalle({ x, est }) {
   const u = x.usos || {};
   const R = x.resumen || {};
   const reglas = x.reglas || {};
   const periodos = [["IS", "2017 a 2021"], ["OOS", "2022 y 2023"], ["CIEGO", "2024 en adelante"]];
+  const viva = est && est.estado !== "retirada";
   return (
     <div className="bib-det">
+      {x.pine && (
+        <div className="bib-pine">
+          <div className="bib-pine-cab">
+            <span className="dim bib-det-tit" style={{ margin: 0 }}>Para TradingView{x.pine.codigo ? ` · ${x.pine.simbolo_tv} en ${x.pine.tf?.replace("M", "")} min` : ""}</span>
+            <div className="pine-acciones"><BotonPine pine={x.pine} tipo="estrategia" secundario compacto /><BotonPine pine={x.pine} tipo="indicador" compacto /></div>
+          </div>
+          {x.pine.codigo && <EtapaPine etapa={viva ? (enDemo(est) ? "demo" : etapaDe(est)) : "biblioteca"} />}
+          <AvisosPine pine={x.pine} />
+        </div>
+      )}
       <div>
         <div className="dim bib-det-tit">Cómo opera</div>
         <ul className="bib-reglas">
