@@ -74,7 +74,7 @@ export function Diagrama({ s, irReglas, alto = 320 }) {
             {V.map((q, i) => { const sube = q[3] >= q[0], ya = y(Math.max(q[0], q[3])); return (
               <g key={i} opacity={i > sale ? 0.3 : 1}><g className="vela" data-t={seg(i)} data-d=".24" data-y={y(q[0]).toFixed(1)}>
                 <path d={`M${x(i)} ${y(q[1])}V${y(q[2])}`} stroke="var(--mecha)" strokeWidth="1.4" /><rect x={x(i) - an / 2} y={ya} width={an} height={Math.max(2, Math.abs(y(q[0]) - y(q[3])))} fill={sube ? "var(--sube)" : "var(--baja)"} stroke="var(--mecha)" strokeWidth=".6" /></g></g>); })}
-            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e)} y={y(V[e][2]) + 42} textAnchor="middle" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
+            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e) - 13} y={y(V[e][2]) + 25} textAnchor="end" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
             <g className="sale-v" data-t={seg(sale + 1)} data-d=".22"><Flecha x={x(sale)} y={y(V[sale][1]) - 9} c="var(--siena)" abajo /><text x={x(sale) - 13} y={y(V[sale][1]) - 13} textAnchor="end" className="tramo" style={{ fill: "var(--siena)" }}>Sale</text></g>
             <text x={O.f === "zona" ? x(-0.35) : x(V.length - 1) + 4} y={yn} textAnchor={O.f === "zona" ? "start" : "end"} style={{ fill: "var(--ambar)" }}>{O.nivel}</text>
             <text x={x(e)} y={alto - 9} textAnchor="middle">{O.desde} a {O.hasta}</text><text x={w - m.r} y={alto - 9} textAnchor="end">{O.cierre}</text>
