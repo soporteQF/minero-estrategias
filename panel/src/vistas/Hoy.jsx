@@ -10,7 +10,7 @@ import { duracion, mercado, partesNombre, usd, textoDiag, horaLima } from "../li
 
 const CIFRAS = ["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve"];
 const cuantas = (n) => CIFRAS[n] || String(n);
-function titular(g) {
+export function titular(g) {
   const p = [];
   if (g.escalar.length) p.push(`${cuantas(g.escalar.length)} ${g.escalar.length === 1 ? "puede" : "pueden"} subir de tamaño.`);
   p.push(g.micro.length ? `${cuantas(g.micro.length)} ${g.micro.length === 1 ? "puede" : "pueden"} ir con 1 micro.` : "Ninguna está lista para dinero real.");
