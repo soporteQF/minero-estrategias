@@ -1108,7 +1108,7 @@ def concordancia(spec, perfil=None, desde="2024-01-01"):
 
 def paso_pine(c, conf=None, log=print):
     """Genera (o regenera si la estrategia cambió) el Pine Script de cada estrategia que llegó a la etapa
-    'lista para 1 micro', con su lista de control y la concordancia vela a vela. Se guarda en estado/pine/."""
+    'lista para 1 micro' o está lista para demo, con su lista de control y la concordancia vela a vela. Se guarda en estado/pine/."""
     from datetime import datetime, timezone
     from . import registro as reg
     from .config import ESTADO_DIR
@@ -1121,7 +1121,8 @@ def paso_pine(c, conf=None, log=print):
     hechos = []
     for e in reg.activas(c):
         ev = json.loads(e["evidencia"]) if e["evidencia"] else {}
-        if (ev or {}).get("etapa", 0) < 3:
+        # también las que esperan demo: sin las señales en el gráfico no se pueden operar a mano
+        if (ev or {}).get("etapa", 0) < 3 and (ev or {}).get("ruta") != "corta":
             continue
         spec = json.loads(e["spec"]); nombre = e["nombre"]
         perfil = cargar(e["perfil"])

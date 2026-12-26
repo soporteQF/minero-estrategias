@@ -56,7 +56,8 @@ def nota(e):
         ev = None
     if not ev:
         return 0.0, 0.0
-    if e["estado"] == "confirmada":
+    # la que llegó por la demo (camino corto) todavía no demostró nada en papel: cuenta por lo que lleva
+    if e["estado"] == "confirmada" and ev.get("ruta") != "corta":
         return (1.0 if ev.get("etapa", 3) >= 4 else 0.6), 1.0
     if ev.get("z") is None or not ev.get("ops"):
         return 0.0, 0.0

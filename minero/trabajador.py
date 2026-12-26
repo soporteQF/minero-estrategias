@@ -85,6 +85,7 @@ def paso_papel(c, conf, log, errores=None):
 
 
 def _papel_una(c, e, pc, n_cand, log):
+    from . import demo
     from .papel import seguir, diagnostico, expectativa, consistencia, texto_consistencia
     spec = json.loads(e["spec"]); perfil = profiles.cargar(e["perfil"])
     calculados, _ = seguir(spec, perfil, e["alta_tday"])
@@ -99,8 +100,15 @@ def _papel_una(c, e, pc, n_cand, log):
     sq["banda"] = nuevo or "normal"
     if nuevo == "alerta" and sq.get("decision") == "confirmar":   # la caída manda: no sube de etapa en alerta
         sq["decision"] = None; sq["etapa"] = 2; sq["etapa_txt"] = "Papel"
+    # camino corto: pasó los años que nadie usó y no está en alerta -> demo de unos días en vez de meses de papel
+    try:
+        demo.aplicar(sq, e["nombre"], spec, perfil, b["esperado"], pc.get("ruta_corta"), en_alerta=nuevo in ("alerta", "retirada"))
+    except Exception as ex:   # un archivo de demo mal escrito no tumba el papel
+        log(f"  {e['nombre']}: no se pudo leer la demo ({type(ex).__name__}: {ex})")
     reg.guardar_evidencia(c, e["id"], sq)
-    txt_sq = texto_consistencia(sq)
+    txt_sq = demo.texto(sq) if sq.get("ruta") == "corta" and sq.get("decision") == "confirmar" else texto_consistencia(sq)
+    if sq.get("demo") and sq.get("decision") != "confirmar":
+        txt_sq += ". " + demo.texto(sq)
     estado = e["estado"]
     destino = None
     minimo = pc.get("min_ops_confirmar", 30)
