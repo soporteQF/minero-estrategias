@@ -76,14 +76,15 @@ function Combinacion({ k, C, d, por, ir }) {
 
 function Todas({ d }) {
   const [rango, setRango] = useState("papel"), c = d.cartera;
+  const dias = useMemo(() => c.papel.map((p) => p[0]), [c]), enPapel = rango === "papel";
   const papel = suma(c.papel.map((p) => p[1])), alta = c.papel[0]?.[0];
-  const series = useMemo(() => [{ t: "Todas", v: c.equity, color: "var(--tinta)", g: 2.4 }], [c]);
+  const series = useMemo(() => [{ t: "Todas", v: enPapel ? suma(c.papel.map((p) => p[1])) : c.equity, color: "var(--tinta)", g: 2.4 }], [c, enPapel]);
   let mx = 0; const caida = Math.min(0, ...papel.map((v) => { mx = Math.max(mx, v); return v - mx; }));
   return (
     <Bloque t={`Las ${c.nombres.length} juntas`} d="1 micro de cada una, todas a la vez. Sirve para ver cómo va el minero en conjunto, no como plan: nadie las opera todas.">
       <div className="cifras"><Cifra v={usd(papel.at(-1), { signo: true })} t={`en papel desde el ${fecha(alta)}`} /><Cifra v={usd(caida)} t="su peor caída en papel" /></div>
-      <Elegir etiqueta="Periodo" valor={rango} onChange={setRango} opciones={RANGOS} />
-      <Curva fechas={d.fechas} series={series} periodos={rango === "papel" ? null : d.periodos} papelDesde={alta} desde={desdeDe(rango, d.fechas, alta)} alto={260} />
+      <Elegir etiqueta="Periodo" valor={rango} onChange={setRango} opciones={[["papel", "En papel"], ...RANGOS.filter(([v]) => v !== "papel").map(([v, t]) => [v, v === "todo" ? "Simulado" : t])]} />
+      <Curva key={String(enPapel)} fechas={enPapel ? dias : d.fechas} series={series} periodos={enPapel ? null : d.periodos} papelDesde={enPapel ? null : alta} desde={enPapel ? 0 : desdeDe(rango, d.fechas, alta)} alto={260} />
       <p className="sub">En el simulador, desde 2017 suman {usd(c.stats.neto)} con una peor caída de {usd(c.stats.dd)}; ganan {num(c.stats.pf, 2)} por cada $1 que pierden y su ganancia por riesgo es {num(c.stats.sharpe, 2)}. Está inflado, porque se eligieron mirando esos mismos años.</p>
     </Bloque>
   );
@@ -97,7 +98,7 @@ function Parecidos({ c }) {
   }, [c]);
   const altos = pares.filter((p) => p[0] > 0.6), ver = altos.length ? altos.slice(0, 10) : pares.slice(0, 5);
   return (
-    <Bloque t="No las pongas en la misma cuenta" d={`Estas ganan y pierden casi los mismos días: juntas doblan el riesgo sin repartirlo.${altos.length > 10 ? ` Son las 10 más parecidas de ${altos.length} pares por encima de 0,60.` : ""}`}>
+    <Bloque t="No las pongas en la misma cuenta" d={`Estas ganan y pierden casi los mismos días: juntas doblan el riesgo sin repartirlo.${altos.length > 10 ? ` Son las 10 más parecidas de ${altos.length} pares por encima de 0.60.` : ""}`}>
       <ul className="pares-l">{ver.map(([v, a, b]) => <li key={a + b}><b>{num(v, 2)}</b><span>{nombreBonito(a)}<br />{nombreBonito(b)}</span></li>)}</ul>
       <details><summary>Ver el mapa de todas</summary><Parecidas nombres={c.nombres} matriz={c.matriz} corto={nombreBonito} /></details>
     </Bloque>

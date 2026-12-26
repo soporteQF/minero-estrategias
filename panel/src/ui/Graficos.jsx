@@ -242,7 +242,7 @@ export const Parecidas = memo(function Parecidas({ nombres, matriz, corto }) {
         {t.map((d, k) => <path key={k} d={d} fill={["var(--roca)", "var(--roca2)", "var(--roca3)", "var(--gris)", "var(--siena)"][k]} />)}
         {s && <rect x={s[1] * c} y={s[0] * c} width={c - 1} height={c - 1} fill="none" stroke="var(--tinta)" strokeWidth="2.5" />}
       </svg>}
-      <p className="lee">{s ? `${corto(nombres[s[0]])} y ${corto(nombres[s[1]])}: ${num(matriz[s[0]][s[1]], 2)}` : "Toca un cuadro para ver qué dos son. En rojo, por encima de 0,60."}</p>
+      <p className="lee">{s ? `${corto(nombres[s[0]])} y ${corto(nombres[s[1]])}: ${num(matriz[s[0]][s[1]], 2)}` : "Toca un cuadro para ver qué dos son. En rojo, por encima de 0.60."}</p>
     </div>
   );
 });

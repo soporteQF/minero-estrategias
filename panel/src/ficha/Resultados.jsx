@@ -42,7 +42,7 @@ export default function Resultados({ x, s, b, fechas, periodos }) {
         <>
           <Bloque t="Mes a mes"><Meses meses={s.meses} /></Bloque>
           <div className="par">
-            <Bloque t="Un año cualquiera" d={`2.000 años armados al azar con sus propios días. Pierde en ${pct(s.mc_anual.prob_perdida, 1)} de ellos.`}><UnAnio mc={s.mc_anual} /></Bloque>
+            <Bloque t="Un año cualquiera" d={`${num(2000)} años armados al azar con sus propios días. Pierde en ${pct(s.mc_anual.prob_perdida, 1)} de ellos.`}><UnAnio mc={s.mc_anual} /></Bloque>
             <Bloque t="A qué hora entra" d="Resultado total por hora de Nueva York."><Horas datos={s.por_hora} /></Bloque>
           </div>
           <Bloque t="Cuánto aguanta cada operación" d="Cada punto es una operación: a la izquierda lo peor que estuvo, arriba lo mejor. Negro si ganó, rojo si perdió."><Puntos p={s.dispersion} /></Bloque>

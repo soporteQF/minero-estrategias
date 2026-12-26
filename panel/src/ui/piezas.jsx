@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 /* Una palabra subrayada con puntos se explica al tocarla */
 const CtxExplica = createContext(() => {});
 const PALABRAS = {
-  gana1: ["Por cada $1 que pierde", "Lo ganado dividido entre lo perdido. Con 1,00 empata; por encima de 1,30 es bueno. También se le llama factor de beneficio."],
+  gana1: ["Por cada $1 que pierde", "Lo ganado dividido entre lo perdido. Con 1.00 empata; por encima de 1.30 es bueno. También se le llama factor de beneficio."],
   riesgo: ["Ganancia por riesgo", "Cuánto gana comparado con lo mucho que se sacude. Con 1 es buena, con 2 es muy buena. También se le llama Sharpe."],
   caida: ["Peor caída", "Lo máximo que llegó a perder desde su mejor momento, en dinero y con 1 micro."],
   suerte: ["Que no sea suerte", "Si pruebas miles de estrategias, alguna sale bien por azar. Este número descuenta cuántas se probaron. También se le llama Sharpe deflactado."],
@@ -11,7 +11,7 @@ const PALABRAS = {
   papel: ["Papel", "Operaciones simuladas con precios de cada día, después de crear la estrategia. Nadie las pudo usar para diseñarla."],
   sesion: ["Sesión", "Un día de mercado. Cinco sesiones son una semana."],
   pbo: ["Riesgo de elegir por suerte", "Probabilidad de que la mejor de la búsqueda lo sea solo por azar. Por debajo de 50 % se acepta. También se le llama PBO."],
-  juntas: ["Se mueven juntas", "De 0 a 1: con 0 no tienen nada que ver y con 1 ganan y pierden los mismos días. Por encima de 0,60 el minero no deja entrar a otra. También se le llama correlación."],
+  juntas: ["Se mueven juntas", "De 0 a 1: con 0 no tienen nada que ver y con 1 ganan y pierden los mismos días. Por encima de 0.60 el minero no deja entrar a otra. También se le llama correlación."],
   meseta: ["Meseta", "La ganancia por riesgo típica de las versiones vecinas. Si las vecinas también ganan, el resultado no depende de un número exacto."],
 };
 export function Explica({ children }) {

@@ -3,6 +3,27 @@ import { Vecinos } from "../ui/Graficos";
 import { Bloque, Cifra, Elegir, Palabra, Pares, Tabla } from "../ui/piezas";
 import { num, pct, usd, velas } from "../lib/fmt";
 
+// los nombres técnicos del examen, dichos en llano; uno nuevo sale tal cual
+const EXAMEN = {
+  "IS operaciones": "Operaciones de 2017 a 2021",
+  "IS factor de beneficio": "Gana por cada $1 que pierde, 2017 a 2021",
+  "IS % años positivos": "Años que ganó, de cada 100",
+  "IS ganancia anual / caída máx.": "Lo que gana al año entre su peor caída",
+  "OOS factor de beneficio": "Gana por cada $1 que pierde, 2022 y 2023",
+  "OOS neto": "Dinero ganado en 2022 y 2023",
+  "OOS Sharpe / IS Sharpe": "Cuánto conserva en 2022 y 2023 de lo que mostró antes",
+  "MC precios: PF mediano": "Con precios movidos al azar, gana por cada $1",
+  "MC precios: % corridas con PF>1": "Con precios movidos al azar, veces que gana de cada 100",
+  "MC saltar 10% de operaciones: PF p5": "Si te pierdes 1 de cada 10 operaciones, en un mal caso",
+  "Costos dobles: PF": "Pagando el doble de costos",
+  "Multi-mercado: PF mediano": "En otros mercados",
+  "Mercados hermanos: PF mediano (evidencia extra)": "En mercados parecidos",
+  "Walk-forward 2020-2023: PF": "Reajustándola año a año, 2020 a 2023",
+  "Parámetros vecinos: % rentables": "Versiones casi iguales que también ganan, de cada 100",
+  "Temporalidades vecinas: % que aguantan": "Velas vecinas donde aguanta, de cada 100",
+  "Ventaja por operación sobre entrar siempre (USD)": "Dólares por operación de más que entrando siempre",
+  "Sharpe deflactado (todas las búsquedas)": "Que no sea suerte, contando todas las búsquedas",
+};
 const CONF = { alto: "alta", medio: "media", bajo: "baja" };
 
 function Nivel({ t, v, min, d, sin = "—" }) {
@@ -53,7 +74,7 @@ export default function Pruebas({ x, s, b }) {
         </Bloque>
       </div>
       <Bloque t={`Examen: ${pasan} de ${obl.length}`} d={`Lo que se le pidió para entrar.${ps.length > obl.length ? " Las que solo informan no cuentan." : ""}`}>
-        <Tabla clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{p.prueba}{p.informativa && <small>solo informa</small>}</>], ["pasa", "¿Pasa?", (p) => (p.pasa ? "Sí" : <b className="pierde-t">No</b>)], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
+        <Tabla clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{EXAMEN[p.prueba] || p.prueba}{p.informativa && <small>solo informa</small>}</>], ["pasa", "¿Pasa?", (p) => (p.pasa ? "Sí" : <b className="pierde-t">No</b>)], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
       </Bloque>
       {t?.filas && <Velas t={t} />}
       {sens.length > 0 && <Bloque t="¿Aguanta si muevo sus números?" d={`Ganancia por riesgo de 2017 a 2023 al mover cada número poco a poco. ${malas ? `${malas} ${malas === 1 ? "número es delicado" : "números son delicados"}.` : "Ningún número es delicado."}`}><div className="rejilla">{sens.map((d, i) => <Vecinos key={d.que + i} d={d} />)}</div></Bloque>}

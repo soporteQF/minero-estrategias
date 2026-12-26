@@ -77,7 +77,7 @@ function Mitad({ e }) {
   const [k, setK] = useState(0);
   const fs = e[per].mitad.filter((q) => q.original != null), q = fs[Math.min(k, fs.length - 1)];
   return (
-    <Bloque t="Cerrar la mitad por el camino" d="La misma estrategia, asegurando la mitad cuando ya ganó 1,5 veces lo arriesgado. Es una regla fija, igual para todas.">
+    <Bloque t="Cerrar la mitad por el camino" d="La misma estrategia, asegurando la mitad cuando ya ganó 1.5 veces lo arriesgado. Es una regla fija, igual para todas.">
       <div className="mandos-l"><Elegir etiqueta="Años" valor={per} onChange={setPer} opciones={[["2017-23", "2017 a 2023"], ["2024+", "Desde 2024"]]} />
         {fs.length > 1 && <Elegir etiqueta="Tamaño" valor={Math.min(k, fs.length - 1)} onChange={setK} opciones={fs.map((x, i) => [i, `${x.micros} micros`])} />}</div>
       {!q ? <p className="nada">En estos años no hay tamaños comparables a la misma velocidad.</p> : (
