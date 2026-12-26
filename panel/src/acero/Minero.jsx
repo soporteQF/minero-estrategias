@@ -44,7 +44,7 @@ function Conjunto() {
   const [d] = useDatos("carteras.json"), [ran, setRan] = useState("papel"), c = d?.cartera, papel = ran === "papel";
   const v = useMemo(() => { if (!c) return null; let s = 0; return papel ? { f: c.papel.map((p) => p[0]), s: [{ n: "todas", t: "Todas", v: c.papel.map((p) => (s += p[1])) }] } : { f: d.fechas, s: [{ n: "todas", t: "Todas", v: c.equity }] }; }, [d, c, papel]);
   if (d && !c) return null;
-  return <Pantalla key={ran} f={v?.f} series={v?.s} alto={Math.round(altoPantalla() * 0.86)} clave={ran} titulo={c ? `¿Cómo van las ${c.nombres.length} que sigue, todas a la vez?` : "¿Cómo van las que sigue?"} reposo={papel ? `En papel desde el ${c ? fecha(c.papel[0][0]) : ""}, 1 micro de cada una` : "Simulado desde 2017, 1 micro de cada una"}
+  return <Pantalla key={ran} f={v?.f} series={v?.s} alto={Math.round(altoPantalla() * 0.86)} clave={ran} titulo={c ? `¿Cómo van las ${c.nombres.length} que sigue, todas a la vez?` : "¿Cómo van las que sigue?"} reposo={!c ? "Cargando" : papel ? `En papel desde el ${fecha(c.papel[0][0])}, 1 micro de cada una` : "Simulado desde 2017, 1 micro de cada una"}
     mando={<Elegir etiqueta="Periodo" valor={ran} onChange={setRan} opciones={[["papel", "En papel"], ["todo", "Simulado"]]} />}
     dice={() => (papel ? "Sirve para ver si el minero va bien en conjunto. No es un plan: nadie las opera todas." : "Está inflado, porque se eligieron mirando estos mismos años. No es lo que ganarías.")} />;
 }

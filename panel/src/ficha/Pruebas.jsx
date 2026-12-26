@@ -74,7 +74,7 @@ export default function Pruebas({ x, s, b }) {
           </> : <p>Todavía no hay operaciones suficientes para medirlo.</p>}
         </Bloque>
       <Bloque t={`¿Pasó el examen? ${pasan} de ${obl.length}`} d={`Lo que se le pidió para entrar.${ps.length > obl.length ? " Las que solo informan no cuentan." : ""}`}>
-        <Tabla clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{EXAMEN[p.prueba] || p.prueba}{p.informativa && <small>solo informa</small>}</>], ["pasa", "¿Pasa?", (p) => (p.pasa ? "Sí" : <b className="pierde-t">No</b>)], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
+        <Tabla corta clave={(p) => p.prueba} filas={ps} cols={[["prueba", "Prueba", (p) => <>{EXAMEN[p.prueba] || p.prueba}{!p.pasa && <small className="pierde-t">No la pasó</small>}{p.informativa && <small>solo informa</small>}</>], ["valor", "Sacó", (p) => c(p.valor)], ["umbral", "Mínimo", (p) => c(p.umbral)]]} />
       </Bloque>
       {t?.filas && <Velas t={t} />}
       {sens.length > 0 && <Bloque t="¿Aguanta si muevo sus números?" d={`Ganancia por riesgo de 2017 a 2023 al mover cada número poco a poco. ${malas ? `${malas} ${malas === 1 ? "número es delicado" : "números son delicados"}.` : "Ningún número es delicado."}`}><div className="rejilla">{sens.map((d, i) => <Vecinos key={d.que + i} d={d} />)}</div></Bloque>}

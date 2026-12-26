@@ -66,10 +66,11 @@ export function Cifra({ v, t, s }) {
 }
 
 /* En computadora es una tabla; en el celular cada fila se apila con el nombre de cada dato, sin deslizar de lado.
+   Con «corta» sigue siendo tabla: para dos o tres columnas de números.
    cols: [clave, título, dibujar?]; la primera es el nombre de la fila */
-export function Tabla({ cols, filas, clave, alTocar, destacar }) {
+export function Tabla({ cols, filas, clave, alTocar, destacar, corta }) {
   return (
-    <table className="tabla">
+    <table className={corta ? "tabla corta" : "tabla"}>
       <thead><tr>{cols.map((c) => <th key={c[0]} scope="col">{c[1]}</th>)}</tr></thead>
       <tbody>{filas.map((f, i) => (
         <tr key={clave ? clave(f, i) : i} className={`${alTocar?.(f) ? "toca" : ""} ${destacar?.(f) ? "destaca" : ""}`} onClick={alTocar?.(f) || undefined}>
