@@ -1,0 +1,24 @@
+Perfil dinero_real; islas 4 x 60, 20 generaciones, semilla 20261227001
+gen 1/20: evaluadas 816, mejor puntaje 0.19 (PF 1.211, ops 277), 24 s
+gen 2/20: evaluadas 1019, mejor puntaje 0.35 (PF 1.247, ops 277), 27 s
+gen 3/20: evaluadas 1227, mejor puntaje 0.36 (PF 1.247, ops 282), 30 s
+gen 4/20: evaluadas 1453, mejor puntaje 0.37 (PF 1.243, ops 167), 33 s
+gen 5/20: evaluadas 1635, mejor puntaje 0.37 (PF 1.243, ops 167), 37 s
+gen 6/20: evaluadas 1850, mejor puntaje 0.37 (PF 1.243, ops 167), 40 s
+gen 7/20: evaluadas 2057, mejor puntaje 0.37 (PF 1.243, ops 167), 42 s
+gen 8/20: evaluadas 2291, mejor puntaje 0.55 (PF 1.314, ops 282), 45 s
+gen 9/20: evaluadas 2470, mejor puntaje 0.55 (PF 1.314, ops 282), 48 s
+gen 10/20: evaluadas 2680, mejor puntaje 0.81 (PF 1.403, ops 161), 52 s
+gen 11/20: evaluadas 2889, mejor puntaje 0.81 (PF 1.403, ops 161), 54 s
+gen 12/20: evaluadas 3117, mejor puntaje 0.81 (PF 1.403, ops 161), 57 s
+gen 13/20: evaluadas 3299, mejor puntaje 0.91 (PF 1.471, ops 161), 61 s
+gen 14/20: evaluadas 3509, mejor puntaje 0.91 (PF 1.471, ops 161), 64 s
+gen 15/20: evaluadas 3707, mejor puntaje 0.92 (PF 1.416, ops 168), 66 s
+gen 16/20: evaluadas 3920, mejor puntaje 0.93 (PF 1.446, ops 153), 69 s
+gen 17/20: evaluadas 4103, mejor puntaje 0.98 (PF 1.473, ops 168), 73 s
+gen 18/20: evaluadas 4309, mejor puntaje 1.01 (PF 1.495, ops 168), 76 s
+gen 19/20: evaluadas 4507, mejor puntaje 1.01 (PF 1.495, ops 168), 78 s
+gen 20/20: evaluadas 4727, mejor puntaje 1.11 (PF 1.572, ops 168), 82 s
+Evaluadas 4727 (220565 contando las búsquedas anteriores); con puntaje positivo en IS: 817
+PBO del lote (top 60, 2017-2023): 0.71  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+{"perfil": "dinero_real", "simbolo": "EURUSD", "evaluadas": 4727, "pruebas_acumuladas": 220565, "positivas_is": 817, "examinadas": 0, "robustas": 0, "aprobadas": 0, "pbo": 0.7142857142857143, "nombres_aprobadas": []}
