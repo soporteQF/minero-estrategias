@@ -4,7 +4,7 @@ import { cortes, cortoUsd, esc } from "../lib/ejes";
 import { MESES_CORTOS, num, usd } from "../lib/fmt";
 import { anima, useVisto } from "../lib/motor";
 
-const VERDE = "#06c54b", ROJO = "#f7525f";
+const VERDE = "#06c54b", ROJO = "#ff8468";
 
 /* De miles a unas pocas: el chorro se angosta en cada filtro. El ancho sigue la raíz del número, para que las últimas se vean */
 export function Embudo({ pasos }) {
@@ -23,8 +23,8 @@ export function Embudo({ pasos }) {
     <div ref={caja}><div ref={ref} className="embudo" style={{ height: H }}>
       {w > 0 && <svg width={w} height={H} role="img" aria-label={pasos.map(([t, , v]) => `${t}: ${num(v)}`).join(". ")}>
         <defs><linearGradient id="chorro" x1="0" y1="0" x2={alza ? 1 : 0} y2={alza ? 0 : 1}><stop offset="0" stopColor="#04803a" /><stop offset=".32" stopColor="#4fe888" /><stop offset=".62" stopColor={VERDE} /><stop offset="1" stopColor="#035a27" /></linearGradient><clipPath id="corta"><rect ref={tapa} width={alza ? w : 0} height={alza ? 0 : H} /></clipPath></defs>
-        {pasos.map((p, i) => i > 0 && <path key={p[0]} d={alza ? `M0 ${i * paso}H${w}` : `M${i * paso} 0V${H}`} stroke="#2b3032" />)}
-        <path d={cuerpo} transform="translate(0 7)" fill="rgba(0,0,0,.55)" clipPath="url(#corta)" /><path d={cuerpo} fill="url(#chorro)" clipPath="url(#corta)" />
+        {pasos.map((p, i) => i > 0 && <path key={p[0]} d={alza ? `M0 ${i * paso}H${w}` : `M${i * paso} 0V${H}`} stroke="var(--ln)" />)}
+        <path d={cuerpo} fill={VERDE} clipPath="url(#corta)" />
         {pasos.map(([t, s, v], i) => { const x = alza ? w * 0.47 : i * paso + (i ? 18 : 26), y = alza ? i * paso + 34 : 56; return <g key={t}><text className="e-n" x={x} y={y}>{num(v)}</text><text className="e-t" x={x} y={alza ? y + 21 : H - 34}>{t}</text><text x={x} y={alza ? y + 38 : H - 13}>{s}</text></g>; })}
       </svg>}
     </div></div>
@@ -36,27 +36,6 @@ export function Tramos({ y3 }) {
   const mx = Math.max(...y3.map((v) => Math.abs(v || 0)), 1), T = [["2017 a 2021", "con estos se diseñó"], ["2022 y 2023", "con estos se comprobó"], ["Desde 2024", "nunca los vio"]];
   return <div className="tramos" role="img" aria-label={y3.map((v, i) => `${T[i][0]}: ${usd(v, { signo: true })} al año`).join(". ")}>{y3.map((v, i) => <div key={i}><p><strong>{usd(v, { signo: true })}</strong></p><i><u className={v < 0 ? "q" : ""} style={{ height: `${Math.max(1.5, (100 * Math.abs(v || 0)) / mx)}%`, animationDelay: `${i * 90}ms` }} /></i><b>{T[i][0]}</b><small>{T[i][1]}</small></div>)}</div>;
 }
-
-/* Mes a mes: sube en verde, baja en rojo; el largo es lo que ganó o perdió */
-export const Meses = memo(function Meses({ meses }) {
-  const [sel, setSel] = useState(null);
-  const { anios, por, max } = useMemo(() => {
-    const p = {}; meses.forEach(([ym, v]) => { (p[Math.floor(ym / 100)] ||= {})[ym % 100] = v; });
-    return { por: p, anios: Object.keys(p).map(Number).filter((a) => a >= 2017), max: Math.max(...meses.map((x) => Math.abs(x[1])), 1) };
-  }, [meses]);
-  const todos = anios.flatMap((a) => Object.values(por[a])), gana = todos.filter((v) => v > 0).length;
-  const toca = (e) => { const d = e.target.closest?.("[data-m]"); if (d) setSel(d.dataset.m); };
-  const dice = sel && (() => { const [a, k] = sel.split("-").map(Number); return `${MESES_CORTOS[k - 1]} ${a}: ${por[a][k] === undefined ? "sin operaciones" : usd(por[a][k], { signo: true })}`; })();
-  return (
-    <div className="vidrio hundido">
-      <p className="lee" aria-live="polite">{dice || `Ganó ${gana} de ${todos.length} meses. Toca uno para ver su cifra.`}</p>
-      <div className="meses" onPointerOver={toca} onClick={toca}>
-        <span />{MESES_CORTOS.map((x) => <span key={x}>{x[0].toUpperCase()}</span>)}<span>Año</span>
-        {anios.map((a) => [<span key={a}>{a}</span>, ...MESES_CORTOS.map((_, k) => { const v = por[a][k + 1], id = `${a}-${k + 1}`; return <i key={id} data-m={id} className={sel === id ? "on" : ""}>{v !== undefined && <u className={v < 0 ? "q" : ""} style={{ height: `${Math.max(5, 50 * Math.sqrt(Math.abs(v) / max))}%` }} />}</i>; }), <em key={`t${a}`}>{usd(Object.values(por[a]).reduce((s, v) => s + v, 0), { signo: true })}</em>])}
-      </div>
-    </div>
-  );
-});
 
 /* Cómo puede salir un año cualquiera: una loma, no barras sueltas */
 export function UnAnio({ mc }) {

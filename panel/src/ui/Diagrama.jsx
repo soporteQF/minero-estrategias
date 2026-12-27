@@ -39,7 +39,8 @@ export function Diagrama({ s, irReglas, alto = 320 }) {
   const ref0 = { zona: (i) => -0.62 + 0.42 * Math.sqrt((i + 1) / 4), ruptura: () => -0.34, retesteo: (i) => -0.6 + 0.06 * i, cruce: (i) => -0.62 + 0.035 * i, barrido: () => -0.6 }[O.f];
   let em = V[0][3] - 0.25;
   const ema = O.f === "cruce" ? V.map((q) => (em += (q[3] - em) * 0.42)) : null;
-  const yn = O.f === "zona" ? alto - m.b - 9 : Math.min(alto - m.b - 8, y(ref0(V.length - 1)) + 17);
+  const yb = O.f === "zona" ? alto - m.b - 9 : Math.min(alto - m.b - 8, y(ref0(V.length - 1)) + 27);
+  const yn = O.f === "barrido" || (O.f !== "zona" && !bien) ? y(ref0(V.length - 1)) - 9 : O.f !== "zona" && Math.abs(yb - 5 - y(-1)) < 13 ? y(-1) + 16 : yb;
   const ac = s.rachas?.acierto, veces = ac && s.stats ? (s.stats.pf * (100 - ac)) / ac : null;
   const cambia = (q) => { setK(q); setVez((v) => v + 1); };
   // un solo reloj mueve todas las piezas: con una animación por vela el navegador guardaba una capa de cada una y se frenaba
@@ -68,14 +69,14 @@ export function Diagrama({ s, irReglas, alto = 320 }) {
             <rect className="caja-op" x={x(e)} y={y(Math.max(0, ps))} width={Math.max(0, x(sale) - x(e))} height={Math.abs(y(0) - y(ps))} fill={bien ? "var(--sube)" : "var(--siena)"} data-t={seg(e + 1)} data-d={seg(sale - e)} data-x={x(e)} />
             <g className="sale-v" data-t={seg(e + 1)} data-d=".22">
               <path d={`M${x(e)} ${y(0)}H${x(sale)}`} stroke="var(--azul2)" strokeWidth="1.4" />
-              <path d={`M${x(e)} ${y(-1)}H${x(sale)}`} stroke="var(--siena)" strokeWidth="1.6" strokeDasharray="5 4" /><text x={x(sale) - 2} y={y(-1) + (bien ? 15 : -6)} textAnchor="end" className="tramo" style={{ fill: "var(--siena)" }}>Stop</text>
-              {bien && O.r && <><path d={`M${x(e)} ${y(meta)}H${x(sale)}`} stroke="var(--sube)" strokeWidth="1.6" /><text x={x(e) + 6} y={y(meta) - 7} className="tramo" style={{ fill: "var(--sube)" }}>Objetivo, {num(O.r, 1).replace(/\.0$/, "")} veces el riesgo{O.r > meta ? ", sin escala" : ""}</text></>}
+              <path d={`M${x(e)} ${y(-1)}H${x(V.length - 1) - (w < 420 ? 28 : 34)}`} stroke="var(--siena)" strokeWidth="1.6" strokeDasharray="5 4" /><text x={x(V.length - 1)} y={y(-1) + 4} textAnchor="end" className="tramo" style={{ fill: "var(--siena)", fontSize: w < 420 ? 10 : 12 }}>Stop</text>
+              {bien && O.r && <><path d={`M${x(e)} ${y(meta)}H${x(sale)}`} stroke="var(--sube)" strokeWidth="1.6" /><text x={x(e) + 6} y={y(meta) + 17} className="tramo" style={{ fill: "var(--sube)" }}>Objetivo, {num(O.r, 1).replace(/\.0$/, "")} veces el riesgo{O.r > meta && w > 420 ? ", sin escala" : ""}</text></>}
             </g>
             {V.map((q, i) => { const sube = q[3] >= q[0], ya = y(Math.max(q[0], q[3])); return (
               <g key={i} opacity={i > sale ? 0.3 : 1}><g className="vela" data-t={seg(i)} data-d=".24" data-y={y(q[0]).toFixed(1)}>
                 <path d={`M${x(i)} ${y(q[1])}V${y(q[2])}`} stroke="var(--mecha)" strokeWidth="1.4" /><rect x={x(i) - an / 2} y={ya} width={an} height={Math.max(2, Math.abs(y(q[0]) - y(q[3])))} fill={sube ? "var(--sube)" : "var(--baja)"} stroke="var(--mecha)" strokeWidth=".6" /></g></g>); })}
-            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /><text x={x(e) - 13} y={y(V[e][2]) + 25} textAnchor="end" className="tramo" style={{ fill: "var(--azul2)" }}>Entra</text></g>
-            <g className="sale-v" data-t={seg(sale + 1)} data-d=".22"><Flecha x={x(sale)} y={y(V[sale][1]) - 9} c="var(--siena)" abajo /><text x={x(sale) - 13} y={y(V[sale][1]) - 13} textAnchor="end" className="tramo" style={{ fill: "var(--siena)" }}>Sale</text></g>
+            <g className="sale-v" data-t={seg(e + 1)} data-d=".22"><Flecha x={x(e)} y={y(V[e][2]) + 9} c="var(--azul)" /></g>
+            <g className="sale-v" data-t={seg(sale + 1)} data-d=".22"><Flecha x={x(sale)} y={y(V[sale][1]) - 9} c={bien ? "var(--sube)" : "var(--siena)"} abajo /></g>
             <text x={O.f === "zona" ? x(-0.35) : x(V.length - 1) + 4} y={yn} textAnchor={O.f === "zona" ? "start" : "end"} style={{ fill: "var(--ambar)" }}>{O.nivel}</text>
             <text x={x(e)} y={alto - 9} textAnchor="middle">{O.desde} a {O.hasta}</text><text x={w - m.r} y={alto - 9} textAnchor="end">{O.cierre}</text>
           </svg>

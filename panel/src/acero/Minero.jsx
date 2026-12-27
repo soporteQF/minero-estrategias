@@ -14,12 +14,12 @@ export default function Minero({ base, parte = "corridas" }) {
   if (m) ponerTitulos(m.titulos);
   const k = PARTES.some(([q]) => q === parte) ? parte : "corridas";
   return (
-    <main className="lugar">
+    <div className="lugar">
       <header>{k === "corridas" ? <Proxima /> : <h1>{{ busquedas: "¿De dónde salen las estrategias?", aprende: "¿Qué va aprendiendo?", afinar: "¿Se puede mejorar una que ya funciona?", datos: "¿Con qué datos trabaja?" }[k]}</h1>}</header>
       <Partes lista={PARTES} k={k} a={(q) => (q === "corridas" ? "#minero" : `#minero/${q}`)} etiqueta="Partes" />
       {mal ? <p className="nada">No se pudo cargar esta parte. Recarga la página.</p> : !m ? <div className="espera vidrio" />
         : k === "corridas" ? <Corridas m={m} base={base} /> : k === "busquedas" ? <Busquedas m={m} /> : k === "aprende" ? <Aprende a={m.aprendizaje} /> : k === "afinar" ? <Afinar /> : <Datos m={m} base={base} />}
-    </main>
+    </div>
   );
 }
 
@@ -221,7 +221,7 @@ function Datos({ m, base }) {
       </Bloque>
       <Bloque t="¿Cómo está configurado?">
         <Pares filas={[
-          ["Perfil", String(c.perfil || "").replace("_", " ")], ["Mercados", (c.datos?.simbolos || []).join(", ")], ["Velas que prueba", (c.busqueda?.tfs || []).join(", ")],
+          ["Con qué las examina", c.perfil === "dinero_real" ? "1 micro, con costos" : String(c.perfil || "").replaceAll("_", " "), "después prueba cada una para capital propio, evaluación y cuenta fondeada"], ["Mercados", (c.datos?.simbolos || []).join(", ")], ["Velas que prueba", (c.busqueda?.tfs || []).join(", ")],
           [<Palabra key="j" k="juntas" />, `hasta ${num(c.diversidad?.correlacion_max, 2)}`, "si se parece más a otra, no entra"], ["Candidatas en papel", `hasta ${c.papel?.max_candidatas || c.max_activas}`],
           ["Inteligencia artificial", on ? `activa, ${ia.proveedor}` : "apagada", "solo comentaría el resumen, nunca decide; se cambia en minero.json"], ["Panel actualizado", hace(base.generado), horaLima(base.generado)],
         ]} />

@@ -168,7 +168,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
   const Y = (v) => yb - ((v - q.lo) / (techo - q.lo)) * (yb - L.t), M = c.S.length, franja = M > 1 ? (L.hd - 10) / M : L.hd, techoD = (j) => H - L.hd + 4 + j * franja, D = (v, j = 0) => techoD(j) + (v / q.hondo) * (M > 1 ? franja - 7 : L.hd - 20); // cada una cae en su franja, con la misma escala
   const i0 = Math.max(0, Math.floor(q.a)), letra = chico ? 13 : 15, grano = quieta || chico ? 1.6 : 3; // en movimiento, un trazo más liviano
   cx.clearRect(0, 0, w, H); cx.lineJoin = quieta ? "round" : "bevel"; cx.lineCap = quieta ? "round" : "butt"; cx.textBaseline = "alphabetic";
-  const texto = (t, x, y, col, al = "left", peso = 500) => { cx.font = `${peso} ${letra}px Acero`; cx.textAlign = al; cx.lineWidth = 5; cx.strokeStyle = "rgba(12,14,15,.9)"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
+  const texto = (t, x, y, col, al = "left", peso = 500) => { cx.font = `${peso} ${letra}px Letra, sans-serif`; cx.textAlign = al; cx.lineWidth = 5; cx.strokeStyle = "rgba(12,14,15,.9)"; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); };
   // marcas de dinero, grabadas en el vidrio
   const ejes = cortes(q.lo, techo, chico ? 3 : 4).filter((v) => Y(v) > L.t + 8);
   ejes.forEach((v) => { const y = Math.round(Y(v)) + 0.5; cx.lineWidth = 1; cx.strokeStyle = v === 0 ? "#5d6668" : "#2b3032"; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke(); });
@@ -190,7 +190,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
       // caídas: cuelgan desde su último máximo
       const a = Math.max(i0, c.a), dd = (i) => s.dd[i];
       cx.beginPath(); camino(cx, dd, a, N - 1, X, (z) => D(z, s.j), grano);
-      cx.lineWidth = 1.4; cx.strokeStyle = sola ? "#f7525f" : TONO[s.j]; cx.stroke(); cx.lineTo(X(N - 1), D(0, s.j)); cx.lineTo(X(a), D(0, s.j)); cx.closePath(); cx.fillStyle = sola ? "rgba(247,82,95,.32)" : `${TONO[s.j]}4d`; cx.fill();
+      cx.lineWidth = 1.4; cx.strokeStyle = sola ? "#ff8468" : TONO[s.j]; cx.stroke(); cx.lineTo(X(N - 1), D(0, s.j)); cx.lineTo(X(a), D(0, s.j)); cx.closePath(); cx.fillStyle = sola ? "rgba(247,82,95,.32)" : `${TONO[s.j]}4d`; cx.fill();
     });
   });
   cx.lineWidth = 1; cx.strokeStyle = "#5d6668"; cx.beginPath(); c.S.forEach((s) => { cx.moveTo(0, D(0, s.j) - 0.5); cx.lineTo(w, D(0, s.j) - 0.5); }); cx.stroke();
@@ -214,7 +214,7 @@ function dibuja(cx, w, H, yb, L, c, q, chico, quieta) {
     const pasa = Math.max(0, ys.at(-1) - (yb - 4)); if (pasa) for (let k = ys.length - 1, tope = yb - 4; k >= 0; k--) { ys[k] = Math.min(ys[k], tope); tope = ys[k] - paso; }
     pt.forEach(({ s }, k) => {
       if (q.s[s.n].k < 0.98) return;
-      let t = s.t; cx.font = `650 ${letra}px Acero`; const cabe = q.r - 22; while (cx.measureText(t).width > cabe && t.length > 4) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
+      let t = s.t; cx.font = `650 ${letra}px Letra, sans-serif`; const cabe = q.r - 22; while (cx.measureText(t).width > cabe && t.length > 4) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
       texto(t, x1 + 16, ys[k] + 5, s.tenue ? "#aeb8ba" : CLARO[s.j], "left", s.tenue ? 500 : 650);
     });
   }

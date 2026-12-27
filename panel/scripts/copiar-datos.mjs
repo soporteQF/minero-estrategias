@@ -121,12 +121,18 @@ nombres.forEach((n) => {
   guardar(`e/${n}.json`, { nombre: n, activa: s || null, guardada: b || null, fechas: s ? D.fechas : null, periodos: D.periodos, reglas: s ? reglasEval : undefined });
 });
 
-// propuestas de diseño: la curva de cada una por meses [cierre, máximo, mínimo]
+// las que sigue el minero, por meses: la curva [cierre, máximo, mínimo], su peor caída y lo que muestran las listas
+const seguida = (s) => {
+  const u = bibDe.get(s.nombre)?.usos?.real || {}, hay = s.papel.length >= 10 && s.banda; let t = 0;
+  return { an: u.anual_por_micro_ciego ?? null, cap: u.capital_por_micro ?? null, esp: s.diagnostico_num?.esperado ?? null,
+    pp: s.papel.map((p) => Math.round((t += p.pnl))), p50: hay ? s.banda.p50.slice(0, s.papel.length).map(Math.round) : null };
+};
 const cortes = []; let am = 0;
 D.fechas.forEach((f, i) => { const q = Math.floor(f / 100); if (q !== am) { cortes.push([q, i]); am = q; } });
 guardar("meses.json", {
   m: cortes.map(([q]) => q), ciego: cortes.findIndex(([q]) => q >= Math.floor(D.periodos.CIEGO[0] / 100)),
   e: Object.fromEntries(D.estrategias.map((s) => [s.nombre, cortes.map(([, a], i) => { const z = s.equity.slice(Math.max(0, a - 1), cortes[i + 1]?.[1] ?? s.equity.length); return [Math.round(z.at(-1)), Math.round(Math.max(...z)), Math.round(Math.min(...z))]; })])),
+  x: Object.fromEntries(D.estrategias.map((s) => [s.nombre, seguida(s)])),
   dd: Object.fromEntries(D.estrategias.map((s) => { let t = 0, d = 0; s.equity.forEach((v) => { t = Math.max(t, v); d = Math.max(d, t - v); }); return [s.nombre, Math.round(d)]; })),
 });
 

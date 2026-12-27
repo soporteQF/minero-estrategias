@@ -10,11 +10,4 @@ export const GRUPOS = [
 ];
 export const grupoDe = (k) => GRUPOS.find((g) => g.k === k);
 
-export const SELLOS = [
-  { k: "ex", t: "Examen", d: "Pasó las pruebas de resistencia: costos dobles, otros mercados, otras velas, números movidos.", falta: "No pasó el examen." },
-  { k: "an", t: "Años guardados", d: "Funcionó de 2014 a 2016, años que el minero nunca usó para crearla.", falta: "Falta probarla en los años que nadie usó.", duda: "En los años guardados quedó en duda: no alcanzan para confirmarla ni para descartarla.", no: "En los años guardados no se sostuvo.", sin: "No hay años guardados para este mercado." },
-  { k: "pa", t: "Papel", d: "Al menos 30 operaciones simuladas en vivo que se parecen a su historial.", falta: "Faltan 30 operaciones en papel que se parezcan a su historial." },
-  { k: "de", t: "Tu demo", d: "Tus operaciones en demo cuadran con las del minero.", falta: "Falta tu demo: 10 sesiones y 5 operaciones que cuadren con el minero." },
-];
-
 export const MERCADO = { NQ: "Nasdaq", ES: "S&P 500", YM: "Dow", ETH: "Ether", BTC: "Bitcoin", USDJPY: "Dólar yen", EURUSD: "Euro dólar", GBPUSD: "Libra dólar" };
