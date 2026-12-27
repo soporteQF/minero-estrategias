@@ -32,7 +32,7 @@ function bajar(nombre, ind) {
 }
 
 /* x es una fila de la lista: x.i tiene indicador, x.p tiene estrategia */
-export function Copiar({ x, que = "indicador", corto = false, sec = false, pronto = false }) {
+export function Copiar({ x, que = "indicador", corto = false, sec = false, pronto = false, clase = "boton" }) {
   const [est, setEst] = useState("");
   const ind = que === "indicador" && !!x.i;
   const hay = que === "indicador" ? x.i || x.p : x.p;
@@ -42,7 +42,7 @@ export function Copiar({ x, que = "indicador", corto = false, sec = false, pront
   const pon = (e) => { setEst(e); setTimeout(() => setEst(""), e === "mal" ? 4000 : 2000); };
   const nombre = ind ? "Copiar indicador" : "Copiar estrategia";
   return (
-    <button type="button" className={`boton ${sec ? "sec" : ""} ${est}`} aria-label={`${nombre} de ${x.t}`}
+    <button type="button" className={`${clase} ${sec ? "sec" : ""} ${est}`} aria-label={`${nombre} de ${x.t}`}
       onPointerEnter={() => bajar(x.n, ind).catch(() => {})}
       onClick={(e) => { e.stopPropagation(); bajar(x.n, ind).then(copiar).then(() => pon("ok"), () => pon("mal")); }}>
       <span key={est}>{est === "ok" ? "Copiado" : est === "mal" ? (corto ? "Repite" : "No se pudo, prueba otra vez") : corto ? "Copiar" : nombre}</span>

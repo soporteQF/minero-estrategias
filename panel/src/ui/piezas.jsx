@@ -74,7 +74,7 @@ export function Tabla({ cols, filas, clave, alTocar, destacar, corta }) {
       <thead><tr>{cols.map((c) => <th key={c[0]} scope="col">{c[1]}</th>)}</tr></thead>
       <tbody>{filas.map((f, i) => (
         <tr key={clave ? clave(f, i) : i} className={`${alTocar?.(f) ? "toca" : ""} ${destacar?.(f) ? "destaca" : ""}`} onClick={alTocar?.(f) || undefined}>
-          {cols.map((c, j) => (j ? <td key={c[0]} data-t={typeof c[1] === "string" ? c[1] : c[3]}>{c[2] ? c[2](f, i) : f[c[0]]}</td>
+          {cols.map((c, j) => (j ? <td key={c[0]} className={(c[2] ? c[2](f, i) : f[c[0]]) === "—" ? "vacia" : undefined} data-t={typeof c[1] === "string" ? c[1] : c[3]}>{c[2] ? c[2](f, i) : f[c[0]]}</td>
             : <th key={c[0]} scope="row">{c[2] ? c[2](f, i) : f[c[0]]}</th>))}
         </tr>))}
       </tbody>

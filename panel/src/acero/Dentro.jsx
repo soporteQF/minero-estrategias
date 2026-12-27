@@ -7,21 +7,21 @@ import Resultados from "../ficha/Resultados";
 import { Bloque, Mas, Pares, Partes, Tabla } from "../ui/piezas";
 import { Lista, Reglas } from "./piezas";
 
-export const PARTES = [["reglas", "Reglas", "¿Qué reglas sigue?"], ["resultados", "Resultados", "¿Cuándo gana y cuándo pierde?"], ["cuentas", "Cuentas", "¿En qué cuenta le va mejor?"], ["pruebas", "Pruebas", "¿Se puede confiar en ella?"], ["operaciones", "Operaciones", "¿Qué operaciones hizo?"]];
+export const PARTES = [["reglas", "Reglas", "¿Qué reglas sigue?"], ["resultados", "Resultados", "¿Cuándo gana y cuándo pierde?"], ["cuentas", "Cuentas", "¿En qué cuenta le va mejor?"], ["pruebas", "Pruebas", "¿Se puede confiar en ella?"]];
 
-/* Las páginas de detalle de una estrategia */
+/* Las páginas de detalle de una guardada */
 export default function Dentro({ base, x, d, parte }) {
-  const s = d?.activa, b = d?.guardada, lista = PARTES.filter(([k]) => x.g !== "guardada" || k !== "operaciones"), [k, , t] = lista.find(([q]) => q === parte) || lista[0];
+  const b = d?.guardada, [k, , t] = PARTES.find(([q]) => q === parte) || PARTES[0];
   return (
-    <main className="dentro">
+    <div className="dentro">
       <header><a className="volver" href={`#estrategias/${x.n}`}>← {partesNombre(x.n).titulo}</a><h1>{t}</h1></header>
-      <Partes lista={lista} k={k} a={(q) => `#estrategias/${x.n}/${q}`} etiqueta="Más de esta estrategia" />
-      {!d ? <div className="espera" /> : k === "reglas" ? <DeReglas x={x} s={s} b={b} base={base} /> : k === "resultados" ? <Resultados s={s} b={b} /> : k === "cuentas" ? <Cuentas s={s} b={b} /> : k === "pruebas" ? <Pruebas x={x} s={s} b={b} /> : s && <Operaciones s={s} />}
-    </main>
+      <Partes lista={PARTES} k={k} a={(q) => `#estrategias/${x.n}/${q}`} etiqueta="Más de esta estrategia" />
+      {!d ? <div className="espera" /> : k === "reglas" ? <DeReglas x={x} b={b} base={base} /> : k === "resultados" ? <Resultados b={b} /> : k === "cuentas" ? <Cuentas b={b} /> : <Pruebas x={x} b={b} />}
+    </div>
   );
 }
 
-function DeReglas({ x, s, b, base }) {
+export function DeReglas({ x, s, b, base }) {
   const v = s || b, h = Object.entries(b?.usos?.hermanos || {}), origen = v.origen || "", familia = b?.familia ? base.lista.filter((e) => e.f === b.familia && e.n !== x.n) : [];
   return (
     <>
@@ -42,7 +42,7 @@ function DeReglas({ x, s, b, base }) {
   );
 }
 
-function Operaciones({ s }) {
+export function Operaciones({ s }) {
   const ops = useMemo(() => [...s.operaciones].reverse(), [s]), [ver, setVer] = useState(12);
   return (
     <Bloque t={`Las últimas ${ops.length}`} d={`Hora de Nueva York. ${s.pine?.codigo ? "Para comprobar el script en TradingView tienen que coincidir el día, la hora y la dirección; el precio puede variar unos ticks." : ""}`}>
