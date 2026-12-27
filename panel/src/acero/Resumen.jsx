@@ -19,6 +19,7 @@ const mas = (v) => usd(v, { signo: true });
 const TABS = [["resumen", "Resumen"], ["cuentas", "Evaluaciones y cuentas"], ["resultados", "Resultados"], ["pruebas", "Pruebas"], ["operaciones", "Operaciones"], ["reglas", "Reglas"], ["tv", "TradingView"]];
 const VEREDICTO = {
   escalar: "Se comporta como prometía: puedes subir el tamaño poco a poco.", micro: "Puedes operarla con 1 micro. Todavía no subas el tamaño.", demo: "Pruébala en tu cuenta demo con 1 micro. Aún no con dinero real.",
+  cerca: "Va cerca: si sigue igual, en unos dos meses o menos podría ir con 1 micro. Todavía no la operes.",
   alerta: "No la operes: va peor de lo que marca su historial.", papel: "Todavía no la operes: el minero la está comprobando en papel.", retirada: "No la operes: dejó de comportarse como en su historial.",
 };
 

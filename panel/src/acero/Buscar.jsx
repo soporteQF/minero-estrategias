@@ -78,7 +78,7 @@ function Puesto({ r, i, modo, tope }) {
     : [usd(d[1]), "por cuenta", d[1] / tope, `En ${f.firma} ${programa(f)}${f.mercado === "cfd" ? " (CFD)" : ""}, con ${manejo(d[4])}. Cobran ${num(d[2], 0)} de 100 y se queman ${num(d[3], 0)}.`];
   return (
     <li><a href={`#estrategias/${x.n}${modo === "real" ? "" : "/cuentas"}`} onPointerEnter={() => pedir(`e/${x.n}.json`).catch(() => {})}>
-      <em>{i + 1}</em><Figura x={x} />
+      <em>{i + 1}</em>{x.g === "guardada" ? <span className="hueco" /> : <Figura x={x} />}
       <span className="nom"><b>{p.titulo}</b><small>{p.detalle ? `${p.detalle}, ` : ""}{mercado(x)}. {{ guardada: "Guardada", retirada: "Retirada" }[x.g] || grupoDe(x.g).corto}{h ? `, también aguanta en ${h}` : ""}</small></span>
       <span className="mide"><i className="ranura"><u style={{ transform: `scaleX(${Math.max(0.01, ancho)})` }} />{modo === "evaluacion" && <u className="q" style={{ transform: `scaleX(${d[3] / 100})` }} />}</i><small>{dice}</small></span>
       <strong>{v}<small>{t}</small></strong>

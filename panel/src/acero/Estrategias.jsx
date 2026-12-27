@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { partesNombre, usd } from "../lib/fmt";
+import { aLaVista } from "../lib/etapas";
 import { ORDEN, QUE, donde, titulo, useSeguidas } from "../lib/seguidas";
 import Buscar from "./Buscar";
 import { COLOR, Linea, Mini, Varias, movil } from "./Lineas";
@@ -12,7 +13,7 @@ const COLS = [["t", "Estrategia"], ["g", "Qué hacer"], ["", "Desde 2017"], ["an
 // lo que no tiene dato va siempre al final
 const VALOR = { t: (x) => x.t, g: (x) => -ORDEN.indexOf(x.g), an: (x) => x.an, dd: (x) => -x.dd, gan: ganados, pap: (x) => (x.v ? x.pap : null), cap: (x) => x.cap };
 const ordena = (o, d) => (a, b) => { const p = VALOR[o](a), q = VALOR[o](b); return p == null || q == null ? (p == null) - (q == null) : (typeof p === "string" ? p.localeCompare(q) : p - q) * d; };
-export const FILTRO = { g: "todas", o: "an", d: -1, per: 0, mano: null };
+export const FILTRO = { g: "sirve", o: "an", d: -1, per: 0, mano: null };
 
 export default function Estrategias({ base, buscar, f, pon }) {
   const [L, M, mal] = useSeguidas(base), n = L ? L.length : base.lista.filter((x) => x.g !== "guardada").length;
@@ -26,10 +27,12 @@ export default function Estrategias({ base, buscar, f, pon }) {
 }
 
 function Seguimiento({ L, M, f, pon }) {
-  const cuantas = (g) => L.filter((x) => x.g === g).length, g = f.g === "todas" || cuantas(f.g) ? f.g : "todas";
-  const xs = useMemo(() => L.filter((x) => g === "todas" || x.g === g).sort(ordena(f.o, f.d)), [L, g, f.o, f.d]);
+  const V = useMemo(() => L.filter(aLaVista), [L]), A = useMemo(() => L.filter((x) => !aLaVista(x)), [L]), cuantas = (g) => (g === "archivo" ? A : V.filter((x) => g === "sirve" || x.g === g)).length;
+  const g = cuantas(f.g) ? f.g : V.length ? "sirve" : "archivo";
+  const G = useMemo(() => (g === "archivo" ? A : V.filter((x) => g === "sirve" || x.g === g)), [V, A, g]);
+  const xs = useMemo(() => [...G].sort(ordena(f.o, f.d)), [G, f.o, f.d]);
   // sin elegir a mano, la gráfica muestra las 3 que más ganan del grupo que se está viendo
-  const sel = useMemo(() => f.mano || L.filter((x) => g === "todas" || x.g === g).sort(ordena("an", -1)).slice(0, 3).map((x, c) => ({ n: x.n, c })), [f.mano, L, g]);
+  const sel = useMemo(() => f.mano || [...G].sort(ordena("an", -1)).slice(0, 3).map((x, c) => ({ n: x.n, c })), [f.mano, G]);
   const marca = (n) => {
     if (sel.some((q) => q.n === n)) return pon({ mano: sel.filter((q) => q.n !== n) });
     const q = sel.length > 3 ? sel.slice(1) : sel;
@@ -40,8 +43,9 @@ function Seguimiento({ L, M, f, pon }) {
   const S = useMemo(() => sel.map((q, i) => { const x = L.find((e) => e.n === q.n); return x && { x, v: P.corta(x.curva), c: COLOR[q.c], w: i ? 2 : 3.8, area: !i }; }).filter(Boolean), [sel, L, P]);
   return (
     <>
-      <div className="cab fl"><div className="sg">{[["todas", `Todas ${L.length}`], ...ORDEN.filter(cuantas).map((k) => [k, `${QUE[k][2]} ${cuantas(k)}`])].map(([k, t]) => <button key={k} aria-pressed={g === k} onClick={() => pon({ g: k, mano: null })}>{t}</button>)}</div></div>
-      <section className="pn"><div className="t"><div><h2>Compara cuánto dinero acumularon</h2><p>{f.mano ? "Las que marcaste. Puedes comparar hasta 4 a la vez." : xs.length === 1 ? "La única de este grupo." : `Las ${Math.min(3, xs.length)} que más ganan al año${g === "todas" ? "" : " de este grupo"}. Cámbialas con los círculos de la lista, hasta 4.`}</p></div><Periodo per={f.per} pon={(per) => pon({ per })} /></div>
+      <div className="cab fl"><div className="sg">{[...(V.length ? [["sirve", `Lo que sirve ${V.length}`]] : []), ...ORDEN.filter(cuantas).map((k) => [k, `${QUE[k][2]} ${cuantas(k)}`]), ...(A.length ? [["archivo", `Archivo ${A.length}`]] : [])].map(([k, t]) => <button key={k} aria-pressed={g === k} onClick={() => pon({ g: k, mano: null })}>{t}</button>)}</div></div>
+      {g === "archivo" && <p className="s nota-a">Les falta más de dos meses o van peor de lo esperado. No las operes. Cuando una se acerque a servir, pasa sola a la vista principal.</p>}
+      <section className="pn"><div className="t"><div><h2>Compara cuánto dinero acumularon</h2><p>{f.mano ? "Las que marcaste. Puedes comparar hasta 4 a la vez." : xs.length === 1 ? "La única de este grupo." : `Las ${Math.min(3, xs.length)} que más ganan al año${g === "sirve" ? "" : g === "archivo" ? " del archivo" : " de este grupo"}. Cámbialas con los círculos de la lista, hasta 4.`}</p></div><Periodo per={f.per} pon={(per) => pon({ per })} /></div>
         <div className="lin">{S.length ? S.map((s) => <span key={s.x.n} style={{ "--c": s.c }}><i />{s.x.t} <b>{mas(s.v.at(-1))}</b></span>) : <span className="s">Marca una estrategia para ver su línea.</span>}</div>
         <Linea etiqueta="Comparación de dinero acumulado" n={P.n} h={movil() ? 220 : 400} s={S} ejeX={P.ejeX} franja={P.franja} dice={(i) => <Varias t={P.mes(i)} filas={S.map((s) => [titulo(s.x), s.v[i], s.c])} />} /></section>
       <label className="ord pn">Ordenar por <select value={f.o} onChange={(e) => pon({ o: e.target.value, d: e.target.value === "t" ? 1 : -1 })}>{COLS.filter((c) => c[0]).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>

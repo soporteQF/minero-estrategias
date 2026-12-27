@@ -53,7 +53,10 @@ const grupo = (s) => {
   const e = s.evidencia?.etapa || 2;
   if (e >= 4) return "escalar";
   if (e === 3) return "micro";
-  return s.evidencia?.ruta === "corta" ? "demo" : "papel";
+  if (s.evidencia?.ruta === "corta") return "demo";
+  // a unos dos meses de poder ir con 1 micro si sigue igual
+  const faltan = s.evidencia?.sesiones_para_etapa3;
+  return faltan != null && faltan <= 42 ? "cerca" : "papel";
 };
 const hermanos = (u) => Object.entries(u?.hermanos || {}).map(([k, v]) => [k, v.aguanta ? 1 : 0]);
 

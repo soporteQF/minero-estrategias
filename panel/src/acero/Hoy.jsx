@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { aLaVista } from "../lib/etapas";
 import { duracion, fecha, partesNombre, textoDiag, usd } from "../lib/fmt";
 import { ORDEN, QUE, donde, titulo, useSeguidas } from "../lib/seguidas";
 import { Copiar } from "../ui/Pine";
@@ -10,14 +11,15 @@ const papel = (x) => (x.v ? `En papel lleva ${mas(x.pap)} y se esperaba ${mas(x.
 const CUANTAS = 5;
 
 export default function Hoy({ base, verGrupo }) {
-  const [L, M, mal] = useSeguidas(base);
-  if (!L) return <><Cabeza n={base.lista.filter((x) => !["guardada", "retirada"].includes(x.g)).length} />{mal ? <p className="nada">No se pudieron cargar las estrategias. Recarga la página.</p> : <div className="espera" />}</>;
-  const por = (g) => L.filter((x) => x.g === g), van = [...por("escalar"), ...por("micro")], demo = por("demo").sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)), mal_ = por("alerta");
+  const [T, M, mal] = useSeguidas(base), seguidas = base.lista.filter((x) => x.g !== "guardada"), L = T && T.filter(aLaVista), n = seguidas.filter(aLaVista).length, archivo = seguidas.length - n;
+  const cabeza = <Cabeza n={n} archivo={archivo} ver={() => verGrupo("archivo")} />;
+  if (!L) return <>{cabeza}{mal ? <p className="nada">No se pudieron cargar las estrategias. Recarga la página.</p> : <div className="espera" />}</>;
+  const por = (g) => L.filter((x) => x.g === g), van = [...por("escalar"), ...por("micro")], demo = por("demo").sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)), cerca = por("cerca").sort((a, b) => (a.px ?? 1e9) - (b.px ?? 1e9)), mal_ = por("alerta");
   const juzga = L.filter((x) => x.v && x.g !== "retirada").sort((a, b) => ORDEN.indexOf(a.g) - ORDEN.indexOf(b.g) || b.pap - a.pap), P = juzga.slice(0, CUANTAS), nuevas = L.filter((x) => !x.v && x.g !== "retirada").length;
-  const misma = P.length && P.every((x) => x.a === P[0].a), cajas = Math.max(1, van.length) + (demo.length ? 1 : 0) + mal_.length;
+  const misma = P.length && P.every((x) => x.a === P[0].a), cajas = Math.max(1, van.length) + (demo.length ? 1 : 0) + (cerca.length ? 1 : 0) + mal_.length;
   return (
     <>
-      <Cabeza n={L.filter((x) => x.g !== "retirada").length} />
+      {cabeza}
       <div className={cajas === 3 ? "sm" : "sm var"}>
         {!van.length && <section><h2><Icono k="papel" />Todavía no operes</h2><b>Ninguna está lista para dinero real</b><p>El minero las sigue comprobando.{demo.length > 0 && " Mientras, puedes avanzar con tu demo."}</p></section>}
         {van.map((x) => (
@@ -27,6 +29,9 @@ export default function Hoy({ base, verGrupo }) {
         {demo[0] && <section className="de"><h2><Icono k="demo" />Prueba en demo</h2><b>{demo[0].t}</b><span>{donde(demo[0])}</span>
           <p>Es la que antes se confirma: le faltan {Math.max(0, demo[0].d[1] - demo[0].d[0])} sesiones y {Math.max(0, demo[0].d[3] - demo[0].d[2])} operaciones.</p>
           <div><a className="bs" href={`#estrategias/${demo[0].n}`}>Ver ficha</a>{demo.length > 1 && <button className="bl" onClick={() => verGrupo("demo")}>Ver las {demo.length}</button>}</div></section>}
+        {cerca[0] && <section><h2><Icono k="papel" />Cerca de servir</h2><b>{cerca[0].t}</b><span>{donde(cerca[0])}</span>
+          <p>Si sigue igual, en unas {duracion(cerca[0].px)} podría ir con 1 micro. Todavía no la operes.</p>
+          <div><a className="bs" href={`#estrategias/${cerca[0].n}`}>Ver ficha</a>{cerca.length > 1 && <button className="bl" onClick={() => verGrupo("cerca")}>Ver las {cerca.length}</button>}</div></section>}
         {mal_.map((x) => (
           <section key={x.n} className="no"><h2><Icono k="no" />No operes</h2><b>{x.t}</b><span>{donde(x)}</span>
             <p>{x.v ? `En papel ${x.pap < 0 ? `pierde ${usd(-x.pap)}` : `lleva ${mas(x.pap)}`} y se esperaba ${mas(x.esp)}.` : textoDiag(x.dn || {})}</p>
@@ -41,14 +46,14 @@ export default function Hoy({ base, verGrupo }) {
         {P.length > 0 && <section className="pn"><div className="t"><div><h2>Cómo van en papel</h2><p>Dinero simulado en vivo {misma ? `desde el ${fecha(P[0].a)}` : "desde que entró cada una"}, con 1 micro.</p></div></div>
           <div className="pl">{P.map((x) => <EnPapel key={x.n} x={x} />)}</div>
           <p className="ley"><span><i style={{ height: 3, background: "var(--ga)" }} />Lo que lleva</span><span><i style={{ borderTop: "2px dashed var(--tx2)" }} />Lo que se esperaba</span></p>
-          {juzga.length > P.length && <p className="s nota">Hay {juzga.length - P.length} más con papel suficiente. <button className="enlace" onClick={() => verGrupo("todas", "pap")}>Verlas en Estrategias</button></p>}
+          {juzga.length > P.length && <p className="s nota">Hay {juzga.length - P.length} más con papel suficiente. <button className="enlace" onClick={() => verGrupo("sirve", "pap")}>Verlas en Estrategias</button></p>}
           {nuevas > 0 && <p className="s nota">{nuevas === 1 ? "Otra acaba de empezar" : `Las otras ${nuevas} acaban de empezar`}: aún no hay sesiones suficientes para juzgar.</p>}</section>}
       </div>
     </>
   );
 }
 
-const Cabeza = ({ n }) => <div className="cab"><div><h1>Hoy</h1><p>{new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" }).format(new Date()).replace(/^./, (c) => c.toUpperCase()).replace(",", "")}. El minero sigue {n} estrategias.</p></div></div>;
+const Cabeza = ({ n, archivo, ver }) => <div className="cab"><div><h1>Hoy</h1><p>{new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" }).format(new Date()).replace(/^./, (c) => c.toUpperCase()).replace(",", "")}. {n === 1 ? "Una estrategia sirve o está por servir" : `${n} estrategias sirven o están por servir`}.{archivo > 0 && <> <button className="enlace" onClick={ver}>Ver las {archivo} del archivo</button></>}</p></div></div>;
 
 function EnPapel({ x }) {
   const s = useMemo(() => [{ v: [0, ...(x.p50 || [])].slice(0, x.pp.length + 1), c: "var(--tx2)", w: 2, d: "4 5" }, { v: [0, ...x.pp], c: x.pap < 0 ? "var(--pe)" : "var(--ga)", w: 2.6, area: 1 }], [x]);

@@ -6,9 +6,9 @@ import { partesNombre, velas } from "./fmt";
 // qué hacer con cada una: ícono, frase y sello corto
 export const QUE = {
   escalar: ["ok", "Sube el tamaño", "Subir tamaño"], micro: ["ok", "Opera", "1 micro"], demo: ["demo", "Prueba en demo", "Demo"],
-  alerta: ["no", "No operes", "No operar"], papel: ["papel", "En papel", "En papel"], retirada: ["no", "No operes", "Retirada"],
+  cerca: ["papel", "Cerca de servir", "Cerca"], alerta: ["no", "No operes", "No operar"], papel: ["papel", "En papel", "En papel"], retirada: ["no", "No operes", "Retirada"],
 };
-export const ORDEN = ["escalar", "micro", "demo", "alerta", "papel", "retirada"];
+export const ORDEN = ["escalar", "micro", "demo", "cerca", "alerta", "papel", "retirada"];
 export const donde = (x) => `${MERCADO[x.s] || x.s} · ${velas(x.tf)}`;
 export const titulo = (x) => partesNombre(x.n).titulo;
 
