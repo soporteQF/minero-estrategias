@@ -178,7 +178,7 @@ Las muy parecidas (correlación diaria > 0,6) forman familias; la mejor de cada 
 
 ## El panel web
 
-Un panel privado para ver el minero desde el navegador: https://minero-panel.vercel.app
+Un panel privado para ver el minero desde el navegador: https://quantminer.vercel.app
 
 - **Acceso:** está protegido con Vercel Authentication. Solo entra quien inicia sesión con la cuenta de Vercel dueña del proyecto.
 - **Se actualiza solo:** cada ciclo del trabajador escribe `estado/panel/datos.json` (`python -m minero.panel` lo hace a mano). El commit nocturno dispara un nuevo despliegue en Vercel.
