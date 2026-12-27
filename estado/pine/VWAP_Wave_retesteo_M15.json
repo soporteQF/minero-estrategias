@@ -143,12 +143,12 @@
    "salida": "13:04",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27673.25,
-   "px_sal": 27682.33,
+   "px_ent": 27672.75,
+   "px_sal": 27682.34,
    "razon": "trailing",
-   "pnl": -20.05,
+   "pnl": -21.09,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-26"
+ "control_al": "2026-12-27"
 }

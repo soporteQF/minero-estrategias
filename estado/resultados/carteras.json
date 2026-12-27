@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-26 04:20:26",
+ "calculado": "2026-12-27 07:47:01",
  "confirmadas": 1,
  "candidatas": 26,
  "nota": "con las que están en papel, mientras se confirman",
@@ -18,8 +18,8 @@
     "dd": -1761.0
    },
    "ciego": {
-    "sharpe": 1.99,
-    "anual": 9213.0,
+    "sharpe": 1.98,
+    "anual": 9212.0,
     "dd": -3054.0
    },
    "capital_para_1_micro": 14153,
@@ -72,8 +72,8 @@
      },
      "ciego": {
       "sharpe": 0.87,
-      "anual": 2131.0,
-      "dd": -2487.0
+      "anual": 2130.0,
+      "dd": -2488.0
      }
     }
    ],
