@@ -36,7 +36,7 @@
    "px_ent": 29842.0,
    "px_sal": 29792.25,
    "razon": "salida por regla",
-   "pnl": -95.78,
+   "pnl": -94.75,
    "velas_5m": true
   },
   {
@@ -48,7 +48,7 @@
    "px_ent": 29926.25,
    "px_sal": 30095.02,
    "razon": "objetivo",
-   "pnl": 317.43,
+   "pnl": 313.93,
    "velas_5m": true
   },
   {
@@ -60,7 +60,7 @@
    "px_ent": 29522.5,
    "px_sal": 29407.2,
    "razon": "stop",
-   "pnl": -222.37,
+   "pnl": -219.95,
    "velas_5m": true
   },
   {
@@ -72,7 +72,7 @@
    "px_ent": 29709.25,
    "px_sal": 29834.75,
    "razon": "cierre de sesión",
-   "pnl": 237.4,
+   "pnl": 234.77,
    "velas_5m": true
   },
   {
@@ -84,7 +84,7 @@
    "px_ent": 28418.5,
    "px_sal": 28322.99,
    "razon": "stop",
-   "pnl": -191.57,
+   "pnl": -189.48,
    "velas_5m": true
   },
   {
@@ -96,7 +96,7 @@
    "px_ent": 27991.25,
    "px_sal": 27838.93,
    "razon": "stop",
-   "pnl": -309.24,
+   "pnl": -305.87,
    "velas_5m": true
   },
   {
@@ -108,7 +108,7 @@
    "px_ent": 28549.25,
    "px_sal": 28457.07,
    "razon": "stop",
-   "pnl": -184.11,
+   "pnl": -182.1,
    "velas_5m": true
   },
   {
@@ -120,7 +120,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 268.43,
+   "pnl": 265.47,
    "velas_5m": true
   },
   {
@@ -132,7 +132,7 @@
    "px_ent": 26315.0,
    "px_sal": 26267.0,
    "razon": "salida por regla",
-   "pnl": -104.66,
+   "pnl": -103.52,
    "velas_5m": false
   },
   {
@@ -144,9 +144,9 @@
    "px_ent": 27355.75,
    "px_sal": 27553.9,
    "razon": "objetivo",
-   "pnl": 408.14,
+   "pnl": 403.64,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-27"
+ "control_al": "2026-12-28"
 }

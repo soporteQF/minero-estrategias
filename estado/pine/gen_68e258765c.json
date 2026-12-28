@@ -28,18 +28,6 @@
  },
  "control": [
   {
-   "fecha": "2026-07-22",
-   "entrada": "11:30",
-   "salida": "15:58",
-   "fecha_salida": "2026-07-22",
-   "dir": "compra",
-   "px_ent": 7624.75,
-   "px_sal": 7609.83,
-   "razon": "cierre de sesión",
-   "pnl": -74.64,
-   "velas_5m": false
-  },
-  {
    "fecha": "2026-08-03",
    "entrada": "11:00",
    "salida": "15:58",
@@ -48,7 +36,7 @@
    "px_ent": 7674.5,
    "px_sal": 7698.11,
    "razon": "cierre de sesión",
-   "pnl": 114.28,
+   "pnl": 113.66,
    "velas_5m": false
   },
   {
@@ -60,7 +48,7 @@
    "px_ent": 7856.5,
    "px_sal": 7823.99,
    "razon": "stop",
-   "pnl": -156.64,
+   "pnl": -155.8,
    "velas_5m": false
   },
   {
@@ -72,7 +60,7 @@
    "px_ent": 7846.25,
    "px_sal": 7852.73,
    "razon": "cierre de sesión",
-   "pnl": 29.82,
+   "pnl": 29.65,
    "velas_5m": false
   },
   {
@@ -84,7 +72,7 @@
    "px_ent": 7831.75,
    "px_sal": 7797.45,
    "razon": "stop",
-   "pnl": -165.88,
+   "pnl": -164.99,
    "velas_5m": false
   },
   {
@@ -96,7 +84,7 @@
    "px_ent": 7805.0,
    "px_sal": 7810.36,
    "razon": "cierre de sesión",
-   "pnl": 23.93,
+   "pnl": 23.8,
    "velas_5m": false
   },
   {
@@ -108,7 +96,7 @@
    "px_ent": 7849.25,
    "px_sal": 7815.08,
    "razon": "stop",
-   "pnl": -164.42,
+   "pnl": -163.54,
    "velas_5m": false
   },
   {
@@ -120,7 +108,7 @@
    "px_ent": 7773.25,
    "px_sal": 7735.67,
    "razon": "stop",
-   "pnl": -182.67,
+   "pnl": -181.69,
    "velas_5m": false
   },
   {
@@ -132,7 +120,7 @@
    "px_ent": 7885.5,
    "px_sal": 7874.25,
    "razon": "cierre de sesión",
-   "pnl": -54.96,
+   "pnl": -54.68,
    "velas_5m": false
   },
   {
@@ -144,9 +132,21 @@
    "px_ent": 7394.5,
    "px_sal": 7444.25,
    "razon": "cierre de sesión",
-   "pnl": 250.63,
+   "pnl": 249.27,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "entrada": "11:00",
+   "salida": "13:00",
+   "fecha_salida": "2026-12-24",
+   "dir": "compra",
+   "px_ent": 7493.75,
+   "px_sal": 7495.0,
+   "razon": "cierre de sesión",
+   "pnl": 4.72,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-27"
+ "control_al": "2026-12-28"
 }

@@ -14,7 +14,7 @@
 indicator("Maximo nocturno DIX M30 · minero · señales", overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 5000)
 
 const int TF = 30
-const float PRECIO_REF = 28276.5   // precio de NQ cuando se generó: escala las distancias en puntos
+const float PRECIO_REF = 27966.25   // precio de NQ cuando se generó: escala las distancias en puntos
 const int REL_INI = 960
 const int REL_ULT = 1260
 const int REL_CIERRE = 1319

@@ -29,18 +29,6 @@
  },
  "control": [
   {
-   "fecha": "2026-08-27",
-   "entrada": "11:00",
-   "salida": "14:10",
-   "fecha_salida": "2026-08-27",
-   "dir": "compra",
-   "px_ent": 7805.0,
-   "px_sal": 7803.96,
-   "razon": "trailing",
-   "pnl": -6.79,
-   "velas_5m": false
-  },
-  {
    "fecha": "2026-08-28",
    "entrada": "11:00",
    "salida": "12:01",
@@ -49,7 +37,7 @@
    "px_ent": 7849.25,
    "px_sal": 7806.22,
    "razon": "stop",
-   "pnl": -206.71,
+   "pnl": -205.6,
    "velas_5m": false
   },
   {
@@ -61,7 +49,7 @@
    "px_ent": 7737.75,
    "px_sal": 7740.35,
    "razon": "trailing",
-   "pnl": 11.29,
+   "pnl": 11.22,
    "velas_5m": false
   },
   {
@@ -73,7 +61,7 @@
    "px_ent": 7791.25,
    "px_sal": 7830.01,
    "razon": "objetivo",
-   "pnl": 185.26,
+   "pnl": 184.25,
    "velas_5m": false
   },
   {
@@ -85,7 +73,7 @@
    "px_ent": 7750.0,
    "px_sal": 7730.4,
    "razon": "cierre de sesión",
-   "pnl": -96.64,
+   "pnl": -96.12,
    "velas_5m": false
   },
   {
@@ -97,7 +85,7 @@
    "px_ent": 7775.0,
    "px_sal": 7795.02,
    "razon": "objetivo",
-   "pnl": 95.0,
+   "pnl": 94.48,
    "velas_5m": false
   },
   {
@@ -109,7 +97,7 @@
    "px_ent": 7787.75,
    "px_sal": 7754.63,
    "razon": "stop",
-   "pnl": -160.87,
+   "pnl": -160.01,
    "velas_5m": false
   },
   {
@@ -121,7 +109,7 @@
    "px_ent": 7767.5,
    "px_sal": 7726.54,
    "razon": "stop",
-   "pnl": -199.12,
+   "pnl": -198.05,
    "velas_5m": false
   },
   {
@@ -133,7 +121,7 @@
    "px_ent": 7879.25,
    "px_sal": 7883.13,
    "razon": "trailing",
-   "pnl": 16.97,
+   "pnl": 16.87,
    "velas_5m": false
   },
   {
@@ -145,9 +133,21 @@
    "px_ent": 7181.5,
    "px_sal": 7237.09,
    "razon": "objetivo",
-   "pnl": 288.58,
+   "pnl": 287.01,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "entrada": "10:00",
+   "salida": "13:00",
+   "fecha_salida": "2026-12-24",
+   "dir": "compra",
+   "px_ent": 7482.25,
+   "px_sal": 7495.0,
+   "razon": "cierre de sesión",
+   "pnl": 62.01,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-27"
+ "control_al": "2026-12-28"
 }

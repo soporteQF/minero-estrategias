@@ -1,21 +1,21 @@
-# Estrategia gen_4dfa6856be_valor por tipo de cuenta (2026-12-22)
+# Estrategia gen_4dfa6856be_valor por tipo de cuenta (2026-12-28)
 
 Tamaño estándar 50K. Manejo elegido en 2017-2023; las cifras 'ciego' son de 2024-hoy, nunca usadas para elegir.
 
 | Cuenta | Manejo eval (micros / stop / meta) | Pasa % (ciego) | Sesiones para pasar | Quema eval % | Manejo fondeada | Cobra % si pasa (ciego) | Cobrado medio por cuenta comprada (ciego) | Valor esperado con precio (ciego) |
 |---|---|---|---|---|---|---|---|---|
-| Alpha Futures Standard 50K | 10 / 0 / 1500 | 24.5 | 13 | 75.5 | 3 / 0 / 0 | 46.6 | 237 | 86 |
-| Alpha Futures Zero 50K | 8 / 0 / 0 | 25.8 | 22 | 74.2 | 3 / 0 / 800 | 46.3 | 231 | -13 |
-| Apex Trader Funding 50K EOD (productos 2026) -> Performance Account | 4 / 0 / 1500 | 24.3 | 57 | 70.7 | 3 / 0 / 1000 | 42.9 | 209 | s/d |
-| FTMO FTMO Challenge 1-Step 50K (CFD) | 5 / 0 / 2375 | 24.5 | 73 | 49.6 | 4 / 0 / 0 | 93.7 | 838 | s/d |
-| FTMO FTMO Challenge 2-Step 50K (CFD) | 6 / 0 / 2500 | 25.3 | 117 | 22.3 | 4 / 1750 / 0 | 95.8 | 932 | s/d |
-| Lucid Trading LucidFlex 50K | 4 / 1000 / 1140 | 25.0 | 59 | 68.7 | 3 / 1000 / 0 | 62.4 | 225 | s/d |
-| NYS Markets The Thunder (futuros) 50K | 4 / 0 / 1500 | 29.2 | 65 | 57.5 | 2 / 0 / 300 | 63.0 | 314 | s/d |
-| The5ers High Stakes 2-Step 50K (CFD) | 6 / 0 / 2500 | 25.2 | 118 | 22.3 | 4 / 1750 / 0 | 95.8 | 929 | s/d |
-| Topstep Trading Combine 50K -> Express Funded Account (camino Standard) | 4 / 0 / 1568 | 33.4 | 53 | 62.7 | 3 / 1000 / 0 | 65.9 | 273 | 78 |
-| Tradeify Select 50K -> Select Flex | 4 / 1000 / 1140 | 25.0 | 59 | 68.7 | 8 / 0 / 0 | 26.1 | 273 | s/d |
+| Alpha Futures Standard 50K | 10 / 0 / 1500 | 24.3 | 13 | 75.7 | 3 / 0 / 0 | 43.6 | 216 | 63 |
+| Alpha Futures Zero 50K | 25 / 0 / 0 | 14.6 | 5 | 85.4 | 2 / 0 / 800 | 53.0 | 116 | -59 |
+| Apex Trader Funding 50K EOD (productos 2026) -> Performance Account | 4 / 0 / 1500 | 27.2 | 53 | 67.3 | 3 / 1000 / 1000 | 40.4 | 216 | s/d |
+| FTMO FTMO Challenge 1-Step 50K (CFD) | 4 / 0 / 2375 | 12.7 | 84 | 33.3 | 4 / 0 / 0 | 88.5 | 363 | s/d |
+| FTMO FTMO Challenge 2-Step 50K (CFD) | 6 / 0 / 2500 | 21.5 | 114 | 25.6 | 4 / 1750 / 0 | 93.8 | 685 | s/d |
+| Lucid Trading LucidFlex 50K | 3 / 0 / 1050 | 23.7 | 78 | 50.5 | 3 / 1000 / 0 | 59.8 | 225 | s/d |
+| NYS Markets The Thunder (futuros) 50K | 4 / 0 / 0 | 32.7 | 59 | 53.9 | 2 / 0 / 300 | 56.9 | 262 | s/d |
+| The5ers High Stakes 2-Step 50K (CFD) | 6 / 0 / 2500 | 21.5 | 114 | 25.6 | 4 / 0 / 0 | 93.8 | 686 | s/d |
+| Topstep Trading Combine 50K -> Express Funded Account (camino Standard) | 4 / 0 / 1568 | 29.5 | 52 | 65.5 | 3 / 1000 / 0 | 65.5 | 233 | 43 |
+| Tradeify Select 50K -> Select Flex | 3 / 0 / 1050 | 23.7 | 78 | 50.5 | 10 / 0 / 0 | 17.4 | 216 | s/d |
 
-Dinero real: 1 micro gana ~1,817 USD/año esperados y el peor drawdown del 95% de los años es ~1,700 USD. Para que ese drawdown no pase del 20% del capital hacen falta ~8,499 USD por micro (con 10,000: 1 micros).
+Dinero real: 1 micro gana ~1,592 USD/año esperados y el peor drawdown del 95% de los años es ~1,885 USD. Para que ese drawdown no pase del 20% del capital hacen falta ~9,423 USD por micro (con 10,000: 1 micros).
 
 ## Lo que no está verificado en cada regla
 

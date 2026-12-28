@@ -28,18 +28,6 @@
  },
  "control": [
   {
-   "fecha": "2026-08-07",
-   "entrada": "11:23",
-   "salida": "12:30",
-   "fecha_salida": "2026-08-07",
-   "dir": "compra",
-   "px_ent": 7853.5,
-   "px_sal": 7834.07,
-   "razon": "salida por regla",
-   "pnl": -94.63,
-   "velas_5m": false
-  },
-  {
    "fecha": "2026-08-19",
    "entrada": "11:00",
    "salida": "12:53",
@@ -48,7 +36,7 @@
    "px_ent": 7831.75,
    "px_sal": 7806.29,
    "razon": "stop",
-   "pnl": -123.55,
+   "pnl": -122.89,
    "velas_5m": false
   },
   {
@@ -60,7 +48,7 @@
    "px_ent": 7805.0,
    "px_sal": 7794.97,
    "razon": "salida por regla",
-   "pnl": -49.94,
+   "pnl": -49.68,
    "velas_5m": false
   },
   {
@@ -72,7 +60,7 @@
    "px_ent": 7849.25,
    "px_sal": 7823.87,
    "razon": "stop",
-   "pnl": -122.47,
+   "pnl": -121.82,
    "velas_5m": false
   },
   {
@@ -84,7 +72,7 @@
    "px_ent": 7754.5,
    "px_sal": 7744.02,
    "razon": "cierre de sesión",
-   "pnl": -52.15,
+   "pnl": -51.88,
    "velas_5m": false
   },
   {
@@ -96,7 +84,7 @@
    "px_ent": 7799.0,
    "px_sal": 7822.97,
    "razon": "cierre de sesión",
-   "pnl": 113.36,
+   "pnl": 112.74,
    "velas_5m": false
   },
   {
@@ -108,7 +96,7 @@
    "px_ent": 7793.25,
    "px_sal": 7835.25,
    "razon": "cierre de sesión",
-   "pnl": 200.82,
+   "pnl": 199.73,
    "velas_5m": false
   },
   {
@@ -120,7 +108,7 @@
    "px_ent": 7890.5,
    "px_sal": 7880.75,
    "razon": "salida por regla",
-   "pnl": -48.34,
+   "pnl": -48.09,
    "velas_5m": false
   },
   {
@@ -132,7 +120,7 @@
    "px_ent": 7207.5,
    "px_sal": 7261.5,
    "razon": "cierre de sesión",
-   "pnl": 279.48,
+   "pnl": 277.96,
    "velas_5m": false
   },
   {
@@ -144,9 +132,21 @@
    "px_ent": 7344.75,
    "px_sal": 7371.75,
    "razon": "cierre de sesión",
-   "pnl": 136.26,
+   "pnl": 135.52,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-24",
+   "entrada": "11:24",
+   "salida": "13:00",
+   "fecha_salida": "2026-12-24",
+   "dir": "compra",
+   "px_ent": 7497.25,
+   "px_sal": 7495.0,
+   "razon": "cierre de sesión",
+   "pnl": -12.24,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-27"
+ "control_al": "2026-12-28"
 }
