@@ -1,0 +1,68 @@
+{
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "14:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "vwap_eth"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "rth_open"
+     },
+     {
+      "i": "pdc"
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 1.04,
+      "look": 24
+     }
+    ],
+    "atr": 0.32
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 1.03
+ },
+ "max_ops_dia": 2,
+ "objetivo": {
+  "r": 2.01
+ },
+ "salida_larga": {
+  "xb": [
+   {
+    "i": "close"
+   },
+   {
+    "i": "vwap"
+   }
+  ]
+ },
+ "nombre": "gen_56c0f8b40e"
+}
