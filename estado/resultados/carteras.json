@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-28 08:50:09",
+ "calculado": "2026-12-29 08:54:26",
  "confirmadas": 1,
  "candidatas": 26,
  "nota": "con las que están en papel, mientras se confirman",
@@ -14,88 +14,88 @@
    ],
    "entreno": {
     "sharpe": 3.09,
-    "anual": 16394.0,
-    "dd": -1742.0
+    "anual": 16558.0,
+    "dd": -1759.0
    },
    "ciego": {
-    "sharpe": 1.98,
-    "anual": 9107.0,
-    "dd": -3021.0
+    "sharpe": 1.99,
+    "anual": 9198.0,
+    "dd": -3050.0
    },
-   "capital_para_1_micro": 14000,
+   "capital_para_1_micro": 14135,
    "sola": [
     {
      "nombre": "Maximo_nocturno_DIX_M30",
      "entreno": {
       "sharpe": 2.08,
-      "anual": 4761.0,
-      "dd": -800.0
+      "anual": 4808.0,
+      "dd": -808.0
      },
      "ciego": {
       "sharpe": 1.2,
-      "anual": 2602.0,
-      "dd": -1239.0
+      "anual": 2616.0,
+      "dd": -1251.0
      }
     },
     {
      "nombre": "Continuacion_apertura_M5",
      "entreno": {
       "sharpe": 1.83,
-      "anual": 3259.0,
-      "dd": -1459.0
+      "anual": 3292.0,
+      "dd": -1473.0
      },
      "ciego": {
-      "sharpe": 1.74,
-      "anual": 3147.0,
-      "dd": -1894.0
+      "sharpe": 1.73,
+      "anual": 3136.0,
+      "dd": -1912.0
      }
     },
     {
      "nombre": "Barrido_H1_cierre_dentro_M30",
      "entreno": {
       "sharpe": 1.49,
-      "anual": 3148.0,
-      "dd": -1976.0
+      "anual": 3180.0,
+      "dd": -1995.0
      },
      "ciego": {
-      "sharpe": 0.69,
-      "anual": 1252.0,
-      "dd": -2272.0
+      "sharpe": 0.73,
+      "anual": 1329.0,
+      "dd": -2294.0
      }
     },
     {
      "nombre": "VWAP_Wave_retesteo_M15",
      "entreno": {
       "sharpe": 1.88,
-      "anual": 5227.0,
-      "dd": -1478.0
+      "anual": 5279.0,
+      "dd": -1492.0
      },
      "ciego": {
       "sharpe": 0.87,
-      "anual": 2105.0,
-      "dd": -2460.0
+      "anual": 2117.0,
+      "dd": -2484.0
      }
     }
    ],
    "correlacion_max": 0.28,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 0,
-    "sesiones": 0,
+    "ops": 2,
+    "sesiones": 1,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
     "mu_esperado": 58.8,
     "ops_por_sesion": 1.13,
-    "sesiones_para_etapa3": 27,
-    "z": 0.0,
-    "p_consistencia": 0.5,
-    "p_positiva": 0.9305,
+    "sesiones_para_etapa3": 25,
+    "z": 0.2,
+    "p_consistencia": 0.5811,
+    "p_positiva": 0.9355,
     "alfa": 0.01667,
-    "mu_papel": null,
-    "rinde_pct": null,
-    "p_papel": 0.5,
+    "mu_papel": 122.3,
+    "rinde_pct": 208.0,
+    "p_papel": 0.6544,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
      "Continuacion_apertura_M5",
@@ -108,7 +108,7 @@
    "uso": "evaluacion",
    "estrategias": [
     "Maximo_nocturno_DIX_M30",
-    "VWAP_Dual_M15",
+    "VWAP_Dual_M5",
     "zona_de_ruido_A"
    ],
    "regla": "ftmo_2step_50k",
@@ -120,13 +120,13 @@
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 58.2,
-     "ses": 20.0
+     "pasa_pct": 56.7,
+     "ses": 21.0
     },
-    "pasa_pct": 43.8,
+    "pasa_pct": 47.0,
     "ses": 25.0,
-    "quema_pct": 56.2,
-    "puntaje": 35.1
+    "quema_pct": 53.0,
+    "puntaje": 37.6
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",
@@ -137,45 +137,45 @@
       "meta_dia": 0
      },
      "entreno": {
-      "pasa_pct": 68.8,
-      "ses": 77.0
+      "pasa_pct": 68.2,
+      "ses": 76.0
      },
-     "pasa_pct": 45.8,
-     "ses": 102.0,
-     "quema_pct": 17.0,
-     "puntaje": 9.0
+     "pasa_pct": 45.5,
+     "ses": 110.0,
+     "quema_pct": 16.5,
+     "puntaje": 8.3
     }
    },
-   "correlacion_max": 0.47,
+   "correlacion_max": 0.38,
    "consistencia": {
     "prueba": "consistencia",
     "ops": 47,
-    "sesiones": 52,
+    "sesiones": 53,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
-    "mu_esperado": 58.6,
-    "ops_por_sesion": 2.08,
+    "mu_esperado": 70.2,
+    "ops_por_sesion": 1.9,
     "sesiones_para_etapa3": 21,
-    "z": 0.86,
-    "p_consistencia": 0.8052,
-    "p_positiva": 0.9866,
+    "z": 0.8,
+    "p_consistencia": 0.787,
+    "p_positiva": 0.9913,
     "alfa": 0.01667,
-    "mu_papel": 115.4,
-    "rinde_pct": 197.0,
-    "p_papel": 0.9798,
+    "mu_papel": 124.7,
+    "rinde_pct": 178.0,
+    "p_papel": 0.983,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
-     "VWAP_Dual_M15"
+     "VWAP_Dual_M5"
     ]
    }
   },
   {
    "uso": "fondeada",
    "estrategias": [
-    "Maximo_nocturno_DIX_M30",
     "Continuacion_apertura_M5",
+    "Maximo_nocturno_DIX_M30",
     "gen_b834892497"
    ],
    "regla": "ftmo_2step_50k",
@@ -186,51 +186,51 @@
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 28430.0,
-    "cobrado": 15529.0,
-    "cobra_pct": 93.2,
-    "retiros": 9.21,
-    "quema_pct": 62.5,
-    "puntaje": 15529.0
+    "entreno_cobrado": 28651.0,
+    "cobrado": 14967.0,
+    "cobra_pct": 92.8,
+    "retiros": 8.77,
+    "quema_pct": 65.3,
+    "puntaje": 14967.0
    },
    "mejor_sola": {
-    "nombre": "Maximo_nocturno_DIX_M30",
+    "nombre": "Continuacion_apertura_M5",
     "resultado": {
      "manejo": {
-      "micros": 4,
-      "stop_dia": 1750,
+      "micros": 6,
+      "stop_dia": 0,
       "meta_dia": 0
      },
-     "entreno_cobrado": 15153.0,
-     "cobrado": 8862.0,
-     "cobra_pct": 94.2,
-     "retiros": 7.29,
-     "quema_pct": 30.2,
-     "puntaje": 8862.0
+     "entreno_cobrado": 14264.0,
+     "cobrado": 12832.0,
+     "cobra_pct": 92.7,
+     "retiros": 8.53,
+     "quema_pct": 58.8,
+     "puntaje": 12832.0
     }
    },
    "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 0,
-    "sesiones": 1,
+    "ops": 1,
+    "sesiones": 2,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
     "mu_esperado": 39.1,
     "ops_por_sesion": 0.68,
-    "sesiones_para_etapa3": 45,
-    "z": -0.07,
-    "p_consistencia": 0.4734,
-    "p_positiva": 0.9121,
+    "sesiones_para_etapa3": 43,
+    "z": -0.53,
+    "p_consistencia": 0.2975,
+    "p_positiva": 0.9022,
     "alfa": 0.01667,
-    "mu_papel": 32.9,
-    "rinde_pct": 84.0,
-    "p_papel": 0.5582,
+    "mu_papel": -26.9,
+    "rinde_pct": -69.0,
+    "p_papel": 0.4328,
     "sin_papel": [
-     "Maximo_nocturno_DIX_M30",
      "Continuacion_apertura_M5",
+     "Maximo_nocturno_DIX_M30",
      "gen_b834892497"
     ]
    }

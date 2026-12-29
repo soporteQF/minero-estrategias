@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_4406d3f2d0",
+ "titulo": "Bandas de Bollinger USDJPY M15 · compras y ventas de Londres",
+ "huella": "2a74483cf9cb",
+ "ref": 159.697,
+ "generado": "2026-12-29 08:56 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "FX:USDJPY",
+ "micro_tv": "FX:USDJPY",
+ "tf": "M15",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-10",
+  "velas": 23053,
+  "senales": 715,
+  "ops_minero": 43,
+  "distintas": 0,
+  "ops_tradingview": 43,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ }
+}

@@ -37,7 +37,7 @@
    "px_ent": 25916.5,
    "px_sal": 25367.25,
    "razon": "objetivo",
-   "pnl": 1183.88,
+   "pnl": 1195.42,
    "velas_5m": true
   },
   {
@@ -49,7 +49,7 @@
    "px_ent": 26071.25,
    "px_sal": 26271.38,
    "razon": "stop",
-   "pnl": -430.84,
+   "pnl": -435.02,
    "velas_5m": true
   },
   {
@@ -61,7 +61,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 265.47,
+   "pnl": 268.07,
    "velas_5m": true
   },
   {
@@ -73,7 +73,7 @@
    "px_ent": 27613.25,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": 62.31,
+   "pnl": 62.93,
    "velas_5m": true
   },
   {
@@ -85,7 +85,7 @@
    "px_ent": 26432.25,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": -104.13,
+   "pnl": -105.13,
    "velas_5m": true
   },
   {
@@ -97,7 +97,7 @@
    "px_ent": 26315.0,
    "px_sal": 26316.22,
    "razon": "trailing",
-   "pnl": 1.09,
+   "pnl": 1.11,
    "velas_5m": false
   },
   {
@@ -109,7 +109,7 @@
    "px_ent": 27355.75,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 680.39,
+   "pnl": 687.02,
    "velas_5m": false
   },
   {
@@ -118,10 +118,10 @@
    "salida": "13:45",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27699.5,
-   "px_sal": 27797.5,
+   "px_ent": 27699.25,
+   "px_sal": 27797.25,
    "razon": "stop",
-   "pnl": -199.39,
+   "pnl": -201.32,
    "velas_5m": false
   },
   {
@@ -130,10 +130,10 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 28016.25,
-   "px_sal": 28161.25,
+   "px_ent": 28016.75,
+   "px_sal": 28161.0,
    "razon": "cierre de sesión",
-   "pnl": 287.98,
+   "pnl": 289.28,
    "velas_5m": false
   },
   {
@@ -142,12 +142,12 @@
    "salida": "12:38",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28383.0,
-   "px_sal": 28283.62,
+   "px_ent": 28382.75,
+   "px_sal": 28283.38,
    "razon": "stop",
-   "pnl": -197.33,
+   "pnl": -199.24,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-28"
+ "control_al": "2026-12-29"
 }

@@ -36,7 +36,7 @@
    "px_ent": 26793.0,
    "px_sal": 26789.25,
    "razon": "cierre de sesión",
-   "pnl": -9.33,
+   "pnl": -9.4,
    "velas_5m": true
   },
   {
@@ -48,7 +48,7 @@
    "px_ent": 27199.0,
    "px_sal": 27064.75,
    "razon": "cierre de sesión",
-   "pnl": -277.57,
+   "pnl": -280.26,
    "velas_5m": true
   },
   {
@@ -60,7 +60,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 265.47,
+   "pnl": 268.07,
    "velas_5m": true
   },
   {
@@ -72,7 +72,7 @@
    "px_ent": 27613.25,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": 62.31,
+   "pnl": 62.93,
    "velas_5m": true
   },
   {
@@ -84,7 +84,7 @@
    "px_ent": 26871.0,
    "px_sal": 26585.0,
    "razon": "stop",
-   "pnl": -596.82,
+   "pnl": -602.62,
    "velas_5m": true
   },
   {
@@ -96,7 +96,7 @@
    "px_ent": 26587.0,
    "px_sal": 26282.62,
    "razon": "stop",
-   "pnl": -641.84,
+   "pnl": -648.07,
    "velas_5m": false
   },
   {
@@ -108,7 +108,7 @@
    "px_ent": 26550.5,
    "px_sal": 26589.25,
    "razon": "cierre de sesión",
-   "pnl": 80.13,
+   "pnl": 80.93,
    "velas_5m": false
   },
   {
@@ -120,7 +120,7 @@
    "px_ent": 27286.75,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 823.55,
+   "pnl": 831.58,
    "velas_5m": false
   },
   {
@@ -132,7 +132,7 @@
    "px_ent": 27776.75,
    "px_sal": 28114.25,
    "razon": "cierre de sesión",
-   "pnl": 678.11,
+   "pnl": 684.72,
    "velas_5m": false
   },
   {
@@ -142,9 +142,9 @@
    "fecha_salida": "2026-12-23",
    "dir": "compra",
    "px_ent": 27960.25,
-   "px_sal": 28161.25,
+   "px_sal": 28161.0,
    "razon": "cierre de sesión",
-   "pnl": 400.59,
+   "pnl": 404.0,
    "velas_5m": false
   },
   {
@@ -153,12 +153,12 @@
    "salida": "13:00",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28337.75,
+   "px_ent": 28338.25,
    "px_sal": 28276.25,
    "razon": "cierre de sesión",
-   "pnl": -122.89,
+   "pnl": -125.06,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-28"
+ "control_al": "2026-12-29"
 }

@@ -37,7 +37,7 @@
    "px_ent": 27856.75,
    "px_sal": 27843.86,
    "razon": "trailing",
-   "pnl": -27.37,
+   "pnl": -27.62,
    "velas_5m": true
   },
   {
@@ -49,7 +49,7 @@
    "px_ent": 28436.0,
    "px_sal": 28577.67,
    "razon": "trailing",
-   "pnl": 277.02,
+   "pnl": 279.73,
    "velas_5m": true
   },
   {
@@ -61,7 +61,7 @@
    "px_ent": 26605.75,
    "px_sal": 26789.25,
    "razon": "cierre de sesión",
-   "pnl": 384.41,
+   "pnl": 388.17,
    "velas_5m": true
   },
   {
@@ -73,7 +73,7 @@
    "px_ent": 27113.75,
    "px_sal": 27075.04,
    "razon": "trailing",
-   "pnl": -81.17,
+   "pnl": -81.95,
    "velas_5m": true
   },
   {
@@ -85,7 +85,7 @@
    "px_ent": 27453.5,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 249.94,
+   "pnl": 252.39,
    "velas_5m": true
   },
   {
@@ -97,7 +97,7 @@
    "px_ent": 27613.25,
    "px_sal": 27614.62,
    "razon": "trailing",
-   "pnl": 1.28,
+   "pnl": 1.31,
    "velas_5m": true
   },
   {
@@ -109,7 +109,7 @@
    "px_ent": 26905.0,
    "px_sal": 26716.62,
    "razon": "stop",
-   "pnl": -393.12,
+   "pnl": -396.94,
    "velas_5m": true
   },
   {
@@ -121,7 +121,7 @@
    "px_ent": 27351.25,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 689.7,
+   "pnl": 696.43,
    "velas_5m": false
   },
   {
@@ -133,7 +133,7 @@
    "px_ent": 27812.25,
    "px_sal": 28114.25,
    "razon": "cierre de sesión",
-   "pnl": 605.84,
+   "pnl": 611.76,
    "velas_5m": false
   },
   {
@@ -145,9 +145,9 @@
    "px_ent": 28368.0,
    "px_sal": 28261.84,
    "razon": "stop",
-   "pnl": -210.96,
+   "pnl": -213.0,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-28"
+ "control_al": "2026-12-29"
 }

@@ -36,7 +36,7 @@
    "px_ent": 26945.25,
    "px_sal": 27084.75,
    "razon": "salida por regla",
-   "pnl": -291.07,
+   "pnl": -293.89,
    "velas_5m": true
   },
   {
@@ -48,7 +48,7 @@
    "px_ent": 26155.0,
    "px_sal": 26284.25,
    "razon": "salida por regla",
-   "pnl": -277.9,
+   "pnl": -280.59,
    "velas_5m": true
   },
   {
@@ -60,7 +60,7 @@
    "px_ent": 25173.0,
    "px_sal": 25463.53,
    "razon": "stop",
-   "pnl": -647.03,
+   "pnl": -653.31,
    "velas_5m": true
   },
   {
@@ -72,7 +72,7 @@
    "px_ent": 27680.75,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": -74.24,
+   "pnl": -74.95,
    "velas_5m": true
   },
   {
@@ -84,7 +84,7 @@
    "px_ent": 26943.25,
    "px_sal": 27165.04,
    "razon": "stop",
-   "pnl": -461.92,
+   "pnl": -466.4,
    "velas_5m": true
   },
   {
@@ -96,7 +96,7 @@
    "px_ent": 26432.25,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": -104.13,
+   "pnl": -105.13,
    "velas_5m": true
   },
   {
@@ -108,7 +108,7 @@
    "px_ent": 27442.5,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 501.42,
+   "pnl": 506.31,
    "velas_5m": false
   },
   {
@@ -120,7 +120,7 @@
    "px_ent": 27886.25,
    "px_sal": 28114.25,
    "razon": "cierre de sesión",
-   "pnl": 455.81,
+   "pnl": 460.26,
    "velas_5m": false
   },
   {
@@ -129,10 +129,10 @@
    "salida": "13:45",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27675.5,
-   "px_sal": 27793.0,
+   "px_ent": 27676.25,
+   "px_sal": 27793.25,
    "razon": "salida por regla",
-   "pnl": -238.97,
+   "pnl": -240.25,
    "velas_5m": false
   },
   {
@@ -141,12 +141,12 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27949.5,
-   "px_sal": 28161.25,
+   "px_ent": 27949.75,
+   "px_sal": 28161.0,
    "razon": "cierre de sesión",
-   "pnl": 422.25,
+   "pnl": 425.36,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-28"
+ "control_al": "2026-12-29"
 }
