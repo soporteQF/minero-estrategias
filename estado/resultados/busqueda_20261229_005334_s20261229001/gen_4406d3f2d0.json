@@ -1,0 +1,53 @@
+{
+ "simbolo": "USDJPY",
+ "tf": "M15",
+ "sesion": {
+  "inicio": "04:00",
+  "ultima_entrada": "08:00",
+  "cierre": "15:58"
+ },
+ "lados": "ambos",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "bb_up",
+      "n": 46,
+      "k": 2.72
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "pdh"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "stop",
+  "nivel": {
+   "i": "donch_hi",
+   "n": 9
+  },
+  "atr": 0.16,
+  "validez": 1
+ },
+ "stop": {
+  "atr": 2.26
+ },
+ "max_ops_dia": 2,
+ "objetivo": {
+  "r": 1.99
+ },
+ "nombre": "gen_4406d3f2d0"
+}
