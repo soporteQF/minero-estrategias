@@ -23,7 +23,7 @@ CASOS = {
     "bb_up": [dict(n=20, k=2.0)], "bb_dn": [dict(n=20, k=2.0)], "donch_hi": [dict(n=10)], "donch_lo": [dict(n=10)], "roc": [dict(n=6)],
     "stoch": [dict(n=14)], "or_high": [dict(min=30)], "or_low": [dict(min=15)], "noise_up": [dict(k=1.2, look=20)], "noise_dn": [dict(k=0.8, look=10)],
     "dual": [dict(tipo=a, filt=f, maxc=2) for a in (1, 2, 3) for f in (0, 1)],
-    "aper": [dict(), dict(caja=15, fin=60, ruido=0.5, k=1.5, ancho=60)],
+    "aper": [dict(), dict(caja=15, fin=60, ruido=0.5, k=1.5, ancho=60)], "vgr": [dict(), dict(look=5)],
     "previa": [dict(), dict(ancho=90, k=1.2)], "previa_h": [dict(ancho=90)], "previa_l": [dict(ancho=90)],
     "emv": [dict(modo=m, ancla=a, esp=5, maxr=2, tol=0.2, prev=2) for m in (0, 1, 2) for a in (0, 1)], "emv_st": [dict(modo=m, prev=2) for m in (0, 1, 2)],
     "cisd": [dict(modo=m, vida=2, ret=0.3) for m in range(6)] + [dict(modo=1, giro=0, mecha=0.2, uno=1, dmin=1.0, dmax=4.0), dict(modo=3, hm=240, uno=1)],

@@ -50,7 +50,7 @@ def _cond_precio(r):
 
 
 def _cond_osc(r):
-    t = r.choice(["rsi", "stoch", "roc", "body", "range_atr"])
+    t = r.choice(["rsi", "stoch", "roc", "body", "range_atr", "vela_grande"])
     if t == "rsi":
         n = r.choice([2, 5, 9, 14, 21])
         return r.choice([{"gt": [{"i": "rsi", "n": n}, {"v": r.choice([50, 55, 60, 70])}]},
@@ -63,6 +63,8 @@ def _cond_osc(r):
         return {"gt": [{"i": "roc", "n": r.choice([3, 6, 12, 24])}, {"v": round(r.uniform(0.0, 0.5), 2)}]}
     if t == "body":
         return {"gt": [{"i": "body"}, {"v": round(r.uniform(0.2, 1.2), 2)}]}
+    if t == "vela_grande":   # cuerpo en rangos típicos de la sesión regular (reel del 30-dic-2026: Vela_grande_alcista_M15)
+        return {"gt": [{"i": "vgr", "look": 20}, {"v": r.choice([0.03, 0.05, 0.1, 0.15])}]}
     return {"gt": [{"i": "range_atr"}, {"v": round(r.uniform(0.8, 2.0), 2)}]}
 
 

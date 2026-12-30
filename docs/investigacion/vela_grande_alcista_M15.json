@@ -1,0 +1,75 @@
+{
+ "nombre": "Vela_grande_alcista_M15",
+ "simbolo": "NQ",
+ "tf": "M15",
+ "lados": "largo",
+ "sesion": {
+  "inicio": "09:30",
+  "ultima_entrada": "10:30",
+  "cierre": "14:00"
+ },
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "vgr",
+      "look": 20
+     },
+     {
+      "v": 0.1
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "ema",
+      "n": 667
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "noise_up",
+      "k": 0.5,
+      "look": 14
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "rth_open"
+     },
+     {
+      "i": "pdc"
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "max_ops_dia": 2,
+ "stop": {
+  "nivel": {
+   "i": "low"
+  }
+ },
+ "objetivo": {
+  "r": 2.0
+ },
+ "trailing": {
+  "act_r": 1.0,
+  "dist_r": 1.0
+ }
+}

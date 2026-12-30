@@ -352,6 +352,8 @@ pwLl := na(pwLl) ? low : math.min(pwLl, low)""")
             return blq.dual(self, p) + "Sig"
         if i == "aper":
             return blq.aper(self, p) + "Sig"
+        if i == "vgr":
+            return blq.vgr(self, p) + "Sig"
         if i in ("previa", "previa_h", "previa_l"):
             return blq.previa(self, p) + {"previa": "Sig", "previa_h": "Hi", "previa_l": "Lo"}[i]
         if i in ("emv", "emv_st"):

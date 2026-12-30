@@ -824,6 +824,33 @@ def _previa(o, h, l, c, tday, mod, tf, ancho, k, look):
 
 
 @nb.njit(cache=True)
+def _vgr(o, h, l, c, tday, mod, look):
+    """Vela grande (reel de la envolvente bajista, 30-dic-2026): cuerpo de la vela (cierre - apertura) en veces el rango
+    típico de la sesión regular (promedio de máximo/mínimo - 1 de 9:30 a 16:00 en los 'look' días previos, en % del precio).
+    Positivo alcista, negativo bajista. Solo usa días ya cerrados."""
+    n = len(c); out = np.full(n, np.nan)
+    hist = np.full(look, np.nan); pos = 0; filled = 0; dia = -1; hh = -1e18; ll = 1e18
+    for i in range(n):
+        if tday[i] != dia:
+            if dia != -1 and hh > 0 and ll < 1e17:
+                hist[pos % look] = hh / ll - 1.0; pos += 1; filled = min(filled + 1, look)
+            dia = tday[i]; hh = -1e18; ll = 1e18
+        m = mod[i]
+        if m >= 570 and m < 960:
+            if h[i] > hh: hh = h[i]
+            if l[i] < ll: ll = l[i]
+        if filled >= min(look, 10):
+            tot = 0.0; cnt = 0
+            for j in range(look):
+                if not np.isnan(hist[j]):
+                    tot += hist[j]; cnt += 1
+            rt = tot / cnt
+            if rt > 0:
+                out[i] = (c[i] - o[i]) / (rt * o[i])
+    return out
+
+
+@nb.njit(cache=True)
 def _aper(o, h, l, c, tday, mod, tf, caja, fin, ruido, ancho, k, look):
     """Continuación en la apertura de Nueva York (reel de visionclub.io, "modelo de continuación del precio justo").
     Caja: máximo y mínimo de los 'caja' minutos previos a las 9:30 (como mínimo, la última vela previa). Señal +1 / -1 en cada vela que acaba hasta 'fin'
@@ -1055,6 +1082,9 @@ class Indicadores:
                          b.tday.astype(np.int64), b.mod.astype(np.int64), self.tfmin, int(p.get("caja", 5)),
                          int(p.get("fin", 30)), float(p.get("ruido", 1.1)), int(p.get("ancho", 90)),
                          float(p.get("k", 1.5)), int(p.get("look", 20)))
+        if nombre == "vgr":     # cuerpo de la vela en rangos típicos de la sesión regular (ver _vgr)
+            return _vgr(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
+                        b.tday.astype(np.int64), b.mod.astype(np.int64), int(p.get("look", 20)))
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":
