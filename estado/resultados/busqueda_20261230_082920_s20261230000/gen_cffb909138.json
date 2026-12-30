@@ -1,0 +1,39 @@
+{
+ "simbolo": "NQ",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "09:45",
+  "ultima_entrada": "14:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "onh"
+     }
+    ],
+    "atr": 0.84
+   },
+   {
+    "reg": {
+     "var": "dix_pct",
+     "min": 0.5
+    }
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 1.02
+ },
+ "max_ops_dia": 20,
+ "nombre": "gen_cffb909138"
+}

@@ -1,0 +1,28 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "NQ",
+ "evaluadas": 466,
+ "pruebas_acumuladas": 340814,
+ "positivas_is": 319,
+ "examinadas": 15,
+ "robustas": 15,
+ "aprobadas": 15,
+ "pbo": 0.45714285714285713,
+ "nombres_aprobadas": [
+  "gen_de60d97d23",
+  "gen_56eea50b66",
+  "gen_4d0aa552bc",
+  "gen_e914596102",
+  "gen_b834892497",
+  "gen_475eb8d076",
+  "gen_8342b39d52",
+  "gen_b04cd9a029",
+  "gen_0dced94666",
+  "gen_8a6d1d49a3",
+  "gen_b97673e745",
+  "gen_9dfcdb7a8f",
+  "gen_cffb909138",
+  "gen_8f664cc1d1",
+  "gen_8e7a37d242"
+ ]
+}

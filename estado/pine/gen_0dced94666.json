@@ -1,0 +1,30 @@
+{
+ "nombre": "gen_0dced94666",
+ "titulo": "Gap y zona de ruido M15 · compras de media mañana, objetivo 2R, stop móvil y salida en VWAP VIII",
+ "huella": "8d6a44eb7d84",
+ "ref": 28056.75,
+ "generado": "2026-12-30 08:35 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 15 min: TradingView cierra 1 min después, en el borde de vela más cercano.",
+  "El trailing de TradingView se mueve dentro de la vela; el motor lo hace minuto a minuto."
+ ],
+ "simbolo_tv": "NQ1!",
+ "micro_tv": "MNQ1!",
+ "tf": "M15",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2025-12-29",
+  "velas": 23522,
+  "senales": 115,
+  "ops_minero": 36,
+  "distintas": 0,
+  "ops_tradingview": 36,
+  "pct_entradas": 100.0,
+  "pct_salidas": 94.4,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 94.4,
+  "ok": true
+ }
+}

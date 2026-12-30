@@ -28,6 +28,18 @@
  },
  "control": [
   {
+   "fecha": "2026-10-29",
+   "entrada": "09:35",
+   "salida": "09:35",
+   "fecha_salida": "2026-10-29",
+   "dir": "venta",
+   "px_ent": 29435.5,
+   "px_sal": 29479.9,
+   "razon": "stop",
+   "pnl": -86.15,
+   "velas_5m": true
+  },
+  {
    "fecha": "2026-10-30",
    "entrada": "09:35",
    "salida": "09:35",
@@ -36,7 +48,7 @@
    "px_ent": 28692.25,
    "px_sal": 28735.54,
    "razon": "stop",
-   "pnl": -86.71,
+   "pnl": -86.16,
    "velas_5m": true
   },
   {
@@ -48,7 +60,7 @@
    "px_ent": 27462.5,
    "px_sal": 27709.63,
    "razon": "objetivo",
-   "pnl": 506.72,
+   "pnl": 503.45,
    "velas_5m": true
   },
   {
@@ -60,7 +72,7 @@
    "px_ent": 27539.5,
    "px_sal": 27581.06,
    "razon": "stop",
-   "pnl": -86.73,
+   "pnl": -86.18,
    "velas_5m": true
   },
   {
@@ -72,7 +84,7 @@
    "px_ent": 27104.0,
    "px_sal": 27144.91,
    "razon": "stop",
-   "pnl": -86.74,
+   "pnl": -86.19,
    "velas_5m": true
   },
   {
@@ -84,7 +96,7 @@
    "px_ent": 27807.5,
    "px_sal": 27765.54,
    "razon": "stop",
-   "pnl": -86.73,
+   "pnl": -86.18,
    "velas_5m": true
   },
   {
@@ -96,7 +108,7 @@
    "px_ent": 25214.25,
    "px_sal": 25252.32,
    "razon": "stop",
-   "pnl": -86.77,
+   "pnl": -86.22,
    "velas_5m": true
   },
   {
@@ -108,7 +120,7 @@
    "px_ent": 27412.5,
    "px_sal": 27371.13,
    "razon": "stop",
-   "pnl": -86.74,
+   "pnl": -86.19,
    "velas_5m": true
   },
   {
@@ -120,7 +132,7 @@
    "px_ent": 26771.25,
    "px_sal": 26730.84,
    "razon": "stop",
-   "pnl": -86.74,
+   "pnl": -86.19,
    "velas_5m": true
   },
   {
@@ -132,21 +144,9 @@
    "px_ent": 27174.75,
    "px_sal": 27419.32,
    "razon": "objetivo",
-   "pnl": 506.79,
-   "velas_5m": false
-  },
-  {
-   "fecha": "2026-12-28",
-   "entrada": "09:45",
-   "salida": "09:46",
-   "fecha_salida": "2026-12-28",
-   "dir": "venta",
-   "px_ent": 27944.0,
-   "px_sal": 27986.17,
-   "razon": "stop",
-   "pnl": -86.72,
+   "pnl": 503.52,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-29"
+ "control_al": "2026-12-30"
 }
