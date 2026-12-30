@@ -1,0 +1,17 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "BTC",
+ "evaluadas": 4643,
+ "pruebas_acumuladas": 367560,
+ "positivas_is": 2220,
+ "examinadas": 15,
+ "robustas": 15,
+ "aprobadas": 4,
+ "pbo": 0.44285714285714284,
+ "nombres_aprobadas": [
+  "gen_8014c20a75",
+  "gen_8547c0fdbf",
+  "gen_1b1f96d2f7",
+  "gen_f458335a2c"
+ ]
+}

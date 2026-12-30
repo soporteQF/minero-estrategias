@@ -1,0 +1,45 @@
+{
+ "simbolo": "BTC",
+ "tf": "M30",
+ "sesion": {
+  "inicio": "20:00",
+  "ultima_entrada": "10:00",
+  "cierre": "15:58"
+ },
+ "lados": "largo",
+ "entrada_larga": {
+  "y": [
+   {
+    "lt": [
+     {
+      "i": "p_max",
+      "look": 120
+     },
+     {
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "gt": [
+     {
+      "i": "close"
+     },
+     {
+      "i": "bb_up",
+      "n": 62,
+      "k": 2.47
+     }
+    ]
+   }
+  ]
+ },
+ "orden": {
+  "tipo": "mercado"
+ },
+ "stop": {
+  "atr": 2.26
+ },
+ "max_ops_dia": 2,
+ "nombre": "gen_1b1f96d2f7"
+}
