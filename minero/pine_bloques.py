@@ -209,6 +209,27 @@ float $Lo = $Listo ? $Bl : na""", n, ancho=q["ancho"], look=q["look"]))
     return n
 
 
+def vgr(t, p):
+    q = dict(look=int(p.get("look", 20)))
+    n = _id("vg", q)
+    t._bloque(n, _txt("""// Vela grande: cuerpo de la vela en veces el rango típico de la sesión regular (9:30-16:00) de los §look días previos
+var array<float> $Hist = array.new<float>()
+var float $Hh = na
+var float $Ll = na
+if nuevoDia
+    if not na($Hh) and not na($Ll)
+        array.push($Hist, $Hh / $Ll - 1)
+        if array.size($Hist) > §look
+            array.shift($Hist)
+    $Hh := na
+    $Ll := na
+if mIni >= 570 and mIni < 960
+    $Hh := na($Hh) ? high : math.max($Hh, high)
+    $Ll := na($Ll) ? low : math.min($Ll, low)
+float $Sig = array.size($Hist) >= §m and array.avg($Hist) > 0 ? (close - open) / (array.avg($Hist) * open) : na""", n, look=q["look"], m=min(q["look"], 10)))
+    return n
+
+
 def emv(t, p):
     q = dict(n=int(p.get("n", 9)), ancla=int(p.get("ancla", 0)), modo=int(p.get("modo", 1)), prev=int(p.get("prev", 1)), esp=int(p.get("esp", 3)),
              maxr=int(p.get("maxr", 1)), tol=float(p.get("tol", 0.0)), vivo=int(p.get("vivo", 1)), ini=int(p.get("ini", 570)),

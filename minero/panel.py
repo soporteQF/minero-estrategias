@@ -84,6 +84,8 @@ def nombre_expr(e):
         return f"el ATR({e['n']})"
     if i == "body":
         return "el cuerpo de la vela en ATR"
+    if i == "vgr":
+        return "el cuerpo de la vela en rangos típicos de la sesión regular"
     if i == "range_atr":
         return "el rango de la vela en ATR"
     if i in ("ext_up", "ext_dn"):
@@ -239,6 +241,10 @@ def describir_cond(c):
         if k in c and isinstance(c[k][1], dict) and "v" in c[k][1]:
             A, v = c[k][0], c[k][1]["v"]
             mas = "más" if k == "gt" else "menos"
+            if A.get("i") == "vgr":
+                tipo = "alcista" if (k == "gt") == (v >= 0) else "bajista"
+                return [f"Vela {tipo} con un cuerpo de al menos {_num(abs(v))} veces el rango típico de la sesión regular "
+                        f"({A.get('look', 20)} días)"]
             if A.get("i") == "rango_pct":
                 return [f"El día lleva {mas} del {_num(v)} % de su rango típico ({A.get('look', 20)} días)"]
             if A.get("i") in ("p_max", "p_min"):
