@@ -404,6 +404,13 @@ def ciclo(sin_busqueda=False, forzar_semanal=False, modo="nocturno", origen="pro
             paso_cartera(c, conf, log)
         except Exception as e:
             log(f"carteras: error {e}"); errores.append(f"carteras: {e}")
+        try:
+            # el equipo del director: en papel, solo se muestra en el panel (no cambia etapas ni carteras)
+            from .director import paso_director
+            log("equipo del director")
+            paso_director(c, conf, log)
+        except Exception as e:
+            log(f"director: error {e}"); errores.append(f"equipo: {e}")
     if modo == "nocturno":
         try:
             from .pine import paso_pine

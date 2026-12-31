@@ -91,3 +91,11 @@ def test_pesos_kelly():
     P = pd.DataFrame({"buena": rng.normal(10, 50, 300), "floja": rng.normal(2, 50, 300), "mala": rng.normal(-5, 50, 300)}, index=d)
     w = D.pesos_kelly(P, list(P.columns), d)
     assert w["buena"] > w["floja"] and w["mala"] == 0.5
+
+
+def test_seguimiento_en_papel():
+    d = _dias(10)
+    x = pd.Series([5.0, -3, 0, 8, -1, 2, 0, -4, 6, 1], index=d)
+    r = D.seguimiento(x, int(d[6]))
+    assert r["sesiones"] == 4 and r["total"] == 3 and r["dias_pos"] == 2 and r["dias_neg"] == 1
+    assert r["dias"][0][0] == int(d[6])

@@ -281,7 +281,18 @@ def _mensual(x, dias):
     return [[int(k), round(float(v))] for k, v in m.items()]
 
 
-def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
+def seguimiento(serie, desde, z=None):
+    """Resultado del equipo en papel: las sesiones desde 'desde' (inclusive), día a día, con su resumen."""
+    x = serie[serie.index >= desde]
+    out = dict(desde=int(desde), sesiones=int(len(x)), dias=[[int(k), round(float(v))] for k, v in x.items()],
+               total=round(float(x.sum())), dias_pos=int((x > 0).sum()), dias_neg=int((x < 0).sum()))
+    if z is not None:
+        zz = z[z.index >= desde]
+        out["zona_A_total"] = round(float(zz.sum())); out["zona_A_dias_pos"] = int((zz > 0).sum())
+    return out
+
+
+def paso_director(c, conf, log=print, firmas=None, caminos=1000):
     """El equipo por semanas positivas (elegido con 2017-2023), sus micros por uso, qué hizo en la última sesión,
     su curva contra Zona A y el pase de evaluaciones por firma, con 2024+ como años no vistos.
     Escribe estado/resultados/director.json; no cambia etapas ni carteras.json."""
@@ -291,6 +302,9 @@ def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
     from .validate import sesiones
     from .prop import reglas as R
     from .biblioteca import _por_firma
+    cd = conf.get("director", {})
+    firmas = firmas or cd.get("firmas") or FIRMAS
+    desde = int(cd.get("papel_desde", 20991231))
     base, _ = candidatas(c, conf)
     por_nombre = {e["nombre"]: e for e in reg_todas(c)}
     perfil = profiles.cargar("dinero_real")
@@ -316,14 +330,21 @@ def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
     # días en que todos los mercados del equipo tienen datos (el ES puede llegar más atrasado)
     de = P.index[(P.index >= ENTRENO[0]) & (P.index <= ENTRENO[1])]
     sd_ref = P.loc[de].std().median()
-    equipo = cartera_cobertura(P, "semanas", de, objetivo_sd=sd_ref)
-    mic = micros_enteros(P, equipo, de)
+    propuesta = cartera_cobertura(P, "semanas", de, objetivo_sd=sd_ref)
+    mic_p = micros_enteros(P, propuesta, de)
+    # el equipo en papel queda fijo (minero.json, director.equipo) para que su seguimiento sea de verdad; lo que
+    # el minero armaría hoy con las estrategias de ahora se muestra aparte como propuesta
+    fijo = {n: int(m) for n, m in (cd.get("equipo") or {}).items() if n in P}
+    if fijo and len(fijo) == len(cd.get("equipo") or {}):
+        equipo = list(fijo); mic = pd.Series(fijo)
+    else:
+        equipo = propuesta; mic = mic_p
     log(f"  director: equipo {', '.join(f'{n} x{mic[n]}' for n in equipo)}")
     fin = int(min(TR[n]["tday"].max() for n in equipo))
     dd_ = P.index[P.index <= fin]
     dc = dd_[dd_ >= CIEGO[0]]
     serie = (P.loc[dd_, equipo] * mic).sum(axis=1)
-    out = dict(calculado=reg_ahora(), elegido_con="2017-2023", medido_desde=CIEGO[0], hasta=fin,
+    out = dict(calculado=reg_ahora(), elegido_con="2017-2023", medido_desde=CIEGO[0], hasta=fin, estado="papel",
                regla="Equipo: suma estrategias mientras suben las semanas positivas de 2017 a 2023. Tamaño: Kelly "
                      "prudente sobre 2017-2023, en micros enteros (mínimo 1).",
                estrategias=[dict(nombre=n, simbolo=TR[n].attrs["sym"], micros=int(mic[n]),
@@ -335,6 +356,8 @@ def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
         z = P.loc[dd_, za]
         out["metricas"]["zona_A"] = dict(entreno=metricas_dias(z.loc[de]), ciego=metricas_dias(z.loc[dc]))
         out["curva"]["zona_A"] = _mensual(z, dd_)
+    # en papel desde el día en que se publicó: lo que va haciendo con días que nadie vio
+    out["papel"] = seguimiento(serie, desde, P.loc[dd_, za] if za else None)
     # la última sesión con datos: qué estrategias dieron señal y cómo terminó el día
     hoy = []
     for n in equipo:
@@ -364,6 +387,8 @@ def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
         out["firmas"].append(fila)
         log(f"  director: {fid} equipo {fila.get('equipo', {}).get('pasa_pct')} % / Zona A {fila.get('zona_A', {}).get('pasa_pct')} %")
     out["cobertura"] = cobertura(P.loc[de, equipo])
+    if sorted(propuesta) != sorted(equipo) or any(int(mic_p[n]) != int(mic[n]) for n in propuesta if n in mic):
+        out["propuesta"] = [dict(nombre=n, micros=int(mic_p[n])) for n in propuesta]
     ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     return out

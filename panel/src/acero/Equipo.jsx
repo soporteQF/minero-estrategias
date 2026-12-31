@@ -18,7 +18,8 @@ export default function Equipo() {
       <div className="cab"><div><h1>Equipo</h1><p>Estrategias que ganan en días distintos, operadas juntas en una cuenta para tener más días en verde.</p></div>
         <div className="sg" role="group" aria-label="Para qué">{USOS.map(([v, t]) => <button key={v} aria-pressed={uso === v} onClick={() => setUso(v)}>{t}</button>)}</div></div>
       {mal ? <p className="nada">Todavía no hay equipo calculado. Se arma en la próxima corrida completa.</p> : !d ? <div className="espera" />
-        : <><Arriba d={d} uso={uso} /><Curva d={d} /><div className="dos"><Dias d={d} /><Firmas d={d} uso={uso} /></div><div className="mod"><Como d={d} /></div></>}
+        : <><p className="ojo">En papel: el minero lo sigue día a día con datos que nadie vio. Todavía no lo operes con dinero real.</p>
+          <Arriba d={d} uso={uso} /><Papel d={d} /><Curva d={d} /><div className="dos"><Dias d={d} /><Firmas d={d} uso={uso} /></div><div className="mod"><Como d={d} /></div></>}
     </>
   );
 }
@@ -39,6 +40,23 @@ function Arriba({ d, uso }) {
           : <p className="sub">Ninguna estrategia del equipo dio señal ese día.</p>}
         <div className="cifras"><Cifra v={<span className={u?.total < 0 ? "p" : u?.total > 0 ? "g" : ""}>{mas(u?.total || 0)}</span>} t="resultado del día" /></div></section>
     </div>
+  );
+}
+
+function Papel({ d }) {
+  const p = d.papel;
+  if (!p) return null;
+  const ult = p.dias.slice(-10).reverse();
+  return (
+    <section className="pn"><div className="t"><div><h2>{p.sesiones ? `En papel: ${p.sesiones} ${p.sesiones === 1 ? "sesión" : "sesiones"}` : "En papel desde hoy"}</h2>
+      <p>{p.sesiones ? `Desde el ${fecha(p.desde)}, con los micros de arriba y costos.` : `Empezó el ${fecha(p.desde)}. Cada corrida completa agrega aquí el día que pasó.`}</p></div></div>
+      {p.sesiones > 0 && <>
+        <div className="cifras"><Cifra v={<span className={p.total < 0 ? "p" : p.total > 0 ? "g" : ""}>{mas(p.total)}</span>} t="acumulado en papel" />
+          <Cifra v={`${p.dias_pos} de ${p.sesiones}`} t="días en verde" />{p.zona_A_total != null && <Cifra v={mas(p.zona_A_total)} t="Zona A sola, mismos días" />}</div>
+        <table><thead><tr><th>Sesión</th><th>Resultado</th></tr></thead><tbody>
+          {ult.map(([t, v]) => <tr key={t}><td>{fecha(t)}</td><td className={v < 0 ? "p" : v > 0 ? "g" : ""}><b>{v ? mas(v) : "Sin operar"}</b></td></tr>)}
+        </tbody></table></>}
+    </section>
   );
 }
 
@@ -91,6 +109,7 @@ function Como({ d }) {
         ["En 2017-2023", `${num(e.entreno.dias_pos, 0)} % de días y ${num(e.entreno.semanas_pos, 0)} % de semanas en verde`],
         ["Cuándo cambia", "Se recalcula en cada corrida completa; si entra o sale una estrategia, se ve aquí."],
       ]} />
+      {d.propuesta && <p className="sub">Con las estrategias de hoy, el minero armaría otro: {d.propuesta.map((e) => `${nombreBonito(e.nombre)} ×${e.micros}`).join(", ")}. El equipo en papel no cambia solo.</p>}
       <p className="sub">Las operaciones que se pisan en el tiempo se simulan juntas, con el flotante de todas en cada minuto. Calculado el {horaLima(d.calculado)}.</p>
     </Bloque>
   );

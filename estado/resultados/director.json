@@ -1,8 +1,9 @@
 {
- "calculado": "2026-12-31 00:14:21",
+ "calculado": "2026-12-31 00:30:36",
  "elegido_con": "2017-2023",
  "medido_desde": 20240101,
  "hasta": 20261009,
+ "estado": "papel",
  "regla": "Equipo: suma estrategias mientras suben las semanas positivas de 2017 a 2023. Tamaño: Kelly prudente sobre 2017-2023, en micros enteros (mínimo 1).",
  "estrategias": [
   {
@@ -1025,6 +1026,16 @@
     57889
    ]
   ]
+ },
+ "papel": {
+  "desde": 20261231,
+  "sesiones": 0,
+  "dias": [],
+  "total": 0,
+  "dias_pos": 0,
+  "dias_neg": 0,
+  "zona_A_total": 0,
+  "zona_A_dias_pos": 0
  },
  "ultima_sesion": {
   "tday": 20261009,

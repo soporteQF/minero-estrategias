@@ -116,5 +116,23 @@
     "url": "",
     "clave_env": "",
     "nota": "proveedor: ninguno | ollama | openai | anthropic. Con 'ninguno' el sistema no llama a ninguna IA. Para Ollama en tu PC: proveedor ollama, url http://localhost:11434 y el modelo que tengas instalado. La clave (si hace falta) se lee de la variable de entorno que pongas en clave_env, nunca de este archivo."
+  },
+  "director": {
+    "papel_desde": 20261231,
+    "firmas": [
+      "lucid_flex_50k",
+      "topstep_combine_50k",
+      "tradeify_select_flex_50k",
+      "ftmo_2step_50k"
+    ],
+    "nota": "Equipo por semanas positivas (minero/director.py), fijo desde papel_desde para seguirlo en papel; solo se muestra en el panel. Si el minero armaría otro hoy, sale como propuesta.",
+    "equipo": {
+      "gen_33492ca588": 1,
+      "VWAP_Wave_retesteo_M15": 1,
+      "Maximo_nocturno_DIX_M30": 1,
+      "Continuacion_apertura_M5": 2,
+      "Barrido_H1_cierre_dentro_M30": 1,
+      "gen_342cbc3720": 1
+    }
   }
 }
