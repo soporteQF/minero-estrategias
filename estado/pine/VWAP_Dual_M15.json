@@ -2,8 +2,8 @@
  "nombre": "VWAP_Dual_M15",
  "titulo": "VWAP Dual M15",
  "huella": "95b1f4ca8d7f",
- "ref": 28276.5,
- "generado": "2026-12-26 01:55 UTC",
+ "ref": 27709.25,
+ "generado": "2026-12-31 08:40 UTC",
  "faltantes": [],
  "avisos": [],
  "simbolo_tv": "NQ1!",
@@ -12,12 +12,12 @@
  "sintaxis": "ok",
  "sintaxis_indicador": "ok",
  "concordancia": {
-  "desde": "2025-12-23",
-  "velas": 23561,
-  "senales": 260,
-  "ops_minero": 260,
+  "desde": "2025-12-30",
+  "velas": 23521,
+  "senales": 257,
+  "ops_minero": 257,
   "distintas": 0,
-  "ops_tradingview": 260,
+  "ops_tradingview": 257,
   "pct_entradas": 100.0,
   "pct_salidas": 96.9,
   "pct_entradas_ind": 100.0,
@@ -32,9 +32,9 @@
    "fecha_salida": "2026-12-01",
    "dir": "compra",
    "px_ent": 27412.5,
-   "px_sal": 27363.39,
+   "px_sal": 27362.78,
    "razon": "stop",
-   "pnl": -102.02,
+   "pnl": -102.01,
    "velas_5m": true
   },
   {
@@ -46,7 +46,7 @@
    "px_ent": 27390.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 381.6,
+   "pnl": 376.86,
    "velas_5m": true
   },
   {
@@ -56,9 +56,9 @@
    "fecha_salida": "2026-12-03",
    "dir": "compra",
    "px_ent": 27498.0,
-   "px_sal": 27448.76,
+   "px_sal": 27448.14,
    "razon": "stop",
-   "pnl": -101.99,
+   "pnl": -101.98,
    "velas_5m": true
   },
   {
@@ -68,9 +68,9 @@
    "fecha_salida": "2026-12-03",
    "dir": "compra",
    "px_ent": 27532.25,
-   "px_sal": 27482.93,
+   "px_sal": 27482.32,
    "razon": "stop",
-   "pnl": -102.01,
+   "pnl": -102.0,
    "velas_5m": true
   },
   {
@@ -82,7 +82,7 @@
    "px_ent": 27082.5,
    "px_sal": 27080.25,
    "razon": "salida por regla",
-   "pnl": 3.16,
+   "pnl": 3.1,
    "velas_5m": true
   },
   {
@@ -92,7 +92,7 @@
    "fecha_salida": "2026-12-04",
    "dir": "venta",
    "px_ent": 27045.25,
-   "px_sal": 27093.7,
+   "px_sal": 27094.3,
    "razon": "stop",
    "pnl": -102.02,
    "velas_5m": true
@@ -104,9 +104,9 @@
    "fecha_salida": "2026-12-07",
    "dir": "venta",
    "px_ent": 26533.5,
-   "px_sal": 26581.04,
+   "px_sal": 26581.63,
    "razon": "stop",
-   "pnl": -102.03,
+   "pnl": -102.02,
    "velas_5m": true
   },
   {
@@ -118,7 +118,7 @@
    "px_ent": 26556.5,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": 158.56,
+   "pnl": 156.58,
    "velas_5m": true
   },
   {
@@ -128,9 +128,9 @@
    "fecha_salida": "2026-12-09",
    "dir": "compra",
    "px_ent": 26871.0,
-   "px_sal": 26822.86,
+   "px_sal": 26822.26,
    "razon": "stop",
-   "pnl": -102.02,
+   "pnl": -102.01,
    "velas_5m": true
   },
   {
@@ -140,9 +140,9 @@
    "fecha_salida": "2026-12-10",
    "dir": "compra",
    "px_ent": 26931.0,
-   "px_sal": 26882.76,
+   "px_sal": 26882.16,
    "razon": "stop",
-   "pnl": -102.02,
+   "pnl": -102.01,
    "velas_5m": true
   },
   {
@@ -152,9 +152,9 @@
    "fecha_salida": "2026-12-11",
    "dir": "compra",
    "px_ent": 26103.25,
-   "px_sal": 26056.48,
+   "px_sal": 26055.9,
    "razon": "stop",
-   "pnl": -102.04,
+   "pnl": -102.03,
    "velas_5m": false
   },
   {
@@ -164,9 +164,9 @@
    "fecha_salida": "2026-12-14",
    "dir": "compra",
    "px_ent": 26623.75,
-   "px_sal": 26576.06,
+   "px_sal": 26575.46,
    "razon": "stop",
-   "pnl": -102.02,
+   "pnl": -102.01,
    "velas_5m": false
   },
   {
@@ -176,7 +176,7 @@
    "fecha_salida": "2026-12-15",
    "dir": "venta",
    "px_ent": 26308.25,
-   "px_sal": 26355.38,
+   "px_sal": 26355.97,
    "razon": "stop",
    "pnl": -102.03,
    "velas_5m": false
@@ -188,9 +188,9 @@
    "fecha_salida": "2026-12-16",
    "dir": "compra",
    "px_ent": 26372.0,
-   "px_sal": 26324.75,
+   "px_sal": 26324.16,
    "razon": "stop",
-   "pnl": -102.03,
+   "pnl": -102.02,
    "velas_5m": false
   },
   {
@@ -202,7 +202,7 @@
    "px_ent": 27286.75,
    "px_sal": 27697.25,
    "razon": "cierre de sesión",
-   "pnl": 842.67,
+   "pnl": 832.21,
    "velas_5m": false
   },
   {
@@ -214,7 +214,7 @@
    "px_ent": 27655.75,
    "px_sal": 28129.75,
    "razon": "cierre de sesión",
-   "pnl": 960.25,
+   "pnl": 948.33,
    "velas_5m": false
   },
   {
@@ -224,19 +224,19 @@
    "fecha_salida": "2026-12-21",
    "dir": "venta",
    "px_ent": 28028.25,
-   "px_sal": 28078.45,
+   "px_sal": 28079.07,
    "razon": "stop",
-   "pnl": -102.0,
+   "pnl": -101.99,
    "velas_5m": false
   },
   {
    "fecha": "2026-12-21",
    "entrada": "11:15",
-   "salida": "12:38",
+   "salida": "12:41",
    "fecha_salida": "2026-12-21",
    "dir": "venta",
    "px_ent": 28085.75,
-   "px_sal": 28136.05,
+   "px_sal": 28136.68,
    "razon": "stop",
    "pnl": -102.0,
    "velas_5m": false
@@ -247,10 +247,10 @@
    "salida": "10:18",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27736.75,
-   "px_sal": 27786.44,
+   "px_ent": 27741.75,
+   "px_sal": 27792.06,
    "razon": "stop",
-   "pnl": -102.02,
+   "pnl": -102.0,
    "velas_5m": false
   },
   {
@@ -262,7 +262,7 @@
    "px_ent": 27746.5,
    "px_sal": 27720.25,
    "razon": "salida por regla",
-   "pnl": 51.59,
+   "pnl": 50.93,
    "velas_5m": false
   },
   {
@@ -272,7 +272,7 @@
    "fecha_salida": "2026-12-23",
    "dir": "compra",
    "px_ent": 27960.25,
-   "px_sal": 27910.17,
+   "px_sal": 27909.55,
    "razon": "stop",
    "pnl": -102.0,
    "velas_5m": false
@@ -283,10 +283,10 @@
    "salida": "11:00",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27925.25,
-   "px_sal": 27888.75,
+   "px_ent": 27924.75,
+   "px_sal": 27888.5,
    "razon": "salida por regla",
-   "pnl": -74.84,
+   "pnl": -73.44,
    "velas_5m": false
   },
   {
@@ -295,10 +295,10 @@
    "salida": "15:59",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27916.75,
-   "px_sal": 28142.25,
+   "px_ent": 27915.5,
+   "px_sal": 28143.25,
    "razon": "cierre de sesión",
-   "pnl": 451.76,
+   "pnl": 450.63,
    "velas_5m": false
   },
   {
@@ -307,10 +307,10 @@
    "salida": "11:45",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28337.75,
-   "px_sal": 28322.25,
+   "px_ent": 28338.25,
+   "px_sal": 28323.25,
    "razon": "salida por regla",
-   "pnl": -32.19,
+   "pnl": -30.83,
    "velas_5m": false
   },
   {
@@ -319,12 +319,12 @@
    "salida": "12:15",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28335.75,
-   "px_sal": 28319.25,
+   "px_ent": 28336.5,
+   "px_sal": 28319.75,
    "razon": "salida por regla",
-   "pnl": -34.18,
+   "pnl": -34.26,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-30"
+ "control_al": "2026-12-31"
 }

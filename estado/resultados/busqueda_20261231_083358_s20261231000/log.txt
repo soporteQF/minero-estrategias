@@ -1,0 +1,10 @@
+Perfil dinero_real; islas 2 x 30, 6 generaciones, semilla 20261231000
+gen 1/6: evaluadas 202, mejor puntaje 0.10 (PF 1.137, ops 286), 10 s
+gen 2/6: evaluadas 258, mejor puntaje 0.10 (PF 1.137, ops 286), 11 s
+gen 3/6: evaluadas 309, mejor puntaje 0.18 (PF 1.149, ops 288), 12 s
+gen 4/6: evaluadas 364, mejor puntaje 0.18 (PF 1.149, ops 288), 13 s
+gen 5/6: evaluadas 411, mejor puntaje 0.19 (PF 1.235, ops 182), 13 s
+gen 6/6: evaluadas 459, mejor puntaje 0.42 (PF 1.212, ops 276), 14 s
+Evaluadas 459 (390651 contando las búsquedas anteriores); con puntaje positivo en IS: 35
+PBO del lote (top 35, 2017-2023): 0.87  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+{"perfil": "dinero_real", "simbolo": "EURUSD", "evaluadas": 459, "pruebas_acumuladas": 390651, "positivas_is": 35, "examinadas": 0, "robustas": 0, "aprobadas": 0, "pbo": 0.8714285714285714, "nombres_aprobadas": []}

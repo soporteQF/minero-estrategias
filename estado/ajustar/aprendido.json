@@ -1,214 +1,214 @@
 {
  "todas": {
-  "objetivo": {
-   "n": 170,
-   "tipico": -0.067,
-   "mejor": 0.191,
-   "ayuda": 0.91
-  },
-  "tf": {
-   "n": 170,
-   "tipico": -0.27,
-   "mejor": 0.032,
-   "ayuda": 0.25
-  },
-  "f_dia": {
-   "n": 170,
-   "tipico": -0.188,
-   "mejor": 0.02,
-   "ayuda": 0.46
+  "cierre": {
+   "n": 179,
+   "tipico": 0.08,
+   "mejor": 0.182,
+   "ayuda": 0.92
   },
   "parcial": {
-   "n": 170,
-   "tipico": 0.037,
-   "mejor": 0.19,
-   "ayuda": 0.95
+   "n": 181,
+   "tipico": 0.038,
+   "mejor": 0.188,
+   "ayuda": 0.94
   },
-  "ultima": {
-   "n": 170,
-   "tipico": -0.047,
-   "mejor": 0.059,
-   "ayuda": 0.59
-  },
-  "pausa": {
-   "n": 170,
-   "tipico": -0.012,
-   "mejor": 0.031,
-   "ayuda": 0.56
-  },
-  "max_ops": {
-   "n": 170,
-   "tipico": -0.081,
-   "mejor": 0.014,
-   "ayuda": 0.17
-  },
-  "sumar": {
-   "n": 170,
-   "tipico": -0.092,
-   "mejor": 0.044,
-   "ayuda": 0.56
-  },
-  "cierre": {
-   "n": 168,
-   "tipico": 0.074,
-   "mejor": 0.175,
+  "objetivo": {
+   "n": 181,
+   "tipico": -0.06,
+   "mejor": 0.189,
    "ayuda": 0.91
   },
-  "inicio": {
-   "n": 170,
-   "tipico": -0.292,
-   "mejor": -0.003,
-   "ayuda": 0.21
-  },
-  "propio": {
-   "n": 168,
-   "tipico": -0.079,
-   "mejor": 0.117,
-   "ayuda": 0.86
+  "f_dia": {
+   "n": 181,
+   "tipico": -0.188,
+   "mejor": 0.015,
+   "ayuda": 0.44
   },
   "seguir": {
-   "n": 170,
-   "tipico": -0.116,
+   "n": 181,
+   "tipico": -0.117,
    "mejor": 0.095,
-   "ayuda": 0.72
+   "ayuda": 0.71
+  },
+  "f_gap": {
+   "n": 181,
+   "tipico": -0.042,
+   "mejor": -0.042,
+   "ayuda": 0.15
   },
   "stop": {
-   "n": 170,
-   "tipico": -0.148,
-   "mejor": 0.059,
-   "ayuda": 0.6
-  },
-  "salida": {
-   "n": 170,
-   "tipico": -0.175,
-   "mejor": 0.033,
-   "ayuda": 0.27
-  },
-  "f_min_hecho": {
-   "n": 170,
-   "tipico": -0.453,
-   "mejor": -0.011,
-   "ayuda": 0.26
-  },
-  "f_pdh": {
-   "n": 170,
-   "tipico": -0.238,
-   "mejor": -0.238,
-   "ayuda": 0.06
-  },
-  "f_espacio": {
-   "n": 170,
-   "tipico": -0.407,
-   "mejor": -0.199,
-   "ayuda": 0.1
-  },
-  "f_tendencia": {
-   "n": 170,
-   "tipico": -0.123,
-   "mejor": -0.036,
-   "ayuda": 0.32
-  },
-  "f_roc": {
-   "n": 170,
-   "tipico": -0.046,
-   "mejor": 0.066,
-   "ayuda": 0.84
-  },
-  "max_velas": {
-   "n": 170,
-   "tipico": -0.059,
-   "mejor": 0.14,
-   "ayuda": 0.78
+   "n": 181,
+   "tipico": -0.145,
+   "mejor": 0.056,
+   "ayuda": 0.59
   },
   "proteger": {
-   "n": 170,
-   "tipico": -0.015,
+   "n": 181,
+   "tipico": -0.014,
    "mejor": 0.083,
-   "ayuda": 0.76
+   "ayuda": 0.74
   },
-  "f_rsi": {
-   "n": 170,
-   "tipico": -0.015,
-   "mejor": 0.055,
+  "f_espacio": {
+   "n": 181,
+   "tipico": -0.406,
+   "mejor": -0.202,
+   "ayuda": 0.09
+  },
+  "salida": {
+   "n": 181,
+   "tipico": -0.178,
+   "mejor": 0.031,
+   "ayuda": 0.26
+  },
+  "ultima": {
+   "n": 181,
+   "tipico": -0.045,
+   "mejor": 0.061,
+   "ayuda": 0.61
+  },
+  "max_ops": {
+   "n": 181,
+   "tipico": -0.08,
+   "mejor": 0.013,
+   "ayuda": 0.17
+  },
+  "max_velas": {
+   "n": 181,
+   "tipico": -0.058,
+   "mejor": 0.145,
    "ayuda": 0.79
   },
-  "f_cuerpo": {
-   "n": 170,
-   "tipico": -0.114,
-   "mejor": 0.016,
-   "ayuda": 0.35
+  "propio": {
+   "n": 179,
+   "tipico": -0.08,
+   "mejor": 0.118,
+   "ayuda": 0.87
   },
-  "f_ema": {
-   "n": 170,
-   "tipico": -0.178,
-   "mejor": -0.0,
+  "pausa": {
+   "n": 181,
+   "tipico": -0.012,
+   "mejor": 0.031,
    "ayuda": 0.55
   },
   "f_rango": {
-   "n": 170,
-   "tipico": -0.264,
-   "mejor": -0.058,
-   "ayuda": 0.44
+   "n": 181,
+   "tipico": -0.253,
+   "mejor": -0.048,
+   "ayuda": 0.48
   },
-  "acercar": {
-   "n": 170,
-   "tipico": -0.895,
-   "mejor": -0.061,
-   "ayuda": 0.37
+  "tf": {
+   "n": 181,
+   "tipico": -0.267,
+   "mejor": 0.03,
+   "ayuda": 0.25
   },
-  "f_gap": {
-   "n": 170,
-   "tipico": -0.045,
-   "mejor": -0.045,
-   "ayuda": 0.16
+  "sumar": {
+   "n": 181,
+   "tipico": -0.091,
+   "mejor": 0.044,
+   "ayuda": 0.56
   },
-  "f_vwap": {
-   "n": 170,
-   "tipico": -0.059,
-   "mejor": -0.059,
-   "ayuda": 0.03
+  "f_roc": {
+   "n": 181,
+   "tipico": -0.043,
+   "mejor": 0.067,
+   "ayuda": 0.85
+  },
+  "f_rsi": {
+   "n": 181,
+   "tipico": -0.014,
+   "mejor": 0.054,
+   "ayuda": 0.78
+  },
+  "f_ema": {
+   "n": 181,
+   "tipico": -0.175,
+   "mejor": 0.004,
+   "ayuda": 0.57
+  },
+  "f_min_hecho": {
+   "n": 181,
+   "tipico": -0.449,
+   "mejor": -0.005,
+   "ayuda": 0.31
+  },
+  "f_tendencia": {
+   "n": 181,
+   "tipico": -0.117,
+   "mejor": -0.032,
+   "ayuda": 0.34
   },
   "f_ruido": {
-   "n": 170,
-   "tipico": -0.088,
-   "mejor": -0.039,
-   "ayuda": 0.16
-  },
-  "f_vwaps": {
-   "n": 170,
-   "tipico": -0.075,
-   "mejor": -0.075,
-   "ayuda": 0.12
+   "n": 181,
+   "tipico": -0.083,
+   "mejor": -0.035,
+   "ayuda": 0.15
   },
   "f_apertura": {
-   "n": 170,
-   "tipico": -0.058,
-   "mejor": -0.058,
+   "n": 181,
+   "tipico": -0.055,
+   "mejor": -0.055,
    "ayuda": 0.01
   },
-  "f_revisita": {
-   "n": 170,
-   "tipico": -1.767,
-   "mejor": -1.156,
-   "ayuda": 0.01
+  "f_pdh": {
+   "n": 181,
+   "tipico": -0.243,
+   "mejor": -0.243,
+   "ayuda": 0.06
   },
-  "f_max_abierto": {
-   "n": 170,
-   "tipico": -1.084,
-   "mejor": -0.594,
-   "ayuda": 0.02
+  "f_vwap": {
+   "n": 181,
+   "tipico": -0.056,
+   "mejor": -0.056,
+   "ayuda": 0.03
   },
-  "f_no_tarde": {
-   "n": 170,
-   "tipico": -1.095,
-   "mejor": -0.356,
-   "ayuda": 0.04
+  "inicio": {
+   "n": 181,
+   "tipico": -0.292,
+   "mejor": -0.001,
+   "ayuda": 0.23
   },
   "f_onh": {
-   "n": 170,
-   "tipico": -0.162,
-   "mejor": -0.162,
+   "n": 181,
+   "tipico": -0.154,
+   "mejor": -0.154,
    "ayuda": 0.04
+  },
+  "f_vwaps": {
+   "n": 181,
+   "tipico": -0.07,
+   "mejor": -0.07,
+   "ayuda": 0.12
+  },
+  "f_cuerpo": {
+   "n": 181,
+   "tipico": -0.112,
+   "mejor": 0.018,
+   "ayuda": 0.35
+  },
+  "acercar": {
+   "n": 181,
+   "tipico": -0.877,
+   "mejor": -0.053,
+   "ayuda": 0.39
+  },
+  "f_no_tarde": {
+   "n": 181,
+   "tipico": -1.111,
+   "mejor": -0.361,
+   "ayuda": 0.03
+  },
+  "f_max_abierto": {
+   "n": 181,
+   "tipico": -1.079,
+   "mejor": -0.593,
+   "ayuda": 0.02
+  },
+  "f_revisita": {
+   "n": 181,
+   "tipico": -1.786,
+   "mejor": -1.166,
+   "ayuda": 0.01
   },
   "lados": {
    "n": 17,
@@ -217,427 +217,215 @@
    "ayuda": 0.0
   }
  },
- "cripto/larga/otro": {
-  "objetivo": {
-   "n": 8,
-   "tipico": -0.101,
-   "mejor": 0.111,
-   "ayuda": 0.75
-  },
-  "tf": {
-   "n": 8,
-   "tipico": -0.162,
-   "mejor": 0.089,
-   "ayuda": 0.5
-  },
-  "f_dia": {
-   "n": 8,
-   "tipico": -0.114,
-   "mejor": 0.046,
-   "ayuda": 0.5
-  },
-  "parcial": {
-   "n": 8,
-   "tipico": -0.024,
-   "mejor": 0.058,
-   "ayuda": 0.75
-  },
-  "ultima": {
-   "n": 8,
-   "tipico": -0.031,
-   "mejor": 0.057,
-   "ayuda": 0.5
-  },
-  "pausa": {
-   "n": 8,
-   "tipico": -0.003,
-   "mejor": 0.062,
-   "ayuda": 0.62
-  },
-  "max_ops": {
-   "n": 8,
-   "tipico": 0.008,
-   "mejor": 0.02,
-   "ayuda": 0.38
-  },
-  "sumar": {
-   "n": 8,
-   "tipico": -0.216,
-   "mejor": 0.01,
-   "ayuda": 0.38
-  },
-  "cierre": {
-   "n": 8,
-   "tipico": -0.009,
-   "mejor": 0.052,
-   "ayuda": 1.0
-  },
-  "inicio": {
-   "n": 8,
-   "tipico": 0.013,
-   "mejor": 0.105,
-   "ayuda": 0.88
-  },
-  "propio": {
-   "n": 8,
-   "tipico": -0.117,
-   "mejor": 0.114,
-   "ayuda": 0.88
-  },
-  "seguir": {
-   "n": 8,
-   "tipico": -0.189,
-   "mejor": 0.05,
-   "ayuda": 0.75
-  },
-  "stop": {
-   "n": 8,
-   "tipico": -0.09,
-   "mejor": 0.052,
-   "ayuda": 0.88
-  },
-  "salida": {
-   "n": 8,
-   "tipico": -0.154,
-   "mejor": 0.046,
-   "ayuda": 0.5
-  },
-  "f_min_hecho": {
-   "n": 8,
-   "tipico": -0.362,
-   "mejor": 0.005,
-   "ayuda": 0.5
-  },
-  "f_pdh": {
-   "n": 8,
-   "tipico": 0.029,
-   "mejor": 0.029,
-   "ayuda": 0.88
-  },
-  "f_espacio": {
-   "n": 8,
-   "tipico": -0.166,
-   "mejor": -0.031,
-   "ayuda": 0.5
-  },
-  "f_tendencia": {
-   "n": 8,
-   "tipico": -0.036,
-   "mejor": 0.013,
-   "ayuda": 0.25
-  },
-  "f_roc": {
-   "n": 8,
-   "tipico": -0.0,
-   "mejor": 0.01,
-   "ayuda": 0.0
-  },
-  "max_velas": {
-   "n": 8,
-   "tipico": -0.367,
-   "mejor": 0.013,
-   "ayuda": 0.38
-  },
-  "proteger": {
-   "n": 8,
-   "tipico": -0.078,
-   "mejor": 0.03,
-   "ayuda": 0.5
-  },
-  "f_rsi": {
-   "n": 8,
-   "tipico": 0.0,
-   "mejor": 0.013,
-   "ayuda": 0.12
-  },
-  "f_cuerpo": {
-   "n": 8,
-   "tipico": 0.014,
-   "mejor": 0.03,
-   "ayuda": 0.5
-  },
-  "f_ema": {
-   "n": 8,
-   "tipico": -0.109,
-   "mejor": 0.022,
-   "ayuda": 0.62
-  },
-  "f_rango": {
-   "n": 8,
-   "tipico": -0.649,
-   "mejor": -0.167,
-   "ayuda": 0.25
-  },
-  "acercar": {
-   "n": 8,
-   "tipico": -1.908,
-   "mejor": -0.476,
-   "ayuda": 0.0
-  },
-  "f_gap": {
-   "n": 8,
-   "tipico": -0.677,
-   "mejor": -0.677,
-   "ayuda": 0.0
-  },
-  "f_vwap": {
-   "n": 8,
-   "tipico": -0.717,
-   "mejor": -0.717,
-   "ayuda": 0.0
-  },
-  "f_ruido": {
-   "n": 8,
-   "tipico": -0.689,
-   "mejor": -0.64,
-   "ayuda": 0.12
-  },
-  "f_vwaps": {
-   "n": 8,
-   "tipico": -0.683,
-   "mejor": -0.683,
-   "ayuda": 0.0
-  },
-  "f_apertura": {
-   "n": 8,
-   "tipico": -0.729,
-   "mejor": -0.729,
-   "ayuda": 0.0
-  },
-  "f_revisita": {
-   "n": 8,
-   "tipico": -1.242,
-   "mejor": -0.778,
-   "ayuda": 0.0
-  },
-  "f_max_abierto": {
-   "n": 8,
-   "tipico": -0.716,
-   "mejor": -0.398,
-   "ayuda": 0.0
-  },
-  "f_no_tarde": {
-   "n": 8,
-   "tipico": -0.482,
-   "mejor": -0.119,
-   "ayuda": 0.25
-  },
-  "f_onh": {
-   "n": 8,
-   "tipico": -0.753,
-   "mejor": -0.753,
-   "ayuda": 0.0
-  }
- },
  "indices/corta/noise_up": {
   "cierre": {
-   "n": 59,
-   "tipico": 0.118,
-   "mejor": 0.239,
-   "ayuda": 0.95
-  },
-  "objetivo": {
-   "n": 59,
-   "tipico": -0.011,
-   "mejor": 0.172,
-   "ayuda": 0.83
+   "n": 70,
+   "tipico": 0.128,
+   "mejor": 0.247,
+   "ayuda": 0.96
   },
   "parcial": {
-   "n": 59,
-   "tipico": 0.034,
-   "mejor": 0.174,
-   "ayuda": 0.97
+   "n": 70,
+   "tipico": 0.037,
+   "mejor": 0.173,
+   "ayuda": 0.96
   },
-  "seguir": {
-   "n": 59,
-   "tipico": -0.165,
-   "mejor": 0.092,
-   "ayuda": 0.61
-  },
-  "f_gap": {
-   "n": 59,
-   "tipico": 0.034,
-   "mejor": 0.034,
-   "ayuda": 0.2
-  },
-  "f_dia": {
-   "n": 59,
-   "tipico": -0.207,
-   "mejor": 0.033,
-   "ayuda": 0.44
-  },
-  "max_velas": {
-   "n": 59,
-   "tipico": -0.061,
-   "mejor": 0.199,
-   "ayuda": 0.93
-  },
-  "ultima": {
-   "n": 59,
-   "tipico": -0.037,
-   "mejor": 0.084,
-   "ayuda": 0.76
-  },
-  "proteger": {
-   "n": 59,
-   "tipico": -0.002,
-   "mejor": 0.075,
-   "ayuda": 0.58
-  },
-  "stop": {
-   "n": 59,
-   "tipico": -0.08,
-   "mejor": 0.099,
-   "ayuda": 0.75
-  },
-  "max_ops": {
-   "n": 59,
-   "tipico": -0.127,
-   "mejor": 0.022,
-   "ayuda": 0.27
-  },
-  "salida": {
-   "n": 59,
-   "tipico": -0.25,
-   "mejor": 0.045,
-   "ayuda": 0.27
-  },
-  "propio": {
-   "n": 59,
-   "tipico": -0.054,
-   "mejor": 0.131,
-   "ayuda": 0.93
-  },
-  "pausa": {
-   "n": 59,
-   "tipico": -0.003,
-   "mejor": 0.034,
-   "ayuda": 0.64
-  },
-  "f_rsi": {
-   "n": 59,
-   "tipico": -0.001,
-   "mejor": 0.052,
-   "ayuda": 0.73
-  },
-  "f_espacio": {
-   "n": 59,
-   "tipico": -0.411,
-   "mejor": -0.202,
-   "ayuda": 0.1
-  },
-  "f_rango": {
-   "n": 59,
-   "tipico": -0.124,
-   "mejor": 0.061,
-   "ayuda": 0.85
-  },
-  "f_roc": {
-   "n": 59,
-   "tipico": -0.036,
-   "mejor": 0.075,
+  "objetivo": {
+   "n": 70,
+   "tipico": -0.004,
+   "mejor": 0.169,
    "ayuda": 0.86
   },
-  "tf": {
-   "n": 59,
-   "tipico": -0.286,
-   "mejor": 0.034,
+  "f_dia": {
+   "n": 70,
+   "tipico": -0.205,
+   "mejor": 0.018,
    "ayuda": 0.39
   },
-  "sumar": {
-   "n": 59,
-   "tipico": -0.098,
-   "mejor": 0.032,
-   "ayuda": 0.49
+  "seguir": {
+   "n": 70,
+   "tipico": -0.161,
+   "mejor": 0.091,
+   "ayuda": 0.59
   },
-  "f_pdh": {
-   "n": 59,
-   "tipico": -0.213,
-   "mejor": -0.213,
-   "ayuda": 0.0
+  "f_gap": {
+   "n": 70,
+   "tipico": 0.029,
+   "mejor": 0.029,
+   "ayuda": 0.17
+  },
+  "stop": {
+   "n": 70,
+   "tipico": -0.083,
+   "mejor": 0.083,
+   "ayuda": 0.69
+  },
+  "proteger": {
+   "n": 70,
+   "tipico": -0.002,
+   "mejor": 0.077,
+   "ayuda": 0.56
+  },
+  "f_espacio": {
+   "n": 70,
+   "tipico": -0.408,
+   "mejor": -0.21,
+   "ayuda": 0.09
+  },
+  "salida": {
+   "n": 70,
+   "tipico": -0.248,
+   "mejor": 0.039,
+   "ayuda": 0.24
+  },
+  "ultima": {
+   "n": 70,
+   "tipico": -0.033,
+   "mejor": 0.086,
+   "ayuda": 0.79
+  },
+  "max_ops": {
+   "n": 70,
+   "tipico": -0.116,
+   "mejor": 0.02,
+   "ayuda": 0.24
+  },
+  "max_velas": {
+   "n": 70,
+   "tipico": -0.06,
+   "mejor": 0.203,
+   "ayuda": 0.93
+  },
+  "propio": {
+   "n": 70,
+   "tipico": -0.06,
+   "mejor": 0.131,
+   "ayuda": 0.94
+  },
+  "pausa": {
+   "n": 70,
+   "tipico": -0.003,
+   "mejor": 0.032,
+   "ayuda": 0.6
+  },
+  "f_rango": {
+   "n": 70,
+   "tipico": -0.119,
+   "mejor": 0.068,
+   "ayuda": 0.87
+  },
+  "tf": {
+   "n": 70,
+   "tipico": -0.274,
+   "mejor": 0.03,
+   "ayuda": 0.37
+  },
+  "sumar": {
+   "n": 70,
+   "tipico": -0.095,
+   "mejor": 0.034,
+   "ayuda": 0.5
+  },
+  "f_roc": {
+   "n": 70,
+   "tipico": -0.032,
+   "mejor": 0.074,
+   "ayuda": 0.89
+  },
+  "f_rsi": {
+   "n": 70,
+   "tipico": -0.001,
+   "mejor": 0.05,
+   "ayuda": 0.73
+  },
+  "f_ema": {
+   "n": 70,
+   "tipico": -0.094,
+   "mejor": 0.05,
+   "ayuda": 0.77
+  },
+  "f_min_hecho": {
+   "n": 70,
+   "tipico": -0.373,
+   "mejor": 0.025,
+   "ayuda": 0.54
   },
   "f_tendencia": {
-   "n": 59,
-   "tipico": -0.01,
+   "n": 70,
+   "tipico": -0.013,
    "mejor": 0.027,
-   "ayuda": 0.53
+   "ayuda": 0.56
   },
   "f_ruido": {
-   "n": 59,
-   "tipico": -0.006,
-   "mejor": 0.011,
-   "ayuda": 0.05
+   "n": 70,
+   "tipico": -0.004,
+   "mejor": 0.012,
+   "ayuda": 0.06
   },
   "f_apertura": {
-   "n": 59,
+   "n": 70,
    "tipico": 0.0,
    "mejor": 0.0,
    "ayuda": 0.0
   },
-  "f_min_hecho": {
-   "n": 59,
-   "tipico": -0.37,
-   "mejor": 0.013,
-   "ayuda": 0.46
-  },
-  "f_ema": {
-   "n": 59,
-   "tipico": -0.087,
-   "mejor": 0.048,
-   "ayuda": 0.73
+  "f_pdh": {
+   "n": 70,
+   "tipico": -0.229,
+   "mejor": -0.229,
+   "ayuda": 0.01
   },
   "f_vwap": {
-   "n": 59,
+   "n": 70,
    "tipico": -0.01,
    "mejor": -0.01,
    "ayuda": 0.0
   },
   "inicio": {
-   "n": 59,
-   "tipico": -0.354,
-   "mejor": -0.038,
-   "ayuda": 0.31
-  },
-  "f_cuerpo": {
-   "n": 59,
-   "tipico": -0.112,
-   "mejor": 0.052,
-   "ayuda": 0.54
-  },
-  "acercar": {
-   "n": 59,
-   "tipico": -0.696,
-   "mejor": 0.032,
-   "ayuda": 0.51
+   "n": 70,
+   "tipico": -0.345,
+   "mejor": -0.027,
+   "ayuda": 0.33
   },
   "f_onh": {
-   "n": 59,
-   "tipico": -0.142,
-   "mejor": -0.142,
-   "ayuda": 0.02
+   "n": 70,
+   "tipico": -0.127,
+   "mejor": -0.127,
+   "ayuda": 0.03
   },
   "f_vwaps": {
-   "n": 59,
-   "tipico": -0.028,
-   "mejor": -0.028,
-   "ayuda": 0.29
+   "n": 70,
+   "tipico": -0.023,
+   "mejor": -0.023,
+   "ayuda": 0.26
+  },
+  "f_cuerpo": {
+   "n": 70,
+   "tipico": -0.107,
+   "mejor": 0.052,
+   "ayuda": 0.53
+  },
+  "acercar": {
+   "n": 70,
+   "tipico": -0.681,
+   "mejor": 0.037,
+   "ayuda": 0.54
   },
   "f_no_tarde": {
-   "n": 59,
-   "tipico": -1.141,
-   "mejor": -0.356,
-   "ayuda": 0.0
-  },
-  "f_revisita": {
-   "n": 59,
-   "tipico": -1.798,
-   "mejor": -1.195,
+   "n": 70,
+   "tipico": -1.174,
+   "mejor": -0.368,
    "ayuda": 0.0
   },
   "f_max_abierto": {
-   "n": 59,
-   "tipico": -1.031,
-   "mejor": -0.581,
+   "n": 70,
+   "tipico": -1.027,
+   "mejor": -0.58,
+   "ayuda": 0.0
+  },
+  "f_revisita": {
+   "n": 70,
+   "tipico": -1.841,
+   "mejor": -1.215,
    "ayuda": 0.0
   },
   "lados": {
@@ -674,7 +462,7 @@
   },
   "sumar": {
    "n": 6,
-   "tipico": -0.205,
+   "tipico": -0.204,
    "mejor": 0.12,
    "ayuda": 1.0
   },
@@ -865,230 +653,230 @@
    "ayuda": 0.75
   }
  },
- "indices/larga/onh": {
-  "parcial": {
-   "n": 10,
-   "tipico": 0.117,
-   "mejor": 0.297,
+ "indices/corta/pdh": {
+  "f_rango": {
+   "n": 3,
+   "tipico": 0.036,
+   "mejor": 0.192,
+   "ayuda": 0.67
+  },
+  "ultima": {
+   "n": 3,
+   "tipico": 0.074,
+   "mejor": 0.221,
+   "ayuda": 1.0
+  },
+  "f_dia": {
+   "n": 3,
+   "tipico": -0.161,
+   "mejor": 0.189,
+   "ayuda": 1.0
+  },
+  "f_no_tarde": {
+   "n": 3,
+   "tipico": -0.538,
+   "mejor": -0.151,
+   "ayuda": 0.0
+  },
+  "f_vwaps": {
+   "n": 3,
+   "tipico": 0.075,
+   "mejor": 0.075,
+   "ayuda": 0.67
+  },
+  "objetivo": {
+   "n": 3,
+   "tipico": -0.114,
+   "mejor": 0.082,
    "ayuda": 1.0
   },
   "cierre": {
-   "n": 10,
-   "tipico": 0.054,
-   "mejor": 0.078,
+   "n": 3,
+   "tipico": 0.072,
+   "mejor": 0.193,
    "ayuda": 1.0
-  },
-  "propio": {
-   "n": 10,
-   "tipico": -0.065,
-   "mejor": 0.084,
-   "ayuda": 1.0
-  },
-  "inicio": {
-   "n": 10,
-   "tipico": -0.1,
-   "mejor": 0.045,
-   "ayuda": 0.8
-  },
-  "stop": {
-   "n": 10,
-   "tipico": -0.249,
-   "mejor": 0.039,
-   "ayuda": 0.8
-  },
-  "f_ema": {
-   "n": 10,
-   "tipico": -0.106,
-   "mejor": 0.105,
-   "ayuda": 1.0
-  },
-  "objetivo": {
-   "n": 10,
-   "tipico": 0.004,
-   "mejor": 0.153,
-   "ayuda": 1.0
-  },
-  "sumar": {
-   "n": 10,
-   "tipico": -0.115,
-   "mejor": 0.034,
-   "ayuda": 0.8
-  },
-  "ultima": {
-   "n": 10,
-   "tipico": -0.024,
-   "mejor": 0.05,
-   "ayuda": 0.8
-  },
-  "max_ops": {
-   "n": 10,
-   "tipico": -0.004,
-   "mejor": 0.007,
-   "ayuda": 0.2
-  },
-  "tf": {
-   "n": 10,
-   "tipico": -0.095,
-   "mejor": 0.032,
-   "ayuda": 0.3
   },
   "proteger": {
-   "n": 10,
-   "tipico": -0.006,
-   "mejor": 0.092,
+   "n": 3,
+   "tipico": -0.001,
+   "mejor": 0.098,
+   "ayuda": 1.0
+  },
+  "f_roc": {
+   "n": 3,
+   "tipico": -0.137,
+   "mejor": 0.125,
+   "ayuda": 1.0
+  },
+  "stop": {
+   "n": 3,
+   "tipico": -0.13,
+   "mejor": 0.01,
+   "ayuda": 0.33
+  },
+  "f_espacio": {
+   "n": 3,
+   "tipico": -0.178,
+   "mejor": 0.039,
+   "ayuda": 1.0
+  },
+  "parcial": {
+   "n": 3,
+   "tipico": 0.005,
+   "mejor": 0.065,
    "ayuda": 1.0
   },
   "f_rsi": {
-   "n": 10,
-   "tipico": -0.005,
-   "mejor": 0.033,
+   "n": 3,
+   "tipico": -0.095,
+   "mejor": 0.106,
+   "ayuda": 1.0
+  },
+  "f_ema": {
+   "n": 3,
+   "tipico": -0.007,
+   "mejor": 0.086,
+   "ayuda": 1.0
+  },
+  "f_gap": {
+   "n": 3,
+   "tipico": 0.071,
+   "mejor": 0.071,
+   "ayuda": 0.33
+  },
+  "max_ops": {
+   "n": 3,
+   "tipico": -0.02,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "tf": {
+   "n": 3,
+   "tipico": -0.58,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "sumar": {
+   "n": 3,
+   "tipico": -0.003,
+   "mejor": 0.082,
+   "ayuda": 1.0
+  },
+  "pausa": {
+   "n": 3,
+   "tipico": -0.022,
+   "mejor": 0.015,
+   "ayuda": 0.0
+  },
+  "propio": {
+   "n": 3,
+   "tipico": -0.058,
+   "mejor": 0.086,
    "ayuda": 1.0
   },
   "seguir": {
-   "n": 10,
-   "tipico": -0.006,
-   "mejor": 0.149,
+   "n": 3,
+   "tipico": -0.136,
+   "mejor": -0.001,
+   "ayuda": 0.67
+  },
+  "f_min_hecho": {
+   "n": 3,
+   "tipico": -0.34,
+   "mejor": 0.03,
    "ayuda": 1.0
   },
+  "max_velas": {
+   "n": 3,
+   "tipico": -0.056,
+   "mejor": 0.191,
+   "ayuda": 1.0
+  },
+  "salida": {
+   "n": 3,
+   "tipico": -0.188,
+   "mejor": 0.032,
+   "ayuda": 0.33
+  },
+  "f_pdh": {
+   "n": 3,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
   "f_tendencia": {
-   "n": 10,
-   "tipico": -0.086,
-   "mejor": 0.046,
-   "ayuda": 0.9
-  },
-  "f_roc": {
-   "n": 10,
-   "tipico": -0.016,
-   "mejor": 0.027,
-   "ayuda": 0.7
-  },
-  "pausa": {
-   "n": 10,
-   "tipico": -0.044,
-   "mejor": 0.026,
-   "ayuda": 0.5
-  },
-  "f_vwaps": {
-   "n": 10,
-   "tipico": 0.005,
-   "mejor": 0.005,
+   "n": 3,
+   "tipico": -0.019,
+   "mejor": 0.0,
    "ayuda": 0.0
   },
   "f_cuerpo": {
-   "n": 10,
-   "tipico": -0.039,
-   "mejor": -0.022,
-   "ayuda": 0.0
+   "n": 3,
+   "tipico": -0.36,
+   "mejor": -0.02,
+   "ayuda": 0.67
   },
-  "max_velas": {
-   "n": 10,
-   "tipico": -0.033,
-   "mejor": 0.032,
-   "ayuda": 0.1
+  "inicio": {
+   "n": 3,
+   "tipico": -0.047,
+   "mejor": 0.038,
+   "ayuda": 0.33
   },
-  "salida": {
-   "n": 10,
-   "tipico": -0.039,
-   "mejor": 0.025,
-   "ayuda": 0.1
-  },
-  "acercar": {
-   "n": 10,
-   "tipico": -1.46,
-   "mejor": 0.001,
+  "f_vwap": {
+   "n": 3,
+   "tipico": 0.003,
+   "mejor": 0.003,
    "ayuda": 0.0
   },
   "f_apertura": {
-   "n": 10,
-   "tipico": 0.0,
-   "mejor": 0.0,
+   "n": 3,
+   "tipico": -0.07,
+   "mejor": -0.07,
    "ayuda": 0.0
   },
   "f_onh": {
-   "n": 10,
-   "tipico": 0.0,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "f_dia": {
-   "n": 10,
-   "tipico": -0.179,
-   "mejor": 0.034,
-   "ayuda": 0.6
-  },
-  "f_rango": {
-   "n": 10,
-   "tipico": -0.178,
-   "mejor": -0.066,
-   "ayuda": 0.0
-  },
-  "f_min_hecho": {
-   "n": 10,
-   "tipico": -0.379,
-   "mejor": -0.019,
-   "ayuda": 0.0
-  },
-  "f_vwap": {
-   "n": 10,
-   "tipico": -0.063,
-   "mejor": -0.063,
-   "ayuda": 0.0
+   "n": 3,
+   "tipico": -0.1,
+   "mejor": -0.1,
+   "ayuda": 0.33
   },
   "f_ruido": {
-   "n": 10,
-   "tipico": -0.287,
-   "mejor": -0.068,
-   "ayuda": 0.0
+   "n": 3,
+   "tipico": -0.166,
+   "mejor": -0.031,
+   "ayuda": 0.33
   },
-  "f_pdh": {
-   "n": 10,
-   "tipico": -0.202,
-   "mejor": -0.202,
-   "ayuda": 0.0
+  "acercar": {
+   "n": 3,
+   "tipico": -2.225,
+   "mejor": -0.345,
+   "ayuda": 0.33
   },
-  "f_no_tarde": {
-   "n": 10,
-   "tipico": -0.822,
-   "mejor": -0.29,
-   "ayuda": 0.0
-  },
-  "f_espacio": {
-   "n": 10,
-   "tipico": -0.473,
-   "mejor": -0.3,
-   "ayuda": 0.0
-  },
-  "f_gap": {
-   "n": 10,
-   "tipico": -0.322,
-   "mejor": -0.322,
+  "f_max_abierto": {
+   "n": 3,
+   "tipico": -0.787,
+   "mejor": -0.243,
    "ayuda": 0.0
   },
   "f_revisita": {
-   "n": 10,
-   "tipico": -1.723,
-   "mejor": -0.959,
-   "ayuda": 0.0
-  },
-  "f_max_abierto": {
-   "n": 10,
-   "tipico": -1.387,
-   "mejor": -0.846,
+   "n": 3,
+   "tipico": -1.084,
+   "mejor": -0.361,
    "ayuda": 0.0
   }
  },
  "indices/larga/noise_up": {
-  "cierre": {
-   "n": 53,
-   "tipico": 0.092,
-   "mejor": 0.205,
-   "ayuda": 0.96
-  },
   "objetivo": {
    "n": 53,
    "tipico": -0.06,
    "mejor": 0.273,
    "ayuda": 1.0
+  },
+  "cierre": {
+   "n": 53,
+   "tipico": 0.092,
+   "mejor": 0.205,
+   "ayuda": 0.96
   },
   "propio": {
    "n": 53,
@@ -1096,17 +884,35 @@
    "mejor": 0.134,
    "ayuda": 0.92
   },
+  "max_velas": {
+   "n": 53,
+   "tipico": -0.001,
+   "mejor": 0.121,
+   "ayuda": 0.85
+  },
   "parcial": {
    "n": 53,
    "tipico": 0.07,
    "mejor": 0.264,
    "ayuda": 1.0
   },
-  "max_velas": {
+  "stop": {
    "n": 53,
-   "tipico": -0.001,
-   "mejor": 0.121,
-   "ayuda": 0.85
+   "tipico": -0.186,
+   "mejor": -0.025,
+   "ayuda": 0.26
+  },
+  "seguir": {
+   "n": 53,
+   "tipico": -0.104,
+   "mejor": 0.095,
+   "ayuda": 0.66
+  },
+  "f_min_hecho": {
+   "n": 53,
+   "tipico": -0.567,
+   "mejor": -0.039,
+   "ayuda": 0.09
   },
   "ultima": {
    "n": 53,
@@ -1132,11 +938,11 @@
    "mejor": 0.035,
    "ayuda": 0.15
   },
-  "stop": {
+  "f_rsi": {
    "n": 53,
-   "tipico": -0.186,
-   "mejor": -0.025,
-   "ayuda": 0.26
+   "tipico": -0.005,
+   "mejor": 0.042,
+   "ayuda": 0.87
   },
   "proteger": {
    "n": 53,
@@ -1144,35 +950,11 @@
    "mejor": 0.09,
    "ayuda": 0.81
   },
-  "f_rsi": {
-   "n": 53,
-   "tipico": -0.005,
-   "mejor": 0.042,
-   "ayuda": 0.87
-  },
   "f_roc": {
    "n": 53,
-   "tipico": -0.013,
+   "tipico": -0.014,
    "mejor": 0.039,
    "ayuda": 0.87
-  },
-  "sumar": {
-   "n": 53,
-   "tipico": -0.086,
-   "mejor": 0.04,
-   "ayuda": 0.53
-  },
-  "acercar": {
-   "n": 53,
-   "tipico": -0.435,
-   "mejor": 0.033,
-   "ayuda": 0.45
-  },
-  "pausa": {
-   "n": 53,
-   "tipico": -0.013,
-   "mejor": 0.029,
-   "ayuda": 0.53
   },
   "f_cuerpo": {
    "n": 53,
@@ -1180,11 +962,35 @@
    "mejor": 0.004,
    "ayuda": 0.17
   },
+  "sumar": {
+   "n": 53,
+   "tipico": -0.086,
+   "mejor": 0.04,
+   "ayuda": 0.53
+  },
+  "f_espacio": {
+   "n": 53,
+   "tipico": -0.486,
+   "mejor": -0.257,
+   "ayuda": 0.0
+  },
+  "pausa": {
+   "n": 53,
+   "tipico": -0.013,
+   "mejor": 0.029,
+   "ayuda": 0.53
+  },
   "salida": {
    "n": 53,
    "tipico": -0.17,
    "mejor": 0.021,
    "ayuda": 0.23
+  },
+  "acercar": {
+   "n": 53,
+   "tipico": -0.435,
+   "mejor": 0.033,
+   "ayuda": 0.45
   },
   "f_gap": {
    "n": 53,
@@ -1210,6 +1016,12 @@
    "mejor": 0.0,
    "ayuda": 0.0
   },
+  "f_dia": {
+   "n": 53,
+   "tipico": -0.22,
+   "mejor": -0.04,
+   "ayuda": 0.34
+  },
   "f_vwaps": {
    "n": 53,
    "tipico": -0.027,
@@ -1222,23 +1034,11 @@
    "mejor": -0.132,
    "ayuda": 0.04
   },
-  "f_min_hecho": {
+  "f_ema": {
    "n": 53,
-   "tipico": -0.567,
-   "mejor": -0.039,
-   "ayuda": 0.09
-  },
-  "seguir": {
-   "n": 53,
-   "tipico": -0.104,
-   "mejor": 0.095,
-   "ayuda": 0.66
-  },
-  "f_dia": {
-   "n": 53,
-   "tipico": -0.22,
-   "mejor": -0.04,
-   "ayuda": 0.34
+   "tipico": -0.354,
+   "mejor": -0.109,
+   "ayuda": 0.19
   },
   "f_tendencia": {
    "n": 53,
@@ -1246,34 +1046,22 @@
    "mejor": -0.146,
    "ayuda": 0.0
   },
-  "f_ema": {
-   "n": 53,
-   "tipico": -0.354,
-   "mejor": -0.109,
-   "ayuda": 0.19
-  },
   "f_rango": {
    "n": 53,
    "tipico": -0.465,
    "mejor": -0.227,
    "ayuda": 0.02
   },
-  "f_espacio": {
+  "f_no_tarde": {
    "n": 53,
-   "tipico": -0.486,
-   "mejor": -0.257,
+   "tipico": -1.451,
+   "mejor": -0.479,
    "ayuda": 0.0
   },
   "f_pdh": {
    "n": 53,
    "tipico": -0.365,
    "mejor": -0.365,
-   "ayuda": 0.0
-  },
-  "f_no_tarde": {
-   "n": 53,
-   "tipico": -1.451,
-   "mejor": -0.479,
    "ayuda": 0.0
   },
   "f_max_abierto": {
@@ -1293,6 +1081,436 @@
    "tipico": -0.409,
    "mejor": -0.356,
    "ayuda": 0.0
+  }
+ },
+ "cripto/larga/otro": {
+  "propio": {
+   "n": 8,
+   "tipico": -0.117,
+   "mejor": 0.114,
+   "ayuda": 0.88
+  },
+  "f_espacio": {
+   "n": 8,
+   "tipico": -0.166,
+   "mejor": -0.031,
+   "ayuda": 0.5
+  },
+  "seguir": {
+   "n": 8,
+   "tipico": -0.189,
+   "mejor": 0.05,
+   "ayuda": 0.75
+  },
+  "cierre": {
+   "n": 8,
+   "tipico": -0.009,
+   "mejor": 0.052,
+   "ayuda": 1.0
+  },
+  "tf": {
+   "n": 8,
+   "tipico": -0.162,
+   "mejor": 0.089,
+   "ayuda": 0.5
+  },
+  "objetivo": {
+   "n": 8,
+   "tipico": -0.101,
+   "mejor": 0.111,
+   "ayuda": 0.75
+  },
+  "proteger": {
+   "n": 8,
+   "tipico": -0.078,
+   "mejor": 0.03,
+   "ayuda": 0.5
+  },
+  "max_ops": {
+   "n": 8,
+   "tipico": 0.008,
+   "mejor": 0.02,
+   "ayuda": 0.38
+  },
+  "sumar": {
+   "n": 8,
+   "tipico": -0.216,
+   "mejor": 0.01,
+   "ayuda": 0.38
+  },
+  "f_rsi": {
+   "n": 8,
+   "tipico": 0.0,
+   "mejor": 0.014,
+   "ayuda": 0.12
+  },
+  "pausa": {
+   "n": 8,
+   "tipico": -0.003,
+   "mejor": 0.062,
+   "ayuda": 0.62
+  },
+  "f_cuerpo": {
+   "n": 8,
+   "tipico": 0.014,
+   "mejor": 0.03,
+   "ayuda": 0.5
+  },
+  "salida": {
+   "n": 8,
+   "tipico": -0.154,
+   "mejor": 0.046,
+   "ayuda": 0.5
+  },
+  "inicio": {
+   "n": 8,
+   "tipico": 0.013,
+   "mejor": 0.105,
+   "ayuda": 0.88
+  },
+  "f_ema": {
+   "n": 8,
+   "tipico": -0.109,
+   "mejor": 0.021,
+   "ayuda": 0.62
+  },
+  "ultima": {
+   "n": 8,
+   "tipico": -0.031,
+   "mejor": 0.057,
+   "ayuda": 0.5
+  },
+  "stop": {
+   "n": 8,
+   "tipico": -0.09,
+   "mejor": 0.052,
+   "ayuda": 0.88
+  },
+  "f_rango": {
+   "n": 8,
+   "tipico": -0.649,
+   "mejor": -0.167,
+   "ayuda": 0.25
+  },
+  "f_pdh": {
+   "n": 8,
+   "tipico": 0.029,
+   "mejor": 0.029,
+   "ayuda": 0.88
+  },
+  "parcial": {
+   "n": 8,
+   "tipico": -0.024,
+   "mejor": 0.058,
+   "ayuda": 0.75
+  },
+  "f_tendencia": {
+   "n": 8,
+   "tipico": -0.036,
+   "mejor": 0.013,
+   "ayuda": 0.25
+  },
+  "max_velas": {
+   "n": 8,
+   "tipico": -0.368,
+   "mejor": 0.013,
+   "ayuda": 0.38
+  },
+  "f_roc": {
+   "n": 8,
+   "tipico": -0.0,
+   "mejor": 0.01,
+   "ayuda": 0.0
+  },
+  "f_no_tarde": {
+   "n": 8,
+   "tipico": -0.482,
+   "mejor": -0.119,
+   "ayuda": 0.25
+  },
+  "f_dia": {
+   "n": 8,
+   "tipico": -0.114,
+   "mejor": 0.046,
+   "ayuda": 0.5
+  },
+  "f_ruido": {
+   "n": 8,
+   "tipico": -0.689,
+   "mejor": -0.64,
+   "ayuda": 0.12
+  },
+  "f_min_hecho": {
+   "n": 8,
+   "tipico": -0.362,
+   "mejor": 0.005,
+   "ayuda": 0.5
+  },
+  "f_vwaps": {
+   "n": 8,
+   "tipico": -0.683,
+   "mejor": -0.683,
+   "ayuda": 0.0
+  },
+  "f_apertura": {
+   "n": 8,
+   "tipico": -0.729,
+   "mejor": -0.729,
+   "ayuda": 0.0
+  },
+  "f_vwap": {
+   "n": 8,
+   "tipico": -0.717,
+   "mejor": -0.717,
+   "ayuda": 0.0
+  },
+  "acercar": {
+   "n": 8,
+   "tipico": -1.908,
+   "mejor": -0.476,
+   "ayuda": 0.0
+  },
+  "f_gap": {
+   "n": 8,
+   "tipico": -0.677,
+   "mejor": -0.677,
+   "ayuda": 0.0
+  },
+  "f_onh": {
+   "n": 8,
+   "tipico": -0.753,
+   "mejor": -0.753,
+   "ayuda": 0.0
+  },
+  "f_max_abierto": {
+   "n": 8,
+   "tipico": -0.716,
+   "mejor": -0.398,
+   "ayuda": 0.0
+  },
+  "f_revisita": {
+   "n": 8,
+   "tipico": -1.242,
+   "mejor": -0.778,
+   "ayuda": 0.0
+  }
+ },
+ "indices/corta/onh": {
+  "stop": {
+   "n": 5,
+   "tipico": -0.029,
+   "mejor": 0.154,
+   "ayuda": 0.8
+  },
+  "f_roc": {
+   "n": 5,
+   "tipico": -0.035,
+   "mejor": 0.194,
+   "ayuda": 1.0
+  },
+  "objetivo": {
+   "n": 5,
+   "tipico": -0.022,
+   "mejor": 0.146,
+   "ayuda": 1.0
+  },
+  "f_cuerpo": {
+   "n": 5,
+   "tipico": -0.095,
+   "mejor": 0.122,
+   "ayuda": 0.6
+  },
+  "f_rango": {
+   "n": 5,
+   "tipico": -0.343,
+   "mejor": -0.116,
+   "ayuda": 0.4
+  },
+  "parcial": {
+   "n": 5,
+   "tipico": 0.018,
+   "mejor": 0.135,
+   "ayuda": 1.0
+  },
+  "f_rsi": {
+   "n": 5,
+   "tipico": 0.005,
+   "mejor": 0.148,
+   "ayuda": 1.0
+  },
+  "acercar": {
+   "n": 5,
+   "tipico": -1.869,
+   "mejor": -0.138,
+   "ayuda": 0.4
+  },
+  "cierre": {
+   "n": 5,
+   "tipico": 0.049,
+   "mejor": 0.081,
+   "ayuda": 1.0
+  },
+  "f_ruido": {
+   "n": 5,
+   "tipico": -0.121,
+   "mejor": 0.043,
+   "ayuda": 0.4
+  },
+  "f_gap": {
+   "n": 5,
+   "tipico": 0.01,
+   "mejor": 0.01,
+   "ayuda": 0.4
+  },
+  "max_velas": {
+   "n": 5,
+   "tipico": 0.001,
+   "mejor": 0.112,
+   "ayuda": 1.0
+  },
+  "seguir": {
+   "n": 5,
+   "tipico": -0.002,
+   "mejor": 0.052,
+   "ayuda": 1.0
+  },
+  "salida": {
+   "n": 5,
+   "tipico": -0.238,
+   "mejor": 0.057,
+   "ayuda": 0.4
+  },
+  "f_dia": {
+   "n": 5,
+   "tipico": -0.123,
+   "mejor": 0.018,
+   "ayuda": 0.6
+  },
+  "proteger": {
+   "n": 5,
+   "tipico": -0.0,
+   "mejor": 0.039,
+   "ayuda": 0.8
+  },
+  "max_ops": {
+   "n": 5,
+   "tipico": 0.005,
+   "mejor": 0.084,
+   "ayuda": 0.4
+  },
+  "tf": {
+   "n": 5,
+   "tipico": -0.232,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "sumar": {
+   "n": 5,
+   "tipico": -0.098,
+   "mejor": 0.024,
+   "ayuda": 0.6
+  },
+  "f_tendencia": {
+   "n": 5,
+   "tipico": -0.016,
+   "mejor": 0.122,
+   "ayuda": 1.0
+  },
+  "pausa": {
+   "n": 5,
+   "tipico": -0.026,
+   "mejor": 0.044,
+   "ayuda": 0.6
+  },
+  "f_onh": {
+   "n": 5,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "lados": {
+   "n": 2,
+   "tipico": -0.302,
+   "mejor": -0.059,
+   "ayuda": 0.0
+  },
+  "f_vwap": {
+   "n": 5,
+   "tipico": -0.025,
+   "mejor": -0.025,
+   "ayuda": 0.0
+  },
+  "f_ema": {
+   "n": 5,
+   "tipico": 0.05,
+   "mejor": 0.179,
+   "ayuda": 0.6
+  },
+  "inicio": {
+   "n": 5,
+   "tipico": -0.362,
+   "mejor": 0.04,
+   "ayuda": 0.2
+  },
+  "f_min_hecho": {
+   "n": 5,
+   "tipico": -0.591,
+   "mejor": -0.058,
+   "ayuda": 0.0
+  },
+  "ultima": {
+   "n": 5,
+   "tipico": -0.056,
+   "mejor": 0.096,
+   "ayuda": 0.4
+  },
+  "f_apertura": {
+   "n": 5,
+   "tipico": -0.035,
+   "mejor": -0.035,
+   "ayuda": 0.0
+  },
+  "f_espacio": {
+   "n": 5,
+   "tipico": -0.329,
+   "mejor": -0.023,
+   "ayuda": 0.2
+  },
+  "f_vwaps": {
+   "n": 5,
+   "tipico": -0.032,
+   "mejor": -0.032,
+   "ayuda": 0.2
+  },
+  "f_no_tarde": {
+   "n": 5,
+   "tipico": -0.759,
+   "mejor": -0.088,
+   "ayuda": 0.2
+  },
+  "f_pdh": {
+   "n": 5,
+   "tipico": -0.148,
+   "mejor": -0.148,
+   "ayuda": 0.4
+  },
+  "f_revisita": {
+   "n": 5,
+   "tipico": -1.401,
+   "mejor": -0.687,
+   "ayuda": 0.2
+  },
+  "f_max_abierto": {
+   "n": 5,
+   "tipico": -0.924,
+   "mejor": -0.314,
+   "ayuda": 0.2
+  },
+  "propio": {
+   "n": 3,
+   "tipico": -0.025,
+   "mejor": 0.259,
+   "ayuda": 1.0
   }
  },
  "indices/larga/or_high": {
@@ -1502,874 +1720,220 @@
   },
   "f_max_abierto": {
    "n": 8,
-   "tipico": -1.222,
+   "tipico": -1.221,
    "mejor": -0.674,
    "ayuda": 0.0
   }
  },
- "indices/larga/pdh": {
-  "max_velas": {
-   "n": 4,
-   "tipico": 0.042,
-   "mejor": 0.4,
+ "indices/larga/onh": {
+  "parcial": {
+   "n": 10,
+   "tipico": 0.117,
+   "mejor": 0.297,
    "ayuda": 1.0
   },
-  "f_gap": {
-   "n": 4,
-   "tipico": 0.013,
-   "mejor": 0.013,
-   "ayuda": 0.5
-  },
-  "f_dia": {
-   "n": 4,
-   "tipico": -0.11,
-   "mejor": 0.241,
+  "objetivo": {
+   "n": 10,
+   "tipico": 0.004,
+   "mejor": 0.153,
    "ayuda": 1.0
-  },
-  "f_roc": {
-   "n": 4,
-   "tipico": -0.171,
-   "mejor": 0.121,
-   "ayuda": 1.0
-  },
-  "cierre": {
-   "n": 4,
-   "tipico": 0.194,
-   "mejor": 0.298,
-   "ayuda": 1.0
-  },
-  "sumar": {
-   "n": 4,
-   "tipico": -0.012,
-   "mejor": 0.107,
-   "ayuda": 0.75
   },
   "seguir": {
-   "n": 4,
-   "tipico": -0.018,
-   "mejor": 0.198,
+   "n": 10,
+   "tipico": -0.006,
+   "mejor": 0.149,
    "ayuda": 1.0
-  },
-  "objetivo": {
-   "n": 4,
-   "tipico": 0.007,
-   "mejor": 0.217,
-   "ayuda": 1.0
-  },
-  "propio": {
-   "n": 4,
-   "tipico": -0.046,
-   "mejor": 0.108,
-   "ayuda": 1.0
-  },
-  "stop": {
-   "n": 4,
-   "tipico": -0.07,
-   "mejor": 0.069,
-   "ayuda": 0.75
-  },
-  "f_ema": {
-   "n": 4,
-   "tipico": -0.183,
-   "mejor": 0.054,
-   "ayuda": 0.75
   },
   "proteger": {
-   "n": 4,
-   "tipico": -0.002,
-   "mejor": 0.163,
+   "n": 10,
+   "tipico": -0.006,
+   "mejor": 0.092,
    "ayuda": 1.0
-  },
-  "f_rango": {
-   "n": 4,
-   "tipico": -0.113,
-   "mejor": 0.054,
-   "ayuda": 0.5
-  },
-  "salida": {
-   "n": 4,
-   "tipico": 0.0,
-   "mejor": 0.111,
-   "ayuda": 1.0
-  },
-  "f_rsi": {
-   "n": 4,
-   "tipico": -0.075,
-   "mejor": 0.087,
-   "ayuda": 0.75
-  },
-  "parcial": {
-   "n": 4,
-   "tipico": 0.029,
-   "mejor": 0.178,
-   "ayuda": 1.0
-  },
-  "f_vwap": {
-   "n": 4,
-   "tipico": -0.036,
-   "mejor": -0.036,
-   "ayuda": 0.25
-  },
-  "ultima": {
-   "n": 4,
-   "tipico": -0.074,
-   "mejor": 0.051,
-   "ayuda": 0.5
-  },
-  "max_ops": {
-   "n": 4,
-   "tipico": 0.0,
-   "mejor": 0.0,
-   "ayuda": 0.0
   },
   "inicio": {
-   "n": 4,
-   "tipico": -0.353,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "tf": {
-   "n": 4,
-   "tipico": -0.269,
-   "mejor": 0.026,
-   "ayuda": 0.25
-  },
-  "f_ruido": {
-   "n": 4,
-   "tipico": -0.127,
-   "mejor": 0.013,
-   "ayuda": 0.5
-  },
-  "pausa": {
-   "n": 4,
-   "tipico": 0.0,
-   "mejor": 0.035,
-   "ayuda": 1.0
-  },
-  "f_tendencia": {
-   "n": 4,
-   "tipico": -0.064,
-   "mejor": 0.003,
-   "ayuda": 0.25
-  },
-  "f_cuerpo": {
-   "n": 4,
-   "tipico": -0.02,
-   "mejor": 0.123,
-   "ayuda": 0.75
-  },
-  "acercar": {
-   "n": 4,
-   "tipico": -0.37,
-   "mejor": 0.11,
-   "ayuda": 0.5
-  },
-  "f_apertura": {
-   "n": 4,
-   "tipico": -0.114,
-   "mejor": -0.114,
-   "ayuda": 0.0
-  },
-  "f_pdh": {
-   "n": 4,
-   "tipico": 0.0,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "f_onh": {
-   "n": 4,
-   "tipico": -0.07,
-   "mejor": -0.07,
-   "ayuda": 0.25
-  },
-  "f_vwaps": {
-   "n": 4,
-   "tipico": -0.041,
-   "mejor": -0.041,
-   "ayuda": 0.0
-  },
-  "f_espacio": {
-   "n": 4,
-   "tipico": -0.103,
-   "mejor": 0.036,
-   "ayuda": 0.5
-  },
-  "f_min_hecho": {
-   "n": 4,
-   "tipico": -0.24,
-   "mejor": -0.006,
-   "ayuda": 0.0
-  },
-  "f_no_tarde": {
-   "n": 4,
-   "tipico": -0.51,
-   "mejor": -0.008,
-   "ayuda": 0.5
-  },
-  "f_max_abierto": {
-   "n": 4,
-   "tipico": -0.585,
-   "mejor": -0.025,
-   "ayuda": 0.25
-  },
-  "f_revisita": {
-   "n": 4,
-   "tipico": -0.972,
-   "mejor": -0.56,
-   "ayuda": 0.0
-  }
- },
- "indices/larga/otro": {
-  "objetivo": {
-   "n": 9,
-   "tipico": -0.014,
-   "mejor": 0.161,
-   "ayuda": 1.0
-  },
-  "f_rsi": {
-   "n": 9,
-   "tipico": -0.074,
-   "mejor": 0.13,
-   "ayuda": 0.89
-  },
-  "max_velas": {
-   "n": 9,
-   "tipico": 0.0,
-   "mejor": 0.121,
-   "ayuda": 0.44
-  },
-  "stop": {
-   "n": 9,
-   "tipico": -0.141,
-   "mejor": 0.129,
-   "ayuda": 1.0
-  },
-  "ultima": {
-   "n": 9,
-   "tipico": -0.035,
-   "mejor": 0.045,
-   "ayuda": 0.67
-  },
-  "cierre": {
-   "n": 9,
-   "tipico": 0.001,
-   "mejor": 0.04,
-   "ayuda": 0.44
-  },
-  "f_roc": {
-   "n": 9,
+   "n": 10,
    "tipico": -0.1,
-   "mejor": 0.078,
-   "ayuda": 0.89
-  },
-  "f_dia": {
-   "n": 9,
-   "tipico": -0.158,
-   "mejor": 0.049,
-   "ayuda": 0.56
-  },
-  "acercar": {
-   "n": 9,
-   "tipico": -0.515,
-   "mejor": 0.036,
-   "ayuda": 0.22
-  },
-  "propio": {
-   "n": 9,
-   "tipico": -0.079,
-   "mejor": 0.085,
-   "ayuda": 0.89
-  },
-  "parcial": {
-   "n": 9,
-   "tipico": 0.014,
-   "mejor": 0.119,
-   "ayuda": 1.0
-  },
-  "seguir": {
-   "n": 9,
-   "tipico": -0.013,
-   "mejor": 0.099,
-   "ayuda": 0.89
-  },
-  "f_gap": {
-   "n": 9,
-   "tipico": -0.013,
-   "mejor": -0.013,
-   "ayuda": 0.11
-  },
-  "proteger": {
-   "n": 9,
-   "tipico": 0.0,
-   "mejor": 0.087,
-   "ayuda": 0.89
-  },
-  "f_onh": {
-   "n": 9,
-   "tipico": -0.142,
-   "mejor": -0.142,
-   "ayuda": 0.11
-  },
-  "f_rango": {
-   "n": 9,
-   "tipico": -0.132,
-   "mejor": 0.011,
-   "ayuda": 0.33
-  },
-  "f_min_hecho": {
-   "n": 9,
-   "tipico": -0.409,
-   "mejor": -0.013,
-   "ayuda": 0.11
-  },
-  "pausa": {
-   "n": 9,
-   "tipico": -0.003,
-   "mejor": 0.044,
-   "ayuda": 0.78
-  },
-  "max_ops": {
-   "n": 9,
-   "tipico": 0.01,
-   "mejor": 0.021,
-   "ayuda": 0.33
-  },
-  "inicio": {
-   "n": 9,
-   "tipico": -0.205,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "tf": {
-   "n": 9,
-   "tipico": -0.303,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "sumar": {
-   "n": 9,
-   "tipico": -0.058,
-   "mejor": 0.099,
-   "ayuda": 0.78
-  },
-  "f_tendencia": {
-   "n": 9,
-   "tipico": -0.098,
-   "mejor": -0.022,
-   "ayuda": 0.22
-  },
-  "salida": {
-   "n": 9,
-   "tipico": -0.101,
-   "mejor": 0.03,
-   "ayuda": 0.44
-  },
-  "f_ema": {
-   "n": 9,
-   "tipico": -0.108,
-   "mejor": 0.032,
-   "ayuda": 0.56
-  },
-  "f_espacio": {
-   "n": 9,
-   "tipico": -0.42,
-   "mejor": -0.263,
-   "ayuda": 0.0
-  },
-  "f_apertura": {
-   "n": 9,
-   "tipico": -0.096,
-   "mejor": -0.096,
-   "ayuda": 0.11
-  },
-  "f_ruido": {
-   "n": 9,
-   "tipico": -0.21,
-   "mejor": -0.087,
-   "ayuda": 0.33
-  },
-  "f_vwaps": {
-   "n": 9,
-   "tipico": -0.125,
-   "mejor": -0.125,
-   "ayuda": 0.11
-  },
-  "f_cuerpo": {
-   "n": 9,
-   "tipico": -0.207,
-   "mejor": -0.082,
-   "ayuda": 0.0
-  },
-  "f_vwap": {
-   "n": 9,
-   "tipico": -0.053,
-   "mejor": -0.053,
-   "ayuda": 0.11
-  },
-  "f_no_tarde": {
-   "n": 9,
-   "tipico": -0.845,
-   "mejor": -0.37,
-   "ayuda": 0.0
-  },
-  "f_pdh": {
-   "n": 9,
-   "tipico": -0.272,
-   "mejor": -0.272,
-   "ayuda": 0.0
-  },
-  "f_max_abierto": {
-   "n": 9,
-   "tipico": -1.429,
-   "mejor": -0.585,
-   "ayuda": 0.0
-  },
-  "f_revisita": {
-   "n": 9,
-   "tipico": -1.612,
-   "mejor": -0.816,
-   "ayuda": 0.0
-  },
-  "lados": {
-   "n": 1,
-   "tipico": -0.471,
-   "mejor": -0.322,
-   "ayuda": 0.0
-  }
- },
- "indices/corta/onh": {
-  "inicio": {
-   "n": 5,
-   "tipico": -0.362,
-   "mejor": 0.04,
-   "ayuda": 0.2
-  },
-  "f_ema": {
-   "n": 5,
-   "tipico": 0.05,
-   "mejor": 0.179,
-   "ayuda": 0.6
-  },
-  "propio": {
-   "n": 3,
-   "tipico": -0.025,
-   "mejor": 0.259,
-   "ayuda": 1.0
-  },
-  "cierre": {
-   "n": 5,
-   "tipico": 0.049,
-   "mejor": 0.081,
-   "ayuda": 1.0
-  },
-  "f_tendencia": {
-   "n": 5,
-   "tipico": -0.016,
-   "mejor": 0.122,
-   "ayuda": 1.0
-  },
-  "max_velas": {
-   "n": 5,
-   "tipico": 0.001,
-   "mejor": 0.112,
-   "ayuda": 1.0
-  },
-  "objetivo": {
-   "n": 5,
-   "tipico": -0.022,
-   "mejor": 0.146,
-   "ayuda": 1.0
-  },
-  "ultima": {
-   "n": 5,
-   "tipico": -0.056,
-   "mejor": 0.096,
-   "ayuda": 0.4
-  },
-  "f_rsi": {
-   "n": 5,
-   "tipico": 0.005,
-   "mejor": 0.148,
-   "ayuda": 1.0
-  },
-  "max_ops": {
-   "n": 5,
-   "tipico": 0.005,
-   "mejor": 0.084,
-   "ayuda": 0.4
-  },
-  "pausa": {
-   "n": 5,
-   "tipico": -0.026,
-   "mejor": 0.044,
-   "ayuda": 0.6
-  },
-  "parcial": {
-   "n": 5,
-   "tipico": 0.018,
-   "mejor": 0.135,
-   "ayuda": 1.0
-  },
-  "f_no_tarde": {
-   "n": 5,
-   "tipico": -0.759,
-   "mejor": -0.088,
-   "ayuda": 0.2
-  },
-  "tf": {
-   "n": 5,
-   "tipico": -0.232,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "stop": {
-   "n": 5,
-   "tipico": -0.029,
-   "mejor": 0.154,
+   "mejor": 0.045,
    "ayuda": 0.8
   },
-  "f_espacio": {
-   "n": 5,
-   "tipico": -0.329,
-   "mejor": -0.023,
-   "ayuda": 0.2
-  },
-  "f_roc": {
-   "n": 5,
-   "tipico": -0.035,
-   "mejor": 0.194,
-   "ayuda": 1.0
-  },
-  "salida": {
-   "n": 5,
-   "tipico": -0.238,
-   "mejor": 0.057,
-   "ayuda": 0.4
-  },
-  "sumar": {
-   "n": 5,
-   "tipico": -0.098,
-   "mejor": 0.024,
-   "ayuda": 0.6
-  },
-  "seguir": {
-   "n": 5,
-   "tipico": -0.002,
-   "mejor": 0.052,
-   "ayuda": 1.0
-  },
-  "proteger": {
-   "n": 5,
-   "tipico": -0.0,
+  "stop": {
+   "n": 10,
+   "tipico": -0.249,
    "mejor": 0.039,
    "ayuda": 0.8
   },
-  "f_pdh": {
-   "n": 5,
-   "tipico": -0.148,
-   "mejor": -0.148,
-   "ayuda": 0.4
-  },
-  "f_gap": {
-   "n": 5,
-   "tipico": 0.01,
-   "mejor": 0.01,
-   "ayuda": 0.4
-  },
-  "f_apertura": {
-   "n": 5,
-   "tipico": -0.035,
-   "mejor": -0.035,
-   "ayuda": 0.0
-  },
-  "f_onh": {
-   "n": 5,
-   "tipico": 0.0,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "f_ruido": {
-   "n": 5,
-   "tipico": -0.121,
-   "mejor": 0.043,
-   "ayuda": 0.4
-  },
-  "f_vwap": {
-   "n": 5,
-   "tipico": -0.025,
-   "mejor": -0.025,
-   "ayuda": 0.0
-  },
-  "f_dia": {
-   "n": 5,
-   "tipico": -0.123,
-   "mejor": 0.018,
-   "ayuda": 0.6
-  },
-  "f_min_hecho": {
-   "n": 5,
-   "tipico": -0.591,
-   "mejor": -0.058,
-   "ayuda": 0.0
-  },
-  "f_cuerpo": {
-   "n": 5,
-   "tipico": -0.095,
-   "mejor": 0.122,
-   "ayuda": 0.6
-  },
-  "f_vwaps": {
-   "n": 5,
-   "tipico": -0.032,
-   "mejor": -0.032,
-   "ayuda": 0.2
-  },
-  "f_rango": {
-   "n": 5,
-   "tipico": -0.343,
-   "mejor": -0.116,
-   "ayuda": 0.4
-  },
-  "acercar": {
-   "n": 5,
-   "tipico": -1.869,
-   "mejor": -0.138,
-   "ayuda": 0.4
-  },
-  "f_max_abierto": {
-   "n": 5,
-   "tipico": -0.924,
-   "mejor": -0.314,
-   "ayuda": 0.2
-  },
-  "f_revisita": {
-   "n": 5,
-   "tipico": -1.401,
-   "mejor": -0.687,
-   "ayuda": 0.2
-  },
-  "lados": {
-   "n": 2,
-   "tipico": -0.302,
-   "mejor": -0.059,
-   "ayuda": 0.0
-  }
- },
- "forex/corta/pdh": {
   "propio": {
-   "n": 1,
-   "tipico": 0.0,
-   "mejor": 0.237,
+   "n": 10,
+   "tipico": -0.065,
+   "mejor": 0.084,
    "ayuda": 1.0
   },
-  "f_rango": {
-   "n": 1,
-   "tipico": -0.307,
-   "mejor": 0.159,
+  "cierre": {
+   "n": 10,
+   "tipico": 0.054,
+   "mejor": 0.078,
    "ayuda": 1.0
   },
-  "f_espacio": {
-   "n": 1,
-   "tipico": 0.064,
-   "mejor": 0.269,
-   "ayuda": 1.0
+  "tf": {
+   "n": 10,
+   "tipico": -0.095,
+   "mejor": 0.032,
+   "ayuda": 0.3
+  },
+  "max_ops": {
+   "n": 10,
+   "tipico": -0.004,
+   "mejor": 0.007,
+   "ayuda": 0.2
   },
   "f_ema": {
-   "n": 1,
-   "tipico": -0.009,
-   "mejor": 0.173,
-   "ayuda": 1.0
-  },
-  "f_dia": {
-   "n": 1,
-   "tipico": 0.005,
-   "mejor": 0.177,
+   "n": 10,
+   "tipico": -0.106,
+   "mejor": 0.105,
    "ayuda": 1.0
   },
   "ultima": {
-   "n": 1,
-   "tipico": 0.012,
-   "mejor": 0.088,
-   "ayuda": 1.0
-  },
-  "seguir": {
-   "n": 1,
-   "tipico": -0.001,
-   "mejor": 0.083,
-   "ayuda": 1.0
-  },
-  "proteger": {
-   "n": 1,
-   "tipico": -0.029,
-   "mejor": 0.064,
-   "ayuda": 1.0
+   "n": 10,
+   "tipico": -0.024,
+   "mejor": 0.05,
+   "ayuda": 0.8
   },
   "f_roc": {
-   "n": 1,
-   "tipico": -0.303,
-   "mejor": 0.05,
-   "ayuda": 1.0
+   "n": 10,
+   "tipico": -0.016,
+   "mejor": 0.027,
+   "ayuda": 0.7
   },
-  "f_tendencia": {
-   "n": 1,
-   "tipico": 0.012,
-   "mejor": 0.041,
-   "ayuda": 1.0
+  "pausa": {
+   "n": 10,
+   "tipico": -0.044,
+   "mejor": 0.026,
+   "ayuda": 0.5
   },
-  "inicio": {
-   "n": 1,
-   "tipico": -0.386,
-   "mejor": -0.028,
-   "ayuda": 0.0
-  },
-  "objetivo": {
-   "n": 1,
-   "tipico": -0.314,
-   "mejor": 0.012,
-   "ayuda": 0.0
-  },
-  "max_ops": {
-   "n": 1,
-   "tipico": -0.014,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "tf": {
-   "n": 1,
-   "tipico": -0.251,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "cierre": {
-   "n": 1,
-   "tipico": -0.097,
-   "mejor": -0.007,
-   "ayuda": 0.0
-  },
-  "f_cuerpo": {
-   "n": 1,
-   "tipico": -0.015,
-   "mejor": 0.06,
+  "f_rsi": {
+   "n": 10,
+   "tipico": -0.005,
+   "mejor": 0.033,
    "ayuda": 1.0
   },
   "sumar": {
-   "n": 1,
-   "tipico": -0.057,
-   "mejor": 0.12,
-   "ayuda": 1.0
-  },
-  "f_rsi": {
-   "n": 1,
-   "tipico": 0.0,
-   "mejor": 0.014,
-   "ayuda": 0.0
-  },
-  "parcial": {
-   "n": 1,
-   "tipico": -0.04,
-   "mejor": 0.027,
-   "ayuda": 1.0
-  },
-  "pausa": {
-   "n": 1,
-   "tipico": -0.011,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "salida": {
-   "n": 1,
-   "tipico": -0.277,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "f_pdh": {
-   "n": 1,
-   "tipico": 0.0,
-   "mejor": 0.0,
-   "ayuda": 0.0
-  },
-  "f_no_tarde": {
-   "n": 1,
-   "tipico": -0.087,
-   "mejor": 0.09,
-   "ayuda": 1.0
-  },
-  "f_max_abierto": {
-   "n": 1,
-   "tipico": -0.434,
-   "mejor": 0.094,
-   "ayuda": 1.0
+   "n": 10,
+   "tipico": -0.115,
+   "mejor": 0.034,
+   "ayuda": 0.8
   },
   "max_velas": {
-   "n": 1,
-   "tipico": -1.087,
-   "mejor": -0.133,
-   "ayuda": 0.0
+   "n": 10,
+   "tipico": -0.034,
+   "mejor": 0.032,
+   "ayuda": 0.1
   },
-  "stop": {
-   "n": 1,
-   "tipico": -0.924,
-   "mejor": -0.26,
-   "ayuda": 0.0
-  },
-  "lados": {
-   "n": 1,
-   "tipico": -0.302,
-   "mejor": -0.167,
-   "ayuda": 0.0
-  },
-  "f_min_hecho": {
-   "n": 1,
-   "tipico": -0.984,
-   "mejor": -0.342,
-   "ayuda": 0.0
-  },
-  "acercar": {
-   "n": 1,
-   "tipico": -1.607,
-   "mejor": -0.33,
-   "ayuda": 0.0
-  },
-  "f_gap": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
-   "ayuda": 0.0
-  },
-  "f_ruido": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
-   "ayuda": 0.0
-  },
-  "f_vwap": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
-   "ayuda": 0.0
-  },
-  "f_apertura": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
-   "ayuda": 0.0
+  "salida": {
+   "n": 10,
+   "tipico": -0.039,
+   "mejor": 0.025,
+   "ayuda": 0.1
   },
   "f_vwaps": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
+   "n": 10,
+   "tipico": 0.005,
+   "mejor": 0.005,
+   "ayuda": 0.0
+  },
+  "f_cuerpo": {
+   "n": 10,
+   "tipico": -0.039,
+   "mejor": -0.022,
+   "ayuda": 0.0
+  },
+  "f_dia": {
+   "n": 10,
+   "tipico": -0.179,
+   "mejor": 0.034,
+   "ayuda": 0.6
+  },
+  "f_tendencia": {
+   "n": 10,
+   "tipico": -0.086,
+   "mejor": 0.046,
+   "ayuda": 0.9
+  },
+  "acercar": {
+   "n": 10,
+   "tipico": -1.46,
+   "mejor": 0.001,
    "ayuda": 0.0
   },
   "f_onh": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -1.051,
+   "n": 10,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "f_apertura": {
+   "n": 10,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "f_min_hecho": {
+   "n": 10,
+   "tipico": -0.379,
+   "mejor": -0.019,
+   "ayuda": 0.0
+  },
+  "f_rango": {
+   "n": 10,
+   "tipico": -0.178,
+   "mejor": -0.066,
+   "ayuda": 0.0
+  },
+  "f_ruido": {
+   "n": 10,
+   "tipico": -0.287,
+   "mejor": -0.068,
+   "ayuda": 0.0
+  },
+  "f_vwap": {
+   "n": 10,
+   "tipico": -0.063,
+   "mejor": -0.063,
+   "ayuda": 0.0
+  },
+  "f_pdh": {
+   "n": 10,
+   "tipico": -0.202,
+   "mejor": -0.202,
+   "ayuda": 0.0
+  },
+  "f_no_tarde": {
+   "n": 10,
+   "tipico": -0.822,
+   "mejor": -0.29,
+   "ayuda": 0.0
+  },
+  "f_espacio": {
+   "n": 10,
+   "tipico": -0.473,
+   "mejor": -0.3,
+   "ayuda": 0.0
+  },
+  "f_gap": {
+   "n": 10,
+   "tipico": -0.322,
+   "mejor": -0.322,
    "ayuda": 0.0
   },
   "f_revisita": {
-   "n": 1,
-   "tipico": -1.051,
-   "mejor": -0.192,
+   "n": 10,
+   "tipico": -1.723,
+   "mejor": -0.959,
+   "ayuda": 0.0
+  },
+  "f_max_abierto": {
+   "n": 10,
+   "tipico": -1.387,
+   "mejor": -0.846,
    "ayuda": 0.0
   }
  },
@@ -2591,6 +2155,436 @@
    "ayuda": 0.0
   }
  },
+ "indices/larga/otro": {
+  "stop": {
+   "n": 9,
+   "tipico": -0.141,
+   "mejor": 0.129,
+   "ayuda": 1.0
+  },
+  "salida": {
+   "n": 9,
+   "tipico": -0.101,
+   "mejor": 0.03,
+   "ayuda": 0.44
+  },
+  "f_rsi": {
+   "n": 9,
+   "tipico": -0.074,
+   "mejor": 0.13,
+   "ayuda": 0.89
+  },
+  "propio": {
+   "n": 9,
+   "tipico": -0.079,
+   "mejor": 0.085,
+   "ayuda": 0.89
+  },
+  "f_ruido": {
+   "n": 9,
+   "tipico": -0.21,
+   "mejor": -0.087,
+   "ayuda": 0.33
+  },
+  "objetivo": {
+   "n": 9,
+   "tipico": -0.014,
+   "mejor": 0.161,
+   "ayuda": 1.0
+  },
+  "f_roc": {
+   "n": 9,
+   "tipico": -0.1,
+   "mejor": 0.078,
+   "ayuda": 0.89
+  },
+  "f_ema": {
+   "n": 9,
+   "tipico": -0.108,
+   "mejor": 0.032,
+   "ayuda": 0.56
+  },
+  "seguir": {
+   "n": 9,
+   "tipico": -0.013,
+   "mejor": 0.099,
+   "ayuda": 0.89
+  },
+  "pausa": {
+   "n": 9,
+   "tipico": -0.003,
+   "mejor": 0.044,
+   "ayuda": 0.78
+  },
+  "ultima": {
+   "n": 9,
+   "tipico": -0.035,
+   "mejor": 0.045,
+   "ayuda": 0.67
+  },
+  "max_ops": {
+   "n": 9,
+   "tipico": 0.01,
+   "mejor": 0.021,
+   "ayuda": 0.33
+  },
+  "inicio": {
+   "n": 9,
+   "tipico": -0.205,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "tf": {
+   "n": 9,
+   "tipico": -0.303,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "parcial": {
+   "n": 9,
+   "tipico": 0.014,
+   "mejor": 0.119,
+   "ayuda": 1.0
+  },
+  "proteger": {
+   "n": 9,
+   "tipico": 0.0,
+   "mejor": 0.087,
+   "ayuda": 0.89
+  },
+  "f_vwap": {
+   "n": 9,
+   "tipico": -0.053,
+   "mejor": -0.053,
+   "ayuda": 0.11
+  },
+  "sumar": {
+   "n": 9,
+   "tipico": -0.058,
+   "mejor": 0.099,
+   "ayuda": 0.78
+  },
+  "cierre": {
+   "n": 9,
+   "tipico": 0.001,
+   "mejor": 0.04,
+   "ayuda": 0.44
+  },
+  "max_velas": {
+   "n": 9,
+   "tipico": 0.0,
+   "mejor": 0.121,
+   "ayuda": 0.44
+  },
+  "acercar": {
+   "n": 9,
+   "tipico": -0.515,
+   "mejor": 0.036,
+   "ayuda": 0.22
+  },
+  "f_gap": {
+   "n": 9,
+   "tipico": -0.013,
+   "mejor": -0.013,
+   "ayuda": 0.11
+  },
+  "f_apertura": {
+   "n": 9,
+   "tipico": -0.096,
+   "mejor": -0.096,
+   "ayuda": 0.11
+  },
+  "f_min_hecho": {
+   "n": 9,
+   "tipico": -0.409,
+   "mejor": -0.013,
+   "ayuda": 0.11
+  },
+  "f_cuerpo": {
+   "n": 9,
+   "tipico": -0.207,
+   "mejor": -0.082,
+   "ayuda": 0.0
+  },
+  "f_rango": {
+   "n": 9,
+   "tipico": -0.132,
+   "mejor": 0.011,
+   "ayuda": 0.33
+  },
+  "f_dia": {
+   "n": 9,
+   "tipico": -0.158,
+   "mejor": 0.049,
+   "ayuda": 0.56
+  },
+  "f_tendencia": {
+   "n": 9,
+   "tipico": -0.098,
+   "mejor": -0.022,
+   "ayuda": 0.22
+  },
+  "f_onh": {
+   "n": 9,
+   "tipico": -0.142,
+   "mejor": -0.142,
+   "ayuda": 0.11
+  },
+  "f_vwaps": {
+   "n": 9,
+   "tipico": -0.125,
+   "mejor": -0.125,
+   "ayuda": 0.11
+  },
+  "f_pdh": {
+   "n": 9,
+   "tipico": -0.272,
+   "mejor": -0.272,
+   "ayuda": 0.0
+  },
+  "f_espacio": {
+   "n": 9,
+   "tipico": -0.42,
+   "mejor": -0.263,
+   "ayuda": 0.0
+  },
+  "f_no_tarde": {
+   "n": 9,
+   "tipico": -0.845,
+   "mejor": -0.37,
+   "ayuda": 0.0
+  },
+  "f_revisita": {
+   "n": 9,
+   "tipico": -1.612,
+   "mejor": -0.816,
+   "ayuda": 0.0
+  },
+  "f_max_abierto": {
+   "n": 9,
+   "tipico": -1.429,
+   "mejor": -0.585,
+   "ayuda": 0.0
+  },
+  "lados": {
+   "n": 1,
+   "tipico": -0.471,
+   "mejor": -0.322,
+   "ayuda": 0.0
+  }
+ },
+ "indices/larga/pdh": {
+  "cierre": {
+   "n": 4,
+   "tipico": 0.194,
+   "mejor": 0.299,
+   "ayuda": 1.0
+  },
+  "objetivo": {
+   "n": 4,
+   "tipico": 0.007,
+   "mejor": 0.216,
+   "ayuda": 1.0
+  },
+  "max_velas": {
+   "n": 4,
+   "tipico": 0.042,
+   "mejor": 0.4,
+   "ayuda": 1.0
+  },
+  "f_cuerpo": {
+   "n": 4,
+   "tipico": -0.02,
+   "mejor": 0.123,
+   "ayuda": 0.75
+  },
+  "parcial": {
+   "n": 4,
+   "tipico": 0.029,
+   "mejor": 0.178,
+   "ayuda": 1.0
+  },
+  "f_dia": {
+   "n": 4,
+   "tipico": -0.11,
+   "mejor": 0.241,
+   "ayuda": 1.0
+  },
+  "seguir": {
+   "n": 4,
+   "tipico": -0.018,
+   "mejor": 0.198,
+   "ayuda": 1.0
+  },
+  "acercar": {
+   "n": 4,
+   "tipico": -0.37,
+   "mejor": 0.11,
+   "ayuda": 0.5
+  },
+  "propio": {
+   "n": 4,
+   "tipico": -0.046,
+   "mejor": 0.108,
+   "ayuda": 1.0
+  },
+  "proteger": {
+   "n": 4,
+   "tipico": -0.002,
+   "mejor": 0.163,
+   "ayuda": 1.0
+  },
+  "ultima": {
+   "n": 4,
+   "tipico": -0.074,
+   "mejor": 0.051,
+   "ayuda": 0.5
+  },
+  "f_rsi": {
+   "n": 4,
+   "tipico": -0.075,
+   "mejor": 0.087,
+   "ayuda": 0.75
+  },
+  "stop": {
+   "n": 4,
+   "tipico": -0.07,
+   "mejor": 0.069,
+   "ayuda": 0.75
+  },
+  "f_ruido": {
+   "n": 4,
+   "tipico": -0.127,
+   "mejor": 0.013,
+   "ayuda": 0.5
+  },
+  "f_rango": {
+   "n": 4,
+   "tipico": -0.113,
+   "mejor": 0.054,
+   "ayuda": 0.5
+  },
+  "tf": {
+   "n": 4,
+   "tipico": -0.269,
+   "mejor": 0.026,
+   "ayuda": 0.25
+  },
+  "pausa": {
+   "n": 4,
+   "tipico": 0.0,
+   "mejor": 0.034,
+   "ayuda": 1.0
+  },
+  "sumar": {
+   "n": 4,
+   "tipico": -0.012,
+   "mejor": 0.107,
+   "ayuda": 0.75
+  },
+  "max_ops": {
+   "n": 4,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "inicio": {
+   "n": 4,
+   "tipico": -0.353,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "salida": {
+   "n": 4,
+   "tipico": 0.001,
+   "mejor": 0.111,
+   "ayuda": 1.0
+  },
+  "f_roc": {
+   "n": 4,
+   "tipico": -0.171,
+   "mejor": 0.12,
+   "ayuda": 1.0
+  },
+  "f_min_hecho": {
+   "n": 4,
+   "tipico": -0.24,
+   "mejor": -0.006,
+   "ayuda": 0.0
+  },
+  "f_ema": {
+   "n": 4,
+   "tipico": -0.183,
+   "mejor": 0.054,
+   "ayuda": 0.75
+  },
+  "f_tendencia": {
+   "n": 4,
+   "tipico": -0.064,
+   "mejor": 0.003,
+   "ayuda": 0.25
+  },
+  "f_pdh": {
+   "n": 4,
+   "tipico": 0.0,
+   "mejor": 0.0,
+   "ayuda": 0.0
+  },
+  "f_vwap": {
+   "n": 4,
+   "tipico": -0.037,
+   "mejor": -0.037,
+   "ayuda": 0.25
+  },
+  "f_vwaps": {
+   "n": 4,
+   "tipico": -0.041,
+   "mejor": -0.041,
+   "ayuda": 0.0
+  },
+  "f_espacio": {
+   "n": 4,
+   "tipico": -0.103,
+   "mejor": 0.036,
+   "ayuda": 0.5
+  },
+  "f_apertura": {
+   "n": 4,
+   "tipico": -0.114,
+   "mejor": -0.114,
+   "ayuda": 0.0
+  },
+  "f_onh": {
+   "n": 4,
+   "tipico": -0.07,
+   "mejor": -0.07,
+   "ayuda": 0.25
+  },
+  "f_no_tarde": {
+   "n": 4,
+   "tipico": -0.51,
+   "mejor": -0.008,
+   "ayuda": 0.5
+  },
+  "f_gap": {
+   "n": 4,
+   "tipico": 0.013,
+   "mejor": 0.013,
+   "ayuda": 0.5
+  },
+  "f_revisita": {
+   "n": 4,
+   "tipico": -0.972,
+   "mejor": -0.56,
+   "ayuda": 0.0
+  },
+  "f_max_abierto": {
+   "n": 4,
+   "tipico": -0.585,
+   "mejor": -0.025,
+   "ayuda": 0.25
+  }
+ },
  "indices/larga/vwap": {
   "f_rsi": {
    "n": 1,
@@ -2803,215 +2797,221 @@
    "ayuda": 0.0
   }
  },
- "indices/corta/pdh": {
-  "cierre": {
-   "n": 3,
-   "tipico": 0.072,
-   "mejor": 0.193,
-   "ayuda": 1.0
-  },
-  "f_dia": {
-   "n": 3,
-   "tipico": -0.161,
-   "mejor": 0.189,
-   "ayuda": 1.0
-  },
-  "ultima": {
-   "n": 3,
-   "tipico": 0.074,
-   "mejor": 0.221,
-   "ayuda": 1.0
-  },
+ "forex/corta/pdh": {
   "propio": {
-   "n": 3,
-   "tipico": -0.058,
-   "mejor": 0.086,
+   "n": 1,
+   "tipico": 0.0,
+   "mejor": 0.237,
    "ayuda": 1.0
   },
-  "max_velas": {
-   "n": 3,
-   "tipico": -0.056,
-   "mejor": 0.191,
-   "ayuda": 1.0
-  },
-  "inicio": {
-   "n": 3,
-   "tipico": -0.047,
-   "mejor": 0.038,
-   "ayuda": 0.33
-  },
-  "objetivo": {
-   "n": 3,
-   "tipico": -0.114,
-   "mejor": 0.082,
-   "ayuda": 1.0
-  },
-  "f_rsi": {
-   "n": 3,
-   "tipico": -0.095,
-   "mejor": 0.106,
-   "ayuda": 1.0
-  },
-  "f_roc": {
-   "n": 3,
-   "tipico": -0.137,
-   "mejor": 0.125,
-   "ayuda": 1.0
-  },
-  "f_ruido": {
-   "n": 3,
-   "tipico": -0.166,
-   "mejor": -0.031,
-   "ayuda": 0.33
-  },
-  "stop": {
-   "n": 3,
-   "tipico": -0.13,
-   "mejor": 0.01,
-   "ayuda": 0.33
-  },
-  "f_onh": {
-   "n": 3,
-   "tipico": -0.1,
-   "mejor": -0.1,
-   "ayuda": 0.33
-  },
-  "parcial": {
-   "n": 3,
-   "tipico": 0.005,
-   "mejor": 0.065,
-   "ayuda": 1.0
-  },
-  "salida": {
-   "n": 3,
-   "tipico": -0.188,
-   "mejor": 0.032,
-   "ayuda": 0.33
-  },
-  "f_ema": {
-   "n": 3,
-   "tipico": -0.007,
-   "mejor": 0.086,
-   "ayuda": 1.0
-  },
-  "f_gap": {
-   "n": 3,
-   "tipico": 0.071,
-   "mejor": 0.071,
-   "ayuda": 0.33
-  },
-  "sumar": {
-   "n": 3,
-   "tipico": -0.003,
-   "mejor": 0.082,
+  "f_rango": {
+   "n": 1,
+   "tipico": -0.307,
+   "mejor": 0.159,
    "ayuda": 1.0
   },
   "f_espacio": {
-   "n": 3,
-   "tipico": -0.178,
-   "mejor": 0.039,
+   "n": 1,
+   "tipico": 0.064,
+   "mejor": 0.269,
    "ayuda": 1.0
   },
+  "f_ema": {
+   "n": 1,
+   "tipico": -0.009,
+   "mejor": 0.173,
+   "ayuda": 1.0
+  },
+  "f_dia": {
+   "n": 1,
+   "tipico": 0.005,
+   "mejor": 0.177,
+   "ayuda": 1.0
+  },
+  "ultima": {
+   "n": 1,
+   "tipico": 0.012,
+   "mejor": 0.088,
+   "ayuda": 1.0
+  },
+  "seguir": {
+   "n": 1,
+   "tipico": -0.001,
+   "mejor": 0.083,
+   "ayuda": 1.0
+  },
+  "proteger": {
+   "n": 1,
+   "tipico": -0.029,
+   "mejor": 0.064,
+   "ayuda": 1.0
+  },
+  "f_roc": {
+   "n": 1,
+   "tipico": -0.303,
+   "mejor": 0.05,
+   "ayuda": 1.0
+  },
+  "f_tendencia": {
+   "n": 1,
+   "tipico": 0.012,
+   "mejor": 0.041,
+   "ayuda": 1.0
+  },
+  "inicio": {
+   "n": 1,
+   "tipico": -0.386,
+   "mejor": -0.028,
+   "ayuda": 0.0
+  },
+  "objetivo": {
+   "n": 1,
+   "tipico": -0.314,
+   "mejor": 0.012,
+   "ayuda": 0.0
+  },
   "max_ops": {
-   "n": 3,
-   "tipico": -0.02,
+   "n": 1,
+   "tipico": -0.014,
    "mejor": 0.0,
    "ayuda": 0.0
   },
   "tf": {
-   "n": 3,
-   "tipico": -0.58,
+   "n": 1,
+   "tipico": -0.251,
    "mejor": 0.0,
    "ayuda": 0.0
   },
-  "f_min_hecho": {
-   "n": 3,
-   "tipico": -0.34,
-   "mejor": 0.03,
+  "cierre": {
+   "n": 1,
+   "tipico": -0.097,
+   "mejor": -0.007,
+   "ayuda": 0.0
+  },
+  "f_cuerpo": {
+   "n": 1,
+   "tipico": -0.015,
+   "mejor": 0.06,
    "ayuda": 1.0
   },
-  "proteger": {
-   "n": 3,
-   "tipico": -0.001,
-   "mejor": 0.098,
+  "sumar": {
+   "n": 1,
+   "tipico": -0.057,
+   "mejor": 0.12,
+   "ayuda": 1.0
+  },
+  "f_rsi": {
+   "n": 1,
+   "tipico": 0.0,
+   "mejor": 0.014,
+   "ayuda": 0.0
+  },
+  "parcial": {
+   "n": 1,
+   "tipico": -0.04,
+   "mejor": 0.027,
    "ayuda": 1.0
   },
   "pausa": {
-   "n": 3,
-   "tipico": -0.022,
-   "mejor": 0.015,
-   "ayuda": 0.0
-  },
-  "f_rango": {
-   "n": 3,
-   "tipico": 0.036,
-   "mejor": 0.192,
-   "ayuda": 0.67
-  },
-  "f_tendencia": {
-   "n": 3,
-   "tipico": -0.019,
+   "n": 1,
+   "tipico": -0.011,
    "mejor": 0.0,
    "ayuda": 0.0
   },
-  "acercar": {
-   "n": 3,
-   "tipico": -2.225,
-   "mejor": -0.345,
-   "ayuda": 0.33
+  "salida": {
+   "n": 1,
+   "tipico": -0.277,
+   "mejor": 0.0,
+   "ayuda": 0.0
   },
   "f_pdh": {
-   "n": 3,
+   "n": 1,
    "tipico": 0.0,
    "mejor": 0.0,
    "ayuda": 0.0
   },
+  "f_no_tarde": {
+   "n": 1,
+   "tipico": -0.087,
+   "mejor": 0.09,
+   "ayuda": 1.0
+  },
+  "f_max_abierto": {
+   "n": 1,
+   "tipico": -0.434,
+   "mejor": 0.094,
+   "ayuda": 1.0
+  },
+  "max_velas": {
+   "n": 1,
+   "tipico": -1.087,
+   "mejor": -0.133,
+   "ayuda": 0.0
+  },
+  "stop": {
+   "n": 1,
+   "tipico": -0.924,
+   "mejor": -0.26,
+   "ayuda": 0.0
+  },
+  "lados": {
+   "n": 1,
+   "tipico": -0.302,
+   "mejor": -0.167,
+   "ayuda": 0.0
+  },
+  "f_min_hecho": {
+   "n": 1,
+   "tipico": -0.984,
+   "mejor": -0.342,
+   "ayuda": 0.0
+  },
+  "acercar": {
+   "n": 1,
+   "tipico": -1.607,
+   "mejor": -0.33,
+   "ayuda": 0.0
+  },
+  "f_gap": {
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
+   "ayuda": 0.0
+  },
+  "f_ruido": {
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
+   "ayuda": 0.0
+  },
   "f_vwap": {
-   "n": 3,
-   "tipico": 0.003,
-   "mejor": 0.003,
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
    "ayuda": 0.0
   },
   "f_apertura": {
-   "n": 3,
-   "tipico": -0.07,
-   "mejor": -0.07,
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
    "ayuda": 0.0
   },
   "f_vwaps": {
-   "n": 3,
-   "tipico": 0.075,
-   "mejor": 0.075,
-   "ayuda": 0.67
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
+   "ayuda": 0.0
   },
-  "f_cuerpo": {
-   "n": 3,
-   "tipico": -0.36,
-   "mejor": -0.02,
-   "ayuda": 0.67
-  },
-  "seguir": {
-   "n": 3,
-   "tipico": -0.136,
-   "mejor": -0.001,
-   "ayuda": 0.67
-  },
-  "f_no_tarde": {
-   "n": 3,
-   "tipico": -0.538,
-   "mejor": -0.151,
+  "f_onh": {
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -1.051,
    "ayuda": 0.0
   },
   "f_revisita": {
-   "n": 3,
-   "tipico": -1.084,
-   "mejor": -0.361,
-   "ayuda": 0.0
-  },
-  "f_max_abierto": {
-   "n": 3,
-   "tipico": -0.787,
-   "mejor": -0.243,
+   "n": 1,
+   "tipico": -1.051,
+   "mejor": -0.192,
    "ayuda": 0.0
   }
  }

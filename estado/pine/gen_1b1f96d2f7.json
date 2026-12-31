@@ -1,0 +1,31 @@
+{
+ "nombre": "gen_1b1f96d2f7",
+ "titulo": "Bandas de Bollinger BTC M30 · compras de Londres, al cierre II",
+ "huella": "db0f5b483ed8",
+ "ref": 49999.98,
+ "generado": "2026-12-31 08:40 UTC",
+ "faltantes": [],
+ "avisos": [
+  "Usa probabilidades de los últimos 120 días por hora, más historia de la que carga TradingView: el script las trae escritas y da señales desde el 2/11/2026. Cópialo de nuevo cada mes, para que el gráfico alcance a cubrir desde esa fecha.",
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "BINANCE:BTCUSDT",
+ "micro_tv": "BINANCE:BTCUSDT",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2026-11-01",
+  "velas": 2834,
+  "senales": 28,
+  "ops_minero": 7,
+  "distintas": 0,
+  "ops_tradingview": 7,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ },
+ "caduca": true
+}

@@ -1,11 +1,11 @@
-# Estrategia gen_5cf29deb04_valor por tipo de cuenta (2026-12-25)
+# Estrategia gen_5cf29deb04_valor por tipo de cuenta (2026-12-31)
 
 Tamaño estándar 50K. Manejo elegido en 2017-2023; las cifras 'ciego' son de 2024-hoy, nunca usadas para elegir.
 
 | Cuenta | Manejo eval (micros / stop / meta) | Pasa % (ciego) | Sesiones para pasar | Quema eval % | Manejo fondeada | Cobra % si pasa (ciego) | Cobrado medio por cuenta comprada (ciego) | Valor esperado con precio (ciego) |
 |---|---|---|---|---|---|---|---|---|
-| MyFundedPerps 1-Step Elite 3% DLL 50K (perpetuos cripto) | 6 / 0 / 0 | 20.9 | 52 | 65.1 | no simulada | s/d | s/d | -435 |
-| Tradeify Tradeify Perps 50K (perpetuos cripto) | 8 / 0 / 0 | 26.8 | 40 | 65.5 | no simulada | s/d | s/d | -387 |
+| MyFundedPerps 1-Step Elite 3% DLL 50K (perpetuos cripto) | 6 / 0 / 0 | 20.9 | 52 | 64.0 | no simulada | s/d | s/d | -435 |
+| Tradeify Tradeify Perps 50K (perpetuos cripto) | 8 / 0 / 0 | 26.9 | 42 | 65.7 | no simulada | s/d | s/d | -387 |
 
 Dinero real: 1 micro gana ~1,326 USD/año esperados y el peor drawdown del 95% de los años es ~1,525 USD. Para que ese drawdown no pase del 20% del capital hacen falta ~7,625 USD por micro (con 10,000: 1 micros).
 

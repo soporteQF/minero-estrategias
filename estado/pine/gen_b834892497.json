@@ -28,18 +28,6 @@
  },
  "control": [
   {
-   "fecha": "2026-10-19",
-   "entrada": "11:00",
-   "salida": "13:00",
-   "fecha_salida": "2026-10-19",
-   "dir": "compra",
-   "px_ent": 29842.0,
-   "px_sal": 29792.25,
-   "razon": "salida por regla",
-   "pnl": -95.05,
-   "velas_5m": true
-  },
-  {
    "fecha": "2026-10-21",
    "entrada": "11:00",
    "salida": "12:40",
@@ -48,7 +36,7 @@
    "px_ent": 29926.25,
    "px_sal": 30095.02,
    "razon": "objetivo",
-   "pnl": 314.95,
+   "pnl": 311.03,
    "velas_5m": true
   },
   {
@@ -60,7 +48,7 @@
    "px_ent": 29522.5,
    "px_sal": 29407.2,
    "razon": "stop",
-   "pnl": -220.66,
+   "pnl": -217.94,
    "velas_5m": true
   },
   {
@@ -72,7 +60,7 @@
    "px_ent": 29709.25,
    "px_sal": 29834.75,
    "razon": "cierre de sesión",
-   "pnl": 235.54,
+   "pnl": 232.6,
    "velas_5m": true
   },
   {
@@ -84,7 +72,7 @@
    "px_ent": 28418.5,
    "px_sal": 28322.99,
    "razon": "stop",
-   "pnl": -190.09,
+   "pnl": -187.75,
    "velas_5m": true
   },
   {
@@ -96,7 +84,7 @@
    "px_ent": 27991.25,
    "px_sal": 27838.93,
    "razon": "stop",
-   "pnl": -306.85,
+   "pnl": -303.07,
    "velas_5m": true
   },
   {
@@ -108,7 +96,19 @@
    "px_ent": 28549.25,
    "px_sal": 28457.07,
    "razon": "stop",
-   "pnl": -182.69,
+   "pnl": -180.44,
+   "velas_5m": true
+  },
+  {
+   "fecha": "2026-11-23",
+   "entrada": "11:00",
+   "salida": "11:40",
+   "fecha_salida": "2026-11-23",
+   "dir": "compra",
+   "px_ent": 26878.25,
+   "px_sal": 26658.65,
+   "razon": "stop",
+   "pnl": -454.28,
    "velas_5m": true
   },
   {
@@ -120,7 +120,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 266.33,
+   "pnl": 263.01,
    "velas_5m": true
   },
   {
@@ -132,7 +132,7 @@
    "px_ent": 26315.0,
    "px_sal": 26267.0,
    "razon": "salida por regla",
-   "pnl": -103.85,
+   "pnl": -102.59,
    "velas_5m": false
   },
   {
@@ -144,9 +144,9 @@
    "px_ent": 27355.75,
    "px_sal": 27553.9,
    "razon": "objetivo",
-   "pnl": 404.95,
+   "pnl": 399.92,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-30"
+ "control_al": "2026-12-31"
 }

@@ -29,18 +29,6 @@
  },
  "control": [
   {
-   "fecha": "2026-11-20",
-   "entrada": "10:45",
-   "salida": "14:25",
-   "fecha_salida": "2026-11-20",
-   "dir": "venta",
-   "px_ent": 25916.5,
-   "px_sal": 25367.25,
-   "razon": "objetivo",
-   "pnl": 1187.72,
-   "velas_5m": true
-  },
-  {
    "fecha": "2026-11-24",
    "entrada": "10:45",
    "salida": "12:10",
@@ -49,7 +37,7 @@
    "px_ent": 26071.25,
    "px_sal": 26271.38,
    "razon": "stop",
-   "pnl": -432.23,
+   "pnl": -426.9,
    "velas_5m": true
   },
   {
@@ -61,7 +49,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 266.33,
+   "pnl": 263.01,
    "velas_5m": true
   },
   {
@@ -73,7 +61,7 @@
    "px_ent": 27613.25,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": 62.51,
+   "pnl": 61.72,
    "velas_5m": true
   },
   {
@@ -85,7 +73,7 @@
    "px_ent": 26432.25,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": -104.46,
+   "pnl": -103.19,
    "velas_5m": true
   },
   {
@@ -97,7 +85,7 @@
    "px_ent": 26315.0,
    "px_sal": 26316.22,
    "razon": "trailing",
-   "pnl": 1.1,
+   "pnl": 1.06,
    "velas_5m": false
   },
   {
@@ -109,7 +97,7 @@
    "px_ent": 27355.75,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 682.59,
+   "pnl": 674.12,
    "velas_5m": false
   },
   {
@@ -118,10 +106,10 @@
    "salida": "13:45",
    "fecha_salida": "2026-12-22",
    "dir": "venta",
-   "px_ent": 27699.5,
-   "px_sal": 27797.5,
+   "px_ent": 27699.25,
+   "px_sal": 27797.25,
    "razon": "stop",
-   "pnl": -200.03,
+   "pnl": -197.57,
    "velas_5m": false
   },
   {
@@ -130,10 +118,10 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 28016.25,
-   "px_sal": 28161.25,
+   "px_ent": 28016.75,
+   "px_sal": 28161.0,
    "razon": "cierre de sesión",
-   "pnl": 288.92,
+   "pnl": 283.83,
    "velas_5m": false
   },
   {
@@ -142,12 +130,24 @@
    "salida": "12:38",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28383.0,
-   "px_sal": 28283.62,
+   "px_ent": 28382.75,
+   "px_sal": 28283.38,
    "razon": "stop",
-   "pnl": -197.97,
+   "pnl": -195.53,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-30",
+   "entrada": "10:45",
+   "salida": "10:51",
+   "fecha_salida": "2026-12-30",
+   "dir": "venta",
+   "px_ent": 27908.0,
+   "px_sal": 27971.88,
+   "razon": "stop",
+   "pnl": -128.34,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-30"
+ "control_al": "2026-12-31"
 }

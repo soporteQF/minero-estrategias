@@ -1,6 +1,6 @@
 {
  "estrategia": "gen_5cf29deb04_valor",
- "fecha": "2026-12-25",
+ "fecha": "2026-12-31",
  "firma": "83259d920dbd",
  "cuentas": [
   {
@@ -27,10 +27,10 @@
    },
    "ciego": {
     "pasa_pct": 20.866666666666667,
-    "quema_eval_pct": 65.13333333333333,
-    "sin_terminar_pct": 14.000000000000002,
+    "quema_eval_pct": 64.0,
+    "sin_terminar_pct": 15.133333333333333,
     "ses_pasar_med": 52.0,
-    "ses_intento_med": 56.82,
+    "ses_intento_med": 56.52,
     "costo_medio": 435.0,
     "valor_esperado": -435.0,
     "precio_equilibrio": 0.0
@@ -73,11 +73,11 @@
     "precio_equilibrio": 0.0
    },
    "ciego": {
-    "pasa_pct": 26.8,
-    "quema_eval_pct": 65.53333333333333,
-    "sin_terminar_pct": 7.666666666666666,
-    "ses_pasar_med": 40.0,
-    "ses_intento_med": 45.50333333333333,
+    "pasa_pct": 26.93333333333333,
+    "quema_eval_pct": 65.73333333333333,
+    "sin_terminar_pct": 7.333333333333333,
+    "ses_pasar_med": 42.0,
+    "ses_intento_med": 45.071333333333335,
     "costo_medio": 387.0,
     "valor_esperado": -387.0,
     "precio_equilibrio": 0.0
@@ -107,5 +107,5 @@
   "anual_sugerido": 1326.3726268752014,
   "dd95_sugerido": 1525.0121196382838
  },
- "calculado": "2026-12-25T07:23:51"
+ "calculado": "2026-12-31T08:32:11"
 }

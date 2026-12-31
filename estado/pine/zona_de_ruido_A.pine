@@ -20,7 +20,7 @@ strategy("Zona de ruido A · minero", overlay = true, pyramiding = 0, initial_ca
      max_bars_back = 5000)
 
 const int TF = 30
-const float PRECIO_REF = 28276.5   // precio de NQ cuando se generó: escala las distancias en puntos
+const float PRECIO_REF = 27709.25   // precio de NQ cuando se generó: escala las distancias en puntos
 const int REL_INI = 930
 const int REL_ULT = 1289
 const int REL_CIERRE = 1319

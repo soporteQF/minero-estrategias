@@ -2,8 +2,8 @@
  "nombre": "gen_71c8316412",
  "titulo": "Zona de ruido M30 · compras y ventas de mediodía",
  "huella": "755a45fb0fc7",
- "ref": 28276.5,
- "generado": "2026-12-26 01:55 UTC",
+ "ref": 27709.25,
+ "generado": "2026-12-31 08:40 UTC",
  "faltantes": [],
  "avisos": [],
  "simbolo_tv": "NQ1!",
@@ -12,16 +12,16 @@
  "sintaxis": "ok",
  "sintaxis_indicador": "ok",
  "concordancia": {
-  "desde": "2025-12-23",
-  "velas": 11785,
+  "desde": "2025-12-30",
+  "velas": 11765,
   "senales": 784,
-  "ops_minero": 209,
+  "ops_minero": 206,
   "distintas": 0,
-  "ops_tradingview": 209,
+  "ops_tradingview": 206,
   "pct_entradas": 100.0,
-  "pct_salidas": 93.8,
+  "pct_salidas": 93.7,
   "pct_entradas_ind": 100.0,
-  "pct_salidas_ind": 93.8,
+  "pct_salidas_ind": 93.7,
   "ok": true
  }
 }

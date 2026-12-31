@@ -1,0 +1,228 @@
+//@version=6
+// ============================================================================================
+// Bandas de Bollinger BTC M30 · compras de Londres, al cierre II · minero
+// Generado por el minero de estrategias a partir de la estrategia 'gen_1b1f96d2f7'. No editar a mano:
+// el minero lo vuelve a generar si la estrategia cambia.
+//
+// Gráfico: BINANCE:BTCUSDT en velas de 30 minutos. Las horas se calculan en hora de Nueva York y el día empieza a las 18:00.
+// Lados: solo compras. Posición de 10.000 USD, comisión 8.00 USD ida y vuelta, 100 ticks de deslizamiento.
+// Para que stop y objetivo se revisen como en el minero (minuto a minuto), activa 'Bar Magnifier'
+// en Propiedades si tu plan lo permite.
+// Que exista este script no significa que la estrategia esté lista para dinero real: mira su etapa en el panel.
+// ============================================================================================
+
+strategy("Bandas de Bollinger BTC M30 · compras de Londres, al cierre II · minero", overlay = true, pyramiding = 0, initial_capital = 25000,
+     currency = currency.USD, default_qty_type = strategy.cash, default_qty_value = 10000,
+     commission_type = strategy.commission.percent, commission_value = 0.04,
+     slippage = 100, backtest_fill_limits_assumption = 1, process_orders_on_close = false,
+     max_bars_back = 5000)
+
+const int TF = 30
+const float PRECIO_REF = 49999.98   // precio de BTC cuando se generó: escala las distancias en puntos
+const int REL_INI = 120
+const int REL_ULT = 960
+const int REL_CIERRE = 1319
+const int MAX_OPS = 2
+const int MAX_BARRAS = 0
+const int VALIDEZ = 1
+string NY = "America/New_York"
+
+// Hora de Nueva York de la vela: inicio y minuto en que se conoce (último minuto de la vela)
+int mIni = hour(time, NY) * 60 + minute(time, NY)
+int mFin = (mIni + TF - 1) % 1440
+int relFin = (mFin - 1080 + 1440) % 1440
+int diaSem = (dayofweek(time, NY) + 5) % 7      // lunes = 0 ... domingo = 6, como el minero
+int hora18 = time + 21600000      // con 6 horas más, las 18:00 pasan a ser el comienzo del día siguiente
+int diaNum = year(hora18, NY) * 10000 + month(hora18, NY) * 100 + dayofmonth(hora18, NY)
+int diaSes = diaNum
+bool nuevoDia = bar_index == 0 or diaSes != diaSes[1]
+
+// Avisos en el gráfico: no detienen el script, solo te dicen si algo no cuadra con el minero
+var bool hayEth = false
+if mIni < 570 or mIni >= 960
+    hayEth := true
+bool tfMal = timeframe.in_seconds() != TF * 60
+var table aviso = table.new(position.top_right, 1, 1)
+if barstate.islast and (tfMal or (not hayEth and bar_index > 50))
+    string txtAviso = tfMal ? "Esta estrategia es de velas de 30 min: cambia la temporalidad del gráfico." : "No veo velas fuera de 9:30-16:00 NY: activa el horario extendido (ETH), el minero usa las 24 horas."
+    table.cell(aviso, 0, 0, txtAviso, text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)
+
+// Media exponencial sembrada con el primer valor, igual que el motor
+fEma(float x, int n) =>
+    var float s = na
+    float a = 2.0 / (n + 1)
+    s := na(x) ? s : na(s) ? x : a * x + (1 - a) * s
+    s
+
+// ---------------------------------------------------------------- indicadores
+// Máximo y mínimo del día (desde las 18:00) y rango típico: mediana de los últimos 20 días
+var array<float> dr_look20Hist = array.new<float>()
+var float dr_look20Hh = na
+var float dr_look20Ll = na
+var float dr_look20Tip = na
+if nuevoDia and bar_index > 0
+    if not na(dr_look20Hh)
+        array.push(dr_look20Hist, dr_look20Hh - dr_look20Ll)
+        if array.size(dr_look20Hist) > 20
+            array.shift(dr_look20Hist)
+        if array.size(dr_look20Hist) >= 10
+            dr_look20Tip := array.median(dr_look20Hist)
+    dr_look20Hh := na
+    dr_look20Ll := na
+dr_look20Hh := na(dr_look20Hh) ? high : math.max(dr_look20Hh, high)
+dr_look20Ll := na(dr_look20Ll) ? low : math.min(dr_look20Ll, low)
+
+// Probabilidades por hora, medidas en los 120 días anteriores (resumen escrito por el minero hasta el día anterior a 20261102)
+const int pr5c94D0 = 20261102
+const string pr5c94T0 = "22222222222333333333333300000004444444cddddddddf2222666666666666777777770022666666aaaaaaabbbbbbb00001111555555555555bbbb001555555555559bbbbbbbbb00000000000000002333333322222222333333333333333300266aaaaaaaaaaeeeeeffff01111115555555dddfffffff00000000011111155777777700000002266666777777777700000048888888899999bbbb0111111111111111111111170000222222222222222233330000000444ddddddddddffff1111111155555599bbbbbbbb002222226666667777777777002222222666666aaaabbbbb000000000666666effffffff0000000000111111111133330000000011111111113333330000000066666666677777776aaeeeeeeeeeeeefffffffff000000004446666666666aab001555555555599fffffffff0006aaaaaaeeeeeeffffffff0000000000222222222277770111555555555555555555570000044488999999dddddfff0011115555555555555555770000000000000005555555bb00000000002222277777777700000011111559bbbbbbbbbb00111111111111113333333300000111111111113333333326666666666666666aeeffff00000000000000666aaaabbb0000000000004466aaaaabbb000000066666666666bbbbbb222222226666666abbbbbbbb11111333333333333333333300000000000000000022222711115555999999999dddffff0000000000000001bbbbbbbb0000000055555559dddddddf4448899999ddddddddddddff19ddddddddffffffffffffff44888aafffffffffffffffff0004444ddddddddddddddddf044888999999dddddfffffff008ceeeeeeeeeeeeeeeeeeef00446666666aaaaaefffffff00011111119ddddddddfffff000aaaeeeeeeeeeeeeffffff111111111111111111115777000000000000111555bbbbbb0999999999999999999ddfff000000022266666aaaaaffff0000022222267777777777770001111115555559dddddddf22222222222222aeffffffff00000001111111111133333300000222222222223333333302222222266666666777777700002222666666677777777700000000006666666666667700000002222222bbbbbbbbbb000000000044449dffffffff111111111111111133333333000000000000011111111117001155559999999dddddddff2226666aaaeeeeeeeeeeffff00004444444444444444777711155555555555bbbbbbbbbb11111555599ddddddddddfff0011111111111111177777770000455555555555557777771155555555ddddddddddddff2226666bbbbbbbbbbbbbbbbb0000046666aaaaaaeeffffff0000000000499999ffffffff0000444444444aaaffffffff1111111111333333333333331111111111115557777777770026aaaeeeeeeeeeffffffff000111115599999bbbbbbbbb00000000011155dfffffffff00000000445555555999bbbb000004cccccccceeeeeeffff0011111111111111111133331111111111111111111111570006666aaaaaaaaaaabbbbbb00000000555555555bbbbbbb2226aaaaaaaaeeefffffffff000222666666666aaeefffff0001111155555bbbbbbbbbbb11111111111111111113333300000011111111111557777700000000222666aaaaaabbbb"
+const string pr5c94T1 = "04999dddddffffffffffffff000000000022666aeeefffff0000888888888889dddfffff000000000000066666abbbbb222222222222222222222223000000000006666666666677115555999bbbbbbbbbbbbbbb0005555555555555ffffffff000000011155555599ffffff2226aaaaeeeeeeeeeeffffff00000000000000003333333322222222222222226bbbbbbb00000222222333333333333300044555555555555777777700000000000011111555555b00000000006666677777777700048888888888888ceeeeff26eeeeeeeeeeeeeeeeeeffff111111111111111111177777011111111333333333333333"
+var array<int> pr5c94H = array.new<int>(120 * 24, -1)
+var int pr5c94Pos = 120
+var int pr5c94Lleno = 120
+var array<int> pr5c94C = array.new<int>(24, -1)
+var array<float> pr5c94A = array.new<float>(24, na)
+var array<float> pr5c94B = array.new<float>(24, na)
+var bool pr5c94Toc = false
+var float pr5c94Fh = na
+var float pr5c94Fl = na
+var int pr5c94Prev = 0
+var bool pr5c94Ok = false
+// máximo y mínimo del día ya hechos
+if bar_index == 0
+    pr5c94Ok := diaNum <= 20261008
+    for j = 0 to 2399
+        string pr5c94Ch = str.substring(pr5c94T0, j, j + 1)
+        array.set(pr5c94H, 0 + j, pr5c94Ch == "." ? -1 : str.pos("0123456789abcdefghij", pr5c94Ch))
+    for j = 0 to 479
+        string pr5c94Ch = str.substring(pr5c94T1, j, j + 1)
+        array.set(pr5c94H, 2400 + j, pr5c94Ch == "." ? -1 : str.pos("0123456789abcdefghij", pr5c94Ch))
+if nuevoDia
+    if pr5c94Prev >= pr5c94D0
+        for j = 0 to 23
+            int pr5c94Cx = array.get(pr5c94C, j)
+            array.set(pr5c94H, (pr5c94Pos % 120) * 24 + j, pr5c94Cx < 0 ? -1 : pr5c94Cx * 4 + (array.get(pr5c94A, j) >= pr5c94Fh ? 2 : 0) + (array.get(pr5c94B, j) <= pr5c94Fl ? 1 : 0))
+        pr5c94Pos += 1
+        pr5c94Lleno := math.min(pr5c94Lleno + 1, 120)
+    array.fill(pr5c94C, -1)
+    pr5c94Toc := false
+pr5c94Prev := diaNum
+pr5c94Fh := dr_look20Hh
+pr5c94Fl := dr_look20Ll
+float pr5c94Max = na
+float pr5c94Min = na
+if dr_look20Tip > 0
+    int pr5c94Hr = int(((mIni - 1080 + 1440) % 1440) / 60)
+    float pr5c94Pc = 100.0 * (dr_look20Hh - dr_look20Ll) / dr_look20Tip
+    int pr5c94Cb = pr5c94Pc < 50 ? 0 : pr5c94Pc < 80 ? 1 : pr5c94Pc < 110 ? 2 : 3
+    array.set(pr5c94C, pr5c94Hr, pr5c94Cb)
+    array.set(pr5c94A, pr5c94Hr, dr_look20Hh)
+    array.set(pr5c94B, pr5c94Hr, dr_look20Ll)
+    if pr5c94Ok and diaNum >= pr5c94D0 and pr5c94Lleno >= 30
+        int pr5c94Tot = 0
+        int pr5c94Mx = 0
+        int pr5c94Mn = 0
+        for j = 0 to pr5c94Lleno - 1
+            int pr5c94V = array.get(pr5c94H, j * 24 + pr5c94Hr)
+            if pr5c94V >= 0 and int(pr5c94V / 4) == pr5c94Cb
+                pr5c94Tot += 1
+                pr5c94Mx += int(pr5c94V / 2) % 2
+                pr5c94Mn += pr5c94V % 2
+        if pr5c94Tot < 8
+            pr5c94Tot := 0
+            pr5c94Mx := 0
+            pr5c94Mn := 0
+            for j = 0 to pr5c94Lleno - 1
+                int pr5c94V = array.get(pr5c94H, j * 24 + pr5c94Hr)
+                if pr5c94V >= 0
+                    pr5c94Tot += 1
+                    pr5c94Mx += int(pr5c94V / 2) % 2
+                    pr5c94Mn += pr5c94V % 2
+        if pr5c94Tot >= 8
+            pr5c94Max := pr5c94Mx / float(pr5c94Tot)
+            pr5c94Min := pr5c94Mn / float(pr5c94Tot)
+var table pr5c94Tb = table.new(position.bottom_center, 1, 1)
+if barstate.islast and not pr5c94Ok
+    table.cell(pr5c94Tb, 0, 0, "El gráfico no tiene historia suficiente para esta estrategia: copia de nuevo el script desde el panel.", text_color = color.white, bgcolor = color.new(color.orange, 20), text_size = size.small)
+
+float ta90c62 = ta.sma(close, 62) + 2.47 * ta.stdev(close, 62, true)
+
+// ATR(14) de Wilder, igual que el motor
+float atrTr = math.max(high - low, math.max(math.abs(high - nz(close[1], close)), math.abs(low - nz(close[1], close))))
+float atr_n14 = fEma(atrTr, 27)
+
+// ---------------------------------------------------------------- reglas
+bool senalLarga = ((not na(pr5c94Max) and (pr5c94Max) < (0.5)) and (not na(close) and not na(ta90c62) and (close) > (ta90c62)))
+bool senalCorta = false
+bool salidaLarga = false
+bool salidaCorta = false
+if senalLarga and senalCorta
+    senalLarga := false
+    senalCorta := false
+float nivelLarga = na
+float nivelCorta = na
+float refL = close
+float refC = close
+float sdSig = 2.26 * atr_n14
+float tdSig = na
+float taSig = na
+float tdistSig = na
+
+// ---------------------------------------------------------------- ejecución
+int pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
+int totalOps = strategy.closedtrades + strategy.opentrades
+var int baseDia = 0
+if nuevoDia
+    baseDia := totalOps
+int opsHoy = totalOps - baseDia
+var int barraOrden = -1
+var float ordSd = na      // distancia del stop de la última orden
+
+// cierre obligatorio de la sesión: al cierre de la vela que contiene la hora de cierre
+bool horaCierre = relFin >= REL_CIERRE
+if horaCierre
+    strategy.cancel("L")
+    strategy.cancel("C")
+    if pos != 0
+        strategy.close_all(comment = "cierre", immediately = true)
+else
+    // nuevas entradas: dentro del horario, con stop válido y sin pasar el máximo de operaciones del día
+    bool ventana = relFin >= REL_INI and relFin <= REL_ULT and opsHoy < MAX_OPS and sdSig > 0
+    bool nivelOk = true
+    bool entraL = ventana and nivelOk and senalLarga and pos <= 0
+    bool entraC = ventana and nivelOk and senalCorta and pos >= 0
+    // salidas por regla y por tiempo: a mercado en la apertura de la vela siguiente
+    // (si en la misma vela hay señal contraria a mercado, la entrada misma da vuelta la posición)
+    if pos > 0 and not entraC and (salidaLarga or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("L", comment = "salida")
+    if pos < 0 and not entraL and (salidaCorta or (MAX_BARRAS > 0 and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= MAX_BARRAS))
+        strategy.close("C", comment = "salida")
+    // órdenes de entrada pendientes que vencieron
+    if false and barraOrden >= 0 and bar_index - barraOrden >= VALIDEZ
+        strategy.cancel("L")
+        strategy.cancel("C")
+        barraOrden := -1
+    float lossTk = sdSig / syminfo.mintick
+    float profitTk = na(tdSig) ? na : tdSig / syminfo.mintick
+    float trPtsTk = na(taSig) ? na : taSig / syminfo.mintick
+    float trOffTk = na(tdistSig) ? na : tdistSig / syminfo.mintick
+    if entraL or entraC
+        ordSd := sdSig
+    if entraL
+        strategy.entry("L", strategy.long, comment = "compra")
+        strategy.exit("XL", "L", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+    if entraC
+        strategy.entry("C", strategy.short, comment = "venta")
+        strategy.exit("XC", "C", loss = lossTk, profit = profitTk, comment_loss = "stop", comment_profit = "objetivo", comment_trailing = "trailing", trail_points = trPtsTk, trail_offset = trOffTk)
+        barraOrden := bar_index
+
+// ---------------------------------------------------------------- alertas
+// Crea una alerta con 'Cualquier llamada a alert()' o con los eventos de la estrategia.
+if pos[1] == 0 and pos > 0
+    alert("Bandas de Bollinger BTC M30 · compras de Londres, al cierre II · minero: COMPRA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price - ordSd), alert.freq_once_per_bar_close)
+if pos[1] == 0 and pos < 0
+    alert("Bandas de Bollinger BTC M30 · compras de Londres, al cierre II · minero: VENTA en " + str.tostring(strategy.position_avg_price) + " | stop " + str.tostring(strategy.position_avg_price + ordSd), alert.freq_once_per_bar_close)
+if pos[1] != 0 and pos == 0
+    alert("Bandas de Bollinger BTC M30 · compras de Londres, al cierre II · minero: posición cerrada", alert.freq_once_per_bar_close)
+
+plot(strategy.position_size != 0 ? strategy.position_avg_price : na, "Entrada", color.new(color.gray, 0), style = plot.style_linebr)
