@@ -137,6 +137,9 @@ guardar("meses.json", {
 });
 
 const enCarteras = new Set((D.carteras?.carteras || []).flatMap((k) => k.estrategias));
+// el equipo del director (minero/director.py), si ya se calculó
+const equipo = resolve(aqui, "../../estado/resultados/director.json");
+if (existsSync(equipo)) guardar("equipo.json", JSON.parse(readFileSync(equipo, "utf8")));
 guardar("carteras.json", {
   carteras: D.carteras, cartera: D.cartera, correlacion: D.correlacion, fechas: D.fechas, periodos: D.periodos,
   curvas: Object.fromEntries(D.estrategias.filter((s) => enCarteras.has(s.nombre)).map((s) => [s.nombre, s.equity])),

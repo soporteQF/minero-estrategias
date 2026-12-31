@@ -239,44 +239,144 @@ def diario_de(trades, dias):
     return pd.Series(trades["pnl"].to_numpy()[ok]).groupby(dias[i[ok]]).sum().reindex(dias, fill_value=0.0)
 
 
-def paso_director(c, conf, log=print):
-    """Cobertura de las estrategias en papel y la cartera por semanas positivas, elegida con 2017-2023 y medida
-    en 2024+. Escribe director.json; no cambia etapas ni carteras.json."""
+def micros_enteros(P, cols, dias_entreno):
+    """Kelly prudente llevado a micros que se pueden operar: redondeado y nunca menos de 1 (no hay medio MNQ).
+    Con el equipo por semanas da 1 micro a cada una y 2 a la más fuerte por riesgo (Continuacion_apertura_M5)."""
+    w = pesos_kelly(P, cols, dias_entreno)
+    return np.floor(w + 0.5).clip(lower=1).astype(int)
+
+
+FIRMAS = ("lucid_flex_50k", "topstep_combine_50k", "tradeify_select_flex_50k", "ftmo_2step_50k")
+
+
+def _historial(trades, pesos, dias, perfil):
+    """Operaciones de varias estrategias con su tamaño, juntando las que están abiertas a la vez."""
+    from .prop.adaptar import comision_de
+    from .prop.simultaneas import juntar
+    from .prop.simulador import Historial
+    from .data.store import m1
+    partes = []
+    for n, tr in trades.items():
+        tr = tr.copy()
+        sym = tr.attrs.get("sym", "NQ")
+        q = float(pesos.get(n, 1))
+        if "pv_ref" not in tr:
+            com = comision_de(sym, perfil)
+            den = tr["dir"] * (tr["px_sal"] - tr["px_ent"]) / tr["px_ent"]
+            ok = den.abs() > 1e-9
+            tr["comm"] = com
+            tr["pv_ref"] = float(np.median(((tr["pnl"] + com) / den)[ok])) if ok.any() else 0.0
+        tr["pnl"] *= q; tr["pv_ref"] *= q; tr["comm"] *= q
+        i = np.searchsorted(dias, tr["tday"].to_numpy(), "left")
+        partes.append(tr[i < len(dias)].assign(tday=dias[i[i < len(dias)]], sym=sym))
+    t = pd.concat(partes, ignore_index=True)
+    t = juntar(t, {s_: m1(s_)[["ts", "h", "l"]] for s_ in t["sym"].unique()})
+    return Historial(t, dias)
+
+
+def _mensual(x, dias):
+    """Curva acumulada al cierre de cada mes: [[AAAAMM, USD], ...]."""
+    eq = x.cumsum()
+    m = pd.Series(eq.values, index=(np.asarray(dias) // 100)).groupby(level=0).last()
+    return [[int(k), round(float(v))] for k, v in m.items()]
+
+
+def paso_director(c, conf, log=print, firmas=FIRMAS, caminos=1000):
+    """El equipo por semanas positivas (elegido con 2017-2023), sus micros por uso, qué hizo en la última sesión,
+    su curva contra Zona A y el pase de evaluaciones por firma, con 2024+ como años no vistos.
+    Escribe estado/resultados/director.json; no cambia etapas ni carteras.json."""
     from . import profiles
     from .cartera import candidatas
     from .strategy import backtest
     from .validate import sesiones
+    from .prop import reglas as R
+    from .biblioteca import _por_firma
     base, _ = candidatas(c, conf)
+    por_nombre = {e["nombre"]: e for e in reg_todas(c)}
     perfil = profiles.cargar("dinero_real")
     dias = sesiones("NQ", ENTRENO[0], 20991231)
-    P = {}
+    P, TR = {}, {}
     for e in base:
         spec = json.loads(e["spec"])
-        if spec.get("simbolo", "NQ") not in ("NQ", "ES", "YM"):
+        sym = spec.get("simbolo", "NQ")
+        if sym not in ("NQ", "ES", "YM"):
             continue
         try:
-            P[e["nombre"]] = diario_de(backtest(spec, perfil=perfil), dias)
+            tr = backtest(spec, perfil=perfil)
         except Exception as ex:          # p. ej. un mercado sin datos
             log(f"director: {e['nombre']} sin simular ({ex})")
+            continue
+        tr.attrs["sym"] = sym
+        TR[e["nombre"]] = tr
+        P[e["nombre"]] = diario_de(tr, dias)
     P = pd.DataFrame(P)
     if P.shape[1] < 2:
         log("director: hacen falta al menos 2 estrategias")
         return None
+    # días en que todos los mercados del equipo tienen datos (el ES puede llegar más atrasado)
     de = P.index[(P.index >= ENTRENO[0]) & (P.index <= ENTRENO[1])]
-    dc = P.index[P.index >= CIEGO[0]]
-    out = dict(cobertura=cobertura(P.loc[de]), carteras=[])
     sd_ref = P.loc[de].std().median()
-    for obj in ("semanas", "dias"):
-        sel = cartera_cobertura(P, obj, de, objetivo_sd=sd_ref)
-        un_micro = P[sel].sum(axis=1)
-        out["carteras"].append(dict(objetivo=obj, estrategias=sel,
-                                    entreno=metricas_dias(un_micro.loc[de]), ciego=metricas_dias(un_micro.loc[dc])))
-        log(f"  director ({obj}): {', '.join(sel)}")
-    todas = P.sum(axis=1)
-    out["todas_1_micro"] = dict(entreno=metricas_dias(todas.loc[de]), ciego=metricas_dias(todas.loc[dc]))
+    equipo = cartera_cobertura(P, "semanas", de, objetivo_sd=sd_ref)
+    mic = micros_enteros(P, equipo, de)
+    log(f"  director: equipo {', '.join(f'{n} x{mic[n]}' for n in equipo)}")
+    fin = int(min(TR[n]["tday"].max() for n in equipo))
+    dd_ = P.index[P.index <= fin]
+    dc = dd_[dd_ >= CIEGO[0]]
+    serie = (P.loc[dd_, equipo] * mic).sum(axis=1)
+    out = dict(calculado=reg_ahora(), elegido_con="2017-2023", medido_desde=CIEGO[0], hasta=fin,
+               regla="Equipo: suma estrategias mientras suben las semanas positivas de 2017 a 2023. Tamaño: Kelly "
+                     "prudente sobre 2017-2023, en micros enteros (mínimo 1).",
+               estrategias=[dict(nombre=n, simbolo=TR[n].attrs["sym"], micros=int(mic[n]),
+                                 etapa=(por_nombre.get(n) or {}).get("estado")) for n in equipo])
+    za = "zona_de_ruido_A" if "zona_de_ruido_A" in P else None
+    out["metricas"] = dict(equipo=dict(entreno=metricas_dias(serie.loc[de]), ciego=metricas_dias(serie.loc[dc])))
+    out["curva"] = dict(equipo=_mensual(serie, dd_))
+    if za:
+        z = P.loc[dd_, za]
+        out["metricas"]["zona_A"] = dict(entreno=metricas_dias(z.loc[de]), ciego=metricas_dias(z.loc[dc]))
+        out["curva"]["zona_A"] = _mensual(z, dd_)
+    # la última sesión con datos: qué estrategias dieron señal y cómo terminó el día
+    hoy = []
+    for n in equipo:
+        t = TR[n][TR[n]["tday"] == fin]
+        for _, o in t.iterrows():
+            hoy.append(dict(nombre=n, lado="largo" if o["dir"] > 0 else "corto", entrada=str(o["entrada"])[11:16],
+                            salida=str(o["salida"])[11:16], micros=int(mic[n]), usd=round(float(o["pnl"]) * int(mic[n]))))
+    out["ultima_sesion"] = dict(tday=fin, operaciones=hoy, total=round(sum(o["usd"] for o in hoy)))
+    # pase por firma: el equipo con sus micros, y Zona A sola
+    out["firmas"] = []
+    tr_eq = {n: TR[n][TR[n]["tday"] <= fin] for n in equipo}
+    h_eq = _historial(tr_eq, {n: int(mic[n]) for n in equipo}, dias[dias <= fin], perfil)
+    h_za = _historial({za: TR[za][TR[za]["tday"] <= fin]}, {za: 1}, dias[dias <= fin], perfil) if za else None
+    for fid in firmas:
+        try:
+            rg = R.cargar(fid)
+        except Exception:
+            continue
+        fila = dict(id=fid, firma=rg["firma"], programa=rg["programa"])
+        for k, h in (("equipo", h_eq), ("zona_A", h_za)):
+            if h is None:
+                continue
+            r = _por_firma(h, rg, caminos)
+            ev = r.get("evaluacion") or {}; fo = r.get("fondeada") or {}
+            fila[k] = dict(pasa_pct=ev.get("pasa_pct"), ses=ev.get("ses"), entreno_pasa_pct=(ev.get("entreno") or {}).get("pasa_pct"),
+                           manejo_evaluacion=ev.get("manejo"), cobrado=fo.get("cobrado"), manejo_fondeada=fo.get("manejo"))
+        out["firmas"].append(fila)
+        log(f"  director: {fid} equipo {fila.get('equipo', {}).get('pasa_pct')} % / Zona A {fila.get('zona_A', {}).get('pasa_pct')} %")
+    out["cobertura"] = cobertura(P.loc[de, equipo])
     ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVO.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     return out
+
+
+def reg_todas(c):
+    from . import registro as reg
+    return [dict(e) for e in reg.todas(c)]
+
+
+def reg_ahora():
+    from . import registro as reg
+    return reg.ahora()
 
 
 if __name__ == "__main__":
