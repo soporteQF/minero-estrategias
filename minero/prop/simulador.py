@@ -200,7 +200,9 @@ class Historial:
         con mercados distintos), se usan las de cada operación en vez de un solo valor para todas."""
         self.lote = dict(micros=1, micros_max=1, unidades=1.0)     # ver gestion.lote()
         tr = tr.sort_values(["tday", "entrada"], kind="stable")
-        if "comm" in tr and "pv_ref" in tr:
+        if "mae_usd" in tr and "mfe_usd" in tr:
+            comm = 0.0; pv_ref = 0.0; self.pv_ref = 0.0
+        elif "comm" in tr and "pv_ref" in tr:
             comm = tr["comm"].to_numpy(float)
             pv_ref = tr["pv_ref"].to_numpy(float)
             self.pv_ref = float(np.median(pv_ref)) if len(pv_ref) else 0.0
@@ -210,8 +212,12 @@ class Historial:
             pv_ref = float(np.median(((tr["pnl"] + comm) / den)[ok])) if ok.any() else 0.0
             self.pv_ref = pv_ref
         self.pnl = tr["pnl"].to_numpy(float)
-        self.mae = np.minimum(tr["mae"].to_numpy(float) * pv_ref - comm, self.pnl)
-        self.mfe = np.maximum(tr["mfe"].to_numpy(float) * pv_ref - comm, self.pnl)
+        if "mae_usd" in tr and "mfe_usd" in tr:     # ya en USD (operaciones simultáneas juntadas, ver simultaneas.py)
+            self.mae = np.minimum(tr["mae_usd"].to_numpy(float), self.pnl)
+            self.mfe = np.maximum(tr["mfe_usd"].to_numpy(float), self.pnl)
+        else:
+            self.mae = np.minimum(tr["mae"].to_numpy(float) * pv_ref - comm, self.pnl)
+            self.mfe = np.maximum(tr["mfe"].to_numpy(float) * pv_ref - comm, self.pnl)
         self.dias = np.asarray(dias)
         td = tr["tday"].to_numpy()
         self.d0 = np.searchsorted(td, self.dias, "left").astype(np.int64)

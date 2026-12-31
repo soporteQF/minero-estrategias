@@ -111,9 +111,15 @@ def paso_cartera(c, conf, log=print):
                 tr["comm"] = com
                 tr["pv_ref"] = float(np.median(((tr["pnl"] + com) / den)[ok])) if ok.any() else 0.0
             i = np.searchsorted(dias, tr["tday"].to_numpy(), "left")
-            tr = tr[i < len(dias)].assign(tday=dias[i[i < len(dias)]])
+            tr = tr[i < len(dias)].assign(tday=dias[i[i < len(dias)]], sym=sym)
             partes.append(tr)
-        return Historial(pd.concat(partes, ignore_index=True), dias)
+        t = pd.concat(partes, ignore_index=True)
+        if len(sel) > 1:
+            # las que están abiertas a la vez pasan juntas, con el flotante de todas en cada minuto
+            from .prop.simultaneas import juntar
+            from .data.store import m1
+            t = juntar(t, {s: m1(s)[["ts", "h", "l"]] for s in t["sym"].unique()})
+        return Historial(t, dias)
     out = dict(calculado=reg.ahora(), confirmadas=n_conf, candidatas=len(nombres),
                nota=("solo con confirmadas" if n_conf >= 3 else "con las que están en papel, mientras se confirman"),
                carteras=[])
