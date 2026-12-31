@@ -76,3 +76,18 @@ def test_rasgos_no_ven_el_futuro():
     df2.loc[m, ["o", "h", "l", "c"]] *= 3
     f2 = D.rasgos_dia(df2)
     pd.testing.assert_series_equal(f1.loc[ult], f2.loc[ult])
+
+
+def test_parar_tras_ganar():
+    t = _ops([("2025-01-02 10:00", "2025-01-02 10:30", 1, 50.0),
+              ("2025-01-02 10:15", "2025-01-02 11:00", 1, -20.0),   # entra antes de que la primera cierre
+              ("2025-01-02 11:30", "2025-01-02 12:00", 1, -30.0)])  # la primera ya ganó: no entra
+    assert list(D.cuenta_unica(t, parar_tras_ganar=True)["pnl"]) == [50.0, -20.0]
+
+
+def test_pesos_kelly():
+    d = _dias(300)
+    rng = np.random.default_rng(1)
+    P = pd.DataFrame({"buena": rng.normal(10, 50, 300), "floja": rng.normal(2, 50, 300), "mala": rng.normal(-5, 50, 300)}, index=d)
+    w = D.pesos_kelly(P, list(P.columns), d)
+    assert w["buena"] > w["floja"] and w["mala"] == 0.5

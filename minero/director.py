@@ -138,27 +138,44 @@ def cartera_cobertura(P, objetivo="semanas", dias_entreno=None, maximo=10, objet
     return sel
 
 
+def pesos_kelly(P, cols, dias_entreno, fraccion=0.25, paso=0.5):
+    """Tamaño por estrategia con Kelly prudente sobre el resultado diario de entreno (media / varianza), puesto en
+    relación con la mediana del equipo y redondeado a medios micros (mínimo medio). Con el equipo por semanas,
+    elegido con 2017-2023, pasó 63-66 % de evaluaciones en 2024+ contra 53 % con 1 micro cada una."""
+    E = P.loc[dias_entreno, cols]
+    k = (E.mean() / E.var().replace(0, np.nan)).clip(lower=0).fillna(0) * fraccion
+    base = k[k > 0].median() if (k > 0).any() else 1.0
+    w = (k / base / paso).round() * paso
+    return w.clip(lower=paso)
+
+
 # ------------------------------------------------------------------ una sola cuenta
-def cuenta_unica(t, max_pos=99, max_lado=99, sin_cobertura=False, stop_dia=None, meta_dia=None, max_dia=None):
+def cuenta_unica(t, max_pos=99, max_lado=99, sin_cobertura=False, stop_dia=None, meta_dia=None, max_dia=None,
+                 parar_tras_ganar=False):
     """t: operaciones de varias estrategias (entrada, salida, tday, dir, pnl), ya ordenadas por entrada y
-    prioridad. Devuelve las que la cuenta toma. Lo ya cerrado del día decide stop_dia / meta_dia."""
+    prioridad. Devuelve las que la cuenta toma. Lo ya cerrado del día decide stop_dia / meta_dia.
+    parar_tras_ganar: en cuanto una operación del día cierra ganando, no se abren más ese día (subió los días y
+    semanas positivas del equipo en 2017-2023 y en 2024+, sin cambiar el pase de evaluaciones)."""
     t = t.reset_index(drop=True)
     ent = t["entrada"].values; sal = t["salida"].values; dr = t["dir"].values; pnl = t["pnl"].values
     td = t["tday"].values
     ok = np.zeros(len(t), bool)
     abiertas = []
-    dia = None; real = 0.0; nd = 0
+    dia = None; real = 0.0; nd = 0; gano = False
     for i in range(len(t)):
         if td[i] != dia:
-            dia = td[i]; real = 0.0; nd = 0
+            dia = td[i]; real = 0.0; nd = 0; gano = False
         quedan = []
         for a in abiertas:
             if a[0] <= ent[i]:
                 if a[3] == dia:
                     real += a[2]
+                    gano = gano or a[2] > 0
             else:
                 quedan.append(a)
         abiertas = quedan
+        if parar_tras_ganar and gano:
+            continue
         if stop_dia is not None and real <= -stop_dia:
             continue
         if meta_dia is not None and real >= meta_dia:
