@@ -138,7 +138,7 @@ def paso_cartera(c, conf, log=print):
     log(f"  cartera capital propio: {', '.join(sel)}")
     # evaluación y fondeada: en la firma donde mejor le va a la mejor estrategia sola
     from .prop.nocturno import reglas_aplicables
-    sirve = {n: set(reglas_aplicables(conf.get("prop", {}), info[n]["spec"].get("simbolo", "NQ"))) for n in nombres}
+    sirve = {n: set(reglas_aplicables(conf.get("prop", {}), info[n]["spec"].get("simbolo", "NQ"), info[n]["spec"])) for n in nombres}
     reglas = {i: R.cargar(i) for i in sorted(set().union(*sirve.values()))}
     cache = {}
 

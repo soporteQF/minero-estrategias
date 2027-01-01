@@ -27,15 +27,25 @@ MAX_FALLOS = 3   # intentos con errores antes de dejar sellado un cálculo incom
 MERCADOS_POR_CLASE = {"indices": ("futuros", "cfd"), "forex": ("cfd",), "cripto": ("perpetuos",)}
 
 
-def reglas_aplicables(conf, sym="NQ"):
+def permite_noche(regla):
+    """La firma deja mantener posiciones de un día para otro (lo dicen sus notas verificadas)."""
+    return any("se permite mantener de noche" in str(n).lower() for n in (regla.get("otras") or []) + (regla.get("notas") or []))
+
+
+def reglas_aplicables(conf, sym="NQ", spec=None):
+    """Las cuentas que sirven para el mercado. Una estrategia de varios días (spec con "dias") solo se cruza con
+    las firmas que permiten mantener de noche: las demás obligan a cerrar antes del cierre del día."""
     from ..config import clase_de
     excl = set(conf.get("excluir_mercados", []))
     sirven = set(MERCADOS_POR_CLASE.get(clase_de(sym), ("futuros", "cfd"))) - excl
-    return [i for i in R.lista() if R.cargar(i)["mercado"] in sirven]
+    ids = [i for i in R.lista() if R.cargar(i)["mercado"] in sirven]
+    if spec and spec.get("dias"):
+        ids = [i for i in ids if permite_noche(R.cargar(i))]
+    return ids
 
 
 def calcular(spec, nombre, conf, log=print, forzar=False):
-    ids = reglas_aplicables(conf, spec.get("simbolo", "NQ"))
+    ids = reglas_aplicables(conf, spec.get("simbolo", "NQ"), spec)
     firma = _firma(spec, ids)
     p = CARPETA / f"{nombre}_valor.json"
     fallos_previos = 0

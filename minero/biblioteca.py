@@ -188,7 +188,7 @@ def puntuar(spec, conf, K=1000, log=print):
                   puntaje=_num(100 * anual_c / cap1, 1) if anual_c is not None and cap1 and cap1 > 0 else None),
         firmas=[])
     usos["hermanos"] = hermanos(spec)
-    ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"))
+    ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"), spec)
     usos["firmas_con_error"] = []
     for i in ids:
         try:
@@ -273,7 +273,7 @@ def puntuar_pendientes(c, conf, limite=None, log=print):
         if hechas >= limite:
             break
         spec = json.loads(sp)
-        ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"))
+        ids = reglas_aplicables(conf.get("prop", {}), spec.get("simbolo", "NQ"), spec)
         f = _firma_usos(spec, ids, conf)
         if firma == f or firma == "fallo:" + f:
             continue

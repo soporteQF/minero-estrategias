@@ -133,3 +133,13 @@ def test_motor_de_varios_dias_sostiene_y_cierra_a_tiempo():
     s2 = dict(s); s2.pop("dias"); s2["tf"] = "H1"; s2["sesion"] = {"inicio": "09:30", "ultima_entrada": "15:00", "cierre": "15:58"}
     t2 = backtest(s2, hasta=20191231)
     assert (pd.to_datetime(t2["salida"]) - pd.to_datetime(t2["entrada"])).dt.total_seconds().max() < 86400 / 2
+
+
+def test_varios_dias_solo_en_firmas_que_dejan_mantener_de_noche():
+    from minero.prop.nocturno import reglas_aplicables, permite_noche
+    from minero.prop import reglas as R
+    todas = reglas_aplicables({}, "NQ")
+    noche = reglas_aplicables({}, "NQ", {"dias": 3})
+    assert noche and set(noche) < set(todas)
+    assert all(permite_noche(R.cargar(i)) for i in noche)
+    assert reglas_aplicables({}, "NQ", {"tf": "M5"}) == todas
