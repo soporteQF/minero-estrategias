@@ -1,0 +1,474 @@
+Perfil dinero_real; islas 4 x 60, 20 generaciones, semilla 20270101001
+gen 1/20: evaluadas 818, mejor puntaje 2.25 (PF 1.624, ops 286), 36 s
+gen 2/20: evaluadas 1027, mejor puntaje 2.25 (PF 1.624, ops 286), 43 s
+gen 3/20: evaluadas 1231, mejor puntaje 2.31 (PF 1.629, ops 282), 46 s
+gen 4/20: evaluadas 1467, mejor puntaje 2.31 (PF 1.629, ops 282), 50 s
+gen 5/20: evaluadas 1646, mejor puntaje 2.31 (PF 1.629, ops 282), 55 s
+gen 6/20: evaluadas 1851, mejor puntaje 2.43 (PF 1.476, ops 343), 59 s
+gen 7/20: evaluadas 2050, mejor puntaje 2.43 (PF 1.476, ops 343), 62 s
+gen 8/20: evaluadas 2277, mejor puntaje 2.61 (PF 2.127, ops 169), 65 s
+gen 9/20: evaluadas 2453, mejor puntaje 2.61 (PF 2.127, ops 169), 71 s
+gen 10/20: evaluadas 2651, mejor puntaje 2.62 (PF 2.095, ops 170), 75 s
+gen 11/20: evaluadas 2840, mejor puntaje 3.48 (PF 2.371, ops 153), 78 s
+gen 12/20: evaluadas 3049, mejor puntaje 3.48 (PF 2.371, ops 153), 81 s
+gen 13/20: evaluadas 3218, mejor puntaje 3.48 (PF 2.371, ops 153), 85 s
+gen 14/20: evaluadas 3420, mejor puntaje 3.76 (PF 2.598, ops 153), 88 s
+gen 15/20: evaluadas 3616, mejor puntaje 3.76 (PF 2.598, ops 153), 92 s
+gen 16/20: evaluadas 3833, mejor puntaje 3.76 (PF 2.598, ops 153), 96 s
+gen 17/20: evaluadas 4001, mejor puntaje 4.52 (PF 2.393, ops 171), 100 s
+gen 18/20: evaluadas 4196, mejor puntaje 4.52 (PF 2.393, ops 171), 104 s
+gen 19/20: evaluadas 4388, mejor puntaje 4.90 (PF 2.536, ops 169), 107 s
+gen 20/20: evaluadas 4607, mejor puntaje 4.90 (PF 2.536, ops 169), 110 s
+Evaluadas 4607 (438104 contando las búsquedas anteriores); con puntaje positivo en IS: 1648
+PBO del lote (top 60, 2017-2023): 0.61  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+== gen_aa80c50c22 (dinero_real) ==
+IS 2017-21:   ops 153, PF 2.371, neto 12145.0, DD -794.0, Sharpe 1.75
+OOS 2022-23:  ops 89, PF 1.367, neto 2016.0, DD -1119.0, Sharpe 0.75
+CIEGO 2024+:  ops 149, PF 1.421, neto 3642.0, DD -834.0, Sharpe 0.91
+  [OK] IS operaciones: 153 (mín 150)
+  [OK] IS factor de beneficio: 2.371 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 3.5 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.367 (mín 1.1)
+  [OK] OOS neto: 2016.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.926 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.828 (mín 1.0)
+  [OK] Costos dobles: PF: 1.438 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.731 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.809 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 58.5 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.161 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 276, PF 1.973, neto 16250.0, ganancia/caída 18.1 | 2024+: PF 1.269, neto 3243.0
+    M30* ops 242, PF 1.987, neto 14161.0, ganancia/caída 12.66 | 2024+: PF 1.421, neto 3642.0
+    H1  ops 169, PF 1.7, neto 7410.0, ganancia/caída 4.68 | 2024+: PF 1.123, neto 745.0
+  mc_dias: {'dd_p50': -579, 'dd_p95': -1234, 'anual_p05': -346, 'anual_p50': 1480, 'prob_anio_perdedor': 9.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.714, 'neto_med': 10961}
+  walk_forward: {'ops': 139, 'ops_semana': 0.67, 'neto': 6499.0, 'neto_anual': 1625.0, 'pf': 1.809, 'acierto': 48.2, 'media_op': 46.8, 'dd': -1202.0, 'ret_dd': 1.35, 'sharpe': 1.18, 'anios_pos': 75.0, 'r2': 0.741, 'racha_dias': 6, 'mejor_dia_pct': 7.6, 'elegidos': [0, 9, 8, 8]}
+  sharpe_deflactado: 0.161
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_e462160a21 (dinero_real) ==
+IS 2017-21:   ops 153, PF 2.371, neto 12145.0, DD -794.0, Sharpe 1.75
+OOS 2022-23:  ops 89, PF 1.367, neto 2016.0, DD -1119.0, Sharpe 0.75
+CIEGO 2024+:  ops 149, PF 1.421, neto 3642.0, DD -834.0, Sharpe 0.91
+  [OK] IS operaciones: 153 (mín 150)
+  [OK] IS factor de beneficio: 2.371 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 3.5 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.367 (mín 1.1)
+  [OK] OOS neto: 2016.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.926 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.828 (mín 1.0)
+  [OK] Costos dobles: PF: 1.438 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.731 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.888 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 58.5 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.161 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 276, PF 1.973, neto 16250.0, ganancia/caída 18.1 | 2024+: PF 1.269, neto 3243.0
+    M30* ops 242, PF 1.987, neto 14161.0, ganancia/caída 12.66 | 2024+: PF 1.421, neto 3642.0
+    H1  ops 169, PF 1.7, neto 7410.0, ganancia/caída 4.68 | 2024+: PF 1.123, neto 745.0
+  mc_dias: {'dd_p50': -579, 'dd_p95': -1234, 'anual_p05': -346, 'anual_p50': 1480, 'prob_anio_perdedor': 9.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.8, 'neto_med': 11301}
+  walk_forward: {'ops': 112, 'ops_semana': 0.54, 'neto': 5657.0, 'neto_anual': 1414.0, 'pf': 1.888, 'acierto': 49.1, 'media_op': 50.5, 'dd': -1910.0, 'ret_dd': 0.74, 'sharpe': 1.14, 'anios_pos': 50.0, 'r2': 0.369, 'racha_dias': 8, 'mejor_dia_pct': 9.1, 'elegidos': [0, 15, 15, 9]}
+  sharpe_deflactado: 0.161
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_0eb99cd107 (dinero_real) ==
+IS 2017-21:   ops 153, PF 2.371, neto 12145.0, DD -794.0, Sharpe 1.75
+OOS 2022-23:  ops 89, PF 1.367, neto 2016.0, DD -1119.0, Sharpe 0.75
+CIEGO 2024+:  ops 149, PF 1.421, neto 3642.0, DD -834.0, Sharpe 0.91
+  [OK] IS operaciones: 153 (mín 150)
+  [OK] IS factor de beneficio: 2.371 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 3.5 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.367 (mín 1.1)
+  [OK] OOS neto: 2016.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.926 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.828 (mín 1.0)
+  [OK] Costos dobles: PF: 1.438 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.731 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 2.081 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 58.5 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.161 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 276, PF 1.973, neto 16250.0, ganancia/caída 18.1 | 2024+: PF 1.269, neto 3243.0
+    M30* ops 242, PF 1.987, neto 14161.0, ganancia/caída 12.66 | 2024+: PF 1.421, neto 3642.0
+    H1  ops 169, PF 1.7, neto 7410.0, ganancia/caída 4.68 | 2024+: PF 1.123, neto 745.0
+  mc_dias: {'dd_p50': -579, 'dd_p95': -1234, 'anual_p05': -346, 'anual_p50': 1480, 'prob_anio_perdedor': 9.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.991, 'neto_med': 11214}
+  walk_forward: {'ops': 111, 'ops_semana': 0.53, 'neto': 6470.0, 'neto_anual': 1617.0, 'pf': 2.081, 'acierto': 48.6, 'media_op': 58.3, 'dd': -1276.0, 'ret_dd': 1.27, 'sharpe': 1.29, 'anios_pos': 75.0, 'r2': 0.695, 'racha_dias': 8, 'mejor_dia_pct': 9.0, 'elegidos': [4, 6, 3, 10]}
+  sharpe_deflactado: 0.161
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_ea4d2bcfe6 (dinero_real) ==
+IS 2017-21:   ops 153, PF 2.371, neto 12145.0, DD -794.0, Sharpe 1.75
+OOS 2022-23:  ops 89, PF 1.367, neto 2016.0, DD -1119.0, Sharpe 0.75
+CIEGO 2024+:  ops 149, PF 1.421, neto 3642.0, DD -834.0, Sharpe 0.91
+  [OK] IS operaciones: 153 (mín 150)
+  [OK] IS factor de beneficio: 2.371 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 3.5 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.367 (mín 1.1)
+  [OK] OOS neto: 2016.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.926 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.828 (mín 1.0)
+  [OK] Costos dobles: PF: 1.438 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.731 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.645 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 58.5 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.161 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 276, PF 1.973, neto 16250.0, ganancia/caída 18.1 | 2024+: PF 1.269, neto 3243.0
+    M30* ops 242, PF 1.987, neto 14161.0, ganancia/caída 12.66 | 2024+: PF 1.421, neto 3642.0
+    H1  ops 169, PF 1.7, neto 7410.0, ganancia/caída 4.68 | 2024+: PF 1.123, neto 745.0
+  mc_dias: {'dd_p50': -579, 'dd_p95': -1234, 'anual_p05': -346, 'anual_p50': 1480, 'prob_anio_perdedor': 9.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.736, 'neto_med': 10940}
+  walk_forward: {'ops': 119, 'ops_semana': 0.57, 'neto': 4818.0, 'neto_anual': 1205.0, 'pf': 1.645, 'acierto': 49.6, 'media_op': 40.5, 'dd': -1354.0, 'ret_dd': 0.89, 'sharpe': 0.93, 'anios_pos': 50.0, 'r2': 0.273, 'racha_dias': 7, 'mejor_dia_pct': 8.9, 'elegidos': [5, 11, 3, 7]}
+  sharpe_deflactado: 0.161
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_335fd5b2fc (dinero_real) ==
+IS 2017-21:   ops 153, PF 2.371, neto 12145.0, DD -794.0, Sharpe 1.75
+OOS 2022-23:  ops 89, PF 1.367, neto 2016.0, DD -1119.0, Sharpe 0.75
+CIEGO 2024+:  ops 149, PF 1.421, neto 3642.0, DD -834.0, Sharpe 0.91
+  [OK] IS operaciones: 153 (mín 150)
+  [OK] IS factor de beneficio: 2.371 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 3.5 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.367 (mín 1.1)
+  [OK] OOS neto: 2016.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.926 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.828 (mín 1.0)
+  [OK] Costos dobles: PF: 1.438 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.731 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.417 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 58.5 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.161 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 276, PF 1.973, neto 16250.0, ganancia/caída 18.1 | 2024+: PF 1.269, neto 3243.0
+    M30* ops 242, PF 1.987, neto 14161.0, ganancia/caída 12.66 | 2024+: PF 1.421, neto 3642.0
+    H1  ops 169, PF 1.7, neto 7410.0, ganancia/caída 4.68 | 2024+: PF 1.123, neto 745.0
+  mc_dias: {'dd_p50': -579, 'dd_p95': -1234, 'anual_p05': -346, 'anual_p50': 1480, 'prob_anio_perdedor': 9.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.827, 'neto_med': 10888}
+  walk_forward: {'ops': 113, 'ops_semana': 0.54, 'neto': 3289.0, 'neto_anual': 822.0, 'pf': 1.417, 'acierto': 46.0, 'media_op': 29.1, 'dd': -1978.0, 'ret_dd': 0.42, 'sharpe': 0.66, 'anios_pos': 75.0, 'r2': 0.447, 'racha_dias': 8, 'mejor_dia_pct': 9.8, 'elegidos': [6, 8, 8, 5]}
+  sharpe_deflactado: 0.161
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_d6bba71106 (dinero_real) ==
+IS 2017-21:   ops 166, PF 2.204, neto 12380.0, DD -1045.0, Sharpe 1.67
+OOS 2022-23:  ops 102, PF 1.298, neto 1921.0, DD -1145.0, Sharpe 0.68
+CIEGO 2024+:  ops 161, PF 1.418, neto 3999.0, DD -1042.0, Sharpe 0.9
+  [OK] IS operaciones: 166 (mín 150)
+  [OK] IS factor de beneficio: 2.204 (mín 1.2)
+  [OK] IS % años positivos: 80.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.71 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.298 (mín 1.1)
+  [OK] OOS neto: 1921.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.41 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.817 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.702 (mín 1.0)
+  [OK] Costos dobles: PF: 1.369 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.691 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.783 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 53.4 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.117 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 307, PF 1.837, neto 16520.0, ganancia/caída 13.5 | 2024+: PF 1.308, neto 4002.0
+    M30* ops 268, PF 1.855, neto 14301.0, ganancia/caída 12.49 | 2024+: PF 1.418, neto 3999.0
+    H1  ops 190, PF 1.54, neto 6882.0, ganancia/caída 4.43 | 2024+: PF 1.085, neto 602.0
+  mc_dias: {'dd_p50': -647, 'dd_p95': -1402, 'anual_p05': -482, 'anual_p50': 1497, 'prob_anio_perdedor': 11.7}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.684, 'neto_med': 11300}
+  walk_forward: {'ops': 156, 'ops_semana': 0.75, 'neto': 7571.0, 'neto_anual': 1893.0, 'pf': 1.783, 'acierto': 48.1, 'media_op': 48.5, 'dd': -1398.0, 'ret_dd': 1.35, 'sharpe': 1.25, 'anios_pos': 75.0, 'r2': 0.737, 'racha_dias': 7, 'mejor_dia_pct': 6.4, 'elegidos': [0, 4, 6, 8]}
+  sharpe_deflactado: 0.117
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_6fe6dff19c (dinero_real) ==
+IS 2017-21:   ops 209, PF 2.144, neto 16473.0, DD -1416.0, Sharpe 1.84
+OOS 2022-23:  ops 117, PF 1.434, neto 3153.0, DD -2259.0, Sharpe 0.98
+CIEGO 2024+:  ops 197, PF 1.355, neto 4320.0, DD -1518.0, Sharpe 0.88
+  [OK] IS operaciones: 209 (mín 150)
+  [OK] IS factor de beneficio: 2.144 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.66 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.434 (mín 1.1)
+  [OK] OOS neto: 3153.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.53 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.857 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.759 (mín 1.0)
+  [OK] Costos dobles: PF: 1.403 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.766 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.927 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 60.2 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.254 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 387, PF 1.696, neto 19870.0, ganancia/caída 13.26 | 2024+: PF 1.167, neto 2757.0
+    M30* ops 326, PF 1.906, neto 19626.0, ganancia/caída 8.69 | 2024+: PF 1.355, neto 4320.0
+    H1  ops 253, PF 1.658, neto 12039.0, ganancia/caída 6.57 | 2024+: PF 0.938, neto -626.0
+  mc_dias: {'dd_p50': -726, 'dd_p95': -1533, 'anual_p05': -272, 'anual_p50': 2081, 'prob_anio_perdedor': 7.0}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.667, 'neto_med': 14962}
+  walk_forward: {'ops': 147, 'ops_semana': 0.7, 'neto': 8944.0, 'neto_anual': 2236.0, 'pf': 1.927, 'acierto': 48.3, 'media_op': 60.8, 'dd': -3006.0, 'ret_dd': 0.74, 'sharpe': 1.31, 'anios_pos': 50.0, 'r2': 0.484, 'racha_dias': 12, 'mejor_dia_pct': 7.0, 'elegidos': [13, 9, 15, 9]}
+  sharpe_deflactado: 0.254
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_8734ba2e39 (dinero_real) ==
+IS 2017-21:   ops 166, PF 2.211, neto 12413.0, DD -1038.0, Sharpe 1.67
+OOS 2022-23:  ops 102, PF 1.303, neto 1945.0, DD -1131.0, Sharpe 0.69
+CIEGO 2024+:  ops 161, PF 1.423, neto 4034.0, DD -1038.0, Sharpe 0.91
+  [OK] IS operaciones: 166 (mín 150)
+  [OK] IS factor de beneficio: 2.211 (mín 1.2)
+  [OK] IS % años positivos: 80.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.73 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.303 (mín 1.1)
+  [OK] OOS neto: 1945.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.41 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.823 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.708 (mín 1.0)
+  [OK] Costos dobles: PF: 1.373 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.697 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.577 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 53.6 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.122 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 307, PF 1.843, neto 16583.0, ganancia/caída 13.67 | 2024+: PF 1.308, neto 4006.0
+    M30* ops 268, PF 1.861, neto 14358.0, ganancia/caída 12.69 | 2024+: PF 1.423, neto 4034.0
+    H1  ops 190, PF 1.545, neto 6925.0, ganancia/caída 4.48 | 2024+: PF 1.089, neto 628.0
+  mc_dias: {'dd_p50': -644, 'dd_p95': -1395, 'anual_p05': -474, 'anual_p50': 1502, 'prob_anio_perdedor': 11.3}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.845, 'neto_med': 11267}
+  walk_forward: {'ops': 132, 'ops_semana': 0.63, 'neto': 5001.0, 'neto_anual': 1250.0, 'pf': 1.577, 'acierto': 47.7, 'media_op': 37.9, 'dd': -2209.0, 'ret_dd': 0.57, 'sharpe': 0.91, 'anios_pos': 75.0, 'r2': 0.639, 'racha_dias': 8, 'mejor_dia_pct': 8.0, 'elegidos': [6, 8, 8, 5]}
+  sharpe_deflactado: 0.122
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_1762061ee0 (dinero_real) ==
+IS 2017-21:   ops 166, PF 2.204, neto 12380.0, DD -1045.0, Sharpe 1.67
+OOS 2022-23:  ops 102, PF 1.298, neto 1921.0, DD -1145.0, Sharpe 0.68
+CIEGO 2024+:  ops 161, PF 1.418, neto 3999.0, DD -1042.0, Sharpe 0.9
+  [OK] IS operaciones: 166 (mín 150)
+  [OK] IS factor de beneficio: 2.204 (mín 1.2)
+  [OK] IS % años positivos: 80.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.71 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.298 (mín 1.1)
+  [OK] OOS neto: 1921.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.41 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.817 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.702 (mín 1.0)
+  [OK] Costos dobles: PF: 1.369 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.691 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.814 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 53.4 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.117 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 307, PF 1.837, neto 16520.0, ganancia/caída 13.5 | 2024+: PF 1.308, neto 4002.0
+    M30* ops 268, PF 1.855, neto 14301.0, ganancia/caída 12.49 | 2024+: PF 1.418, neto 3999.0
+    H1  ops 190, PF 1.54, neto 6882.0, ganancia/caída 4.43 | 2024+: PF 1.085, neto 602.0
+  mc_dias: {'dd_p50': -647, 'dd_p95': -1402, 'anual_p05': -482, 'anual_p50': 1497, 'prob_anio_perdedor': 11.7}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.692, 'neto_med': 10620}
+  walk_forward: {'ops': 140, 'ops_semana': 0.67, 'neto': 6861.0, 'neto_anual': 1715.0, 'pf': 1.814, 'acierto': 50.7, 'media_op': 49.0, 'dd': -1052.0, 'ret_dd': 1.63, 'sharpe': 1.21, 'anios_pos': 75.0, 'r2': 0.579, 'racha_dias': 6, 'mejor_dia_pct': 7.2, 'elegidos': [5, 5, 3, 16]}
+  sharpe_deflactado: 0.117
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_b97629b8a9 (dinero_real) ==
+IS 2017-21:   ops 166, PF 2.204, neto 12380.0, DD -1045.0, Sharpe 1.67
+OOS 2022-23:  ops 102, PF 1.298, neto 1921.0, DD -1145.0, Sharpe 0.68
+CIEGO 2024+:  ops 161, PF 1.418, neto 3999.0, DD -1042.0, Sharpe 0.9
+  [OK] IS operaciones: 166 (mín 150)
+  [OK] IS factor de beneficio: 2.204 (mín 1.2)
+  [OK] IS % años positivos: 80.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.71 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.298 (mín 1.1)
+  [OK] OOS neto: 1921.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.41 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.817 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.702 (mín 1.0)
+  [OK] Costos dobles: PF: 1.369 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.691 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 2.125 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 53.4 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.117 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 307, PF 1.837, neto 16520.0, ganancia/caída 13.5 | 2024+: PF 1.308, neto 4002.0
+    M30* ops 268, PF 1.855, neto 14301.0, ganancia/caída 12.49 | 2024+: PF 1.418, neto 3999.0
+    H1  ops 190, PF 1.54, neto 6882.0, ganancia/caída 4.43 | 2024+: PF 1.085, neto 602.0
+  mc_dias: {'dd_p50': -647, 'dd_p95': -1402, 'anual_p05': -482, 'anual_p50': 1497, 'prob_anio_perdedor': 11.7}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.951, 'neto_med': 11502}
+  walk_forward: {'ops': 116, 'ops_semana': 0.56, 'neto': 6707.0, 'neto_anual': 1677.0, 'pf': 2.125, 'acierto': 50.0, 'media_op': 57.8, 'dd': -1019.0, 'ret_dd': 1.65, 'sharpe': 1.34, 'anios_pos': 75.0, 'r2': 0.723, 'racha_dias': 8, 'mejor_dia_pct': 8.8, 'elegidos': [4, 6, 4, 10]}
+  sharpe_deflactado: 0.117
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_b4c2f40719 (dinero_real) ==
+IS 2017-21:   ops 202, PF 2.148, neto 16337.0, DD -1543.0, Sharpe 1.83
+OOS 2022-23:  ops 113, PF 1.525, neto 3585.0, DD -2051.0, Sharpe 1.12
+CIEGO 2024+:  ops 190, PF 1.4, neto 4647.0, DD -1526.0, Sharpe 0.95
+  [OK] IS operaciones: 202 (mín 150)
+  [OK] IS factor de beneficio: 2.148 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.42 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.525 (mín 1.1)
+  [OK] OOS neto: 3585.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.61 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.922 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.791 (mín 1.0)
+  [OK] Costos dobles: PF: 1.433 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.849 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.876 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 63.2 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.279 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 366, PF 1.626, neto 17248.0, ganancia/caída 12.6 | 2024+: PF 1.128, neto 2107.0
+    M30* ops 315, PF 1.946, neto 19922.0, ganancia/caída 9.71 | 2024+: PF 1.4, neto 4647.0
+    H1  ops 235, PF 1.739, neto 12529.0, ganancia/caída 6.63 | 2024+: PF 0.987, neto -122.0
+  mc_dias: {'dd_p50': -713, 'dd_p95': -1513, 'anual_p05': -219, 'anual_p50': 2115, 'prob_anio_perdedor': 7.1}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.715, 'neto_med': 13880}
+  walk_forward: {'ops': 142, 'ops_semana': 0.68, 'neto': 8087.0, 'neto_anual': 2022.0, 'pf': 1.876, 'acierto': 47.9, 'media_op': 56.9, 'dd': -2597.0, 'ret_dd': 0.78, 'sharpe': 1.31, 'anios_pos': 50.0, 'r2': 0.533, 'racha_dias': 11, 'mejor_dia_pct': 6.3, 'elegidos': [3, 15, 15, 9]}
+  sharpe_deflactado: 0.279
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_8f186d0b53 (dinero_real) ==
+IS 2017-21:   ops 162, PF 1.922, neto 9815.0, DD -945.0, Sharpe 1.37
+OOS 2022-23:  ops 81, PF 1.536, neto 2547.0, DD -795.0, Sharpe 0.98
+CIEGO 2024+:  ops 157, PF 1.246, neto 2347.0, DD -1486.0, Sharpe 0.58
+  [OK] IS operaciones: 162 (mín 150)
+  [OK] IS factor de beneficio: 1.922 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.37 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.536 (mín 1.1)
+  [OK] OOS neto: 2547.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.72 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.744 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.646 (mín 1.0)
+  [OK] Costos dobles: PF: 1.338 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.525 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 2.117 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 50.9 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.064 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M30):
+    M15  ops 290, PF 1.693, neto 13422.0, ganancia/caída 6.61 | 2024+: PF 1.259, neto 3073.0
+    M30* ops 243, PF 1.803, neto 12362.0, ganancia/caída 13.08 | 2024+: PF 1.246, neto 2347.0
+    H1  ops 164, PF 1.954, neto 9275.0, ganancia/caída 7.44 | 2024+: PF 1.259, neto 1593.0
+  mc_dias: {'dd_p50': -628, 'dd_p95': -1379, 'anual_p05': -523, 'anual_p50': 1296, 'prob_anio_perdedor': 12.6}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.664, 'neto_med': 11149}
+  walk_forward: {'ops': 104, 'ops_semana': 0.5, 'neto': 6265.0, 'neto_anual': 1566.0, 'pf': 2.117, 'acierto': 51.0, 'media_op': 60.2, 'dd': -745.0, 'ret_dd': 2.1, 'sharpe': 1.25, 'anios_pos': 100.0, 'r2': 0.867, 'racha_dias': 5, 'mejor_dia_pct': 9.2, 'elegidos': [9, 9, 15, 15]}
+  sharpe_deflactado: 0.064
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_9e4d379586 (dinero_real) ==
+IS 2017-21:   ops 256, PF 1.679, neto 13179.0, DD -1336.0, Sharpe 1.48
+OOS 2022-23:  ops 139, PF 1.235, neto 2143.0, DD -1319.0, Sharpe 0.64
+CIEGO 2024+:  ops 237, PF 1.194, neto 2982.0, DD -1739.0, Sharpe 0.57
+  [OK] IS operaciones: 256 (mín 150)
+  [OK] IS factor de beneficio: 1.679 (mín 1.2)
+  [OK] IS % años positivos: 80.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.25 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.235 (mín 1.1)
+  [OK] OOS neto: 2143.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.43 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.499 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.432 (mín 1.0)
+  [OK] Costos dobles: PF: 1.16 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.356 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.743 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 38.8 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.061 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M30):
+    M15  ops 531, PF 1.399, neto 15746.0, ganancia/caída 5.47 | 2024+: PF 1.092, neto 2001.0
+    M30* ops 395, PF 1.537, neto 15322.0, ganancia/caída 11.47 | 2024+: PF 1.194, neto 2982.0
+    H1  ops 250, PF 1.473, neto 8758.0, ganancia/caída 5.31 | 2024+: PF 1.116, neto 1222.0
+  mc_dias: {'dd_p50': -919, 'dd_p95': -1896, 'anual_p05': -715, 'anual_p50': 1628, 'prob_anio_perdedor': 13.8}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.444, 'neto_med': 12642}
+  walk_forward: {'ops': 201, 'ops_semana': 0.96, 'neto': 8897.0, 'neto_anual': 2224.0, 'pf': 1.743, 'acierto': 47.8, 'media_op': 44.3, 'dd': -1077.0, 'ret_dd': 2.07, 'sharpe': 1.34, 'anios_pos': 100.0, 'r2': 0.84, 'racha_dias': 9, 'mejor_dia_pct': 5.3, 'elegidos': [11, 11, 12, 15]}
+  sharpe_deflactado: 0.061
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_ab3e409b6d (dinero_real) ==
+IS 2017-21:   ops 169, PF 2.047, neto 12170.0, DD -1281.0, Sharpe 1.58
+OOS 2022-23:  ops 87, PF 1.362, neto 2165.0, DD -983.0, Sharpe 0.74
+CIEGO 2024+:  ops 152, PF 1.204, neto 2144.0, DD -1531.0, Sharpe 0.5
+  [OK] IS operaciones: 169 (mín 150)
+  [OK] IS factor de beneficio: 2.047 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.17 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.362 (mín 1.1)
+  [OK] OOS neto: 2165.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.47 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.76 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.664 (mín 1.0)
+  [OK] Costos dobles: PF: 1.406 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.376 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.629 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 56.0 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.094 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 299, PF 1.772, neto 16535.0, ganancia/caída 14.34 | 2024+: PF 1.259, neto 3489.0
+    M30* ops 256, PF 1.814, neto 14335.0, ganancia/caída 11.19 | 2024+: PF 1.204, neto 2144.0
+    H1  ops 177, PF 1.615, neto 7955.0, ganancia/caída 6.01 | 2024+: PF 1.164, neto 1075.0
+  mc_dias: {'dd_p50': -718, 'dd_p95': -1598, 'anual_p05': -538, 'anual_p50': 1520, 'prob_anio_perdedor': 11.9}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.646, 'neto_med': 10140}
+  walk_forward: {'ops': 158, 'ops_semana': 0.76, 'neto': 6727.0, 'neto_anual': 1682.0, 'pf': 1.629, 'acierto': 48.7, 'media_op': 42.6, 'dd': -1299.0, 'ret_dd': 1.3, 'sharpe': 1.07, 'anios_pos': 50.0, 'r2': 0.754, 'racha_dias': 5, 'mejor_dia_pct': 6.3, 'elegidos': [12, 15, 15, 1]}
+  sharpe_deflactado: 0.094
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+== gen_2e0f4d2dab (dinero_real) ==
+IS 2017-21:   ops 171, PF 1.914, neto 10293.0, DD -1145.0, Sharpe 1.42
+OOS 2022-23:  ops 107, PF 1.262, neto 1638.0, DD -1314.0, Sharpe 0.6
+CIEGO 2024+:  ops 166, PF 1.291, neto 2854.0, DD -1065.0, Sharpe 0.67
+  [OK] IS operaciones: 171 (mín 150)
+  [OK] IS factor de beneficio: 1.914 (mín 1.2)
+  [OK] IS % años positivos: 100.0 (mín 60)
+  [OK] IS ganancia anual / caída máx.: 2.05 (mín 1.0)
+  [OK] OOS factor de beneficio: 1.262 (mín 1.1)
+  [OK] OOS neto: 1638.0 (mín 0)
+  [OK] OOS Sharpe / IS Sharpe: 0.42 (mín 0.4)
+  [OK] MC precios: PF mediano: 1.69 (mín 1.1)
+  [OK] MC precios: % corridas con PF>1: 100.0 (mín 80)
+  [OK] MC saltar 10% de operaciones: PF p5: 1.543 (mín 1.0)
+  [OK] Costos dobles: PF: 1.243 (mín 1.05)
+  [OK] Mercados hermanos: PF mediano (evidencia extra): 1.642 (mín 1.0)
+  [OK] Walk-forward 2020-2023: PF: 1.833 (mín 1.05)
+  [OK] Parámetros vecinos: % rentables: 100 (mín 70)
+  [OK] Temporalidades vecinas: % que aguantan: 100 (mín 50)
+  [OK] Ventaja por operación sobre entrar siempre (USD): 42.9 (mín 1.82)
+  [NO] Sharpe deflactado (todas las búsquedas): 0.045 (mín 0.95)
+  temporalidades (3/3 aguantan, mejor M15):
+    M15  ops 319, PF 1.667, neto 13917.0, ganancia/caída 10.31 | 2024+: PF 1.117, neto 1577.0
+    M30* ops 278, PF 1.681, neto 11931.0, ganancia/caída 9.08 | 2024+: PF 1.291, neto 2854.0
+    H1  ops 200, PF 1.369, neto 5041.0, ganancia/caída 3.03 | 2024+: PF 0.871, neto -1003.0
+  mc_dias: {'dd_p50': -668, 'dd_p95': -1430, 'anual_p05': -633, 'anual_p50': 1230, 'prob_anio_perdedor': 15.0}
+  vecinos: {'pos_pct': 100, 'pf_med': 1.614, 'neto_med': 9861}
+  walk_forward: {'ops': 154, 'ops_semana': 0.74, 'neto': 7374.0, 'neto_anual': 1843.0, 'pf': 1.833, 'acierto': 47.4, 'media_op': 47.9, 'dd': -1056.0, 'ret_dd': 1.75, 'sharpe': 1.29, 'anios_pos': 100.0, 'r2': 0.824, 'racha_dias': 7, 'mejor_dia_pct': 6.8, 'elegidos': [9, 9, 6, 6]}
+  sharpe_deflactado: 0.045
+ROBUSTA: True  |  CIEGO OK: True  |  APROBADA: True
+{"perfil": "dinero_real", "simbolo": "ETH", "evaluadas": 4607, "pruebas_acumuladas": 438104, "positivas_is": 1648, "examinadas": 15, "robustas": 15, "aprobadas": 15, "pbo": 0.6142857142857143, "nombres_aprobadas": ["gen_aa80c50c22", "gen_e462160a21", "gen_0eb99cd107", "gen_ea4d2bcfe6", "gen_335fd5b2fc", "gen_d6bba71106", "gen_6fe6dff19c", "gen_8734ba2e39", "gen_1762061ee0", "gen_b97629b8a9", "gen_b4c2f40719", "gen_8f186d0b53", "gen_9e4d379586", "gen_ab3e409b6d", "gen_2e0f4d2dab"]}
