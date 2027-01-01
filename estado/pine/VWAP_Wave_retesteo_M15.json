@@ -31,18 +31,6 @@
  "control": [
   {
    "fecha": "2026-11-16",
-   "entrada": "11:15",
-   "salida": "11:30",
-   "fecha_salida": "2026-11-16",
-   "dir": "venta",
-   "px_ent": 27474.5,
-   "px_sal": 27595.5,
-   "razon": "salida por regla",
-   "pnl": -245.57,
-   "velas_5m": true
-  },
-  {
-   "fecha": "2026-11-16",
    "entrada": "13:45",
    "salida": "16:00",
    "fecha_salida": "2026-11-16",
@@ -50,7 +38,7 @@
    "px_ent": 27310.25,
    "px_sal": 27309.5,
    "razon": "cierre de sesión",
-   "pnl": 0.02,
+   "pnl": 0.01,
    "velas_5m": true
   },
   {
@@ -62,7 +50,7 @@
    "px_ent": 26945.25,
    "px_sal": 26968.43,
    "razon": "trailing",
-   "pnl": -49.17,
+   "pnl": -48.76,
    "velas_5m": true
   },
   {
@@ -74,7 +62,7 @@
    "px_ent": 26174.75,
    "px_sal": 26364.51,
    "razon": "stop",
-   "pnl": -403.28,
+   "pnl": -399.82,
    "velas_5m": true
   },
   {
@@ -86,7 +74,7 @@
    "px_ent": 26168.25,
    "px_sal": 26204.6,
    "razon": "trailing",
-   "pnl": -78.48,
+   "pnl": -77.82,
    "velas_5m": true
   },
   {
@@ -98,7 +86,7 @@
    "px_ent": 25064.25,
    "px_sal": 25464.29,
    "razon": "stop",
-   "pnl": -886.01,
+   "pnl": -878.41,
    "velas_5m": true
   },
   {
@@ -110,7 +98,7 @@
    "px_ent": 25089.0,
    "px_sal": 25269.56,
    "razon": "stop",
-   "pnl": -400.34,
+   "pnl": -396.91,
    "velas_5m": true
   },
   {
@@ -122,7 +110,7 @@
    "px_ent": 26793.0,
    "px_sal": 26789.25,
    "razon": "cierre de sesión",
-   "pnl": -9.26,
+   "pnl": -9.19,
    "velas_5m": true
   },
   {
@@ -134,7 +122,7 @@
    "px_ent": 27412.5,
    "px_sal": 27178.0,
    "razon": "salida por regla",
-   "pnl": -475.58,
+   "pnl": -471.5,
    "velas_5m": true
   },
   {
@@ -146,9 +134,21 @@
    "px_ent": 27672.75,
    "px_sal": 27682.34,
    "razon": "trailing",
-   "pnl": -20.7,
+   "pnl": -20.53,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-31",
+   "entrada": "10:15",
+   "salida": "12:59",
+   "fecha_salida": "2026-12-31",
+   "dir": "venta",
+   "px_ent": 27638.25,
+   "px_sal": 27353.83,
+   "razon": "trailing",
+   "pnl": 563.9,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-31"
+ "control_al": "2027-01-01"
 }

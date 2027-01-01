@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-31 08:36:53",
+ "calculado": "2027-01-01 08:53:07",
  "confirmadas": 1,
  "candidatas": 27,
  "nota": "con las que están en papel, mientras se confirman",
@@ -14,88 +14,88 @@
    ],
    "entreno": {
     "sharpe": 3.09,
-    "anual": 16240.0,
-    "dd": -1726.0
+    "anual": 16096.0,
+    "dd": -1711.0
    },
    "ciego": {
-    "sharpe": 1.98,
-    "anual": 8967.0,
-    "dd": -3054.0
+    "sharpe": 2.02,
+    "anual": 9067.0,
+    "dd": -3028.0
    },
-   "capital_para_1_micro": 13872,
+   "capital_para_1_micro": 13754,
    "sola": [
     {
      "nombre": "Maximo_nocturno_DIX_M30",
      "entreno": {
       "sharpe": 2.08,
-      "anual": 4716.0,
-      "dd": -793.0
+      "anual": 4674.0,
+      "dd": -786.0
      },
      "ciego": {
       "sharpe": 1.2,
-      "anual": 2561.0,
-      "dd": -1228.0
+      "anual": 2536.0,
+      "dd": -1217.0
      }
     },
     {
      "nombre": "Continuacion_apertura_M5",
      "entreno": {
       "sharpe": 1.83,
-      "anual": 3228.0,
-      "dd": -1446.0
+      "anual": 3200.0,
+      "dd": -1434.0
      },
      "ciego": {
       "sharpe": 1.72,
-      "anual": 3069.0,
-      "dd": -1877.0
+      "anual": 3039.0,
+      "dd": -1861.0
      }
     },
     {
      "nombre": "Barrido_H1_cierre_dentro_M30",
      "entreno": {
       "sharpe": 1.49,
-      "anual": 3118.0,
-      "dd": -1958.0
+      "anual": 3091.0,
+      "dd": -1941.0
      },
      "ciego": {
       "sharpe": 0.71,
-      "anual": 1266.0,
-      "dd": -2252.0
+      "anual": 1253.0,
+      "dd": -2234.0
      }
     },
     {
      "nombre": "VWAP_Wave_retesteo_M15",
      "entreno": {
       "sharpe": 1.87,
-      "anual": 5177.0,
-      "dd": -1465.0
+      "anual": 5131.0,
+      "dd": -1452.0
      },
      "ciego": {
-      "sharpe": 0.87,
-      "anual": 2071.0,
-      "dd": -2438.0
+      "sharpe": 0.94,
+      "anual": 2238.0,
+      "dd": -2417.0
      }
     }
    ],
    "correlacion_max": 0.28,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 3,
-    "sesiones": 3,
+    "ops": 5,
+    "sesiones": 4,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
     "mu_esperado": 58.8,
     "ops_por_sesion": 1.13,
-    "sesiones_para_etapa3": 24,
-    "z": -0.18,
-    "p_consistencia": 0.4296,
-    "p_positiva": 0.9301,
+    "sesiones_para_etapa3": 23,
+    "z": 0.51,
+    "p_consistencia": 0.6946,
+    "p_positiva": 0.9515,
     "alfa": 0.01667,
-    "mu_papel": 26.5,
-    "rinde_pct": 45.0,
-    "p_papel": 0.5592,
+    "mu_papel": 139.7,
+    "rinde_pct": 238.0,
+    "p_papel": 0.818,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
      "Continuacion_apertura_M5",
@@ -120,13 +120,13 @@
      "meta_dia": 0
     },
     "entreno": {
-     "pasa_pct": 53.3,
+     "pasa_pct": 53.2,
      "ses": 20.0
     },
-    "pasa_pct": 50.3,
+    "pasa_pct": 47.7,
     "ses": 26.0,
-    "quema_pct": 49.7,
-    "puntaje": 38.7
+    "quema_pct": 52.3,
+    "puntaje": 37.4
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",
@@ -137,20 +137,20 @@
       "meta_dia": 0
      },
      "entreno": {
-      "pasa_pct": 69.0,
-      "ses": 78.0
+      "pasa_pct": 70.8,
+      "ses": 80.0
      },
-     "pasa_pct": 43.8,
-     "ses": 109.0,
-     "quema_pct": 15.2,
+     "pasa_pct": 43.2,
+     "ses": 108.0,
+     "quema_pct": 14.8,
      "puntaje": 8.0
     }
    },
    "correlacion_max": 0.37,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 1,
-    "sesiones": 3,
+    "ops": 3,
+    "sesiones": 4,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
@@ -158,13 +158,13 @@
     "mu_esperado": 64.6,
     "ops_por_sesion": 1.9,
     "sesiones_para_etapa3": 21,
-    "z": -0.48,
-    "p_consistencia": 0.3173,
-    "p_positiva": 0.8978,
+    "z": -0.33,
+    "p_consistencia": 0.3725,
+    "p_positiva": 0.9036,
     "alfa": 0.01667,
-    "mu_papel": -40.2,
-    "rinde_pct": -62.0,
-    "p_papel": 0.4258,
+    "mu_papel": 2.0,
+    "rinde_pct": 3.0,
+    "p_papel": 0.5042,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
      "VWAP_Dual_M5",
@@ -187,12 +187,12 @@
      "stop_dia": 1000,
      "meta_dia": 0
     },
-    "entreno_cobrado": 25914.0,
-    "cobrado": 11418.0,
-    "cobra_pct": 91.5,
-    "retiros": 7.7,
-    "quema_pct": 78.2,
-    "puntaje": 11418.0
+    "entreno_cobrado": 26023.0,
+    "cobrado": 11251.0,
+    "cobra_pct": 90.0,
+    "retiros": 7.6,
+    "quema_pct": 77.2,
+    "puntaje": 11251.0
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",
@@ -202,33 +202,33 @@
       "stop_dia": 1750,
       "meta_dia": 0
      },
-     "entreno_cobrado": 15020.0,
-     "cobrado": 8584.0,
-     "cobra_pct": 95.3,
-     "retiros": 7.37,
-     "quema_pct": 28.2,
-     "puntaje": 8584.0
+     "entreno_cobrado": 14891.0,
+     "cobrado": 8564.0,
+     "cobra_pct": 95.8,
+     "retiros": 7.47,
+     "quema_pct": 28.8,
+     "puntaje": 8564.0
     }
    },
    "correlacion_max": 0.12,
    "consistencia": {
     "prueba": "consistencia",
-    "ops": 3,
-    "sesiones": 3,
+    "ops": 4,
+    "sesiones": 4,
     "min_ops": 30,
     "decision": null,
     "etapa": 2,
     "etapa_txt": "Papel",
     "mu_esperado": 42.0,
     "ops_por_sesion": 0.74,
-    "sesiones_para_etapa3": 37,
-    "z": -0.11,
-    "p_consistencia": 0.4574,
-    "p_positiva": 0.9089,
+    "sesiones_para_etapa3": 36,
+    "z": -0.34,
+    "p_consistencia": 0.3665,
+    "p_positiva": 0.8999,
     "alfa": 0.01667,
-    "mu_papel": 26.5,
-    "rinde_pct": 63.0,
-    "p_papel": 0.5741,
+    "mu_papel": -1.2,
+    "rinde_pct": -3.0,
+    "p_papel": 0.496,
     "sin_papel": [
      "Maximo_nocturno_DIX_M30",
      "Continuacion_apertura_M5",

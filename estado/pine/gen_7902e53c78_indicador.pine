@@ -14,7 +14,7 @@
 indicator("Zona de ruido ES M15 · compras de media mañana · minero · señales", overlay = true, max_lines_count = 500, max_labels_count = 500, max_bars_back = 5000)
 
 const int TF = 15
-const float PRECIO_REF = 7495.0   // precio de ES cuando se generó: escala las distancias en puntos
+const float PRECIO_REF = 7306.0   // precio de ES cuando se generó: escala las distancias en puntos
 const int REL_INI = 945
 const int REL_ULT = 1140
 const int REL_CIERRE = 1319

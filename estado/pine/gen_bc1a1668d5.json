@@ -1,0 +1,29 @@
+{
+ "nombre": "gen_bc1a1668d5",
+ "titulo": "Bandas de Bollinger ETH M30 · compras de Londres, al cierre II",
+ "huella": "32ade3e9ef20",
+ "ref": 1599.62,
+ "generado": "2027-01-01 08:55 UTC",
+ "faltantes": [],
+ "avisos": [
+  "El cierre obligatorio de las 15:58 cae dentro de una vela de 30 min: TradingView cierra 1 min después, en el borde de vela más cercano."
+ ],
+ "simbolo_tv": "BINANCE:ETHUSDT",
+ "micro_tv": "BINANCE:ETHUSDT",
+ "tf": "M30",
+ "sintaxis": "ok",
+ "sintaxis_indicador": "ok",
+ "concordancia": {
+  "desde": "2026-04-16",
+  "velas": 12436,
+  "senales": 72,
+  "ops_minero": 38,
+  "distintas": 0,
+  "ops_tradingview": 38,
+  "pct_entradas": 100.0,
+  "pct_salidas": 100.0,
+  "pct_entradas_ind": 100.0,
+  "pct_salidas_ind": 100.0,
+  "ok": true
+ }
+}

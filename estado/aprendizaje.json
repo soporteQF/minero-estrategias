@@ -1,23 +1,23 @@
 {
  "bloques": {
-  "_cond_precio": 0.4201112976254112,
-  "_cond_osc": 0.18083064654143327,
-  "_cond_estructura": 0.18146448997787887,
-  "_cond_estadistica": 0.21759356585527664
+  "_cond_precio": 0.4201872321344612,
+  "_cond_osc": 0.18356843915212018,
+  "_cond_estructura": 0.1818322633963536,
+  "_cond_estadistica": 0.21441206531706505
  },
  "niveles": [
   1.0,
   1.0,
   1.0,
-  1.0583928571428571,
-  0.832478448275862,
-  0.9578125,
-  0.832478448275862,
-  1.1124999999999998,
+  1.0495535714285715,
+  0.8321551724137931,
+  0.930625,
+  0.8321551724137931,
+  1.091875,
   1.0,
-  1.095625,
+  1.084375,
   1.0,
-  1.0433244680851064,
+  1.0503308823529411,
   1.0
  ],
  "info_bloques": [
@@ -26,23 +26,23 @@
    "clave": "_cond_precio",
    "peso": 0.42,
    "base": 0.45,
-   "nota": 0.08,
-   "evidencia": 2.5,
-   "estrategias": 18
+   "nota": 0.07,
+   "evidencia": 2.8,
+   "estrategias": 21
   },
   {
    "bloque": "osciladores",
    "clave": "_cond_osc",
-   "peso": 0.181,
+   "peso": 0.184,
    "base": 0.2,
-   "nota": -0.46,
+   "nota": -0.42,
    "evidencia": 0.03,
    "estrategias": 1
   },
   {
    "bloque": "estructura del día",
    "clave": "_cond_estructura",
-   "peso": 0.181,
+   "peso": 0.182,
    "base": 0.2,
    "nota": -0.45,
    "evidencia": 0.97,
@@ -51,9 +51,9 @@
   {
    "bloque": "rango del día y niveles previos",
    "clave": "_cond_estadistica",
-   "peso": 0.218,
+   "peso": 0.214,
    "base": 0.15,
-   "nota": 0.7,
+   "nota": 0.64,
    "evidencia": 0.07,
    "estrategias": 1
   }
@@ -82,8 +82,8 @@
   },
   {
    "nivel": "pdh",
-   "peso": 1.058,
-   "nota": 0.16,
+   "peso": 1.05,
+   "nota": 0.13,
    "evidencia": 0.23,
    "estrategias": 5
   },
@@ -96,9 +96,9 @@
   },
   {
    "nivel": "onh",
-   "peso": 0.958,
-   "nota": -0.11,
-   "evidencia": 0.13,
+   "peso": 0.931,
+   "nota": -0.18,
+   "evidencia": 0.17,
    "estrategias": 3
   },
   {
@@ -110,8 +110,8 @@
   },
   {
    "nivel": "ema",
-   "peso": 1.112,
-   "nota": 0.3,
+   "peso": 1.092,
+   "nota": 0.24,
    "evidencia": 0.07,
    "estrategias": 1
   },
@@ -124,8 +124,8 @@
   },
   {
    "nivel": "donch_hi",
-   "peso": 1.096,
-   "nota": 0.26,
+   "peso": 1.084,
+   "nota": 0.23,
    "evidencia": 0.07,
    "estrategias": 1
   },
@@ -138,10 +138,10 @@
   },
   {
    "nivel": "noise_up",
-   "peso": 1.043,
-   "nota": 0.12,
-   "evidencia": 1.57,
-   "estrategias": 6
+   "peso": 1.05,
+   "nota": 0.13,
+   "evidencia": 1.7,
+   "estrategias": 7
   },
   {
    "nivel": "pwh",
@@ -184,7 +184,7 @@
   {
    "nombre": "gen_7c9cb6aeed",
    "estado": "incubando",
-   "nota": -0.29,
+   "nota": -0.28,
    "peso": 0.03,
    "bloques": [
     "estructura del día",
@@ -194,7 +194,7 @@
   {
    "nombre": "gen_6601edd69c",
    "estado": "incubando",
-   "nota": -0.46,
+   "nota": -0.42,
    "peso": 0.03,
    "bloques": [
     "osciladores",
@@ -204,8 +204,8 @@
   {
    "nombre": "gen_33492ca588",
    "estado": "incubando",
-   "nota": -0.08,
-   "peso": 0.07,
+   "nota": -0.21,
+   "peso": 0.1,
    "bloques": [
     "precio contra un nivel"
    ]
@@ -213,7 +213,7 @@
   {
    "nombre": "gen_a0dca348b4",
    "estado": "incubando",
-   "nota": 0.26,
+   "nota": 0.23,
    "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
@@ -222,7 +222,7 @@
   {
    "nombre": "gen_e463d7b7b4",
    "estado": "incubando",
-   "nota": -0.14,
+   "nota": -0.15,
    "peso": 0.03,
    "bloques": [
     "precio contra un nivel"
@@ -231,7 +231,7 @@
   {
    "nombre": "gen_68e258765c",
    "estado": "incubando",
-   "nota": 0.7,
+   "nota": 0.64,
    "peso": 0.07,
    "bloques": [
     "precio contra un nivel",
@@ -241,7 +241,7 @@
   {
    "nombre": "gen_44351388a3",
    "estado": "incubando",
-   "nota": -0.23,
+   "nota": -0.22,
    "peso": 0.03,
    "bloques": [
     "precio contra un nivel"
@@ -250,7 +250,7 @@
   {
    "nombre": "gen_ff8e8f18c4",
    "estado": "incubando",
-   "nota": 0.01,
+   "nota": -0.01,
    "peso": 0.03,
    "bloques": [
     "estructura del día",
@@ -260,7 +260,7 @@
   {
    "nombre": "gen_4dfa6856be",
    "estado": "incubando",
-   "nota": 0.07,
+   "nota": 0.06,
    "peso": 0.03,
    "bloques": [
     "estructura del día",
@@ -268,7 +268,16 @@
    ]
   },
   {
-   "nombre": "EMA_VWAP_cruce_M15",
+   "nombre": "VWAP_Dual_M5",
+   "estado": "incubando",
+   "nota": -0.2,
+   "peso": 0.03,
+   "bloques": [
+    "precio contra un nivel"
+   ]
+  },
+  {
+   "nombre": "VWAP_Dual_M15",
    "estado": "incubando",
    "nota": 0.27,
    "peso": 0.03,
@@ -277,9 +286,27 @@
    ]
   },
   {
+   "nombre": "VWAP_Wave_retesteo_M15",
+   "estado": "incubando",
+   "nota": 0.67,
+   "peso": 0.03,
+   "bloques": [
+    "precio contra un nivel"
+   ]
+  },
+  {
+   "nombre": "EMA_VWAP_cruce_M15",
+   "estado": "incubando",
+   "nota": 0.23,
+   "peso": 0.07,
+   "bloques": [
+    "precio contra un nivel"
+   ]
+  },
+  {
    "nombre": "Barrido_H1_cierre_dentro_M30",
    "estado": "incubando",
-   "nota": 0.3,
+   "nota": 0.24,
    "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
@@ -288,8 +315,8 @@
   {
    "nombre": "Rango_1h_y_VWAP_M15",
    "estado": "incubando",
-   "nota": -0.24,
-   "peso": 0.03,
+   "nota": -0.04,
+   "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
    ]
@@ -297,8 +324,8 @@
   {
    "nombre": "Caja_previa_apertura_M5",
    "estado": "incubando",
-   "nota": -0.42,
-   "peso": 0.03,
+   "nota": -0.21,
+   "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
    ]
@@ -306,8 +333,8 @@
   {
    "nombre": "Continuacion_apertura_M5",
    "estado": "incubando",
-   "nota": -0.28,
-   "peso": 0.03,
+   "nota": -0.43,
+   "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
    ]
@@ -315,13 +342,13 @@
   {
    "nombre": "zona_de_ruido_A_mitad",
    "estado": "incubando",
-   "nota": -0.26,
-   "peso": 0.03,
+   "nota": 0.04,
+   "peso": 0.07,
    "bloques": [
     "precio contra un nivel"
    ]
   }
  ],
  "exploracion": 0.25,
- "calculado": "2026-12-31 22:30:42"
+ "calculado": "2027-01-01 08:52:54"
 }

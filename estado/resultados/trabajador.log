@@ -2367,3 +2367,80 @@
 [2026-12-31 22:36:08] biblioteca: 193 estrategias, 0 nuevas hoy, 9 puntuadas, 0 al papel
 [2026-12-31 22:36:12] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (3680 KB) en 3 s
 [2026-12-31 22:36:12] == fin del ciclo ==
+[2027-01-01 08:51:25] == ciclo del trabajador (nocturno) ==
+[2027-01-01 08:51:29] datos NQ: +29076 barras, hasta 2026-12-31 16:59:00
+[2027-01-01 08:51:30] datos ES: +17012 barras, hasta 2026-12-31 16:59:00
+[2027-01-01 08:51:32] datos YM: +16764 barras, hasta 2026-12-31 16:59:00
+[2027-01-01 08:51:32]   BTC: 1 archivos nuevos de Binance (1 todavía no publicados)
+[2027-01-01 08:51:39]   BTC: 4.921.759 velas de 1 minuto. 2017-08-17 a 2026-12-31 18:59
+[2027-01-01 08:51:39] datos BTC: +1440 barras, hasta 2026-12-31 18:59:00
+[2027-01-01 08:51:39]   ETH: 1 archivos nuevos de Binance (1 todavía no publicados)
+[2027-01-01 08:51:45]   ETH: 4.921.758 velas de 1 minuto. 2017-08-17 a 2026-12-31 18:59
+[2027-01-01 08:51:45] datos ETH: +1440 barras, hasta 2026-12-31 18:59:00
+[2027-01-01 08:51:47]   EURUSD: 0 archivos nuevos de HistData (sin archivo todavía: 2027-01)
+[2027-01-01 08:51:54]   EURUSD: 3.621.704 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2027-01-01 08:51:54] datos EURUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2027-01-01 08:51:57]   GBPUSD: 0 archivos nuevos de HistData (sin archivo todavía: 2027-01)
+[2027-01-01 08:52:04]   GBPUSD: 3.620.261 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2027-01-01 08:52:04] datos GBPUSD: +0 barras, hasta 2026-11-13 16:58:00
+[2027-01-01 08:52:06]   USDJPY: 0 archivos nuevos de HistData (sin archivo todavía: 2027-01)
+[2027-01-01 08:52:13]   USDJPY: 3.620.038 velas de 1 minuto. 2017-01-02 a 2026-11-13 16:58
+[2027-01-01 08:52:13] datos USDJPY: +0 barras, hasta 2026-11-13 16:58:00
+[2027-01-01 08:52:13]   DIX importado: 1 días nuevos, historia 2011-05-02 a 2026-12-31 (3941 días)
+[2027-01-01 08:52:14]   Cboe: VIX hasta 2026-12-31, VIX9D hasta 2026-12-31, VIX3M hasta 2026-12-31, VIX6M hasta 2026-12-31, VVIX hasta 2026-12-31, SKEW hasta 2026-12-31, VIX1D hasta 2026-12-31, VXN hasta 2026-12-31
+[2027-01-01 08:52:15] opciones: DIX del 20261231 en el percentil 21% del año (gamma 9%)
+[2027-01-01 08:52:18]   ruptura_gap_ruido_M15: ALERTA, peor de lo esperado: 57 sesiones en papel: acumulado -1124 USD (esperado 765, malo -615); caída -1550 (límite -1200)
+[2027-01-01 08:52:28] reglas de fondeo
+[2027-01-01 08:52:36]   prop ruptura_gap_ruido_M15: 10 cuentas en 8 s
+[2027-01-01 08:52:44]   prop tendencia_tras_gap_M30: 10 cuentas en 8 s
+[2027-01-01 08:52:54]   prop zona_de_ruido_A: 10 cuentas en 10 s
+[2027-01-01 08:52:54] prop: 3 estrategias recalculadas
+[2027-01-01 08:52:54] búsqueda nocturna
+[2027-01-01 08:52:54]   mercado de esta búsqueda: EURUSD
+[2027-01-01 08:52:54]   aprendizaje: precio contra un nivel 42 %, osciladores 18 %, estructura del día 18 %, rango del día y niveles previos 21 % (exploración 25 %)
+[2027-01-01 08:53:06]   pruebas acumuladas: 433497; el periodo ciego se consultó 534 veces en total
+[2027-01-01 08:53:06]   0 aprobadas nuevas en la biblioteca
+[2027-01-01 08:53:06] afinar
+[2027-01-01 08:53:06]   afinar: nada en la cola
+[2027-01-01 08:53:06] ajuste a fondo
+[2027-01-01 08:53:07] ajuste: 0 estrategias en 0 s; quedan 0
+[2027-01-01 08:53:07] biblioteca
+[2027-01-01 08:53:07] biblioteca: 193 estrategias, familias sin cambios
+[2027-01-01 08:53:07] biblioteca: 193 estrategias, 0 nuevas hoy, 0 puntuadas, 0 al papel
+[2027-01-01 08:53:07] carteras
+[2027-01-01 08:53:07]   cartera capital propio: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, Barrido_H1_cierre_dentro_M30, VWAP_Wave_retesteo_M15
+[2027-01-01 08:54:06]   cartera evaluacion: Maximo_nocturno_DIX_M30, VWAP_Dual_M5, zona_de_ruido_A_mitad en ftmo_2step_50k
+[2027-01-01 08:55:02]   cartera fondeada: Maximo_nocturno_DIX_M30, Continuacion_apertura_M5, Barrido_H1_cierre_dentro_M30 en ftmo_2step_50k
+[2027-01-01 08:55:02]   cartera real: 5 operaciones en papel, etapa 2
+[2027-01-01 08:55:02]   cartera evaluacion: 3 operaciones en papel, etapa 2
+[2027-01-01 08:55:02]   cartera fondeada: 4 operaciones en papel, etapa 2
+[2027-01-01 08:55:02] equipo del director
+[2027-01-01 08:55:03]   director: equipo gen_33492ca588 x1, VWAP_Wave_retesteo_M15 x1, Maximo_nocturno_DIX_M30 x1, Continuacion_apertura_M5 x2, Barrido_H1_cierre_dentro_M30 x1, gen_342cbc3720 x1
+[2027-01-01 08:55:04]   director: lucid_flex_50k equipo 54.2 % / Zona A 35.5 %
+[2027-01-01 08:55:04]   director: topstep_combine_50k equipo 55.0 % / Zona A 37.1 %
+[2027-01-01 08:55:04]   director: tradeify_select_flex_50k equipo 54.2 % / Zona A 35.5 %
+[2027-01-01 08:55:05]   director: ftmo_2step_50k equipo 57.6 % / Zona A 43.8 %
+[2027-01-01 08:55:05] pine script
+[2027-01-01 08:56:47] pine Maximo_nocturno_DIX_M30: generado 100.0
+[2027-01-01 08:56:47] pine gen_7902e53c78: generado 100.0
+[2027-01-01 08:56:47] pine gen_53dd7591f4: generado 100.0
+[2027-01-01 08:56:47] pine gen_56eea50b66: generado 100.0
+[2027-01-01 08:56:47] pine gen_d6a7ad0ffa: generado 100.0
+[2027-01-01 08:56:47] pine gen_707963425a: generado 100.0
+[2027-01-01 08:56:47] pine gen_649ffe5927: generado 100.0
+[2027-01-01 08:56:47] pine gen_4d0aa552bc: generado 100.0
+[2027-01-01 08:56:47] pine gen_e914596102: generado 100.0
+[2027-01-01 08:56:47] pine gen_8342b39d52: generado 100.0
+[2027-01-01 08:56:47] pine gen_cffb909138: generado 100.0
+[2027-01-01 08:56:47] pine gen_dbe80b8047: generado 100.0
+[2027-01-01 08:56:47] pine gen_b181a67455: generado 100.0
+[2027-01-01 08:56:47] pine gen_58eae8c2a8: generado 100.0
+[2027-01-01 08:56:47] pine gen_82dac1699b: generado 100.0
+[2027-01-01 08:56:47] pine gen_314474ab27: generado 100.0
+[2027-01-01 08:56:47] pine gen_ca6d640dbf: generado 100.0
+[2027-01-01 08:56:47] pine gen_7543ab6166: generado 100.0
+[2027-01-01 08:56:47] pine gen_bc1a1668d5: generado 100.0
+[2027-01-01 08:56:47] pine gen_eb9e96e1b3: generado 100.0
+[2027-01-01 08:56:48] pine: 194 de 194 aprobadas con script e indicador; 20 hechos ahora
+[2027-01-01 08:56:50] panel: /home/runner/work/minero-estrategias/minero-estrategias/estado/panel/datos.json (3698 KB) en 3 s
+[2027-01-01 08:56:50] == fin del ciclo ==

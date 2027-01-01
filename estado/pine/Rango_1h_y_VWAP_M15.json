@@ -37,7 +37,7 @@
    "px_ent": 26071.25,
    "px_sal": 26271.38,
    "razon": "stop",
-   "pnl": -426.9,
+   "pnl": -423.24,
    "velas_5m": true
   },
   {
@@ -49,7 +49,7 @@
    "px_ent": 27446.0,
    "px_sal": 27577.0,
    "razon": "cierre de sesión",
-   "pnl": 263.01,
+   "pnl": 260.74,
    "velas_5m": true
   },
   {
@@ -61,7 +61,7 @@
    "px_ent": 27613.25,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": 61.72,
+   "pnl": 61.18,
    "velas_5m": true
   },
   {
@@ -73,7 +73,7 @@
    "px_ent": 26432.25,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": -103.19,
+   "pnl": -102.31,
    "velas_5m": true
   },
   {
@@ -85,7 +85,7 @@
    "px_ent": 26315.0,
    "px_sal": 26316.22,
    "razon": "trailing",
-   "pnl": 1.06,
+   "pnl": 1.04,
    "velas_5m": false
   },
   {
@@ -97,7 +97,7 @@
    "px_ent": 27355.75,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 674.12,
+   "pnl": 668.31,
    "velas_5m": false
   },
   {
@@ -109,7 +109,7 @@
    "px_ent": 27699.25,
    "px_sal": 27797.25,
    "razon": "stop",
-   "pnl": -197.57,
+   "pnl": -195.88,
    "velas_5m": false
   },
   {
@@ -118,10 +118,10 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 28016.75,
-   "px_sal": 28161.0,
+   "px_ent": 28016.25,
+   "px_sal": 28161.25,
    "razon": "cierre de sesión",
-   "pnl": 283.83,
+   "pnl": 282.86,
    "velas_5m": false
   },
   {
@@ -130,24 +130,24 @@
    "salida": "12:38",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28382.75,
-   "px_sal": 28283.38,
+   "px_ent": 28383.0,
+   "px_sal": 28283.62,
    "razon": "stop",
-   "pnl": -195.53,
+   "pnl": -193.86,
    "velas_5m": false
   },
   {
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "entrada": "10:45",
-   "salida": "10:51",
-   "fecha_salida": "2026-12-30",
+   "salida": "13:33",
+   "fecha_salida": "2026-12-31",
    "dir": "venta",
-   "px_ent": 27908.0,
-   "px_sal": 27971.88,
-   "razon": "stop",
-   "pnl": -128.34,
+   "px_ent": 27492.75,
+   "px_sal": 27400.33,
+   "razon": "trailing",
+   "pnl": 183.19,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-31"
+ "control_al": "2027-01-01"
 }

@@ -28,18 +28,6 @@
  },
  "control": [
   {
-   "fecha": "2026-11-24",
-   "entrada": "15:30",
-   "salida": "16:00",
-   "fecha_salida": "2026-11-24",
-   "dir": "venta",
-   "px_ent": 26155.0,
-   "px_sal": 26284.25,
-   "razon": "salida por regla",
-   "pnl": -275.36,
-   "velas_5m": true
-  },
-  {
    "fecha": "2026-11-25",
    "entrada": "11:30",
    "salida": "12:05",
@@ -48,7 +36,7 @@
    "px_ent": 25173.0,
    "px_sal": 25463.53,
    "razon": "stop",
-   "pnl": -641.1,
+   "pnl": -635.6,
    "velas_5m": true
   },
   {
@@ -60,7 +48,7 @@
    "px_ent": 27680.75,
    "px_sal": 27644.75,
    "razon": "cierre de sesión",
-   "pnl": -73.57,
+   "pnl": -72.95,
    "velas_5m": true
   },
   {
@@ -72,7 +60,7 @@
    "px_ent": 26943.25,
    "px_sal": 27165.04,
    "razon": "stop",
-   "pnl": -457.68,
+   "pnl": -453.76,
    "velas_5m": true
   },
   {
@@ -84,7 +72,7 @@
    "px_ent": 26432.25,
    "px_sal": 26480.75,
    "razon": "cierre de sesión",
-   "pnl": -103.19,
+   "pnl": -102.31,
    "velas_5m": true
   },
   {
@@ -96,7 +84,7 @@
    "px_ent": 27442.5,
    "px_sal": 27689.25,
    "razon": "cierre de sesión",
-   "pnl": 496.8,
+   "pnl": 492.51,
    "velas_5m": false
   },
   {
@@ -108,7 +96,7 @@
    "px_ent": 27886.25,
    "px_sal": 28114.25,
    "razon": "cierre de sesión",
-   "pnl": 451.61,
+   "pnl": 447.71,
    "velas_5m": false
   },
   {
@@ -120,7 +108,7 @@
    "px_ent": 27676.25,
    "px_sal": 27793.25,
    "razon": "salida por regla",
-   "pnl": -235.78,
+   "pnl": -233.76,
    "velas_5m": false
   },
   {
@@ -129,10 +117,10 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27949.75,
-   "px_sal": 28161.0,
+   "px_ent": 27949.5,
+   "px_sal": 28161.25,
    "razon": "cierre de sesión",
-   "pnl": 417.36,
+   "pnl": 414.75,
    "velas_5m": false
   },
   {
@@ -141,12 +129,24 @@
    "salida": "15:58",
    "fecha_salida": "2026-12-30",
    "dir": "venta",
-   "px_ent": 27922.5,
-   "px_sal": 27783.75,
+   "px_ent": 27922.0,
+   "px_sal": 27783.5,
    "razon": "cierre de sesión",
-   "pnl": 273.88,
+   "pnl": 271.03,
+   "velas_5m": false
+  },
+  {
+   "fecha": "2026-12-31",
+   "entrada": "10:45",
+   "salida": "15:15",
+   "fecha_salida": "2026-12-31",
+   "dir": "venta",
+   "px_ent": 27492.75,
+   "px_sal": 27479.75,
+   "razon": "salida por regla",
+   "pnl": 24.48,
    "velas_5m": false
   }
  ],
- "control_al": "2026-12-31"
+ "control_al": "2027-01-01"
 }
