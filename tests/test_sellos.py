@@ -25,7 +25,7 @@ def test_biblioteca_no_sella_con_errores_y_deja_de_reintentar(monkeypatch, tmp_p
     c.execute("INSERT INTO biblioteca (huella, nombre, simbolo, tf, origen, fecha, spec) VALUES ('h1','x','NQ','M5','t','2026-01-01',?)",
               (json.dumps({"simbolo": "NQ"}),))
     c.commit()
-    monkeypatch.setattr("minero.prop.nocturno.reglas_aplicables", lambda conf, sym: ["r1"])
+    monkeypatch.setattr("minero.prop.nocturno.reglas_aplicables", lambda conf, sym, spec=None: ["r1"])
     monkeypatch.setattr(biblioteca, "_firma_usos", lambda spec, ids, conf: "F1")
     monkeypatch.setattr(biblioteca, "agrupar", lambda c, conf, log=None: {})
     llamadas = []
