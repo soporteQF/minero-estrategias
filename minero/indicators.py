@@ -903,6 +903,41 @@ def _aper(o, h, l, c, tday, mod, tf, caja, fin, ruido, ancho, k, look):
     return sig
 
 
+# velas de 1 minuto del otro mercado para NQ contra ES cuando las barras no son las del almacén (el examen de
+# 2014-2016 usa sus propias velas): {símbolo: DataFrame}. Ver con_otros().
+OTRO_M1 = {}
+
+
+class con_otros:
+    """with con_otros({"ES": velas_es}): durante el bloque, rel/rel_ap/div toman el otro mercado de ahí."""
+    def __init__(self, velas):
+        self.velas = velas; self.antes = None
+
+    def __enter__(self):
+        self.antes = dict(OTRO_M1); OTRO_M1.clear(); OTRO_M1.update(self.velas)
+
+    def __exit__(self, *a):
+        OTRO_M1.clear(); OTRO_M1.update(self.antes)
+
+
+@nb.njit(cache=True)
+def _base_otro(tday, mod, oc):
+    """Precio del otro mercado en la apertura de las 9:30: su cierre en la vela anterior (misma base que la
+    apertura de este mercado). NaN antes de las 9:30."""
+    out = np.full(len(tday), np.nan)
+    cur = np.nan; dia = -1; visto = False
+    for i in range(len(tday)):
+        if tday[i] != dia:
+            dia = tday[i]; cur = np.nan; visto = False
+        if 570 <= mod[i] < 1080:
+            if not visto:
+                visto = True
+                if i > 0 and tday[i - 1] == dia:
+                    cur = oc[i - 1]
+            out[i] = cur
+    return out
+
+
 class Indicadores:
     """Calcula y guarda en caché los indicadores de un conjunto de barras (los MAX_CACHE más recientes:
     la búsqueda prueba miles de parámetros y sin tope la memoria crecía sin fin)."""
@@ -912,7 +947,7 @@ class Indicadores:
         from collections import OrderedDict
         self.b = b
         self._c = OrderedDict()
-        self.tfmin = {"M1": 1, "M3": 3, "M5": 5, "M15": 15, "M30": 30, "H1": 60}[b.tf]
+        self.tfmin = {"M1": 1, "M3": 3, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D": 1440}[b.tf]
 
     def get(self, nombre, **p):
         clave = (nombre, tuple(sorted(p.items())))
@@ -924,6 +959,56 @@ class Indicadores:
         while len(self._c) > self.MAX_CACHE:      # vww guarda tres arreglos de una vez
             self._c.popitem(last=False)
         return v
+
+    def _otro(self, otro):
+        """Cierre, máximo y mínimo del otro mercado alineados con estas barras (misma hora de inicio); NaN donde
+        el otro no tiene vela. Se calcula una vez por mercado."""
+        clave = ("_otro", otro)
+        if clave in self._c:
+            return self._c[clave]
+        from .data.store import barras, barras_df
+        import pandas as _pd
+        try:
+            ob = barras_df(OTRO_M1[otro], self.b.tf, otro) if otro in OTRO_M1 else barras(otro, self.b.tf)
+        except Exception:      # el otro mercado no está en este equipo
+            n = len(self.b); r = (np.full(n, np.nan),) * 3
+        else:
+            s = _pd.Series(np.arange(len(ob)), index=_pd.Index(ob.df["ts"].values))
+            s = s[~s.index.duplicated()]
+            j = s.reindex(_pd.Index(self.b.df["ts"].values)).to_numpy()
+            ok = np.isfinite(j); jj = np.where(ok, j, 0).astype(np.int64)
+            r = tuple(np.where(ok, x[jj].astype(float), np.nan) for x in (ob.c, ob.h, ob.l))
+        self._c[clave] = r
+        return r
+
+    def _otro_mercado(self, nombre, otro="ES", n=6, look=20):
+        """rel_ap: cuánto más (en %) subió este mercado que el otro desde la apertura de las 9:30; rel: lo mismo
+        en las últimas n velas. div: divergencia entre mercados hermanos (SMT): +1 si este marca un mínimo nuevo de
+        'look' velas y el otro no (alcista), -1 si marca un máximo nuevo y el otro no (bajista), 0 si no."""
+        b = self.b
+        oc, oh, ol = self._otro(otro)
+        c = b.c.astype(float)
+        if nombre in ("rel", "rel_ap"):
+            with np.errstate(invalid="ignore", divide="ignore"):
+                if nombre == "rel":
+                    n = max(1, int(n))
+                    a = np.full(len(b), np.nan); z = np.full(len(b), np.nan)
+                    a[n:] = c[n:] / c[:-n] - 1; z[n:] = oc[n:] / oc[:-n] - 1
+                    return 100 * (a - z)
+                ap = self.get("rth_open")
+                ap_o = _base_otro(b.tday.astype(np.int64), b.mod.astype(np.int64), oc)
+                return 100 * ((c / ap - 1) - (oc / ap_o - 1))
+        lk = int(look)
+        hh = np.r_[np.nan, _rolling_max(b.h.astype(float), lk)[:-1]]
+        ll = np.r_[np.nan, _rolling_min(b.l.astype(float), lk)[:-1]]
+        ohh = np.r_[np.nan, _rolling_max(np.nan_to_num(oh, nan=-np.inf), lk)[:-1]]
+        oll = np.r_[np.nan, _rolling_min(np.nan_to_num(ol, nan=np.inf), lk)[:-1]]
+        with np.errstate(invalid="ignore"):
+            alc = (b.l < ll) & (ol >= oll) & np.isfinite(ol)
+            baj = (b.h > hh) & (oh <= ohh) & np.isfinite(oh)
+        out = np.where(alc & ~baj, 1.0, np.where(baj & ~alc, -1.0, 0.0))
+        out[:lk] = np.nan
+        return out
 
     def _src(self, s):
         return {"close": self.b.c, "open": self.b.o, "high": self.b.h, "low": self.b.l}[s]
@@ -1085,6 +1170,8 @@ class Indicadores:
         if nombre == "vgr":     # cuerpo de la vela en rangos típicos de la sesión regular (ver _vgr)
             return _vgr(b.o.astype(float), b.h.astype(float), b.l.astype(float), b.c.astype(float),
                         b.tday.astype(np.int64), b.mod.astype(np.int64), int(p.get("look", 20)))
+        if nombre in ("rel", "rel_ap", "div"):   # NQ contra ES (u otro índice hermano): ver _otro_mercado
+            return self._otro_mercado(nombre, **p)
         if nombre == "body":   # cuerpo de la vela en ATR(14)
             return (b.c - b.o) / self.get("atr", n=14)
         if nombre == "range_atr":

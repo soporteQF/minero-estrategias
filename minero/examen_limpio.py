@@ -144,9 +144,12 @@ def examinar(s, perfil_nombre="dinero_real"):
     from .validate import SIEMPRE, MIN_TF
     perfil = profiles.cargar(perfil_nombre)
     sym = s.get("simbolo", "NQ"); otro = HERMANO[sym]
+    from .indicators import con_otros
     d = velas(sym); dias = _sesiones(d, DESDE, HASTA)
-    t, dd, st = _medir(_operar(s, sym, perfil, d, "hoy"), dias)
-    epoca = _medir(_operar(s, sym, perfil, d, "epoca"), dias)[2]
+    epoca_velas = {sym: d, otro: velas(otro)}     # NQ contra ES: el otro mercado también con las velas del examen
+    with con_otros(epoca_velas):
+        t, dd, st = _medir(_operar(s, sym, perfil, d, "hoy"), dias)
+        epoca = _medir(_operar(s, sym, perfil, d, "epoca"), dias)[2]
     # desde 2022, con el almacén de siempre: un año y medio antes para calentar
     a = _actual(sym); rec = a[a["tday"] >= 20200601].reset_index(drop=True)
     r_dias = _sesiones_hoy(sym)
@@ -154,13 +157,15 @@ def examinar(s, perfil_nombre="dinero_real"):
     siempre = None
     if s.get("lados") == "largo":
         b = copy.deepcopy(s); b["entrada_larga"] = copy.deepcopy(SIEMPRE)
-        siempre = _medir(_operar(b, sym, perfil, d, "hoy"), dias)[2]["media_op"]
+        with con_otros(epoca_velas):
+            siempre = _medir(_operar(b, sym, perfil, d, "hoy"), dias)[2]["media_op"]
     m = _remuestreo(dd.values)
     sr = rd.mean() / rd.std() if rd.std() > 0 else 0.0
     p_igual = NormalDist().cdf((dd.mean() - sr * dd.std()) / m.std()) if m.std() > 0 else 0.5
     v = veredicto(st["ops"], _pf(st), float((m > 0).mean()), st["media_op"], siempre, epoca["neto"], p_igual)
     # las cuatro extra
-    h = _medir(_operar(s, otro, perfil, velas(otro), "hoy"), _sesiones(velas(otro), DESDE, HASTA))[2]
+    with con_otros(epoca_velas):
+        h = _medir(_operar(s, otro, perfil, velas(otro), "hoy"), _sesiones(velas(otro), DESDE, HASTA))[2]
     tarde = _medir(_operar(s, sym, perfil, rec, tarde=2), r_dias)[2]
     n = MIN_TF[s.get("tf", "M5")]
     corridos = []

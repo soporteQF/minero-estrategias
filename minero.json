@@ -49,7 +49,16 @@
       "ES",
       "USDJPY"
     ],
-    "nota_simbolos": "Cada noche la búsqueda desde cero usa un mercado de esta lista, en rotación (el domingo, el de la semana)."
+    "nota_simbolos": "Cada noche la búsqueda desde cero usa un mercado de esta lista, en rotación (el domingo, el de la semana).",
+    "filones": {
+      "activo": true,
+      "piso": 0.2,
+      "decaimiento": 0.85,
+      "decaimiento_piezas": 0.93,
+      "premio_distinto": 1.0,
+      "max_clones": 3,
+      "nota": "Filones (minero/filones.py): cada isla se dedica a una familia de piezas elegida según cuántas ideas nuevas dio hace poco (con 'piso' de exploración al azar); el puntaje premia lo distinto al equipo y a lo que está en papel ('premio_distinto', 0 lo apaga); el examen no se gasta en clones de la biblioteca (como mucho 'max_clones' por búsqueda) y las piezas que casi nunca pasan se generan menos. activo false = la búsqueda de antes."
+    }
   },
   "diversidad": {
     "correlacion_max": 0.6

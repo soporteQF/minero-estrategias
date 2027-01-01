@@ -36,7 +36,10 @@ CASOS = {
     "p_max": [dict(look=120)], "p_min": [dict(look=120)], "rev_up": [dict(look=120, nivel="pdh")], "rev_dn": [dict(look=120, nivel="pdl")],
 }
 SIN_PINE = {"cisd_lv": "solo la usa la orden límite del reel original, que no aprobó",
-            "vw_med": None, "vw_sd": None}
+            "vw_med": None, "vw_sd": None,
+            # filones (2027-01-01): piden el otro mercado (request.security); se traducen si una llega a papel
+            "rel": "NQ contra ES: necesita el otro mercado", "rel_ap": "NQ contra ES: necesita el otro mercado",
+            "div": "NQ contra ES: necesita el otro mercado"}
 
 
 @pytest.fixture(scope="module", autouse=True)

@@ -11,7 +11,7 @@ def test_segunda_busqueda_del_dia_cambia_mercado_y_semilla(tmp_path, monkeypatch
     import minero.trabajador as t
     monkeypatch.setattr(t, "RESULTS_DIR", tmp_path)
     vistos = []
-    def correr(perfil, islas, pob, gen, semilla, procesos, max_examen, sym, inicial, tfs, pruebas_previas):
+    def correr(perfil, islas, pob, gen, semilla, procesos, max_examen, sym, inicial, tfs, pruebas_previas, **kw):
         vistos.append((sym, semilla))
         d = tmp_path / f"busqueda_{time.strftime('%Y%m%d_%H%M%S', time.gmtime())}{len(vistos)}_s{semilla}"
         d.mkdir()

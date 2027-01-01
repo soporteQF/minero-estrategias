@@ -120,6 +120,68 @@ def _cond_regimen(r):
     return r.choice([{"reg": {"var": var, "max": round(corte, 3)}}, {"reg": {"var": var, "min": round(corte, 3)}}])
 
 
+def _cond_calendario(r):
+    """Días especiales (calendario.py) o día de la semana. Se conocen antes de abrir."""
+    from .calendario import TIPOS
+    if r.random() < 0.3:
+        d = r.randrange(5)
+        return r.choice([{"dia": [d]}, {"no": {"dia": [d]}}])
+    return {"cal": {"tipo": r.choice(TIPOS), "si": r.choice([1, 1, 0])}}
+
+
+def _otro_indice(sym, r):
+    return {"NQ": "ES", "ES": "NQ"}.get(sym) or r.choice(["NQ", "ES"])
+
+
+def _cond_nq_es(r, sym="NQ"):
+    """NQ contra ES: fuerza relativa desde la apertura o en n velas, y divergencias de máximos y mínimos (SMT)."""
+    otro = _otro_indice(sym, r)
+    t = r.choice(["rel_ap", "rel", "div", "div"])
+    if t == "rel_ap":
+        return {"gt": [{"i": "rel_ap", "otro": otro}, {"v": r.choice([-0.3, -0.15, 0.0, 0.15, 0.3])}]}
+    if t == "rel":
+        return {"gt": [{"i": "rel", "otro": otro, "n": r.choice([3, 6, 12, 24])}, {"v": r.choice([-0.2, -0.1, 0.0, 0.1, 0.2])}]}
+    return {"gt": [{"i": "div", "otro": otro, "look": r.choice([5, 10, 20, 40])}, {"v": 0.5}]}
+
+
+# reglas libres: series de precio (se comparan entre sí o por su distancia en ATR) y osciladores con lado
+SERIES_PRECIO = [
+    lambda r: {"i": "close"}, lambda r: {"i": "open"}, lambda r: {"i": "high"}, lambda r: {"i": "low"},
+    lambda r: {"i": "ema", "n": r.choice([5, 9, 20, 50, 100, 200])},
+    lambda r: {"i": "sma", "n": r.choice([5, 10, 20, 50, 100, 200])},
+    lambda r: {"i": "vwap"}, lambda r: {"i": "vwap_eth"}, lambda r: {"i": "pdh"}, lambda r: {"i": "pdl"},
+    lambda r: {"i": "pdc"}, lambda r: {"i": "onh"}, lambda r: {"i": "onl"}, lambda r: {"i": "rth_open"},
+    lambda r: {"i": "or_high", "min": r.choice([5, 15, 30, 60])}, lambda r: {"i": "or_low", "min": r.choice([5, 15, 30, 60])},
+    lambda r: {"i": "donch_hi", "n": r.choice([5, 10, 20, 40])}, lambda r: {"i": "donch_lo", "n": r.choice([5, 10, 20, 40])},
+    lambda r: {"i": "bb_up", "n": r.choice([20, 40]), "k": r.choice([1.5, 2.0, 2.5])},
+    lambda r: {"i": "bb_dn", "n": r.choice([20, 40]), "k": r.choice([1.5, 2.0, 2.5])},
+    lambda r: {"i": "pwh"}, lambda r: {"i": "pwl"},
+]
+OSC_LADO = ["rsi", "stoch", "roc"]
+
+
+def _cond_libre(r):
+    """Reglas libres: cualquier serie contra cualquier otra (no solo el cierre contra un nivel), su distancia en
+    ATR contra un umbral, un oscilador contra sí mismo en otro plazo, o la negación de una comparación. Los
+    umbrales salen de rejillas cortas y cuentan como complejidad extra (puntaje), para no sobreajustar."""
+    t = r.random()
+    if t < 0.35:
+        a, b = r.sample(SERIES_PRECIO, 2)
+        c = {r.choice(["gt", "lt", "xa", "xb"]): [a(r), b(r)], "libre": 1}     # "libre" solo marca el filón
+        if r.random() < 0.4:
+            c["atr"] = r.choice([0.25, 0.5, 1.0])
+        return c
+    if t < 0.75:
+        a, b = r.sample(SERIES_PRECIO, 2)
+        return {r.choice(["gt", "lt"]): [{"i": "dif", "a": a(r), "b": b(r)}, {"v": r.choice([-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0])}]}
+    if t < 0.92:
+        o = r.choice(OSC_LADO)
+        n1, n2 = sorted(r.sample([2, 5, 9, 14, 21, 50], 2))
+        return {r.choice(["gt", "lt"]): [{"i": o, "n": n1}, {"i": o, "n": n2}], "libre": 1}
+    a, b = r.sample(SERIES_PRECIO, 2)
+    return {"no": {r.choice(["gt", "lt"]): [a(r), b(r)]}}
+
+
 SALIDAS_ESTADISTICAS = [
     lambda r: {"gt": [{"i": "close"}, {"i": "ext_up", "look": r.choice([10, 20, 40])}]},   # llegó al extremo proyectado
     lambda r: {"xa": [{"i": "high"}, {"i": r.choice(["pdh", "pwh", "onh"])}]},               # tocó el nivel previo
@@ -173,13 +235,55 @@ def poner_gestion(s, r):
     return s
 
 
-def bloque(r):
-    x = r.random(); acc = 0
-    for f, w in BLOQUES:
-        acc += w
-        if x <= acc:
-            return f(r)
-    return BLOQUES[0][0](r)
+# filones (filones.py): piezas nuevas con peso propio dentro de cualquier isla, y pesos aprendidos de los fracasos
+FILONES = {"activo": False, "pesos_piezas": {}, "extra": {}, "sym": "NQ"}
+FUNC_FILON = {"precio": _cond_precio, "osc": _cond_osc, "estructura": _cond_estructura, "estadistica": _cond_estadistica,
+              "regimen": _cond_regimen, "calendario": _cond_calendario, "nq_es": _cond_nq_es, "libre": _cond_libre}
+
+
+def usar_filones(activo=True, sym="NQ", pesos_piezas=None, extra=None):
+    """Enciende (o apaga) los filones: las piezas nuevas (calendario, NQ contra ES, libres) entran también en la
+    mezcla normal con el peso 'extra' y cada pieza se acepta según lo que aprendió la cuenta de fracasos."""
+    FILONES["activo"] = bool(activo); FILONES["sym"] = sym
+    FILONES["pesos_piezas"] = dict(pesos_piezas or {})
+    from .config import clase_de
+    base = {"calendario": 0.06, "libre": 0.1} | ({"nq_es": 0.06} if clase_de(sym) == "indices" else {})
+    FILONES["extra"] = dict(base if extra is None else extra)
+
+
+def _crear(f, r):
+    fn = FUNC_FILON.get(f, f) if isinstance(f, str) else f
+    if fn is _cond_nq_es:
+        return fn(r, FILONES["sym"])
+    return fn(r)
+
+
+def _aceptar(c, r):
+    """La pieza que casi nunca pasa el examen se genera menos (piso en filones.DEFAULT['piso_pieza'])."""
+    pp = FILONES["pesos_piezas"]
+    if not pp:
+        return True
+    from .filones import pieza_cond
+    return r.random() < min(1.0, pp.get(pieza_cond(c), 1.0) / 1.5)
+
+
+def bloque(r, filon=None):
+    if filon:
+        return _crear(filon, r)
+    opciones = list(BLOQUES)
+    if FILONES["activo"] and FILONES["extra"]:
+        tot_extra = sum(FILONES["extra"].values())
+        opciones = [(f, w * (1 - tot_extra)) for f, w in BLOQUES] + [(FUNC_FILON[k], w) for k, w in FILONES["extra"].items()]
+    for intento in range(4):
+        x = r.random(); acc = 0; elegida = opciones[0][0]
+        for f, w in opciones:
+            acc += w
+            if x <= acc:
+                elegida = f; break
+        c = _crear(elegida, r)
+        if not FILONES["activo"] or intento == 3 or _aceptar(c, r):
+            return c
+    return c
 
 
 HORAS_INICIO = ["09:30", "09:45", "10:00", "10:30", "11:00", "13:00"]
@@ -218,7 +322,73 @@ def _sesion(r, sym, s=None):
     return {"inicio": ini, "ultima_entrada": fin, "cierre": cierre}
 
 
-def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
+# sesión de la noche (índices): entradas en Asia o Londres, salida antes o poco después de la apertura de Nueva York
+NOCHE = dict(inicio=["18:00", "19:00", "20:00", "21:00", "02:00", "03:00", "04:00"],
+             fin=["20:00", "22:00", "01:00", "03:00", "05:00", "07:00", "08:30"],
+             cierre=["08:30", "09:25", "11:00"])
+TFS_DIAS = ["H1", "H4", "D"]
+DIAS = [2, 3, 5, 10]
+
+
+def _sesion_noche(r):
+    ini = r.choice(NOCHE["inicio"])
+    fin = r.choice([h for h in NOCHE["fin"] if _rel(h) > _rel(ini)] or ["08:30"])
+    cierre = r.choice([h for h in NOCHE["cierre"] if _rel(h) > _rel(fin)] or ["09:25"])
+    return {"inicio": ini, "ultima_entrada": fin, "cierre": cierre}
+
+
+def _sesion_dias(r, tf):
+    # una vela diaria termina a las 17:00: su señal entra en la apertura de la sesión siguiente (18:00)
+    # H4: velas de 9:30 a 13:30 y de 13:30 a 17:00 (la ventana tiene que incluir el final de alguna)
+    fin = {"D": ["16:59"], "H4": ["15:00", "16:59"]}.get(tf) or ["12:00", "15:00", "16:59"]
+    return {"inicio": "09:30", "ultima_entrada": r.choice(fin), "cierre": r.choice(["15:58", "15:58", "12:00"])}
+
+
+def _poner_filon(s, filon, r, tfs):
+    """Lleva la estrategia al filón de su isla: una condición del filón, o su horario / temporalidad."""
+    conds = s["entrada_larga"]["y"]
+    if filon == "noche":
+        s["sesion"] = _sesion_noche(r)
+        _limpiar_noche(s, r)
+    elif filon == "varios_dias":
+        s["tf"] = r.choice(TFS_DIAS); s["dias"] = r.choice(DIAS); s["sesion"] = _sesion_dias(r, s["tf"])
+        s["max_ops_dia"] = 1; s.pop("gestion", None); s.pop("max_barras", None)
+    elif filon in FUNC_FILON:
+        c = bloque(r, filon)
+        if len(conds) < 3 and r.random() < 0.5:
+            conds.append(c)
+        else:
+            conds[r.randrange(len(conds))] = c
+    return s
+
+
+# indicadores que solo existen en la sesión regular (de noche valen NaN y la condición nunca se cumple)
+SOLO_RTH = {"vwap", "rth_open", "or_high", "or_low", "noise_up", "noise_dn", "dual", "aper", "previa", "rel_ap",
+            "vww", "emv", "orv", "cisd", "vgr"}
+
+
+def _apto_noche(c):
+    from .filones import _inds
+    return not (_inds(c, set()) & SOLO_RTH)
+
+
+def _limpiar_noche(s, r):
+    """De noche: cambia las condiciones (y la salida) que usan indicadores de la sesión regular."""
+    conds = s["entrada_larga"]["y"]
+    for k, c in enumerate(conds):
+        for _ in range(6):
+            if _apto_noche(c):
+                break
+            c = bloque(r, r.choice(["precio", "osc", "libre", "estadistica"]))
+        conds[k] = c if _apto_noche(c) else {"gt": [{"i": "close"}, {"i": "vwap_eth"}]}
+    if "salida_larga" in s and not _apto_noche(s["salida_larga"]):
+        s.pop("salida_larga")
+    if s.get("orden", {}).get("tipo") != "mercado" and not _apto_noche(s["orden"].get("nivel", {})):
+        s["orden"] = {"tipo": "mercado"}
+    return s
+
+
+def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30"), filon=None):
     n = r.choice([1, 1, 2, 2, 2, 3])
     s = {
         "simbolo": sym, "tf": r.choice(tfs),
@@ -241,6 +411,8 @@ def aleatoria(r, sym="NQ", tfs=("M5", "M15", "M30")):
         s["salida_larga"] = _salida(r)
     if GESTION["prob"] and r.random() < GESTION["prob"]:
         poner_gestion(s, r)
+    if filon:
+        _poner_filon(s, filon, r, tfs)
     return s
 
 
@@ -273,6 +445,10 @@ def complejidad(s):
     n += 1 if "salida_larga" in s else 0
     n += 1 if s["orden"]["tipo"] != "mercado" else 0
     n += len(s.get("gestion") or {}) + (1 if s.get("max_barras") else 0)
+    if FILONES["activo"]:
+        from .filones import filon_cond
+        n += sum(1 for c in s["entrada_larga"]["y"] if filon_cond(c) == "libre")   # la regla libre pesa doble
+        n += 1 if s.get("dias") else 0
     return n
 
 
@@ -288,13 +464,27 @@ def cruce(a, b, r):
     pool = ca + cb
     k = r.choice([1, 2, 2, 3])
     h["entrada_larga"] = {"y": copy.deepcopy(r.sample(pool, min(k, len(pool))))}
-    for clave in ("stop", "objetivo", "trailing", "orden", "salida_larga", "sesion", "tf", "max_ops_dia", "lados", *(("gestion",) if GESTION["prob"] else ())):
+    for clave in ("stop", "objetivo", "trailing", "orden", "salida_larga", "sesion", "tf", "max_ops_dia", "lados",
+                  *(("gestion",) if GESTION["prob"] else ()), *(("dias",) if FILONES["activo"] else ())):
         if r.random() < 0.5:
             if clave in b:
                 h[clave] = copy.deepcopy(b[clave])
             else:
                 h.pop(clave, None)
+    if FILONES["activo"]:
+        _coherente(h)
     return h
+
+
+def _coherente(s):
+    """Varios días van con H1, H4 o diario, sin gestión; lo intradía no usa H4 ni diario."""
+    if s.get("dias"):
+        if s.get("tf") not in TFS_DIAS:
+            s["tf"] = "H1"
+        s.pop("gestion", None)
+    elif s.get("tf") in ("H4", "D"):
+        s["tf"] = "H1"
+    return s
 
 
 def _mut_num(x, r):
@@ -330,7 +520,13 @@ def mutar(s, r, tfs=("M5", "M15", "M30")):
     elif t < 0.72 and len(conds) > 1:
         conds.pop(r.randrange(len(conds)))
     elif t < 0.82:
-        s["sesion"] = _sesion(r, s.get("simbolo", "NQ"), s["sesion"])
+        if FILONES["activo"] and s.get("dias"):
+            s["dias"] = r.choice(DIAS) if r.random() < 0.5 else s["dias"]
+            s["sesion"] = _sesion_dias(r, s.get("tf", "H1"))
+        elif FILONES["activo"] and _es_noche(s):
+            s["sesion"] = _sesion_noche(r)
+        else:
+            s["sesion"] = _sesion(r, s.get("simbolo", "NQ"), s["sesion"])
     elif t < 0.87:
         if "objetivo" in s and r.random() < 0.5:
             s.pop("objetivo")
@@ -342,17 +538,40 @@ def mutar(s, r, tfs=("M5", "M15", "M30")):
         else:
             s["salida_larga"] = _salida(r)
     else:
-        s["tf"] = r.choice(list(tfs))   # las temporalidades de minero.json (antes fijas M5/M15/M30)
+        s["tf"] = r.choice(TFS_DIAS if (FILONES["activo"] and s.get("dias")) else list(tfs))   # las de minero.json
     return s
+
+
+def _es_noche(s):
+    from .filones import es_noche
+    return es_noche(s)
 
 
 # ---------------------------------------------------------------- evaluación
 _PERFIL = {}
 _OBJ = {}
+_REF = {}       # premio a lo distinto: resultado diario IS del equipo y de las que están en papel (filones.referencias)
 
 
-def _init(perfil, objetivo):
+def _init(perfil, objetivo, ref=None, filones=None):
     _PERFIL.update(perfil); _OBJ.update(objetivo)
+    _REF.clear()
+    if ref:
+        _REF.update(ref)
+    if filones:        # cada proceso de la búsqueda necesita los mismos filones que el principal
+        usar_filones(**filones)
+
+
+def _diario_is(o, a, b):
+    dias = _REF["dias"]
+    x = np.zeros(len(dias))
+    t = np.asarray(o["tday"], np.int64); p = np.asarray(o["pnl"], float)
+    m = (t >= a) & (t <= b)
+    j = np.searchsorted(dias, t[m])
+    ok = (j < len(dias))
+    ok[ok] = dias[j[ok]] == t[m][ok]
+    np.add.at(x, j[ok], p[m][ok])
+    return x
 
 
 def puntaje(s):
@@ -374,6 +593,11 @@ def puntaje(s):
     sc *= 1 - 0.06 * max(0, complejidad(s) - 2)
     # a igual calidad, mejor la que opera más seguido: se confirma antes en papel (hasta +15 % con 1 por día)
     sc *= 1 + 0.15 * min(1.0, st["ops"] / (5 * 252.0))
+    if _REF.get("dias") is not None:      # premio a lo distinto (filones.py): solo con 2017-2021
+        from .filones import multiplicador_distinto
+        m, det = multiplicador_distinto(_diario_is(o, a, b), _REF, _REF.get("peso", 1.0))
+        sc *= m
+        st = dict(st, distinto=det)
     return float(sc), st
 
 
@@ -383,11 +607,30 @@ def _eval(s):
 
 # ---------------------------------------------------------------- evolución
 def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4, sym="NQ",
-                perfil=None, objetivo=None, procesos=4, inicial=None, log=print, tfs=("M5", "M15", "M30")):
+                perfil=None, objetivo=None, procesos=4, inicial=None, log=print, tfs=("M5", "M15", "M30"),
+                filones_islas=None, ref=None):
+    """filones_islas: un filón por isla (filones.elegir_islas) o None para la búsqueda de siempre. Cada isla
+    nace con estrategias de su filón y, si un cruce o una mutación se lo quita, lo recupera la mayoría de las veces.
+    ref: resultado diario IS del equipo y de las que están en papel, para premiar lo distinto."""
     r = random.Random(semilla)
     perfil = perfil or {}; objetivo = objetivo or {}
     vistos = {}
     t0 = time.time()
+    fil = list(filones_islas or [None] * islas)
+    fil = (fil + [None] * islas)[:islas]
+    estado_filones = dict(activo=FILONES["activo"], sym=FILONES["sym"], pesos_piezas=FILONES["pesos_piezas"],
+                          extra=FILONES["extra"]) if FILONES["activo"] else None
+
+    def al_filon(h, i):
+        f = fil[i]
+        if f is None:
+            return h
+        from .filones import filones_de
+        if f not in filones_de(h) and r.random() < 0.7:
+            _poner_filon(h, f, r, tfs)
+        elif f == "noche" and _es_noche(h):
+            _limpiar_noche(h, r)
+        return _coherente(h)
 
     def evaluar(lista):
         nuevos = [s for s in lista if huella(s) not in vistos]
@@ -398,11 +641,13 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
         # un NaN se ordenaría primero en argsort: se trata como el peor puntaje
         return np.nan_to_num(np.array([vistos[huella(s)][0] for s in lista], float), nan=-1e9, posinf=-1e9, neginf=-1e9)
 
-    with Pool(procesos, initializer=_init, initargs=(perfil, objetivo), maxtasksperchild=200) as pool:
+    with Pool(procesos, initializer=_init, initargs=(perfil, objetivo, ref, estado_filones), maxtasksperchild=200) as pool:
         pobl = []
         for i in range(islas):
             base = [normalizar(x) for x in (inicial or [])]
-            base += [aleatoria(r, sym, tfs) for _ in range(poblacion * 3 - len(base))]   # 3x y nos quedamos con las mejores
+            if fil[i] is not None:      # una isla de un filón: las semillas (activas) quedan como máximo en un tercio
+                base = base[:poblacion]
+            base += [aleatoria(r, sym, tfs, fil[i]) for _ in range(poblacion * 3 - len(base))]   # 3x y nos quedamos con las mejores
             sc = evaluar(base)
             orden = np.argsort(sc)[::-1][:poblacion]
             pobl.append([base[j] for j in orden])
@@ -423,17 +668,17 @@ def evolucionar(semilla=1, islas=4, poblacion=40, generaciones=12, migrar_cada=4
                         h = torneo()
                     if r.random() < 0.5:
                         h = mutar(h, r, tfs)
-                    hijos.append(h)
+                    hijos.append(al_filon(h, i) if fil[i] is not None else h)
                 # sangre nueva: duplicados y el 10 % más débil se reemplazan por aleatorias
                 hs = set(); limpio = []
                 for h in hijos:
                     k = huella(h)
-                    limpio.append(h if k not in hs else aleatoria(r, sym, tfs)); hs.add(k)
+                    limpio.append(h if k not in hs else aleatoria(r, sym, tfs, fil[i])); hs.add(k)
                 pobl[i] = limpio
                 sc = evaluar(pobl[i])
                 peor = np.argsort(sc)[: poblacion // 10]
                 for j in peor:
-                    pobl[i][j] = aleatoria(r, sym, tfs)
+                    pobl[i][j] = aleatoria(r, sym, tfs, fil[i])
             if migrar_cada and (g + 1) % migrar_cada == 0 and islas > 1:
                 for i in range(islas):
                     sc = evaluar(pobl[i])

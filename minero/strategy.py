@@ -38,7 +38,7 @@ ESPEJO = {"or_high": "or_low", "or_low": "or_high", "donch_hi": "donch_lo", "don
           "rev_up": "rev_dn", "rev_dn": "rev_up", "vwb_up": "vwb_dn", "vwb_dn": "vwb_up", "pwh": "pwl", "pwl": "pwh", "dia_h": "dia_l", "dia_l": "dia_h",
           "previa_h": "previa_l", "previa_l": "previa_h"}
 OSC_100 = {"rsi", "stoch"}       # osciladores 0-100: el espejo de 70 es 30
-OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv", "cisd", "orv", "previa", "aper", "vgr"}          # centrados en 0: el espejo de x es -x
+OSC_0 = {"roc", "body", "dual", "delta", "vww", "emv", "cisd", "orv", "previa", "aper", "vgr", "rel", "rel_ap", "div", "dif"}          # centrados en 0: el espejo de x es -x
 # probabilidades y porcentajes: el espejo cambia el indicador (máximo <-> mínimo) pero no la comparación
 SIN_SENTIDO = {"rango_pct", "p_max", "p_min", "rev_up", "rev_dn", "range_atr", "vrel"}
 
@@ -60,6 +60,9 @@ def espejo(c):
     if not isinstance(c, dict):
         return c
     if "i" in c:
+        if c["i"] == "dif":      # regla libre: (a - b) / ATR; el corto usa el espejo de cada lado
+            c["a"] = espejo(c["a"]); c["b"] = espejo(c["b"])
+            return c
         if c["i"] in ESPEJO:
             c["i"] = ESPEJO[c["i"]]
         if isinstance(c.get("nivel"), str) and c["nivel"] in ESPEJO:   # rev_up sobre pdh -> rev_dn sobre pdl
@@ -122,6 +125,9 @@ class Evaluador:
     def expr(self, e):
         if "v" in e:
             return np.full(len(self.b), float(e["v"]))
+        if e.get("i") == "dif":    # regla libre: distancia entre dos series, en ATR(14)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                return (self.expr(e["a"]) - self.expr(e["b"])) / self.atr
         p = {k: v for k, v in e.items() if k != "i"}
         return self.ind.get(e["i"], **p)
 
@@ -144,6 +150,10 @@ class Evaluador:
             return (b.mod >= a) & (b.mod < z)
         if "dia" in c:
             return np.isin(b.dow, c["dia"])
+        if "cal" in c:      # días especiales (calendario.py): {"cal": {"tipo": "opex", "si": 1}}; si 0 = todos menos esos
+            from .calendario import marca_por_barra
+            m = marca_por_barra(b.tday, c["cal"]["tipo"])
+            return m if c["cal"].get("si", 1) else ~m
         if "reg" in c:      # régimen de opciones del día (regimen.py): {"reg": {"var": "gex_pct", "min": 0, "max": 0.33}}
             from .regimen import valores_por_barra
             q = c["reg"]
@@ -284,7 +294,8 @@ def constantes(s, sym, perfil, tfmin, c_hoy, orden):
                 rel_start=rel(ses.get("inicio", "09:30")), rel_last=rel(ses.get("ultima_entrada", "15:30")),
                 rel_flat=rel(ses.get("cierre", "15:58")), max_tr_dia=int(s.get("max_ops_dia", 1)),
                 slip=slip_t * spec["tick"], tick=spec["tick"], pv_ref=pv_ref, comm=comm_u * qty,
-                day_stop=float(perfil.get("stop_dia", 0.0)), day_tgt=float(perfil.get("objetivo_dia", 0.0)))
+                day_stop=float(perfil.get("stop_dia", 0.0)), day_tgt=float(perfil.get("objetivo_dia", 0.0)),
+                **({"max_dias": int(s["dias"])} if s.get("dias") else {}))
 
 
 def preparar(s, simbolo=None, perfil=None, m1df=None):
@@ -337,6 +348,11 @@ def simular(velas, a):
     base = (*velas, a["sig"], a["lvl"], a["etype"], a["valid"], a["xsig"], a["sd"], a["td"],
             a["tr_act"], a["tr_dist"], a["maxbars"], a["rel_start"], a["rel_last"], a["rel_flat"],
             a["max_tr_dia"], a["slip"], a["tick"], a["pv_ref"], a["comm"], a["day_stop"], a["day_tgt"], a["esc"])
+    if a.get("max_dias"):      # operaciones de varios días (motor aparte; la gestión no se combina con él)
+        if "gestion" in a:
+            raise ValueError("una estrategia de varios días no lleva gestión de la posición")
+        from .engine import correr_dias
+        return correr_dias(*base, a["max_dias"])
     if "gestion" not in a:
         return correr(*base)
     g = a["gestion"]

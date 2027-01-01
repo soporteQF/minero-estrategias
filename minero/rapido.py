@@ -68,6 +68,11 @@ def _ventana(sym, tf, r0, r1, dsel, firma):
 def operaciones(s, perfil=None, hasta=None, simbolo=None):
     """Operaciones de la estrategia: dict con tday, dir, pnl, razon, mae, mfe (arreglos)."""
     sym = simbolo or s.get("simbolo", "NQ"); tf = s.get("tf", "M5")
+    if s.get("dias"):      # varios días: las operaciones cruzan sesiones y la ventana por día no sirve
+        from .strategy import backtest
+        t = backtest(s, simbolo=simbolo, perfil=perfil, hasta=hasta)
+        return dict(tday=t["tday"].to_numpy(np.int64), dir=t["dir"].to_numpy(), pnl=t["pnl"].to_numpy(),
+                    razon=t["razon"].to_numpy(), mae=t["mae"].to_numpy(), mfe=t["mfe"].to_numpy())
     B = _base(sym); b = barras(sym, tf)
     ev = Evaluador(b)
     ev.precio_ref = float(m1(s.get("simbolo", "NQ"))["c"].values[-1])

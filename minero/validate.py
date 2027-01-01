@@ -112,7 +112,7 @@ def vecinos(s, n=24, salto=0.2, seed=1):
 
 # ---------------------------------------------------------------- temporalidades vecinas
 ORDEN_TF = ["M5", "M15", "M30", "H1"]          # M1 queda fuera: el mínimo para señales es M5
-MIN_TF = {"M5": 5, "M15": 15, "M30": 30, "H1": 60}
+MIN_TF = {"M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D": 1440}
 BARRAS = {"barras", "n", "max_barras", "validez", "acc", "bal", "esp", "prev"}          # parámetros que cuentan velas
 ATR_MULT = {"atr", "act_atr", "dist_atr"}         # múltiplos del ATR(14) de la vela
 
@@ -132,7 +132,12 @@ def escala_usd(sym):
         return 1.0
 
 
+VECINAS_LARGAS = {"H4": ["H1", "D"], "D": ["H4"]}   # varios días (aparte de ORDEN_TF: no cambia las vecinas de las que ya hay)
+
+
 def tfs_vecinas(tf):
+    if tf in VECINAS_LARGAS:
+        return list(VECINAS_LARGAS[tf])
     if tf not in ORDEN_TF:
         return []
     i = ORDEN_TF.index(tf)
@@ -200,7 +205,7 @@ def temporalidades(s, perfil, tr_original=None):
     ca, cb = PERIODOS["CIEGO"]
     dias_io, dias_cg = sesiones(sym, a, b), sesiones(sym, ca, cb)
     filas = []
-    for tf in sorted([s.get("tf", "M5")] + tfs_vecinas(s.get("tf", "M5")), key=ORDEN_TF.index):
+    for tf in sorted([s.get("tf", "M5")] + tfs_vecinas(s.get("tf", "M5")), key=(ORDEN_TF + ["H4", "D"]).index):
         original = tf == s.get("tf", "M5")
         t = tr_original if original and tr_original is not None else backtest(s if original else a_tf(s, tf), perfil=perfil)
         io = stats(recorte(t, a, b), dias_io)

@@ -175,7 +175,7 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
     p = b.get("mediodia", p) if modo == "mediodia" else p
     res, aprobadas, carpeta = correr(conf["perfil"], p["islas"], p["poblacion"], p["generaciones"], semilla,
                                      b["procesos"], b["max_examen"], sym=sym, inicial=inicial, tfs=tuple(b["tfs"]),
-                                     pruebas_previas=reg.pruebas_acumuladas(c))
+                                     pruebas_previas=reg.pruebas_acumuladas(c), conf=conf, conexion=c)
     # se suman ya: si después algo falla, estas pruebas igual se hicieron (y el ciego ya se miró)
     reg.sumar_pruebas(c, res["evaluadas"], res["examinadas"])
     log(f"  pruebas acumuladas: {reg.pruebas_acumuladas(c)}; el periodo ciego se consultó {reg.consultas_ciego(c)} veces en total")
@@ -205,7 +205,11 @@ def paso_busqueda(c, conf, log, semanal, modo="nocturno"):
         if eid:
             activos_pnl.append(d); nuevas.append(spec["nombre"])
             log(f"  NUEVA en incubación: {spec['nombre']} (correlación máx. {corr:.2f})")
-    return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta))
+    if res.get("filones_islas"):
+        log(f"  filones: islas {', '.join(res['filones_islas'])}; ideas nuevas aprobadas {res.get('ideas_nuevas', 0)}, "
+            f"clones aprobados {res.get('clones_aprobados', 0)}")
+    return dict(evaluadas=res["evaluadas"], aprobadas=res["aprobadas"], nuevas=nuevas, pbo=res["pbo"], carpeta=str(carpeta),
+                ideas_nuevas=res.get("ideas_nuevas"), filones=res.get("filones_islas"))
 
 
 def paso_opciones(log, errores):
@@ -261,6 +265,8 @@ def escribir_resumen(datos, papel, busqueda, conf, afin=None, bib=None, modo="no
     L += [""] + [f"- {f['nombre']}: {f['detalle']}" for f in papel]
     if busqueda:
         L += ["", "## Búsqueda", f"- Evaluadas {busqueda['evaluadas']}, aprobadas {busqueda['aprobadas']}, PBO del lote {busqueda['pbo']}",
+              *([f"- Filones de las islas: {', '.join(busqueda['filones'])}; ideas nuevas (no se parecen a la biblioteca): {busqueda.get('ideas_nuevas') or 0}"]
+                if busqueda.get("filones") else []),
               f"- Nuevas en incubación: {', '.join(busqueda['nuevas']) or 'ninguna'}"]
     if afin:
         f = afin.get("final") or {}
