@@ -1,4 +1,181 @@
 {
+ "forex": {
+  "bandido": {
+   "calendario": {
+    "E": 0.0105,
+    "R": 0.0
+   },
+   "estadistica": {
+    "E": 0.12933333333333327,
+    "R": 0.0
+   },
+   "estructura": {
+    "E": 0.0948333333333333,
+    "R": 0.0
+   },
+   "libre": {
+    "E": 0.012833333333333335,
+    "R": 0.0
+   },
+   "osc": {
+    "E": 0.03183333333333332,
+    "R": 0.0
+   },
+   "precio": {
+    "E": 0.1841666666666667,
+    "R": 0.0
+   },
+   "regimen": {
+    "E": 0.0005,
+    "R": 0.0
+   }
+  },
+  "corridas": [
+   {
+    "esfuerzo": {
+     "calendario": 10,
+     "estadistica": 129,
+     "estructura": 95,
+     "libre": 13,
+     "osc": 32,
+     "precio": 184,
+     "regimen": 0
+    },
+    "etapas": {
+     "is": 148
+    },
+    "evaluadas": 464,
+    "fecha": "2027-01-02 08:20",
+    "islas": [
+     "estadistica",
+     "estructura"
+    ],
+    "simbolo": "GBPUSD"
+   }
+  ],
+  "piezas": {
+   "calendario:dia": {
+    "revisadas": 1.0
+   },
+   "calendario:opex:0": {
+    "revisadas": 1.0
+   },
+   "estadistica:ext_up": {
+    "revisadas": 1.0
+   },
+   "estadistica:p_max": {
+    "revisadas": 7.0
+   },
+   "estadistica:p_min": {
+    "revisadas": 20.0
+   },
+   "estadistica:rango_pct": {
+    "revisadas": 18.0
+   },
+   "estadistica:rev_up": {
+    "revisadas": 1.0
+   },
+   "estructura:ema": {
+    "revisadas": 25.0
+   },
+   "estructura:pdc+rth_open": {
+    "revisadas": 11.0
+   },
+   "estructura:vwap+vwap_eth": {
+    "revisadas": 50.0
+   },
+   "libre:bb_dn+pdl": {
+    "revisadas": 1.0
+   },
+   "libre:open+vwap_eth": {
+    "revisadas": 2.0
+   },
+   "libre:stoch": {
+    "revisadas": 4.0
+   },
+   "orden:stop": {
+    "revisadas": 77.0
+   },
+   "osc:body": {
+    "revisadas": 2.0
+   },
+   "osc:roc": {
+    "revisadas": 3.0
+   },
+   "osc:stoch": {
+    "revisadas": 16.0
+   },
+   "osc:vgr": {
+    "revisadas": 5.0
+   },
+   "precio:bb_up": {
+    "revisadas": 3.0
+   },
+   "precio:donch_hi": {
+    "revisadas": 6.0
+   },
+   "precio:dual": {
+    "revisadas": 1.0
+   },
+   "precio:ema": {
+    "revisadas": 2.0
+   },
+   "precio:noise_up": {
+    "revisadas": 24.0
+   },
+   "precio:onh": {
+    "revisadas": 3.0
+   },
+   "precio:or_high": {
+    "revisadas": 2.0
+   },
+   "precio:pdc": {
+    "revisadas": 4.0
+   },
+   "precio:pdh": {
+    "revisadas": 50.0
+   },
+   "precio:pwh": {
+    "revisadas": 2.0
+   },
+   "precio:rth_open": {
+    "revisadas": 31.0
+   },
+   "precio:sma": {
+    "revisadas": 1.0
+   },
+   "precio:vwap_eth": {
+    "revisadas": 1.0
+   },
+   "regimen:dix_pct": {
+    "revisadas": 1.0
+   },
+   "salida:ema": {
+    "revisadas": 2.0
+   },
+   "salida:ext_up": {
+    "revisadas": 7.0
+   },
+   "salida:high+onh": {
+    "revisadas": 10.0
+   },
+   "salida:high+pdh": {
+    "revisadas": 1.0
+   },
+   "salida:vwap": {
+    "revisadas": 15.0
+   },
+   "tf:M15": {
+    "revisadas": 107.0
+   },
+   "tf:M30": {
+    "revisadas": 34.0
+   },
+   "tf:M5": {
+    "revisadas": 7.0
+   }
+  }
+ },
  "indices": {
   "bandido": {
    "calendario": {

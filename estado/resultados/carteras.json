@@ -1,5 +1,5 @@
 {
- "calculado": "2027-01-01 08:53:07",
+ "calculado": "2027-01-02 08:21:08",
  "confirmadas": 1,
  "candidatas": 27,
  "nota": "con las que están en papel, mientras se confirman",
@@ -18,8 +18,8 @@
     "dd": -1711.0
    },
    "ciego": {
-    "sharpe": 2.02,
-    "anual": 9067.0,
+    "sharpe": 1.95,
+    "anual": 8782.0,
     "dd": -3028.0
    },
    "capital_para_1_micro": 13754,
@@ -45,8 +45,8 @@
       "dd": -1434.0
      },
      "ciego": {
-      "sharpe": 1.72,
-      "anual": 3039.0,
+      "sharpe": 1.7,
+      "anual": 3011.0,
       "dd": -1861.0
      }
     },
@@ -71,9 +71,9 @@
       "dd": -1452.0
      },
      "ciego": {
-      "sharpe": 0.94,
-      "anual": 2238.0,
-      "dd": -2417.0
+      "sharpe": 0.83,
+      "anual": 1982.0,
+      "dd": -2622.0
      }
     }
    ],
@@ -188,11 +188,11 @@
      "meta_dia": 0
     },
     "entreno_cobrado": 26023.0,
-    "cobrado": 11251.0,
+    "cobrado": 11224.0,
     "cobra_pct": 90.0,
-    "retiros": 7.6,
+    "retiros": 7.58,
     "quema_pct": 77.2,
-    "puntaje": 11251.0
+    "puntaje": 11224.0
    },
    "mejor_sola": {
     "nombre": "Maximo_nocturno_DIX_M30",

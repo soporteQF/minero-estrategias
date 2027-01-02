@@ -28,18 +28,6 @@
  },
  "control": [
   {
-   "fecha": "2026-10-30",
-   "entrada": "09:35",
-   "salida": "09:35",
-   "fecha_salida": "2026-10-30",
-   "dir": "venta",
-   "px_ent": 28692.25,
-   "px_sal": 28735.54,
-   "razon": "stop",
-   "pnl": -84.39,
-   "velas_5m": true
-  },
-  {
    "fecha": "2026-11-09",
    "entrada": "09:35",
    "salida": "09:45",
@@ -136,6 +124,18 @@
    "velas_5m": false
   },
   {
+   "fecha": "2026-12-28",
+   "entrada": "09:45",
+   "salida": "09:46",
+   "fecha_salida": "2026-12-28",
+   "dir": "venta",
+   "px_ent": 27944.0,
+   "px_sal": 27986.17,
+   "razon": "stop",
+   "pnl": -84.4,
+   "velas_5m": false
+  },
+  {
    "fecha": "2026-12-31",
    "entrada": "09:35",
    "salida": "09:59",
@@ -148,5 +148,5 @@
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

@@ -139,16 +139,16 @@
   },
   {
    "fecha": "2026-12-31",
-   "entrada": "10:15",
-   "salida": "12:59",
+   "entrada": "09:45",
+   "salida": "10:00",
    "fecha_salida": "2026-12-31",
    "dir": "venta",
-   "px_ent": 27638.25,
-   "px_sal": 27353.83,
-   "razon": "trailing",
-   "pnl": 563.9,
+   "px_ent": 27592.25,
+   "px_sal": 27694.5,
+   "razon": "salida por regla",
+   "pnl": -205.1,
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

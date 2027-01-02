@@ -1,0 +1,19 @@
+{
+ "perfil": "dinero_real",
+ "simbolo": "GBPUSD",
+ "evaluadas": 464,
+ "pruebas_acumuladas": 461879,
+ "positivas_is": 148,
+ "examinadas": 0,
+ "robustas": 0,
+ "aprobadas": 0,
+ "pbo": 0.5428571428571428,
+ "nombres_aprobadas": [],
+ "filones_islas": [
+  "estadistica",
+  "estructura"
+ ],
+ "ideas_nuevas": 0,
+ "nombres_ideas_nuevas": [],
+ "clones_aprobados": 0
+}

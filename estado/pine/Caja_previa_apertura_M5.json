@@ -130,9 +130,9 @@
    "fecha_salida": "2026-12-23",
    "dir": "venta",
    "px_ent": 27726.75,
-   "px_sal": 27921.38,
+   "px_sal": 27921.39,
    "razon": "stop",
-   "pnl": -387.16,
+   "pnl": -387.18,
    "velas_5m": false
   },
   {
@@ -160,5 +160,5 @@
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

@@ -1,0 +1,11 @@
+Perfil dinero_real; islas 2 x 30, 6 generaciones, semilla 20270102000
+Filones por isla: estadistica, estructura (forex: precio 0.50, osc 0.50, estructura 0.50, estadistica 0.50, calendario 0.50, libre 0.50)
+gen 1/6: evaluadas 202, mejor puntaje 0.26 (PF 1.264, ops 262), 7 s
+gen 2/6: evaluadas 256, mejor puntaje 0.65 (PF 1.268, ops 358), 8 s
+gen 3/6: evaluadas 311, mejor puntaje 1.02 (PF 1.326, ops 381), 9 s
+gen 4/6: evaluadas 370, mejor puntaje 1.08 (PF 1.41, ops 363), 10 s
+gen 5/6: evaluadas 414, mejor puntaje 1.18 (PF 1.344, ops 364), 10 s
+gen 6/6: evaluadas 464, mejor puntaje 1.18 (PF 1.344, ops 364), 10 s
+Evaluadas 464 (461879 contando las búsquedas anteriores); con puntaje positivo en IS: 148
+PBO del lote (top 60, 2017-2023): 0.54  (menos de 0,5 es aceptable; cerca de 0 es ideal)
+{"perfil": "dinero_real", "simbolo": "GBPUSD", "evaluadas": 464, "pruebas_acumuladas": 461879, "positivas_is": 148, "examinadas": 0, "robustas": 0, "aprobadas": 0, "pbo": 0.5428571428571428, "nombres_aprobadas": [], "filones_islas": ["estadistica", "estructura"], "ideas_nuevas": 0, "nombres_ideas_nuevas": [], "clones_aprobados": 0}

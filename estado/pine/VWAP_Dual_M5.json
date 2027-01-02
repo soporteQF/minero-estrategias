@@ -187,10 +187,10 @@
    "salida": "15:59",
    "fecha_salida": "2026-12-23",
    "dir": "compra",
-   "px_ent": 27891.0,
-   "px_sal": 28142.25,
+   "px_ent": 27892.25,
+   "px_sal": 28143.25,
    "razon": "cierre de sesión",
-   "pnl": 493.43,
+   "pnl": 492.92,
    "velas_5m": false
   },
   {
@@ -199,10 +199,10 @@
    "salida": "12:40",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 28293.0,
-   "px_sal": 28279.5,
+   "px_ent": 28292.25,
+   "px_sal": 28279.75,
    "razon": "salida por regla",
-   "pnl": -27.72,
+   "pnl": -25.77,
    "velas_5m": false
   },
   {
@@ -218,5 +218,5 @@
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

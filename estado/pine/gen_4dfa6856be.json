@@ -143,11 +143,11 @@
    "fecha_salida": "2026-12-24",
    "dir": "compra",
    "px_ent": 7482.25,
-   "px_sal": 7495.0,
+   "px_sal": 7494.75,
    "razon": "cierre de sesión",
-   "pnl": 60.75,
+   "pnl": 59.53,
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

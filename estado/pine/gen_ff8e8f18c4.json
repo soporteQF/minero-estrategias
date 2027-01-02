@@ -141,12 +141,12 @@
    "salida": "11:45",
    "fecha_salida": "2026-12-24",
    "dir": "compra",
-   "px_ent": 7481.0,
-   "px_sal": 7487.75,
+   "px_ent": 7480.75,
+   "px_sal": 7487.5,
    "razon": "salida por regla",
    "pnl": 31.46,
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }

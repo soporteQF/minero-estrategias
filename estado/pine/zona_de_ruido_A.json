@@ -127,10 +127,10 @@
    "salida": "15:00",
    "fecha_salida": "2026-12-30",
    "dir": "venta",
-   "px_ent": 27660.75,
-   "px_sal": 27722.25,
+   "px_ent": 27660.25,
+   "px_sal": 27719.75,
    "razon": "salida por regla",
-   "pnl": -123.66,
+   "pnl": -119.69,
    "velas_5m": false
   },
   {
@@ -139,12 +139,12 @@
    "salida": "15:00",
    "fecha_salida": "2026-12-31",
    "dir": "venta",
-   "px_ent": 27558.0,
-   "px_sal": 27438.0,
+   "px_ent": 27559.75,
+   "px_sal": 27439.25,
    "razon": "salida por regla",
-   "pnl": 237.74,
+   "pnl": 238.72,
    "velas_5m": false
   }
  ],
- "control_al": "2027-01-01"
+ "control_al": "2027-01-02"
 }
